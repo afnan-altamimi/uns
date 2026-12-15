@@ -25,5 +25,5 @@ reorder, route link with waypoints, shared-plan import, straight-line labels and
 - **Geolocation**: permission flow not automated.
 - **Performance**: no Lighthouse run. Measured sizes: MapLibre 305 KB gz + worker 151 KB gz (loaded only with a map); page HTML 11–24 KB gz.
 - **Screen readers**: no manual VoiceOver/TalkBack pass.
-- **GitHub Actions**: workflow committed; see the Actions tab for the latest run.
+- **GitHub Actions**: run 49513152216 on commit 9421c38 passed both jobs (checks + Playwright on GitHub-hosted Ubuntu).
 - `npm audit`: 4 moderate advisories in `css-what` (build-time dependency, not shipped to browsers).
