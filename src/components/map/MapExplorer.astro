@@ -173,7 +173,7 @@ const payload = clientPayload(places);
   .explorer__empty, .explorer__note { padding-inline: var(--space-4); }
   .explorer__map { position: relative; height: 100%; }
   .map { position: absolute; inset: 0; background: #ebe6db; }
-  .map__status:global(.is-banner) { inset: auto 68px auto 12px; top: 64px; text-align: start; font-size: .8rem; padding: .5rem .8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; z-index: 3; display: block; box-shadow: var(--shadow-1); }
+  .map__status:global(.is-banner) { inset: auto; top: 64px; inset-inline-start: 12px; inset-inline-end: 68px; text-align: start; font-size: .8rem; padding: .5rem .8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; z-index: 3; display: block; box-shadow: var(--shadow-1); }
   .map__status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font-size: var(--step--1); text-align: center; padding: 2rem; }
   .map-tools { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 4; display: grid; gap: 6px; }
   .tool { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--olive-800); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-1); }
