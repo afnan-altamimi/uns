@@ -1,0 +1,29 @@
+# Project status
+
+_Last updated: 2026-12-15 · branch `develop` · Phase One_
+
+## Done
+- Property coordinates verified from the owner's Google Maps link (24.429980, 39.642516, Al Ihn district).
+- Brand identity: emblem, Arabic/English wordmarks (outlined), palette, type, icons, OG image, app icons.
+- Bilingual site (ar default RTL, en LTR): Home, Interactive Map, Around UNS, Discover Madinah, Restaurants,
+  Coffee & Cafés, Heritage & Landmarks, Experiences, Shopping & Gifts, Plan Your Visit (+10 itineraries),
+  Visitor Essentials, Saved Places, About, 72 place pages, 404.
+- Interactive map with clustering, search, filters, distance rings, list sync, URL state, directions, offline fallback basemap.
+- Central place database: 73 places (72 published, 1 draft) with sources and verification status; automatic validation.
+- Walking-route estimates computed on the Overture road network.
+- My plan (reorder, remove, share link, Google Maps multi-stop route) and saved places, stored locally.
+- SEO: canonical, hreflang, OG, JSON-LD, sitemap; noindex + robots disallow on previews.
+- Tests: unit, e2e on three device profiles, axe accessibility; GitHub Actions CI.
+- Docs: this folder, README, CLAUDE.md.
+
+## Planned / open (Phase One backlog)
+See [ROADMAP.md](ROADMAP.md). Main items: licensed photos, field verification of 14 places, opening hours from
+official sources, more places near UNS, contact channel, production hosting decision.
+
+## Needs the owner
+- Approval before any merge to `main`, public deployment, domain or paid map provider.
+- Decision on a corrections/contact channel.
+- Photos of Madinah the owner holds rights to (optional, would replace placeholders).
+
+## How to continue
+Read `CLAUDE.md`, run the checks listed there, and keep `TEST_REPORT.md` honest after each change.

@@ -1,0 +1,8 @@
+{
+  "name": "UNS Residence",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "npm ci && npm run build",
+  "forwardPorts": [4321],
+  "portsAttributes": { "4321": { "label": "Preview", "onAutoForward": "openPreview" } },
+  "postAttachCommand": "npx astro preview --host 0.0.0.0 --port 4321"
+}

@@ -1,0 +1,26 @@
+import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import place, SRC
+place('quba-walkway', 'trail', 'ممشى قباء (جادة قباء)', 'Quba Walkway (Quba Avenue)', 24.45375, 39.614025, 'derived',
+  ('ممر مشاة مظلل بطول ٣ كم تقريبًا يربط المسجد النبوي بمسجد قباء، على خطى طريق كان يسلكه النبي ﷺ.',
+   'A shaded pedestrian avenue of roughly 3 km linking the Prophet\'s Mosque with Quba Mosque, along a route the Prophet ﷺ used to take.'),
+  ('أجمل طريقة للانتقال بين المسجدين لمن يستطيع المشي، وفيه مقاعد وأكشاك ومقاهٍ ومساحات للأطفال.',
+   'The nicest way to go between the two mosques if you can walk it, with benches, kiosks, cafés and children\'s areas.'),
+  [SRC['vm']('en/Details/37', 'Quba Walking Trail'),
+   SRC['url']('https://www.bayut.sa/blog/en/area-guides/quba-walkway-historic-trail-connecting-two-sacred-sites', 'Bayut blog — Quba Walkway guide', ('length', 'facilities')),
+   SRC['url']('https://www.okaz.com.sa/news/local/2200539', 'Okaz — جادة قباء (15 Jun 2025)', ('facilities',))],
+  tags=['walk', 'quba', 'family', 'free'], aliases=['Quba Walk', 'Quba Avenue', 'جادة قباء', 'طريق قباء'],
+  description=('يمتد الممشى من الجهة الجنوبية للمسجد النبوي حتى مسجد قباء، ويمر قرب مسجد الغمامة ومسجد الجمعة وساحة قباء. علامة الخريطة هنا في منتصف المسار تقريبًا (محسوبة بين المسجدين)، وليست مدخلًا محددًا.',
+               'The walkway runs from the southern side of the Prophet\'s Mosque to Quba Mosque, passing near Al-Ghamama Mosque, Al-Jumu\'ah Mosque and Quba Square. The map pin marks the approximate midpoint (computed between the two mosques), not a specific entrance.'),
+  bestTime=('الصباح الباكر أو بعد العصر، خاصة في الصيف.', 'Early morning or late afternoon, especially in summer.'),
+  duration=('نحو ساعة مشيًا في اتجاه واحد.', 'About an hour on foot one way.'),
+  setting='outdoor', priceRange='free', familyFriendly=True, audience=['families', 'pilgrims'],
+  verificationStatus='partially-verified')
+place('madinah-heritage-quarter', 'culture', 'الحي التراثي المديني', 'Madinah Heritage Quarter', 24.41711, 39.609885, 'overture',
+  ('قرية تراثية تحاكي أحياء المدينة القديمة وشارع العينية، بمحلات للحرف والمأكولات الشعبية.',
+   'A heritage village recreating Madinah\'s old quarters and Al-Ainiyah Street, with craft shops and traditional food.'),
+  ('نافذة سريعة على عمارة المدينة القديمة وحياتها اليومية، بجوار حديقة الملك فهد المركزية.',
+   'A quick window onto old Madinah\'s architecture and daily life, beside King Fahd Central Park.'),
+  [SRC['ov'](), SRC['url']('https://sabq.org/article/TsVhlwF', 'Sabq — أمسية ثقافية داخل الحي التراثي المديني (Aug 2018)', ('description',))],
+  tags=['heritage', 'crafts', 'family'], aliases=['Heritage Village', 'الحي التراثي'],
+  visitorAccess=('لم نتحقق من مواعيد الفتح الحالية؛ تأكد قبل الزيارة.', 'We have not confirmed current opening times; check before visiting.'),
+  setting='outdoor', familyFriendly=True, verificationStatus='needs-verification')

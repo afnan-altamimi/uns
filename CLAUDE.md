@@ -1,0 +1,29 @@
+# CLAUDE.md — working rules for this repository
+
+UNS Residence (سكن الأنس) Madinah visitor guide. Read `docs/PROJECT_STATUS.md` first.
+
+## Hard rules (from the owner)
+- Work on `develop`. Never merge to `main`, make the repo public, or enable public deployment without explicit owner approval.
+- Phase One only: brand, guide, map. No booking, prices, apartment details or photos; never imply the property takes reservations.
+- Never fabricate places, hours, prices, ratings, reviews, phone numbers or images. Unknown fields stay empty.
+- Never claim UNS or its owner visited or tested a place. Do not copy descriptions from other sites.
+- Straight-line distance is always labelled as such. Walking appears only from `walking.json` network routes.
+- No secrets in the repo; public config via `PUBLIC_*` env vars. No paid services or subscriptions without approval.
+- Builds are `noindex` unless `PUBLIC_ALLOW_INDEXING=true` (production, owner-approved).
+- Owner communication in Arabic; code, docs and commits in English.
+
+## Data
+- One JSON file per place in `src/data/places/`, validated by `src/lib/schema.ts` + `validatePlaces()`.
+- `id === slug`, at least one source with an `accessed` date, `lastVerified`, `verificationStatus`.
+- Places were authored with `scripts/authoring/*.py`; `python scripts/authoring/run_all.py` regenerates all JSON. Edit the script, not only the JSON, or the next regeneration loses the change.
+- Walking routes: `python scripts/routing/walking_routes.py <overture-segments.parquet>`.
+- New images need a licence and credit; otherwise the brand placeholder is used.
+
+## Before committing
+`npm run validate && npm run check && npm run lint && npm test && npx astro build && npx playwright test --trace off`
+
+## Stack notes
+- Astro 7 static, routes in `src/pages/[...lang]/` with `langPaths()`; Arabic at `/`, English at `/en/`; `trailingSlash: 'always'`.
+- MapLibre GL 6 is lazy-loaded; worker set via `?url` import + `setWorkerUrl`. Arabic shaping is native (no RTL plugin).
+- Basemap: OpenFreeMap (no key) with offline fallback `public/map/fallback-style.json` + Overture roads.
+- Playwright uses system Chrome (`channel: 'chrome'`); tests block the tile host to exercise the fallback.

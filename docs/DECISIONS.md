@@ -1,0 +1,18 @@
+# Decision log
+
+| # | Date | Decision | Why |
+| --- | --- | --- | --- |
+| 1 | 2026-12-15 | Astro static site, TypeScript, zod | Fast, SEO-friendly, no server costs; build fails on bad data |
+| 2 | 2026-12-15 | Arabic default at `/`, English at `/en/` | Primary audience; brief requires Arabic-first RTL |
+| 3 | 2026-12-15 | MapLibre GL + OpenFreeMap | Open source, no API key, no cost; swappable via env var |
+| 4 | 2026-12-15 | Bundled offline fallback basemap (Overture roads) | Map still works if the free tile host is down or blocked |
+| 5 | 2026-12-15 | One JSON file per place, authored by scripts | Reviewable diffs, reproducible data, automatic validation |
+| 6 | 2026-12-15 | Straight-line by default; walking only from network routes ≤ 1.5 km | Brief forbids presenting straight-line as road distance |
+| 7 | 2026-12-15 | No driving times; link to Google Maps directions | We cannot verify traffic-dependent times |
+| 8 | 2026-12-15 | localStorage for saved places and plan; share via `?stops=` | No accounts, no personal data collection |
+| 9 | 2026-12-15 | No photos until licensed; brand placeholders | Legal imagery only |
+| 10 | 2026-12-15 | `noindex` unless `PUBLIC_ALLOW_INDEXING=true` | Previews must not be indexed; production needs owner approval |
+| 11 | 2026-12-15 | Self-hosted fonts (Fontsource) | Privacy and performance; no Google Fonts requests |
+| 12 | 2026-12-15 | `aliat-al-madinah-dates` kept as draft | Coordinates look like a generic geocode |
+| 13 | 2026-12-15 | Quba Walkway pinned at computed midpoint (`derived`) | No reliable entrance coordinate; explained on the page |
+| 14 | 2026-12-15 | Playwright with system Chrome; tests block tile host | No browser download; deterministic offline tests |
