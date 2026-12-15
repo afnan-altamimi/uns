@@ -1,0 +1,17 @@
+---
+import SectionPage from '../../components/SectionPage.astro';
+import { langPaths } from '../../i18n/paths';
+import { t, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const ar = lang === 'ar';
+---
+<SectionPage lang={lang} nav="heritage" group="heritage" title={t(lang).nav.heritage}
+  description={ar ? 'المساجد التاريخية ومعالم السيرة والمتاحف في المدينة المنورة، مع المسافة من سكن الأنس.' : 'Historic mosques, sites of the Seerah and museums in Madinah, with distances from UNS Residence.'}
+  intro={ar ? 'المدينة مدينة الهجرة، وفيها أول مسجد بُني في الإسلام ومواضع غزوتي أحد والخندق. نفرّق هنا بين الحقائق التاريخية الثابتة وما تتناقله الروايات، ونذكر المصدر في صفحة كل مكان.' : 'Madinah is the city of the Hijrah, home to the first mosque built in Islam and the sites of Uhud and the Trench. We separate established history from tradition, and cite the source on each place page.'}
+  sections={[
+    { categories: ['religious'], title: ar ? 'المساجد والمواضع الدينية' : 'Mosques and religious sites' },
+    { categories: ['historical'], title: ar ? 'معالم السيرة والتاريخ' : 'Historic sites' },
+    { categories: ['museum'], title: ar ? 'المتاحف والمعارض' : 'Museums and exhibitions' },
+    { categories: ['culture'], title: ar ? 'ثقافة وفنون' : 'Culture and the arts' },
+  ]} />

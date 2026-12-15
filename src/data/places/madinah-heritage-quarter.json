@@ -1,0 +1,58 @@
+{
+  "id": "madinah-heritage-quarter",
+  "slug": "madinah-heritage-quarter",
+  "name": {
+    "ar": "الحي التراثي المديني",
+    "en": "Madinah Heritage Quarter"
+  },
+  "aliases": [
+    "Heritage Village",
+    "الحي التراثي"
+  ],
+  "category": "culture",
+  "tags": [
+    "heritage",
+    "crafts",
+    "family"
+  ],
+  "lat": 24.41711,
+  "lng": 39.609885,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "قرية تراثية تحاكي أحياء المدينة القديمة وشارع العينية، بمحلات للحرف والمأكولات الشعبية.",
+    "en": "A heritage village recreating Madinah's old quarters and Al-Ainiyah Street, with craft shops and traditional food."
+  },
+  "why": {
+    "ar": "نافذة سريعة على عمارة المدينة القديمة وحياتها اليومية، بجوار حديقة الملك فهد المركزية.",
+    "en": "A quick window onto old Madinah's architecture and daily life, beside King Fahd Central Park."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Sabq — أمسية ثقافية داخل الحي التراثي المديني (Aug 2018)",
+      "url": "https://sabq.org/article/TsVhlwF",
+      "supports": [
+        "description"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "visitorAccess": {
+    "ar": "لم نتحقق من مواعيد الفتح الحالية؛ تأكد قبل الزيارة.",
+    "en": "We have not confirmed current opening times; check before visiting."
+  },
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "verificationStatus": "needs-verification",
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial"
+}

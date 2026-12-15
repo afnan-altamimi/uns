@@ -1,0 +1,82 @@
+{
+  "id": "quba-walkway",
+  "slug": "quba-walkway",
+  "name": {
+    "ar": "ممشى قباء (جادة قباء)",
+    "en": "Quba Walkway (Quba Avenue)"
+  },
+  "aliases": [
+    "Quba Walk",
+    "Quba Avenue",
+    "جادة قباء",
+    "طريق قباء"
+  ],
+  "category": "trail",
+  "tags": [
+    "walk",
+    "quba",
+    "family",
+    "free"
+  ],
+  "lat": 24.45375,
+  "lng": 39.614025,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "ممر مشاة مظلل بطول ٣ كم تقريبًا يربط المسجد النبوي بمسجد قباء، على خطى طريق كان يسلكه النبي ﷺ.",
+    "en": "A shaded pedestrian avenue of roughly 3 km linking the Prophet's Mosque with Quba Mosque, along a route the Prophet ﷺ used to take."
+  },
+  "why": {
+    "ar": "أجمل طريقة للانتقال بين المسجدين لمن يستطيع المشي، وفيه مقاعد وأكشاك ومقاهٍ ومساحات للأطفال.",
+    "en": "The nicest way to go between the two mosques if you can walk it, with benches, kiosks, cafés and children's areas."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah portal — Quba Walking Trail",
+      "url": "https://visitmadinahsa.com/en/Details/37",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Bayut blog — Quba Walkway guide",
+      "url": "https://www.bayut.sa/blog/en/area-guides/quba-walkway-historic-trail-connecting-two-sacred-sites",
+      "supports": [
+        "length",
+        "facilities"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Okaz — جادة قباء (15 Jun 2025)",
+      "url": "https://www.okaz.com.sa/news/local/2200539",
+      "supports": [
+        "facilities"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "description": {
+    "ar": "يمتد الممشى من الجهة الجنوبية للمسجد النبوي حتى مسجد قباء، ويمر قرب مسجد الغمامة ومسجد الجمعة وساحة قباء. علامة الخريطة هنا في منتصف المسار تقريبًا (محسوبة بين المسجدين)، وليست مدخلًا محددًا.",
+    "en": "The walkway runs from the southern side of the Prophet's Mosque to Quba Mosque, passing near Al-Ghamama Mosque, Al-Jumu'ah Mosque and Quba Square. The map pin marks the approximate midpoint (computed between the two mosques), not a specific entrance."
+  },
+  "bestTime": {
+    "ar": "الصباح الباكر أو بعد العصر، خاصة في الصيف.",
+    "en": "Early morning or late afternoon, especially in summer."
+  },
+  "duration": {
+    "ar": "نحو ساعة مشيًا في اتجاه واحد.",
+    "en": "About an hour on foot one way."
+  },
+  "setting": "outdoor",
+  "priceRange": "free",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "pilgrims"
+  ],
+  "verificationStatus": "partially-verified",
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial"
+}

@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { langPaths } from '../../i18n/paths';
+import { t, href, type Lang } from '../../i18n/ui';
+import { PRIMARY_PROPERTY, MAP } from '../../config/site';
+import { PLACES } from '../../lib/data';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+const ar = lang === 'ar';
+const nf = new Intl.NumberFormat(ar ? 'ar-SA' : 'en');
+const counts = PLACES.reduce<Record<string, number>>((a, p) => ((a[p.verificationStatus] = (a[p.verificationStatus] ?? 0) + 1), a), {});
+const lead = ar
+  ? 'سكن الأنس مشروع ضيافة في المدينة المنورة، قيد التجهيز. بدأنا بهذا الدليل ليجد زوارنا المدينة مرتبة وواضحة قبل أن يصلوا.'
+  : 'UNS Residence is a hospitality project in Madinah, currently being prepared. We started with this guide so our guests find the city clear and well organised before they arrive.';
+---
+<Base lang={lang} title={s.nav.about} description={lead} active="about">
+  <PageHero eyebrow={s.navGroups.uns} title={s.nav.about} lead={lead} />
+  <div class="container narrow section prose">
+    <h2>{ar ? 'معنى الاسم' : 'The name'}</h2>
+    <p>{ar ? '«الأنس» في العربية هو الألفة والطمأنينة وزوال الوحشة. هذا ما نريده لضيف المدينة: أن يشعر أنه في مكان مألوف قريب.' : '"Uns" in Arabic means familiarity, ease and companionship, the opposite of feeling a stranger. That is what we want for visitors to Madinah: to feel at home.'}</p>
+    <h2>{ar ? 'الموقع' : 'Location'}</h2>
+    <p>{ar ? `يقع السكن في ${PRIMARY_PROPERTY.neighborhood.ar} جنوب شرق المدينة المنورة.` : `The residence is in ${PRIMARY_PROPERTY.neighborhood.en}, south-east Madinah.`} <a href={PRIMARY_PROPERTY.googleMapsUrl} target="_blank" rel="noopener">{ar ? 'افتح الموقع في خرائط Google' : 'Open the location in Google Maps'}</a></p>
+    <p class="callout">{s.notBooking}</p>
+    <h2 id="method">{ar ? 'كيف نبني هذا الدليل' : 'How this guide is made'}</h2>
+    <ul>
+      <li>{ar ? 'كل مكان له مصدر واحد على الأقل وتاريخ آخر تحقق، وحالة تحقق ظاهرة.' : 'Every place has at least one source, a last-checked date and a visible verification status.'}</li>
+      <li>{ar ? 'لا ننشر تقييمات أو أسعارًا أو مواعيد غير مؤكدة، ونترك الحقل فارغًا بدل التخمين.' : 'We publish no unconfirmed ratings, prices or hours; we leave a field empty rather than guess.'}</li>
+      <li>{ar ? 'لا ندّعي أننا زرنا أو جرّبنا الأماكن بأنفسنا؛ التوصيات مبنية على البحث.' : 'We do not claim to have visited or tried places ourselves; recommendations are research-based.'}</li>
+      <li>{ar ? 'المسافات بخط مستقيم ما لم يُذكر غير ذلك، وتقديرات المشي محسوبة على شبكة الطرق ومُعلَّمة.' : 'Distances are straight-line unless stated; walking estimates are computed on the road network and labelled.'}</li>
+    </ul>
+    <p>{ar ? `حالة البيانات اليوم: ${nf.format(PLACES.length)} مكانًا — ${nf.format(counts.verified ?? 0)} متحقق منها، ${nf.format(counts['partially-verified'] ?? 0)} متحقق منها جزئيًا، ${nf.format(counts['needs-verification'] ?? 0)} بحاجة إلى تحقق.` : `Data today: ${PLACES.length} places — ${counts.verified ?? 0} verified, ${counts['partially-verified'] ?? 0} partially verified, ${counts['needs-verification'] ?? 0} needing verification.`}</p>
+    <h2 id="sources">{ar ? 'المصادر والإسناد' : 'Sources and attribution'}</h2>
+    <ul>
+      <li>{ar ? 'بيانات الخريطة الأساسية:' : 'Base map:'} <span set:html={MAP.attribution} /></li>
+      <li><a href="https://overturemaps.org/" target="_blank" rel="noopener">Overture Maps Foundation</a> — {ar ? 'الأماكن وشبكة الطرق والأحياء (رخص CDLA/ODbL).' : 'places, road network and divisions (CDLA/ODbL licences).'}</li>
+      <li><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL).</li>
+      <li>{ar ? 'المصادر التحريرية لكل مكان مذكورة في صفحته.' : 'Editorial sources for each place are listed on its page.'}</li>
+    </ul>
+    <h2>{ar ? 'الخصوصية' : 'Privacy'}</h2>
+    <p>{ar ? 'لا حسابات ولا تتبع. المحفوظات والخطة تُخزَّن في متصفحك فقط. لا نطلب موقعك إلا عند ضغطك زر تحديد الموقع، ولا نحفظه.' : 'No accounts and no tracking. Saved places and your plan are stored in your browser only. We ask for your location only when you tap the locate button, and never store it.'}</p>
+    <h2>{ar ? 'تصحيح معلومة' : 'Report a correction'}</h2>
+    <p>{ar ? 'المعلومات تتغير. إن لاحظت خطأ فنرحب بتصحيحه؛ قناة التواصل ستُضاف قريبًا.' : 'Details change. If you spot a mistake we welcome corrections; a contact channel will be added soon.'}</p>
+    <p><a class="btn" href={href(lang, 'map')}>{s.exploreMap}</a></p>
+  </div>
+</Base>

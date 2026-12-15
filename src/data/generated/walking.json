@@ -1,1 +1,128 @@
-{"generated":null,"method":"none","routes":{}}
+{
+  "generated": "2026-12-15",
+  "method": "Dijkstra on Overture Maps road segments (release 2026-11-18.0), motorways excluded; 4.5 km/h; sidewalks and crossings not verified",
+  "speedKmh": 4.5,
+  "originSnapM": 179,
+  "routes": {
+    "adam-pharmacy-rawabi": {
+      "meters": 1547,
+      "minutes": 21,
+      "snapM": 20
+    },
+    "albaik-near-uns": {
+      "meters": 3349,
+      "minutes": 45,
+      "snapM": 24
+    },
+    "alraya-mahzur": {
+      "meters": 3113,
+      "minutes": 42,
+      "snapM": 62
+    },
+    "anast-mohammadiyah": {
+      "meters": 2480,
+      "minutes": 33,
+      "snapM": 24
+    },
+    "arabian-oud-hezam": {
+      "meters": 3166,
+      "minutes": 42,
+      "snapM": 23
+    },
+    "atms-prince-abdulmajeed": {
+      "meters": 2633,
+      "minutes": 35,
+      "snapM": 38
+    },
+    "barns-hijra-road": {
+      "meters": 2947,
+      "minutes": 39,
+      "snapM": 13
+    },
+    "emirates-nbd-atm-boulevard": {
+      "meters": 2516,
+      "minutes": 34,
+      "snapM": 22
+    },
+    "eye-specialist-center": {
+      "meters": 1916,
+      "minutes": 26,
+      "snapM": 18
+    },
+    "kunafa-factory-mohammadiyah": {
+      "meters": 2554,
+      "minutes": 34,
+      "snapM": 8
+    },
+    "lagom-cafe": {
+      "meters": 1799,
+      "minutes": 24,
+      "snapM": 4
+    },
+    "madina-national-hospital": {
+      "meters": 2811,
+      "minutes": 37,
+      "snapM": 19
+    },
+    "madinah-general-hospital": {
+      "meters": 2313,
+      "minutes": 31,
+      "snapM": 7
+    },
+    "masjid-al-hidayah": {
+      "meters": 2688,
+      "minutes": 36,
+      "snapM": 22
+    },
+    "masjid-al-hikmah": {
+      "meters": 2611,
+      "minutes": 35,
+      "snapM": 42
+    },
+    "masjid-al-sudais": {
+      "meters": 1777,
+      "minutes": 24,
+      "snapM": 36
+    },
+    "maternity-children-hospital": {
+      "meters": 1850,
+      "minutes": 25,
+      "snapM": 46
+    },
+    "mohammadiyah-boulevard": {
+      "meters": 2562,
+      "minutes": 34,
+      "snapM": 23
+    },
+    "nafi-station": {
+      "meters": 2883,
+      "minutes": 38,
+      "snapM": 11
+    },
+    "nahdi-pharmacy-as-sad": {
+      "meters": 2667,
+      "minutes": 36,
+      "snapM": 10
+    },
+    "nahdi-pharmacy-shuraybat": {
+      "meters": 2771,
+      "minutes": 37,
+      "snapM": 14
+    },
+    "rate-cafe": {
+      "meters": 1611,
+      "minutes": 21,
+      "snapM": 10
+    },
+    "shifa-taibah-polyclinic": {
+      "meters": 2911,
+      "minutes": 39,
+      "snapM": 24
+    },
+    "united-clinics": {
+      "meters": 2376,
+      "minutes": 32,
+      "snapM": 22
+    }
+  }
+}

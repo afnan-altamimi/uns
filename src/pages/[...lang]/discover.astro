@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
+import Icon from '../../components/Icon.astro';
+import { langPaths } from '../../i18n/paths';
+import { t, href, type Lang } from '../../i18n/ui';
+import { PLACES, featured } from '../../lib/data';
+import { GROUPS } from '../../config/categories';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+const ar = lang === 'ar';
+const nf = new Intl.NumberFormat(ar ? 'ar-SA' : 'en');
+const groupIcon: Record<string, string> = { food: 'plate', coffee: 'cup', heritage: 'dome', experiences: 'mountain', shopping: 'bag', essentials: 'cross' };
+const groupBlurb: Record<string, { ar: string; en: string }> = {
+  food: { ar: 'من الكبسة والمندي إلى المخابز والحلويات.', en: 'From kabsa and mandi to bakeries and sweets.' },
+  coffee: { ar: 'قهوة سعودية ومقاهٍ مختصة.', en: 'Saudi coffee and specialty cafés.' },
+  heritage: { ar: 'مساجد تاريخية ومعالم السيرة والمتاحف.', en: 'Historic mosques, Seerah sites and museums.' },
+  experiences: { ar: 'حدائق، ممشى قباء، ورحلات يوم.', en: 'Parks, the Quba Walkway and day trips.' },
+  shopping: { ar: 'التمور والعود والأسواق والمراكز التجارية.', en: 'Dates, oud, markets and malls.' },
+  essentials: { ar: 'صيدليات ومستشفيات وبقالات وصرافات قرب السكن.', en: 'Pharmacies, hospitals, groceries and ATMs near UNS.' },
+};
+const lead = ar
+  ? 'طيبة، دار الهجرة، ثاني الحرمين. مدينة يأتيها الزوار للصلاة في المسجد النبوي، ويجدون فيها أيضًا تاريخًا حيًّا وبساتين نخيل ومائدة كريمة. ابدأ من هنا.'
+  : 'Taybah, the city of the Hijrah, the second of the Two Holy Mosques. Visitors come to pray in the Prophet\'s Mosque, and also find living history, palm groves and a generous table. Start here.';
+const intro = ar
+  ? ['هاجر النبي ﷺ إلى المدينة عام 622م، فكانت أول عاصمة للدولة الإسلامية. وصل أولًا إلى قباء حيث أسس أول مسجد، ثم بنى المسجد النبوي في قلب المدينة.', 'حول هذين المسجدين تتوزع معالم السيرة: أحد شمالًا، والخندق غربًا، والبقيع شرق الحرم. وتشتهر المدينة بتمورها، وأشهرها العجوة.']
+  : ['The Prophet ﷺ migrated to Madinah in 622 CE, and it became the first capital of the Muslim community. He arrived first at Quba, where he founded the first mosque, then built the Prophet\'s Mosque at the heart of the city.', 'Around these two mosques lie the sites of the Seerah: Uhud to the north, the Trench to the west and Al-Baqi east of the Haram. The city is also famous for its dates, above all Ajwa.'];
+---
+<Base lang={lang} title={s.nav.discover} description={lead} active="discover">
+  <PageHero eyebrow={ar ? 'المدينة المنورة' : 'Madinah'} title={s.nav.discover} lead={lead} />
+  <section class="section section--tight">
+    <div class="container narrow prose">{intro.map((p) => <p>{p}</p>)}
+      <p class="small muted">{ar ? 'المصدر:' : 'Source:'} <a href="https://en.wikipedia.org/wiki/Medina" target="_blank" rel="noopener">Wikipedia — Medina</a></p>
+    </div>
+  </section>
+  <section class="section section--paper">
+    <div class="container">
+      <h2>{ar ? 'تصفّح حسب الاهتمام' : 'Browse by interest'}</h2>
+      <div class="cats">
+        {GROUPS.map((g) => {
+          const n = PLACES.filter((p) => p.group === g.id).length;
+          return n ? (
+            <a class="cat-tile" href={href(lang, g.page)} style={`--c:${g.color}`}>
+              <Icon name={groupIcon[g.id]} size={28} />
+              <strong>{g.label[lang]}</strong>
+              <span>{groupBlurb[g.id][lang]}</span>
+              <span class="cat-tile__n">{nf.format(n)} {ar ? 'مكان' : 'places'}</span>
+            </a>) : null;
+        })}
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2>{ar ? 'أماكن لا تفوتها' : 'Places not to miss'}</h2><a href={href(lang, 'map')}>{s.exploreMap}</a></div>
+      <div class="grid">{featured().map((p) => <PlaceCard lang={lang} place={p} />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .cats { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+  .cat-tile { display: grid; gap: 0.35rem; padding: var(--space-5); background: var(--ivory); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--radius-m); color: var(--charcoal); text-decoration: none; }
+  .cat-tile:hover { box-shadow: var(--shadow-2); color: var(--charcoal); }
+  .cat-tile :global(svg) { color: var(--c); }
+  .cat-tile strong { font-size: var(--step-1); color: var(--olive-900); }
+  .cat-tile span { color: var(--muted); font-size: 0.92rem; }
+  .cat-tile__n { font-weight: 700; color: var(--c) !important; }
+</style>

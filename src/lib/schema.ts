@@ -33,7 +33,7 @@ export const PlaceSchema = z
     lat: z.number().min(-90).max(90),
     lng: z.number().min(-180).max(180),
     /** How the coordinates were obtained. */
-    coordinateSource: z.enum(['osm', 'overture', 'official', 'google-maps-link', 'wikidata']),
+    coordinateSource: z.enum(['osm', 'overture', 'official', 'google-maps-link', 'wikidata', 'derived']),
     neighborhood: OptBilingual.optional(),
     address: OptBilingual.optional(),
     googleMapsUrl: z.url().optional(),

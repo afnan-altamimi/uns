@@ -1,0 +1,11 @@
+---
+import SectionPage from '../../components/SectionPage.astro';
+import { langPaths } from '../../i18n/paths';
+import { t, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const ar = lang === 'ar';
+---
+<SectionPage lang={lang} nav="cafes" group="coffee" title={t(lang).nav.cafes}
+  description={ar ? 'مقاهٍ في المدينة المنورة: قهوة مختصة وقهوة سعودية، قريبة من سكن الأنس.' : 'Cafés in Madinah: specialty and Saudi coffee, close to UNS Residence.'}
+  intro={ar ? 'القهوة السعودية بالهيل والزعفران تُقدّم مع التمر في كل بيت، وانتشرت في المدينة مقاهٍ مختصة حديثة. هذه مجموعة متنوعة، وأغلبها قريب من السكن.' : 'Saudi coffee with cardamom and saffron, served with dates, is part of every home, and modern specialty cafés have spread across Madinah. Here is a varied selection, most of it close to UNS.'} />

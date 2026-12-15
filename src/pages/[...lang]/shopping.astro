@@ -1,0 +1,16 @@
+---
+import SectionPage from '../../components/SectionPage.astro';
+import { langPaths } from '../../i18n/paths';
+import { t, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const ar = lang === 'ar';
+---
+<SectionPage lang={lang} nav="shopping" group="shopping" title={t(lang).nav.shopping}
+  description={ar ? 'أسواق التمور والعود والهدايا والمراكز التجارية في المدينة المنورة.' : 'Date markets, oud, gifts and malls in Madinah.'}
+  intro={ar ? 'تمور العجوة والعنبر والصقعي أشهر ما يحمله الزوار من المدينة، ومعها العود والبخور والسجاد. تجد هنا الأسواق والمراكز التجارية القريبة.' : 'Ajwa, Anbara and Sukkari dates are what most visitors take home from Madinah, along with oud, incense and prayer rugs. Here are the markets and malls nearby.'}
+  sections={[
+    { categories: ['market'], title: ar ? 'أسواق' : 'Markets' },
+    { categories: ['gifts'], title: ar ? 'هدايا وعطور' : 'Gifts and perfume' },
+    { categories: ['mall'], title: ar ? 'مراكز تجارية' : 'Malls' },
+  ]} />

@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
+import MapExplorer from '../../components/map/MapExplorer.astro';
+import { langPaths } from '../../i18n/paths';
+import { t, href, type Lang } from '../../i18n/ui';
+import { PLACES, byGroup } from '../../lib/data';
+import { CATEGORY_BY_ID } from '../../config/categories';
+import { PRIMARY_PROPERTY } from '../../config/site';
+import { formatDistance, formatMinutes } from '../../lib/geo';
+import walking from '../../data/generated/walking.json';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+const ar = lang === 'ar';
+const routed = PLACES.filter((p) => p.walk).sort((a, b) => a.walk!.meters - b.walk!.meters);
+const shortDrive = PLACES.filter((p) => p.group !== 'essentials' && p.distanceM <= 5000).sort((a, b) => a.distanceM - b.distanceM);
+const ess = byGroup('essentials');
+const essCats = ['pharmacy', 'supermarket', 'hospital', 'clinic', 'mosque', 'atm', 'fuel'];
+const L = ar ? {
+  lead: `يقع سكن الأنس في ${PRIMARY_PROPERTY.neighborhood.ar} جنوب شرق المدينة. هنا ما يحتاجه الزائر في محيطه: الخدمات الأساسية، والأماكن القريبة بالسيارة، وما يمكن الوصول إليه مشيًا.`,
+  walkH: 'مشيًا من السكن (تقدير)', walkP: `قدّرنا هذه المسارات على شبكة الطرق في بيانات Overture Maps بسرعة ${walking.speedKmh ?? 4.5} كم/س. وصلات الطرق المباشرة في هذه المنطقة قليلة، لذا المسار المقدّر أطول بكثير من الخط المستقيم. لم نتحقق ميدانيًا من الأرصفة وممرات العبور، والمشي في الصيف وقت الظهيرة غير مناسب.`,
+  noneWalk: 'لا يوجد مكان في قاعدة البيانات ضمن ١٫٥ كم مشيًا على الشبكة؛ لذلك لا نصف أي مكان بأنه «على مسافة مشي». أقرب المسارات:',
+  essH: 'الخدمات الأساسية القريبة', essP: 'أقرب صيدلية وسوبرماركت ومستشفى ومسجد وصراف، مرتبة بالمسافة.',
+  driveH: 'على بعد مسافة قصيرة بالسيارة', driveP: 'أماكن للزيارة والأكل والتسوق ضمن ٥ كم بخط مستقيم من السكن.',
+  deliveryH: 'التوصيل', deliveryP: 'تعمل في المدينة تطبيقات توصيل الطعام والبقالة المعروفة في المملكة. لم نتحقق من تغطيتها لموقع السكن تحديدًا؛ أدخل الموقع في التطبيق للتأكد.',
+  mapH: 'الخريطة حول السكن', route: 'مسار', min: 'د',
+} : {
+  lead: `UNS Residence is in ${PRIMARY_PROPERTY.neighborhood.en}, in south-east Madinah. Here is what a visitor needs around it: essentials, places a short drive away, and what can be reached on foot.`,
+  walkH: 'On foot from UNS (estimate)', walkP: `We estimated these routes on the Overture Maps road network at ${walking.speedKmh ?? 4.5} km/h. Direct road links are sparse here, so estimated routes are much longer than the straight line. Pavements and crossings have not been checked on the ground, and midday walks in summer are not advisable.`,
+  noneWalk: 'No place in our database is within 1.5 km on foot by the network, so we do not call anything "walking distance". The nearest routes:',
+  essH: 'Nearby essentials', essP: 'The closest pharmacy, supermarket, hospital, mosque and ATM, by distance.',
+  driveH: 'A short drive away', driveP: 'Places to visit, eat and shop within 5 km of UNS in a straight line.',
+  deliveryH: 'Delivery', deliveryP: 'The food and grocery delivery apps common across Saudi Arabia operate in Madinah. We have not checked their coverage for the UNS location specifically; enter the location in the app to confirm.',
+  mapH: 'Map around UNS', route: 'route', min: 'min',
+};
+const walkable = routed.filter((p) => p.walk!.meters <= 1500);
+---
+<Base lang={lang} title={s.nav.around} description={L.lead} active="around">
+  <PageHero eyebrow={PRIMARY_PROPERTY.neighborhood[lang]} title={s.nav.around} lead={L.lead} />
+  <section class="section section--tight">
+    <div class="container">
+      <h2 class="visually-hidden">{L.mapH}</h2>
+      <MapExplorer lang={lang} places={PLACES.filter((p) => p.distanceM <= 5000)} mode="embed" initial={{ radius: 3 }} heading={L.mapH} />
+    </div>
+  </section>
+  <section class="section section--tight" id="essentials">
+    <div class="container">
+      <div class="section-head"><div><h2>{L.essH}</h2><p class="muted">{L.essP}</p></div></div>
+      {essCats.map((c) => {
+        const items = ess.filter((p) => p.category === c).sort((a, b) => a.distanceM - b.distanceM).slice(0, 3);
+        return items.length ? (<><h3 class="h4">{CATEGORY_BY_ID[c].label[lang]}</h3><div class="grid">{items.map((p) => <PlaceCard lang={lang} place={p} compact />)}</div></>) : null;
+      })}
+    </div>
+  </section>
+  <section class="section section--paper" id="walk">
+    <div class="container narrow">
+      <h2>{L.walkH}</h2>
+      <p>{L.walkP}</p>
+      {walkable.length === 0 && <p class="muted">{L.noneWalk}</p>}
+      <table class="walk-table">
+        <tbody>
+          {routed.slice(0, 10).map((p) => (
+            <tr><th scope="row"><a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a></th>
+              <td>{formatDistance(p.walk!.meters, lang)} {L.route}</td>
+              <td>~{formatMinutes(p.walk!.minutes, lang)}</td>
+              <td class="muted">{formatDistance(p.distanceM, lang)} {s.straightLine}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section class="section" id="drive">
+    <div class="container">
+      <div class="section-head"><div><h2>{L.driveH}</h2><p class="muted">{L.driveP}</p></div></div>
+      <div class="grid">{shortDrive.slice(0, 12).map((p) => <PlaceCard lang={lang} place={p} />)}</div>
+    </div>
+  </section>
+  <section class="section section--tight">
+    <div class="container narrow">
+      <h2>{L.deliveryH}</h2><p>{L.deliveryP}</p>
+      <p class="callout small">{s.straightLineNote} {s.editorialNote}</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .walk-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .walk-table :is(th, td) { text-align: start; padding: 0.55rem 0.4rem; border-bottom: 1px solid var(--line); }
+  .walk-table th { font-weight: 600; }
+</style>

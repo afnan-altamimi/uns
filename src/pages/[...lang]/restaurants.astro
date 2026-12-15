@@ -1,0 +1,16 @@
+---
+import SectionPage from '../../components/SectionPage.astro';
+import { langPaths } from '../../i18n/paths';
+import { t, type Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const ar = lang === 'ar';
+---
+<SectionPage lang={lang} nav="restaurants" group="food" title={t(lang).nav.restaurants}
+  description={ar ? 'مطاعم ومخابز وحلويات في المدينة المنورة، مرتبة حسب القرب من سكن الأنس.' : 'Restaurants, bakeries and sweets in Madinah, ordered by distance from UNS Residence.'}
+  intro={ar ? 'من المائدة السعودية والمندي والكبسة إلى المطاعم العالمية والحلويات. الاختيارات مبنية على التنوع والقرب، ولا نعرض تقييمات أو أسعارًا غير مؤكدة.' : 'From Saudi kabsa and mandi to international kitchens and sweets. Picks are based on variety and distance; we show no ratings or unconfirmed prices.'}
+  sections={[
+    { categories: ['restaurant'], title: ar ? 'مطاعم' : 'Restaurants' },
+    { categories: ['bakery'], title: ar ? 'مخابز وفطور' : 'Bakeries and breakfast' },
+    { categories: ['dessert'], title: ar ? 'حلويات' : 'Sweets and desserts', note: ar ? 'الحلويات والتمور المحشوة من الهدايا الشائعة من المدينة.' : 'Sweets and stuffed dates are popular gifts to take home from Madinah.' },
+  ]} />
