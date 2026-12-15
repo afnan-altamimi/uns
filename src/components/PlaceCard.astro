@@ -1,66 +1,63 @@
 ---
 import Icon from './Icon.astro';
 import SaveButton from './SaveButton.astro';
+import PlaceArt from './PlaceArt.astro';
 import { t, href, type Lang } from '../i18n/ui';
 import { CATEGORY_BY_ID, categoryColor } from '../config/categories';
 import { formatDistance, formatMinutes, directionsUrl } from '../lib/geo';
 import type { EnrichedPlace } from '../lib/places-core';
-interface Props { lang: Lang; place: EnrichedPlace; compact?: boolean; showDistance?: boolean }
-const { lang, place: p, compact = false, showDistance = true } = Astro.props;
+interface Props { lang: Lang; place: EnrichedPlace; compact?: boolean; showDistance?: boolean; ratio?: string }
+const { lang, place: p, compact = false, showDistance = true, ratio = '4 / 3' } = Astro.props;
 const s = t(lang);
 const cat = CATEGORY_BY_ID[p.category];
 const url = href(lang, `places/${p.slug}`);
+const walkable = !!p.walk && p.walk.meters <= 1500;
 ---
-<article class:list={['place-card', { 'place-card--compact': compact }]} style={`--c:${categoryColor(p.category)}`}>
-  {p.image && !compact && (
-    <a href={url} class="place-card__media" tabindex="-1" aria-hidden="true">
-      <img src={p.image.src} alt="" loading="lazy" decoding="async" width="640" height="400" referrerpolicy="no-referrer" />
+<article class:list={['pc', { 'pc--compact': compact }]} style={`--c:${categoryColor(p.category)}`}>
+  {!compact && (
+    <a href={url} class="pc__media" tabindex="-1" aria-hidden="true">
+      {p.image
+        ? <img src={p.image.src} alt="" loading="lazy" decoding="async" width="640" height="480" referrerpolicy="no-referrer" style={`aspect-ratio:${ratio}`} />
+        : <PlaceArt id={p.id} category={p.category} ratio={ratio} />}
     </a>
   )}
-  <div class="place-card__body">
-    <div class="place-card__meta">
-      <span class="cat"><span class="dot"></span>{cat.label[lang]}</span>
-      {p.featured && <span class="badge">{s.featured}</span>}
-    </div>
-    <h3 class="place-card__title"><a href={url}>{p.name[lang]}</a></h3>
-    {lang === 'en' && <p class="place-card__alt" lang="ar">{p.name.ar}</p>}
-    <p class="place-card__summary">{p.summary[lang]}</p>
-    <div class="place-card__foot">
+  <div class="pc__body">
+    <p class="pc__meta">
+      <span class="dot" aria-hidden="true"></span>{cat.label[lang]}
       {showDistance && (
-        <span class="dist" title={s.straightLineNote}>
-          <Icon name="pin" size={16} />
-          {p.walk && p.walk.meters <= 1500
-            ? <span>{formatMinutes(p.walk.minutes, lang)} {s.walk} · <span class="muted">{s.walkRoute}</span></span>
-            : <span>{formatDistance(p.distanceM, lang)} <span class="muted">· {s.straightLine}</span></span>}
+        <span class="pc__dist" title={s.straightLineNote}>
+          · {walkable && p.walk ? <>{formatMinutes(p.walk.minutes, lang)} {s.walk} <span class="muted">({s.walkRoute})</span></> : <>{formatDistance(p.distanceM, lang)} <span class="muted">{s.straightLine}</span></>}
         </span>
       )}
-      <span class="actions">
-        <a class="btn btn--ghost btn--icon" href={directionsUrl(p, { mode: p.walk && p.walk.meters <= 1500 ? 'walking' : 'driving' })} target="_blank" rel="noopener" aria-label={`${s.directions}: ${p.name[lang]}`}><Icon name="directions" /></a>
-        <SaveButton lang={lang} id={p.id} />
-      </span>
-    </div>
+      {p.featured && <span class="badge">{s.featured}</span>}
+    </p>
+    <h3 class="pc__title"><a href={url}>{p.name[lang]}</a></h3>
+    {!compact && <p class="pc__summary">{p.summary[lang]}</p>}
+  </div>
+  <div class="pc__actions">
+    <a class="btn btn--ghost btn--icon" href={directionsUrl(p, { mode: walkable ? 'walking' : 'driving' })} target="_blank" rel="noopener" aria-label={`${s.directions}: ${p.name[lang]}`}><Icon name="directions" size={18} /></a>
+    <SaveButton lang={lang} id={p.id} />
   </div>
 </article>
 <style>
-  .place-card { display: grid; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-m); overflow: hidden; transition: box-shadow 0.15s, transform 0.15s; }
-  .place-card:hover { box-shadow: var(--shadow-2); }
-  .place-card__media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sand-100); border-radius: 0 0 0 0; }
-  .place-card__media img { width: 100%; height: 100%; object-fit: cover; }
-  .place-card__body { padding: var(--space-4) var(--space-4) var(--space-3); display: grid; gap: 0.35rem; align-content: start; }
-  .place-card__meta { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-  .cat { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
-  .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--c); }
-  .place-card__title { font-size: var(--step-1); margin: 0; font-family: inherit !important; font-weight: 600; }
-  .place-card__title a { text-decoration: none; color: var(--olive-900); }
-  .place-card__title a:hover { color: var(--brown-700); }
-  .place-card__title a::after { content: ''; position: absolute; inset: 0; }
-  .place-card { position: relative; }
-  .place-card__alt { margin: -0.2rem 0 0; font-size: 0.85rem; color: var(--muted); }
-  .place-card__summary { margin: 0; color: var(--charcoal); font-size: 0.95rem; line-height: 1.65; }
-  .place-card__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin-top: var(--space-2); }
-  .dist { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.82rem; color: var(--charcoal); }
-  .dist .muted { font-size: 0.78rem; }
-  .actions { display: inline-flex; gap: 0.15rem; position: relative; z-index: 1; }
-  .actions .btn--ghost { border-color: transparent; }
-  .place-card--compact .place-card__summary { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pc { position: relative; display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'media media' 'body actions'; column-gap: var(--space-3); align-content: start; }
+  .pc__media { grid-area: media; display: block; overflow: hidden; border-radius: var(--radius-s); margin-bottom: var(--space-4); }
+  .pc__media img { width: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .pc:hover .pc__media img { transform: scale(1.03); }
+  .pc__body { grid-area: body; min-width: 0; }
+  .pc__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 0 0.35rem; font-size: 0.8rem; color: var(--muted); }
+  .pc__meta .muted { font-size: 0.76rem; }
+  .dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--c); flex: none; }
+  .pc__title { font-size: var(--t-m); margin: 0 0 0.4rem; line-height: 1.3; }
+  .pc__title a { text-decoration: none; color: var(--olive-900); background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; transition: background-size 0.5s var(--ease); }
+  :global([dir='rtl']) .pc__title a { background-position: 100% 100%; }
+  .pc:hover .pc__title a { background-size: 100% 1px; }
+  .pc__title a::after { content: ''; position: absolute; inset: 0; }
+  .pc__summary { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .pc__actions { grid-area: actions; display: flex; gap: 0.1rem; align-self: start; position: relative; z-index: 1; }
+  .pc__actions :global(.btn--ghost) { border-color: transparent; width: 40px; min-height: 40px; }
+  .pc--compact { grid-template-areas: 'body actions'; padding-block: var(--space-4); border-top: 1px solid var(--line); }
+  .pc--compact .pc__title { font-size: var(--step-0); font-family: var(--font-body); font-weight: 600; margin: 0; }
+  .pc--compact .pc__meta { order: 2; margin: 0.2rem 0 0; }
+  .pc--compact .pc__body { display: flex; flex-direction: column; }
 </style>

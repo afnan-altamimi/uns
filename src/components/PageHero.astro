@@ -1,17 +1,18 @@
 ---
-interface Props { eyebrow?: string; title: string; lead?: string }
-const { eyebrow, title, lead } = Astro.props;
+interface Props { eyebrow?: string; title: string; lead?: string; n?: string }
+const { eyebrow, title, lead, n } = Astro.props;
 ---
 <header class="page-hero">
   <div class="container">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-    <h1>{title}</h1>
-    {lead && <p class="lead">{lead}</p>}
-    <slot />
+    {eyebrow && <p class="eyebrow reveal">{n && <span class="n">{n}</span>}{eyebrow}</p>}
+    <h1 class="reveal" style="--d:.08s">{title}</h1>
+    {lead && <p class="lead reveal" style="--d:.16s">{lead}</p>}
+    <div class="page-hero__slot reveal" style="--d:.24s"><slot /></div>
   </div>
 </header>
 <style>
-  .page-hero { padding-block: var(--space-7) var(--space-5); background:
-    radial-gradient(120% 80% at 100% 0%, rgba(203, 185, 159, 0.35), transparent 60%), var(--ivory); border-bottom: 1px solid var(--line); }
-  .page-hero h1 { max-width: 22ch; }
+  .page-hero { padding-block: clamp(3.5rem, 1rem + 8vw, 9rem) clamp(2.5rem, 1rem + 4vw, 5rem); border-bottom: 1px solid var(--line); }
+  .page-hero h1 { font-size: var(--t-xxl); max-width: 16ch; margin-bottom: var(--space-5); }
+  .page-hero .lead { margin-bottom: 0; }
+  .page-hero__slot:not(:empty) { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
 </style>

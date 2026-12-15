@@ -37,13 +37,13 @@ const intro = ar
   </section>
   <section class="section section--paper">
     <div class="container">
-      <h2>{ar ? 'تصفّح حسب الاهتمام' : 'Browse by interest'}</h2>
+      <h2 class="disc-h">{ar ? 'اكتشف المدينة بطريقة مختلفة' : 'Discover Madinah differently'}</h2>
       <div class="cats">
         {GROUPS.map((g) => {
           const n = PLACES.filter((p) => p.group === g.id).length;
           return n ? (
             <a class="cat-tile" href={href(lang, g.page)} style={`--c:${g.color}`}>
-              <Icon name={groupIcon[g.id]} size={28} />
+              <Icon name={groupIcon[g.id]} size={22} />
               <strong>{g.label[lang]}</strong>
               <span>{groupBlurb[g.id][lang]}</span>
               <span class="cat-tile__n">{nf.format(n)} {ar ? 'مكان' : 'places'}</span>
@@ -54,17 +54,18 @@ const intro = ar
   </section>
   <section class="section">
     <div class="container">
-      <div class="section-head"><h2>{ar ? 'أماكن لا تفوتها' : 'Places not to miss'}</h2><a href={href(lang, 'map')}>{s.exploreMap}</a></div>
+      <div class="section-head"><h2>{ar ? 'أماكن تبقى معك' : 'Places that stay with you'}</h2><a class="link-arrow" href={href(lang, 'map')}>{s.exploreMap}</a></div>
       <div class="grid">{featured().map((p) => <PlaceCard lang={lang} place={p} />)}</div>
     </div>
   </section>
 </Base>
 <style>
-  .cats { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
-  .cat-tile { display: grid; gap: 0.35rem; padding: var(--space-5); background: var(--ivory); border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: var(--radius-m); color: var(--charcoal); text-decoration: none; }
-  .cat-tile:hover { box-shadow: var(--shadow-2); color: var(--charcoal); }
-  .cat-tile :global(svg) { color: var(--c); }
-  .cat-tile strong { font-size: var(--step-1); color: var(--olive-900); }
-  .cat-tile span { color: var(--muted); font-size: 0.92rem; }
-  .cat-tile__n { font-weight: 700; color: var(--c) !important; }
+  .disc-h { margin-bottom: var(--space-7); max-width: 18ch; }
+  .cats { display: grid; border-bottom: 1px solid var(--line); }
+  .cat-tile { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: 'icon name n' 'icon blurb n'; column-gap: var(--space-5); row-gap: 0.15rem; align-items: center; padding-block: var(--space-5); border-top: 1px solid var(--line); color: var(--charcoal); text-decoration: none; transition: padding 0.5s var(--ease); }
+  .cat-tile:hover { color: var(--charcoal); padding-inline: var(--space-3); }
+  .cat-tile :global(.icon) { grid-area: icon; color: var(--c); width: 3rem; height: 3rem; border: 1px solid var(--c); border-radius: 50%; display: grid; place-items: center; }
+  .cat-tile strong { grid-area: name; font-family: var(--font-display); font-weight: 400; font-size: var(--t-l); color: var(--olive-900); line-height: 1.2; }
+  .cat-tile span:not(.cat-tile__n):not(.icon) { grid-area: blurb; color: var(--muted); font-size: 0.95rem; }
+  .cat-tile__n { grid-area: n; font-size: 0.85rem; color: var(--brown-700); white-space: nowrap; }
 </style>

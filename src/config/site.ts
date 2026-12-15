@@ -9,7 +9,7 @@ export const SITE = {
   noindex: (import.meta.env.PUBLIC_ALLOW_INDEXING ?? 'false') !== 'true',
   brand: {
     name: { ar: 'سكن الأنس', en: 'UNS Residence' },
-    tagline: { ar: 'المدينة كما يعرفها أهلها', en: 'Discover Madinah like a local' },
+    tagline: { ar: 'للمدينة أُنسٌ آخر', en: 'Madinah, with a warmth of its own' },
     city: { ar: 'المدينة المنورة', en: 'Madinah' },
   },
 } as const;

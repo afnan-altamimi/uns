@@ -1,0 +1,66 @@
+---
+/**
+ * Cinematic hero background drawn from real data: every published place,
+ * plotted at its true bearing and distance from UNS Residence, inside the
+ * 1/3/5/10 km rings used by the map. North is up; nothing is mirrored for RTL.
+ */
+import { PLACES } from '../../lib/data';
+import { PRIMARY_PROPERTY } from '../../config/site';
+import { GROUP_BY_ID } from '../../config/categories';
+import type { Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const R = 12; // km shown from centre to edge
+const S = 500; // half-size of the viewBox
+const kx = 111.32 * Math.cos((PRIMARY_PROPERTY.lat * Math.PI) / 180);
+const ky = 110.57;
+const toXY = (lat: number, lng: number) => [((lng - PRIMARY_PROPERTY.lng) * kx * S) / R, (-(lat - PRIMARY_PROPERTY.lat) * ky * S) / R];
+const dots = PLACES.map((p, i) => {
+  const [x, y] = toXY(p.lat, p.lng);
+  return { x, y, c: GROUP_BY_ID[p.group].color, d: ((i * 37) % 100) / 40, big: p.featured };
+}).filter((d) => Math.hypot(d.x, d.y) < S * 1.05);
+const rings = [1, 3, 5, 10];
+const km = (n: number) => (lang === 'ar' ? `${new Intl.NumberFormat('ar-SA').format(n)} كم` : `${n} km`);
+---
+<svg class="field" viewBox={`${-S} ${-S} ${S * 2} ${S * 2}`} aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="field-glow">
+      <stop offset="0" stop-color="#cbb99f" stop-opacity=".35" />
+      <stop offset="1" stop-color="#cbb99f" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <circle r={S * 0.55} fill="url(#field-glow)" class="field__glow" />
+  <g class="field__rings">
+    {rings.map((r, i) => (
+      <g style={`--i:${i}`}>
+        <circle r={(r * S) / R} fill="none" stroke="#f5f0e6" stroke-opacity={i === 3 ? 0.22 : 0.14} stroke-width="1" pathLength="100" />
+        <text x="0" y={-(r * S) / R - 8} text-anchor="middle">{km(r)}</text>
+      </g>
+    ))}
+  </g>
+  <g class="field__dots">
+    {dots.map((d) => <circle cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.big ? 5 : 3} fill={d.c} style={`--d:${d.d.toFixed(2)}s`} />)}
+  </g>
+  <g class="field__home">
+    <circle r="16" fill="none" stroke="#cbb99f" stroke-width="1" class="field__pulse" />
+    <circle r="6" fill="#f5f0e6" />
+  </g>
+</svg>
+<style>
+  .field { width: 100%; height: 100%; overflow: visible; }
+  .field text { fill: rgba(245, 240, 230, 0.45); font: 500 13px var(--font-body); letter-spacing: 0.08em; }
+  .field__rings circle { stroke-dasharray: 100; stroke-dashoffset: 100; animation: ring-draw 2.6s var(--ease) forwards; animation-delay: calc(var(--i) * 0.25s + 0.2s); }
+  .field__rings text { opacity: 0; animation: fade 1.2s var(--ease) forwards; animation-delay: calc(var(--i) * 0.25s + 1.4s); }
+  .field__dots circle { opacity: 0; animation: fade 1.6s var(--ease) forwards, twinkle 6s ease-in-out infinite; animation-delay: calc(var(--d) + 0.8s), calc(var(--d) + 3s); }
+  .field__pulse { transform-origin: center; animation: pulse 3.2s var(--ease) infinite; }
+  .field__glow { animation: breathe 9s ease-in-out infinite; transform-origin: center; }
+  @keyframes ring-draw { to { stroke-dashoffset: 0; } }
+  @keyframes fade { to { opacity: 0.9; } }
+  @keyframes twinkle { 50% { opacity: 0.45; } }
+  @keyframes pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(3.2); opacity: 0; } }
+  @keyframes breathe { 50% { transform: scale(1.12); opacity: 0.8; } }
+  @media (prefers-reduced-motion: reduce) {
+    .field__rings circle { stroke-dashoffset: 0; }
+    .field__rings text, .field__dots circle { opacity: 0.9; }
+  }
+</style>

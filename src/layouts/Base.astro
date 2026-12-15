@@ -4,7 +4,7 @@ import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
 import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
 import '@fontsource-variable/reem-kufi/wght.css';
-import '@fontsource-variable/fraunces/wght.css';
+import '@fontsource-variable/alexandria/wght.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -21,8 +21,10 @@ interface Props {
   jsonLd?: object | object[];
   /** Pages like the map hide the footer and use full height. */
   app?: boolean;
+  /** Header floats transparently over a dark hero (home). */
+  overlay?: boolean;
 }
-const { lang, title, description, active, image, jsonLd, app = false } = Astro.props;
+const { lang, title, description, active, image, jsonLd, app = false, overlay = false } = Astro.props;
 const s = t(lang);
 const path = Astro.url.pathname;
 const canonical = new URL(path, SITE.url).href;
@@ -59,22 +61,25 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <meta name="twitter:card" content="summary_large_image" />
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     <script is:inline>
+      document.documentElement.classList.add('js');
       // Remember the visitor's language choice (Arabic is the default).
       try { localStorage.setItem('uns:lang', document.documentElement.lang); } catch { /* storage unavailable */ }
     </script>
     <slot name="head" />
   </head>
-  <body class:list={[{ 'is-app': app }]}>
+  <body class:list={[{ 'is-app': app, 'has-overlay': overlay }]}>
     <a class="skip-link" href="#main">{s.skip}</a>
-    <Header lang={lang} active={active} />
+    <Header lang={lang} active={active} overlay={overlay} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    {!app && <Footer lang={lang} />}
+    {!app && <Footer lang={lang} compact={overlay} />}
     <div class="toast" role="status" aria-live="polite" id="toast"></div>
     <script>
       import { initSaveButtons } from '../scripts/saved-ui';
+      import { initReveal } from '../scripts/reveal';
       initSaveButtons();
+      initReveal();
     </script>
   </body>
 </html>

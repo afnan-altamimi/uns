@@ -1,6 +1,8 @@
 # Test report
 
-Run on 2026-12-15 in the development sandbox (Node 22, Google Chrome via Playwright `channel: 'chrome'`).
+Re-run after the v2 redesign on 2026-12-15 in the development sandbox: all checks below still pass (Playwright 111/111 across desktop, iPhone and Android, including axe).
+
+Original run on 2026-12-15 in the development sandbox (Node 22, Google Chrome via Playwright `channel: 'chrome'`).
 
 | Check | Command | Result |
 | --- | --- | --- |

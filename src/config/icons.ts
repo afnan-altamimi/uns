@@ -3,6 +3,7 @@
  * Used in the UI and rasterised client-side for map markers.
  */
 export const ICONS: Record<string, string> = {
+  arrow: '<path d="M4 12h16M14 6l6 6-6 6"/>',
   plate: '<circle cx="12" cy="12" r="6"/><path d="M3 4v6a2 2 0 0 0 2 2v8M5 4v5M21 4c-1.5 1-2 3-2 6h2v10"/>',
   bread: '<path d="M5 11a4 4 0 0 1 2-7h10a4 4 0 0 1 2 7v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M10 8v3M14 8v3"/>',
   sweet: '<path d="M4 14h16l-2 6H6z"/><path d="M6 14a6 6 0 0 1 12 0"/><path d="M12 5V3"/>',

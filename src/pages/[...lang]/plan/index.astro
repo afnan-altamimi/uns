@@ -21,7 +21,7 @@ const L = lang === 'ar'
   <section class="section">
     <div class="container">
       <div class="section-head"><h2>{L.sugg}</h2><p class="muted">{L.note}</p></div>
-      <div class="grid">{its.map((it) => <ItineraryCard lang={lang} itinerary={it} />)}</div>
+      <div class="itin-list">{its.map((it) => <ItineraryCard lang={lang} itinerary={it} />)}</div>
     </div>
   </section>
   <section class="section section--paper" id="my-plan">
@@ -32,3 +32,4 @@ const L = lang === 'ar'
     </div>
   </section>
 </Base>
+<style>.itin-list { border-bottom: 1px solid var(--line); }</style>

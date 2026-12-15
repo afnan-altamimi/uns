@@ -7,18 +7,27 @@ const { lang, itinerary: it } = Astro.props;
 const s = t(lang);
 const stops = it.days.flatMap((d) => d.segments.flatMap((sg) => sg.stops)).length;
 const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en');
+const days = lang === 'ar' ? (it.days.length === 1 ? 'يوم' : it.days.length === 2 ? 'يومان' : 'أيام') : it.days.length === 1 ? 'day' : 'days';
 ---
-<a class="itin-card" href={href(lang, `plan/${it.id}`)}>
-  <span class="itin-card__days">{nf.format(it.days.length)} {lang === 'ar' ? (it.days.length === 1 ? 'يوم' : it.days.length === 2 ? 'يومان' : 'أيام') : it.days.length === 1 ? 'day' : 'days'}</span>
-  <h3>{it.title[lang]}</h3>
-  <p>{it.summary[lang]}</p>
-  <span class="itin-card__meta"><Icon name="pin" size={16} /> {s.stops(stops)}</span>
+<a class="itin" href={href(lang, `plan/${it.id}`)}>
+  <span class="itin__days"><span class="itin__n">{nf.format(it.days.length)}</span><span class="itin__u">{days}</span></span>
+  <span class="itin__body">
+    <span class="itin__title">{it.title[lang]}</span>
+    <span class="itin__sum">{it.summary[lang]}</span>
+    <span class="itin__meta">{s.stops(stops)}</span>
+  </span>
+  <Icon name="arrow" size={22} class="arrow" />
 </a>
 <style>
-  .itin-card { display: grid; gap: 0.4rem; align-content: start; padding: var(--space-5); background: var(--paper); color: var(--charcoal); border: 1px solid var(--line); border-radius: var(--radius-l) var(--radius-l) var(--radius-m) var(--radius-m); text-decoration: none; transition: transform .15s, box-shadow .15s; }
-  .itin-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); color: var(--charcoal); }
-  .itin-card h3 { margin: 0; font-size: var(--step-1); color: var(--olive-900) !important; }
-  .itin-card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-  .itin-card__days { justify-self: start; font-size: 0.75rem; font-weight: 700; color: var(--brown-700); background: var(--sand-100); border-radius: 999px; padding: 0.1rem 0.6rem; }
-  .itin-card__meta { display: inline-flex; gap: 0.35rem; align-items: center; font-size: 0.85rem; color: var(--olive-700); margin-top: 0.3rem; }
+  .itin { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: var(--space-5); align-items: center; padding-block: var(--space-5); border-top: 1px solid var(--line); color: var(--charcoal); text-decoration: none; }
+  .itin:hover { color: var(--charcoal); }
+  .itin__days { display: grid; justify-items: start; line-height: 1; gap: 0.3rem; }
+  .itin__n { font-family: var(--font-display); font-size: var(--t-xl); font-weight: 300; color: var(--olive-700); }
+  .itin__u { font-size: 0.75rem; color: var(--muted); }
+  .itin__body { display: grid; gap: 0.25rem; }
+  .itin__title { font-family: var(--font-display); font-size: var(--t-m); color: var(--olive-900); transition: color 0.3s; }
+  .itin:hover .itin__title { color: var(--brown-700); }
+  .itin__sum { color: var(--muted); font-size: 0.93rem; max-width: 62ch; }
+  .itin__meta { font-size: 0.78rem; color: var(--brown-700); }
+  .itin :global(.arrow) { color: var(--brown-700); }
 </style>

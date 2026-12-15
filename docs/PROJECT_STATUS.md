@@ -3,6 +3,7 @@
 _Last updated: 2026-12-15 · branch `develop` · Phase One_
 
 ## Done
+- **Visual redesign v2** (owner brief 2026-12-15): editorial system, overlay header + full-screen menu, floating mobile tab bar, narrative home (hero → guide → explore mode → around UNS → highlights → table/coffee/experiences → plans → closing), refined section/place templates, premium map controls, markers, bottom sheet and place panel.
 - Property coordinates verified from the owner's Google Maps link (24.429980, 39.642516, Al Ihn district).
 - Brand identity: emblem, Arabic/English wordmarks (outlined), palette, type, icons, OG image, app icons.
 - Bilingual site (ar default RTL, en LTR): Home, Interactive Map, Around UNS, Discover Madinah, Restaurants,

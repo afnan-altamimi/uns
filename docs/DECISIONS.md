@@ -16,3 +16,5 @@
 | 12 | 2026-12-15 | `aliat-al-madinah-dates` kept as draft | Coordinates look like a generic geocode |
 | 13 | 2026-12-15 | Quba Walkway pinned at computed midpoint (`derived`) | No reliable entrance coordinate; explained on the page |
 | 14 | 2026-12-15 | Playwright with system Chrome; tests block tile host | No browser download; deterministic offline tests |
+| 15 | 2026-12-15 | Visual redesign v2: editorial/cinematic direction, Alexandria display type, new tagline للمدينة أُنسٌ آخر | Owner's new creative direction; scope, data and features unchanged |
+| 16 | 2026-12-15 | Generative place artwork instead of flat placeholders | Elevated look without unlicensed photos |

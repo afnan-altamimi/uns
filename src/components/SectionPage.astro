@@ -22,6 +22,8 @@ interface Props {
 }
 const { lang, nav, group, title, description, intro, eyebrow, sections } = Astro.props;
 const s = t(lang);
+const arNf = new Intl.NumberFormat('ar-SA');
+const placesLabel = (n: number) => lang === 'en' ? `${n} ${n === 1 ? 'place' : 'places'}` : n === 1 ? 'مكان واحد' : n === 2 ? 'مكانان' : n <= 10 ? `${arNf.format(n)} أماكن` : `${arNf.format(n)} مكانًا`;
 const places = PLACES.filter((p) => p.group === group);
 const sorted = (arr: typeof places) => [...arr].sort((a, b) => Number(b.featured) - Number(a.featured) || a.distanceM - b.distanceM);
 const groups: { categories: string[]; title?: string; note?: string }[] = sections ?? [...new Set(places.map((p) => p.category))].map((c) => ({ categories: [c] }));
@@ -34,31 +36,38 @@ const jsonLd = {
 ---
 <Base lang={lang} title={title} description={description} active={nav} jsonLd={jsonLd}>
   <PageHero eyebrow={eyebrow ?? GROUP_BY_ID[group].label[lang]} title={title} lead={intro} />
-  <section class="section section--tight">
+  <section class="section--tight sp-map">
     <div class="container">
       <MapExplorer lang={lang} places={places} mode="embed" initial={{ group }} heading={title} />
     </div>
   </section>
-  {groups.map((g) => {
+  {groups.map((g, gi) => {
     const items = sorted(places.filter((p) => g.categories.includes(p.category)));
     if (!items.length) return null;
     return (
-      <section class="section section--tight">
+      <section class="section sp-sec">
         <div class="container">
           <div class="section-head">
             <div>
-              <h2>{g.title ?? CATEGORY_BY_ID[g.categories[0]].label[lang]}</h2>
-              {g.note && <p class="muted">{g.note}</p>}
+              <p class="eyebrow reveal"><span class="n">{String(gi + 1).padStart(2, '0')}</span>{placesLabel(items.length)}</p>
+              <h2 class="reveal">{g.title ?? CATEGORY_BY_ID[g.categories[0]].label[lang]}</h2>
             </div>
+            {g.note && <p class="muted reveal">{g.note}</p>}
           </div>
-          <div class="grid">{items.map((p) => <PlaceCard lang={lang} place={p} />)}</div>
+          <div class="grid sp-grid">{items.map((p, i) => <div class="reveal" style={`--d:${(i % 3) * 0.08}s`}><PlaceCard lang={lang} place={p} /></div>)}</div>
         </div>
       </section>
     );
   })}
-  <section class="section section--tight">
+  <section class="section--tight">
     <div class="container">
       <p class="callout small">{s.editorialNote} {s.straightLineNote}</p>
     </div>
   </section>
 </Base>
+<style>
+  .sp-map { padding-top: var(--space-7); }
+  .sp-sec + .sp-sec { padding-top: 0; }
+  .sp-sec h2 { font-size: var(--t-xl); margin: 0; }
+  @media (min-width: 1100px) { .sp-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

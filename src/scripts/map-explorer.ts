@@ -172,7 +172,7 @@ export function initExplorer(root: HTMLElement) {
     detail.innerHTML = `
       <div class="detail" style="--c:${groupColor[p.g]}">
         <button type="button" class="detail__close" data-close aria-label="${esc(S.close)}">${icon('close', 18)}</button>
-        ${p.img ? `<img class="detail__img" src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}
+        ${p.img ? `<img class="detail__img" src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<div class="detail__band" aria-hidden="true"></div>'}
         <p class="detail__cat"><span class="dot"></span>${esc(cat?.label ?? '')}${p.f ? ` · ${esc(S.featured)}` : ''}</p>
         <h2 class="detail__name">${esc(p.n[lang])}</h2>
         ${lang === 'en' ? `<p class="detail__alt" lang="ar">${esc(p.n.ar)}</p>` : ''}
@@ -266,9 +266,9 @@ export function initExplorer(root: HTMLElement) {
     for (const layer of style.layers ?? []) {
       const id = layer.id.toLowerCase();
       try {
-        if (layer.type === 'background') m.setPaintProperty(layer.id, 'background-color', '#f3eee4');
-        else if (layer.type === 'fill' && /water/.test(id)) m.setPaintProperty(layer.id, 'fill-color', '#cfdad6');
-        else if (layer.type === 'fill' && /park|wood|grass|green|forest|landcover/.test(id)) m.setPaintProperty(layer.id, 'fill-color', '#e1e3d0');
+        if (layer.type === 'background') m.setPaintProperty(layer.id, 'background-color', '#efe9dd');
+        else if (layer.type === 'fill' && /water/.test(id)) m.setPaintProperty(layer.id, 'fill-color', '#d3dbd5');
+        else if (layer.type === 'fill' && /park|wood|grass|green|forest|landcover/.test(id)) m.setPaintProperty(layer.id, 'fill-color', '#e2e3d2');
         else if (layer.type === 'fill' && /building/.test(id)) m.setPaintProperty(layer.id, 'fill-color', '#e8e0d2');
         else if (layer.type === 'fill' && /residential|landuse/.test(id)) m.setPaintProperty(layer.id, 'fill-color', '#efe9de');
         if (layer.type === 'symbol') {
@@ -337,21 +337,29 @@ export function initExplorer(root: HTMLElement) {
           if (!map.hasImage(`cat-${c.id}`)) map.addImage(`cat-${c.id}`, iconImage(c.icon), { pixelRatio: 2 });
         }
         map.addSource('radius', { type: 'geojson', data: radiusGeoJSON() });
-        map.addLayer({ id: 'radius-fill', type: 'fill', source: 'radius', paint: { 'fill-color': '#424C38', 'fill-opacity': 0.06 } });
-        map.addLayer({ id: 'radius-line', type: 'line', source: 'radius', paint: { 'line-color': '#424C38', 'line-width': 1.5, 'line-dasharray': [2, 2] } });
+        map.addLayer({ id: 'radius-fill', type: 'fill', source: 'radius', paint: { 'fill-color': '#947455', 'fill-opacity': 0.05 } });
+        map.addLayer({ id: 'radius-line', type: 'line', source: 'radius', paint: { 'line-color': '#765A40', 'line-width': 1.2, 'line-dasharray': [1, 2.5] } });
 
         map.addSource('places', { type: 'geojson', data: toGeoJSON(filtered()), cluster: true, clusterRadius: 44, clusterMaxZoom: 14, promoteId: 'id' });
+        map.addLayer({
+          id: 'cluster-halo',
+          type: 'circle',
+          source: 'places',
+          filter: ['has', 'point_count'],
+          paint: { 'circle-color': '#CBB99F', 'circle-opacity': 0.18, 'circle-radius': ['step', ['get', 'point_count'], 24, 10, 29, 30, 35] },
+        });
         map.addLayer({
           id: 'clusters',
           type: 'circle',
           source: 'places',
           filter: ['has', 'point_count'],
           paint: {
-            'circle-color': '#424C38',
-            'circle-opacity': 0.92,
-            'circle-radius': ['step', ['get', 'point_count'], 16, 10, 20, 30, 26],
-            'circle-stroke-color': '#F5F0E6',
-            'circle-stroke-width': 2,
+            'circle-color': '#20251B',
+            'circle-opacity': 0.94,
+            'circle-radius': ['step', ['get', 'point_count'], 15, 10, 19, 30, 24],
+            'circle-stroke-color': '#CBB99F',
+            'circle-stroke-width': 1.5,
+            'circle-stroke-opacity': 0.9,
           },
         });
         map.addLayer({
@@ -367,21 +375,21 @@ export function initExplorer(root: HTMLElement) {
           type: 'circle',
           source: 'places',
           filter: ['all', ['!', ['has', 'point_count']], ['==', ['get', 'id'], '']],
-          paint: { 'circle-radius': 22, 'circle-color': '#947455', 'circle-opacity': 0.25, 'circle-stroke-color': '#947455', 'circle-stroke-width': 2 },
+          paint: { 'circle-radius': 24, 'circle-color': '#CBB99F', 'circle-opacity': 0.35, 'circle-stroke-color': '#20251B', 'circle-stroke-width': 1.5 },
         });
         map.addLayer({
           id: 'place-dot',
           type: 'circle',
           source: 'places',
           filter: ['!', ['has', 'point_count']],
-          paint: { 'circle-radius': 14, 'circle-color': ['get', 'color'], 'circle-stroke-color': '#FBF8F2', 'circle-stroke-width': 2 },
+          paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 8, 14, 12, 17, 15], 'circle-color': ['get', 'color'], 'circle-stroke-color': '#FAF6EE', 'circle-stroke-width': 2 },
         });
         map.addLayer({
           id: 'place-icon',
           type: 'symbol',
           source: 'places',
           filter: ['!', ['has', 'point_count']],
-          layout: { 'icon-image': ['get', 'icon'], 'icon-size': 0.62, 'icon-allow-overlap': true },
+          layout: { 'icon-image': ['get', 'icon'], 'icon-size': ['interpolate', ['linear'], ['zoom'], 10, 0.36, 14, 0.52, 17, 0.64], 'icon-allow-overlap': true },
         });
         map.addLayer({
           id: 'place-label',
@@ -390,7 +398,7 @@ export function initExplorer(root: HTMLElement) {
           minzoom: 14,
           filter: ['!', ['has', 'point_count']],
           layout: { 'text-field': ['get', 'name'], 'text-size': 12, 'text-offset': [0, 1.6], 'text-anchor': 'top', 'text-font': ['Noto Sans Regular'], 'text-max-width': 9, 'text-optional': true },
-          paint: { 'text-color': '#292B26', 'text-halo-color': '#FBF8F2', 'text-halo-width': 1.6 },
+          paint: { 'text-color': '#20251B', 'text-halo-color': '#FAF6EE', 'text-halo-width': 1.8 },
         });
 
         map.on('click', 'clusters', async (e: MapLayerMouseEvent) => {

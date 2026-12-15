@@ -1,45 +1,56 @@
 ---
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
 import { t, href, type Lang } from '../i18n/ui';
 import { NAV_GROUPS, NAV_PATH } from '../config/navigation';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import { SITE } from '../config/site';
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
 const s = t(lang);
 const year = new Date().getFullYear();
 ---
-<footer class="site-footer">
-  <div class="container site-footer__grid">
-    <div class="site-footer__brand">
-      <Logo lang={lang} reverse size="l" />
-      <p>{s.footerNote}</p>
-      <p class="small">{s.notBooking}</p>
-    </div>
-    {NAV_GROUPS.map((g) => (
-      <div>
-        <p class="eyebrow">{s.navGroups[g.key]}</p>
-        <ul>{g.items.map((k) => <li><a href={href(lang, NAV_PATH[k])}>{s.nav[k]}</a></li>)}</ul>
+<footer class:list={['site-footer', { 'site-footer--compact': compact }]}>
+  <div class="container">
+    {!compact && <div class="site-footer__top">
+      <p class="site-footer__tag" lang="ar">{SITE.brand.tagline.ar}</p>
+      <a class="btn btn--light" href={href(lang, 'map')}>{s.exploreMap} <Icon name="arrow" size={18} class="arrow" /></a>
+    </div>}
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Logo lang={lang} reverse />
+        <p>{s.footerNote}</p>
+        <p class="small">{s.notBooking}</p>
       </div>
-    ))}
-  </div>
-  <div class="container site-footer__base small">
-    <span>© {year} {lang === 'ar' ? 'سكن الأنس' : 'UNS Residence'}</span>
-    <span>
-      {lang === 'ar' ? 'بيانات الخرائط' : 'Map data'} ©
-      <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>,
-      <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a> ·
-      <a href={href(lang, 'about') + '#sources'}>{lang === 'ar' ? 'المصادر والتحقق' : 'Sources & verification'}</a>
-    </span>
+      {NAV_GROUPS.map((g) => (
+        <div>
+          <p class="eyebrow">{s.navGroups[g.key]}</p>
+          <ul>{g.items.map((k) => <li><a href={href(lang, NAV_PATH[k])}>{s.nav[k]}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <div class="site-footer__base small">
+      <span>© {year} {lang === 'ar' ? 'سكن الأنس' : 'UNS Residence'}</span>
+      <span>
+        {lang === 'ar' ? 'بيانات الخرائط' : 'Map data'} ©
+        <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>,
+        <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a> ·
+        <a href={href(lang, 'about') + '#sources'}>{lang === 'ar' ? 'المصادر والتحقق' : 'Sources & verification'}</a>
+      </span>
+    </div>
   </div>
 </footer>
 <style>
-  .site-footer { background: var(--olive-900); color: var(--sand-300); padding-block: var(--space-7) var(--space-5); margin-top: var(--space-8); }
-  .site-footer a { color: var(--ivory); text-decoration: none; }
-  .site-footer a:hover { color: var(--sand); text-decoration: underline; }
-  .site-footer__grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
-  .site-footer__brand { grid-column: 1 / -1; max-width: 46ch; }
-  .site-footer__brand p { margin-top: var(--space-4); }
-  .site-footer .eyebrow { color: var(--sand); }
-  .site-footer ul { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: 0.35rem; }
-  .site-footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); border-top: 1px solid rgba(245, 240, 230, 0.14); margin-top: var(--space-6); padding-top: var(--space-4); }
-  @media (min-width: 960px) { .site-footer__brand { grid-column: auto; } }
+  .site-footer { background: var(--night); color: var(--on-dark-muted); padding-block: var(--section) var(--space-6); }
+  .site-footer a:not(.btn) { color: var(--on-dark); text-decoration: none; }
+  .site-footer a:not(.btn):hover { color: var(--sand); }
+  .site-footer__top { display: grid; gap: var(--space-6); align-items: end; padding-bottom: var(--space-8); border-bottom: 1px solid var(--line-dark); }
+  .site-footer__tag { font-family: var(--font-display); font-size: var(--t-xxl); line-height: 1.1; color: var(--on-dark); margin: 0; font-weight: 400; }
+  .site-footer--compact { padding-top: var(--space-7); }
+  .site-footer__grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); padding-block: var(--space-7); }
+  .site-footer__brand { grid-column: 1 / -1; max-width: 40ch; }
+  .site-footer__brand p { margin-top: var(--space-5); }
+  .site-footer .eyebrow { color: var(--sand); margin-bottom: var(--space-3); }
+  .site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+  .site-footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); border-top: 1px solid var(--line-dark); padding-top: var(--space-5); }
+  @media (min-width: 900px) { .site-footer__top { grid-template-columns: 1fr auto; } .site-footer__brand { grid-column: auto; } }
 </style>

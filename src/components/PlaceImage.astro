@@ -1,7 +1,7 @@
 ---
-/** Licensed image with attribution, or a brand pattern placeholder. */
-import { CATEGORY_BY_ID, categoryColor } from '../config/categories';
-import { iconSvg } from '../config/icons';
+/** Licensed image with attribution, or the generative brand artwork. */
+import PlaceArt from './PlaceArt.astro';
+import { CATEGORY_BY_ID } from '../config/categories';
 import type { EnrichedPlace } from '../lib/places-core';
 import type { Lang } from '../i18n/ui';
 interface Props { place: EnrichedPlace; lang: Lang; eager?: boolean }
@@ -14,17 +14,14 @@ const cat = CATEGORY_BY_ID[p.category];
     <figcaption>{lang === 'ar' ? 'الصورة' : 'Photo'}: <a href={p.image.sourcePage} rel="noopener">{p.image.attribution}</a> · {p.image.licenseUrl ? <a href={p.image.licenseUrl} rel="license noopener">{p.image.license}</a> : p.image.license}</figcaption>
   </figure>
 ) : (
-  <div class="pimg pimg--placeholder" style={`--c:${categoryColor(p.category)}`} role="img" aria-label={cat.label[lang]}>
-    <span set:html={iconSvg(cat.icon, 56)} />
-  </div>
+  <figure class="pimg">
+    <PlaceArt id={p.id} category={p.category} label={cat.label[lang]} ratio="16 / 10" />
+    <figcaption>{lang === 'ar' ? 'رسم من هوية سكن الأنس — لا تتوفر صورة مرخّصة بعد' : 'UNS brand artwork — no licensed photo yet'}</figcaption>
+  </figure>
 )}
 <style>
-  .pimg { margin: 0; border-radius: var(--radius-l); overflow: hidden; background: var(--sand-100); }
-  .pimg img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .pimg figcaption { font-size: 0.75rem; color: var(--muted); padding: 0.4rem 0.75rem; background: var(--paper); }
-  .pimg--placeholder { aspect-ratio: 16 / 10; display: grid; place-items: center; color: var(--ivory);
-    background:
-      radial-gradient(circle at 50% 120%, rgba(255,255,255,.18) 0 30%, transparent 31%),
-      repeating-radial-gradient(circle at 50% 120%, transparent 0 22px, rgba(255,255,255,.07) 22px 23px),
-      var(--c); }
+  .pimg { margin: 0; }
+  .pimg img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--radius-s); }
+  .pimg :global(.part) { border-radius: var(--radius-s); }
+  .pimg figcaption { font-size: 0.75rem; color: var(--muted); padding-top: 0.6rem; }
 </style>

@@ -1,34 +1,48 @@
-/* UNS Residence design tokens. See docs/BRAND_GUIDELINES.md. */
+/* UNS Residence design tokens — editorial system (v2). See docs/BRAND_GUIDELINES.md. */
 :root {
-  /* Core palette */
+  /* Core palette (brand) */
+  --olive-700: #424c38; /* primary */
+  --ivory: #f5f0e6;     /* page */
+  --sand: #cbb99f;
+  --brown: #947455;     /* accent, decorative only */
+  --charcoal: #292b26;
+
+  /* Derived tones */
+  --night: #20251b;     /* cinematic dark sections */
   --olive-900: #2b3224;
   --olive-800: #353e2d;
-  --olive-700: #424c38; /* primary */
   --olive-500: #66704f;
   --olive-200: #cdd2bf;
-  --ivory: #f5f0e6; /* page */
-  --paper: #fbf8f2; /* raised surfaces */
+  --paper: #faf6ee;
   --sand-100: #ede5d8;
   --sand-300: #e0d4c1;
-  --sand: #cbb99f;
-  --brown: #947455; /* accent, decorative only */
   --brown-700: #765a40; /* accent text: AA on ivory */
-  --charcoal: #292b26;
-  --muted: #5d5f57; /* secondary text: AA on ivory */
-  --line: rgba(41, 43, 38, 0.12);
+  --muted: #5d5f57;     /* secondary text: AA on ivory */
+  --on-dark: #f5f0e6;
+  --on-dark-muted: rgba(245, 240, 230, 0.7);
+  --line: rgba(41, 43, 38, 0.14);
+  --line-dark: rgba(245, 240, 230, 0.16);
   --danger: #9a3a2f;
 
   /* Typography */
-  --font-ar-display: 'Reem Kufi Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-display: 'Alexandria Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-en-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-logo: 'Reem Kufi Variable', 'IBM Plex Sans Arabic', sans-serif;
+  /* kept for older components */
+  --font-ar-display: var(--font-display);
+  --font-en-display: var(--font-display);
 
+  --t-hero: clamp(3.4rem, 0.6rem + 11.5vw, 11.5rem);
+  --t-xxl: clamp(2.6rem, 1rem + 6.2vw, 7rem);
+  --t-xl: clamp(2.1rem, 1.1rem + 3.8vw, 4.6rem);
+  --t-l: clamp(1.55rem, 1.05rem + 1.9vw, 2.7rem);
+  --t-m: clamp(1.2rem, 1.05rem + 0.55vw, 1.5rem);
   --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
-  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
-  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.4rem);
-  --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 1.9rem);
-  --step-3: clamp(1.8rem, 1.45rem + 1.6vw, 2.7rem);
-  --step-4: clamp(2.2rem, 1.6rem + 2.8vw, 3.9rem);
+  --step-0: clamp(1rem, 0.97rem + 0.18vw, 1.08rem);
+  --step-1: var(--t-m);
+  --step-2: clamp(1.4rem, 1.15rem + 1vw, 1.95rem);
+  --step-3: var(--t-l);
+  --step-4: var(--t-xl);
 
   /* Space & shape */
   --space-1: 0.25rem;
@@ -36,15 +50,17 @@
   --space-3: 0.75rem;
   --space-4: 1rem;
   --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4.5rem;
-  --radius-s: 8px;
-  --radius-m: 14px;
-  --radius-l: 22px;
-  --arch: 999px 999px var(--radius-m) var(--radius-m);
-  --shadow-1: 0 1px 2px rgba(41, 43, 38, 0.06), 0 2px 8px rgba(41, 43, 38, 0.05);
-  --shadow-2: 0 6px 24px rgba(41, 43, 38, 0.12);
-  --container: 1180px;
-  --header-h: 64px;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+  --space-8: 5rem;
+  --section: clamp(5rem, 2.5rem + 9vw, 11rem);
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 14px;
+  --shadow-1: 0 1px 2px rgba(32, 37, 27, 0.06), 0 4px 14px rgba(32, 37, 27, 0.06);
+  --shadow-2: 0 18px 50px rgba(32, 37, 27, 0.16);
+  --container: 1320px;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --header-h: 72px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
