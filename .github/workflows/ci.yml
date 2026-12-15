@@ -57,3 +57,42 @@ jobs:
       # GitHub's Ubuntu runners ship Google Chrome, which the Playwright config uses.
       - name: Playwright (desktop, iPhone, Android)
         run: npx playwright test --trace off
+
+  deploy:
+    name: Deploy to GitHub Pages (gh-pages branch)
+    # Production = main. Deploys only after every check above has passed.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [checks, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    env:
+      # Project site: https://afnan-altamimi.github.io/uns/ (no custom domain).
+      PUBLIC_SITE_URL: https://afnan-altamimi.github.io
+      PUBLIC_BASE_PATH: /uns
+      # Keep search engines out until the owner approves indexing.
+      PUBLIC_ALLOW_INDEXING: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build for /uns/
+        run: npx astro build
+      - name: Check every internal link stays under /uns/
+        run: node scripts/deploy/check-base-links.mjs /uns
+      - name: Publish dist to gh-pages
+        run: |
+          touch dist/.nojekyll
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Deploy ${GITHUB_SHA::7} from main"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

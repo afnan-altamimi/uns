@@ -10,6 +10,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
 import { dir, t, altPath, type Lang } from '../i18n/ui';
+import { withBase } from '../lib/base';
 import type { NavKey } from '../config/navigation';
 
 interface Props {
@@ -31,7 +32,7 @@ const canonical = new URL(path, SITE.url).href;
 const arUrl = new URL(altPath(path, 'ar'), SITE.url).href;
 const enUrl = new URL(altPath(path, 'en'), SITE.url).href;
 const fullTitle = title === SITE.brand.name[lang] ? `${SITE.brand.name[lang]} | ${SITE.brand.tagline[lang]}` : `${title} | ${SITE.brand.name[lang]}`;
-const ogImage = new URL(image ?? '/brand/og-default.png', SITE.url).href;
+const ogImage = new URL(withBase(image ?? '/brand/og-default.png'), SITE.url).href;
 const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 <!doctype html>
@@ -46,9 +47,9 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     <link rel="alternate" hreflang="ar" href={arUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="x-default" href={arUrl} />
-    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="icon" href={withBase('/brand/favicon.svg')} type="image/svg+xml" />
+    <link rel="manifest" href={withBase('/manifest.webmanifest')} />
+    <link rel="apple-touch-icon" href={withBase('/brand/apple-touch-icon.png')} />
     <meta name="theme-color" content="#424C38" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.brand.name[lang]} />

@@ -1,13 +1,13 @@
 # Deployment
 
 ## Production (approved by the owner on 2026-12-15)
-- `main` is the production branch. Hosting: **Cloudflare Pages** (free plan) connected to the private GitHub repo, so every push to `main` deploys automatically; other branches get private-looking preview URLs.
-- Build settings: framework preset *Astro*, build command `npm run build`, output directory `dist`, Node from `.nvmrc` (22).
-- Environment variable (Production): `PUBLIC_SITE_URL=https://<project>.pages.dev`. Do **not** set `PUBLIC_ALLOW_INDEXING` until the owner approves indexing.
-- Indexing is blocked three ways: `<meta name="robots" content="noindex">`, `robots.txt` Disallow, and the `X-Robots-Tag` header in `public/_headers`.
-- No domain purchase, no paid plan.
-
-Earlier note (before approval): public deployment, a custom domain and indexing all require the owner's approval.
+- `main` is the production branch. Hosting: **GitHub Pages** (free), the same way as the owner's personal site (public repo, branch deploy). The owner chose to make this repo public for it, because Pages on a private repo needs a paid plan. Cloudflare and Vercel were rejected.
+- Live URL: **https://afnan-altamimi.github.io/uns/** (project site, no custom domain, no purchase).
+- Automatic deploy: the `deploy` job in `.github/workflows/ci.yml` runs on every push to `main` after the checks and Playwright pass. It builds with `PUBLIC_BASE_PATH=/uns` and `PUBLIC_SITE_URL=https://afnan-altamimi.github.io`, runs `scripts/deploy/check-base-links.mjs /uns`, and force-pushes `dist/` (plus `.nojekyll`) to the `gh-pages` branch.
+- Repo setting (one time): Settings → Pages → Source *Deploy from a branch*, branch `gh-pages`, folder `/ (root)`.
+- Sub-path: Astro `base` comes from `PUBLIC_BASE_PATH` (default `/`). Every internal URL goes through `src/lib/base.ts` (`withBase`, `stripBase`) or `href()`/`altPath()`; the manifest uses relative paths; the map fallback rewrites its roads URL at runtime.
+- Indexing is blocked by `<meta name="robots" content="noindex">` on every page. `robots.txt` is at `/uns/robots.txt`, which crawlers do not read for a project site, and GitHub Pages cannot send custom headers, so the meta tag is the active control. Do **not** set `PUBLIC_ALLOW_INDEXING` until the owner approves indexing.
+- No domain purchase, no paid plan. A custom subdomain later would need a CNAME file, a DNS record by the owner, and `PUBLIC_BASE_PATH=/`.
 
 ## Private preview (now)
 ### GitHub Codespaces (recommended)
@@ -30,7 +30,7 @@ The output in `dist/` is plain static files and can be hosted anywhere:
 
 | Option | Notes |
 | --- | --- |
-| Cloudflare Pages / Netlify / Vercel | Free tiers suit this site; connect the repo or upload `dist/`; can stay private-repo |
+| Cloudflare Pages / Netlify / Vercel | Free tiers suit this site; rejected by the owner (2026-12-15) in favour of GitHub Pages |
 | GitHub Pages | Pages sites are **public** even from a private repo, and private-repo Pages needs a paid plan |
 
 Production checklist:

@@ -3,6 +3,7 @@
  * - The list and filters work even if the map library or tiles fail to load.
  * - MapLibre is loaded lazily so the first paint is fast on mobile.
  */
+import { withBase } from '../lib/base';
 import type { Map as MLMap, GeoJSONSource, MapLayerMouseEvent, LngLatBoundsLike } from 'maplibre-gl';
 import { normalize, score } from '../lib/search';
 import { formatDistance, formatMinutes, directionsUrl, circleRing, haversine } from '../lib/geo';
@@ -56,7 +57,8 @@ interface State {
 }
 
 const WALKABLE_MAX = 1500;
-const FALLBACK_STYLE = '/map/fallback-style.json';
+const FALLBACK_STYLE = withBase('map/fallback-style.json');
+const FALLBACK_ROADS = withBase('map/roads.geojson');
 
 export function initExplorer(root: HTMLElement) {
   const cfg = JSON.parse(root.querySelector('[data-config]')!.textContent!) as Config;
@@ -322,7 +324,15 @@ export function initExplorer(root: HTMLElement) {
         if (!mapReady && !usedFallback && map) {
           usedFallback = true;
           root.dataset.basemap = 'fallback';
-          map.setStyle(FALLBACK_STYLE);
+          const m = map;
+          fetch(FALLBACK_STYLE)
+            .then((r) => r.json())
+            .then((style) => {
+              // GeoJSON URLs resolve against the page, so point the roads at the base path.
+              style.sources.roads.data = FALLBACK_ROADS;
+              m.setStyle(style);
+            })
+            .catch((err) => console.warn('[map] fallback style', err));
           status.textContent = S.basemapFallback;
           status.classList.add('is-banner');
         }

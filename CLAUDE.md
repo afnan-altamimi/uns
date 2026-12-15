@@ -3,7 +3,7 @@
 UNS Residence (سكن الأنس) Madinah visitor guide. Read `docs/PROJECT_STATUS.md` first.
 
 ## Hard rules (from the owner)
-- Work on `develop`. Never merge to `main`, make the repo public, or enable public deployment without explicit owner approval.
+- Work on `develop`. `main` is production (GitHub Pages, auto-deploy, owner-approved 2026-12-15); only push to `main` what the owner approved. The repo is public by owner choice.
 - Phase One only: brand, guide, map. No booking, prices, apartment details or photos; never imply the property takes reservations.
 - Never fabricate places, hours, prices, ratings, reviews, phone numbers or images. Unknown fields stay empty.
 - Never claim UNS or its owner visited or tested a place. Do not copy descriptions from other sites.

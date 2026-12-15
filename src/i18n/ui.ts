@@ -1,3 +1,5 @@
+import { withBase, stripBase } from '../lib/base';
+
 export const LANGS = ['ar', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'ar';
@@ -7,14 +9,14 @@ export const dir = (lang: Lang) => (lang === 'ar' ? 'rtl' : 'ltr');
 /** Build a URL path for a language. Arabic (default) has no prefix. */
 export function href(lang: Lang, path = ''): string {
   const clean = path.replace(/^\/+|\/+$/g, '');
-  const base = lang === 'ar' ? '/' : '/en/';
-  return clean ? `${base}${clean}/` : base;
+  const prefix = lang === 'ar' ? '' : 'en/';
+  return withBase(clean ? `${prefix}${clean}/` : prefix);
 }
 
 /** Swap the language of the current path. */
 export function altPath(pathname: string, to: Lang): string {
-  const stripped = pathname.replace(/^\/en(\/|$)/, '/');
-  return to === 'ar' ? stripped : `/en${stripped === '/' ? '/' : stripped}`;
+  const stripped = stripBase(pathname).replace(/^\/en(\/|$)/, '/');
+  return withBase(to === 'ar' ? stripped : `/en${stripped}`);
 }
 
 export const UI = {

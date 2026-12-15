@@ -19,10 +19,12 @@ _Last updated: 2026-12-15 · branch `develop` · Phase One_
 
 ## Planned / open (Phase One backlog)
 See [ROADMAP.md](ROADMAP.md). Main items: licensed photos, field verification of 14 places, opening hours from
-official sources, more places near UNS, contact channel, production hosting decision.
+official sources, more places near UNS, contact channel.
+
+Production: https://afnan-altamimi.github.io/uns/ (GitHub Pages, auto-deploy from `main`, noindex). See DEPLOYMENT.md.
 
 ## Needs the owner
-- Approval before any merge to `main`, public deployment, domain or paid map provider.
+- Approval before a domain, indexing, or a paid map provider. Pushing to `main` deploys to production.
 - Decision on a corrections/contact channel.
 - Photos of Madinah the owner holds rights to (optional, would replace placeholders).
 
