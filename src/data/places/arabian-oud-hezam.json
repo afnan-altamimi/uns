@@ -1,0 +1,57 @@
+{
+  "id": "arabian-oud-hezam",
+  "slug": "arabian-oud-hezam",
+  "name": {
+    "ar": "العربية للعود (طريق الأمير عبدالمجيد)",
+    "en": "Arabian Oud (Prince Abdulmajeed Rd)"
+  },
+  "aliases": [
+    "Arabian Oud",
+    "عود",
+    "بخور",
+    "perfume"
+  ],
+  "category": "gifts",
+  "tags": [
+    "near-uns",
+    "perfume",
+    "oud",
+    "gifts"
+  ],
+  "lat": 24.439204,
+  "lng": 39.636261,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "فرع لعلامة العطور السعودية «العربية للعود» قريب من سكن الأنس: دهن عود وبخور ومعمول.",
+    "en": "A branch of Saudi perfume house Arabian Oud near UNS: oud oil, incense and bakhoor."
+  },
+  "why": {
+    "ar": "العود والبخور من أكثر الهدايا ارتباطًا بالمدينة والحجاز؛ وهذا أقرب فرع لعلامة سعودية معروفة.",
+    "en": "Oud and incense are among the gifts most associated with Madinah and the Hijaz — this is the nearest branch of a well-known Saudi brand."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Arabian Oud (official website)",
+      "url": "https://sa.arabianoud.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://sa.arabianoud.com/",
+  "verificationStatus": "partially-verified",
+  "setting": "indoor",
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial"
+}

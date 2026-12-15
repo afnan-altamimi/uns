@@ -1,0 +1,100 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { t, href, altPath, type Lang } from '../i18n/ui';
+import { NAV_GROUPS, NAV_PATH, PRIMARY_NAV, TAB_NAV, type NavKey } from '../config/navigation';
+interface Props { lang: Lang; active?: NavKey }
+const { lang, active } = Astro.props;
+const s = t(lang);
+const other: Lang = lang === 'ar' ? 'en' : 'ar';
+const switchHref = altPath(Astro.url.pathname, other) + Astro.url.search;
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href={href(lang)} class="site-header__brand"><Logo lang={lang} /></a>
+    <nav class="site-header__nav" aria-label={lang === 'ar' ? 'الرئيسية' : 'Primary'}>
+      {PRIMARY_NAV.map((k) => (
+        <a href={href(lang, NAV_PATH[k])} aria-current={active === k ? 'page' : undefined}>{s.nav[k]}</a>
+      ))}
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--ghost btn--icon" href={href(lang, 'saved')} aria-label={s.nav.saved} data-saved-link>
+        <Icon name="heart" />
+        <span class="count" data-saved-count hidden></span>
+      </a>
+      <a class="lang-switch" href={switchHref} hreflang={other} lang={other} aria-label={s.langSwitchLabel} data-lang-switch>{s.langSwitch}</a>
+      <button class="btn btn--ghost btn--icon" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+        <Icon name="menu" /><span class="visually-hidden">{s.menu}</span>
+      </button>
+    </div>
+  </div>
+  <div class="site-menu" id="site-menu" hidden>
+    <div class="container site-menu__grid">
+      {NAV_GROUPS.map((g) => (
+        <div>
+          <p class="eyebrow">{s.navGroups[g.key]}</p>
+          <ul>
+            {g.items.map((k) => (
+              <li><a href={href(lang, NAV_PATH[k])} aria-current={active === k ? 'page' : undefined}>{s.nav[k]}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</header>
+<nav class="tabbar" aria-label={lang === 'ar' ? 'التنقل السريع' : 'Quick navigation'}>
+  {TAB_NAV.map(({ key, icon }) => (
+    <a href={href(lang, NAV_PATH[key])} aria-current={active === key ? 'page' : undefined}>
+      <Icon name={icon} size={22} />
+      <span>{(s.tabs as Record<string, string>)[key]}</span>
+    </a>
+  ))}
+</nav>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.getElementById('site-menu');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    if (menu) menu.hidden = open;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') {
+      btn.click();
+      btn.focus();
+    }
+  });
+  // Persist explicit language choice.
+  document.querySelector('[data-lang-switch]')?.addEventListener('click', (e) => {
+    try { localStorage.setItem('uns:lang', (e.currentTarget as HTMLElement).getAttribute('hreflang') || 'ar'); } catch { /* storage unavailable */ }
+  });
+</script>
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--ivory) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .site-header__inner { display: flex; align-items: center; gap: var(--space-5); min-height: var(--header-h); }
+  .site-header__brand { text-decoration: none; flex: none; }
+  .site-header__nav { display: none; gap: var(--space-5); margin-inline-start: auto; }
+  .site-header__nav a { text-decoration: none; color: var(--charcoal); font-size: var(--step--1); font-weight: 500; padding-block: 0.4rem; border-bottom: 1.5px solid transparent; }
+  .site-header__nav a:hover, .site-header__nav a[aria-current='page'] { border-color: var(--brown); color: var(--olive-900); }
+  .site-header__actions { display: flex; align-items: center; gap: 0.35rem; margin-inline-start: auto; }
+  .site-header__nav + .site-header__actions { margin-inline-start: var(--space-4); }
+  .site-header__actions .btn--ghost { border-color: transparent; position: relative; }
+  .count { position: absolute; top: 4px; inset-inline-end: 2px; min-width: 1.1rem; height: 1.1rem; border-radius: 999px; background: var(--brown-700); color: #fff; font-size: 0.68rem; line-height: 1.1rem; text-align: center; padding-inline: 0.2rem; }
+  .lang-switch { font-size: var(--step--1); font-weight: 600; text-decoration: none; padding: 0.45rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--olive-800); min-height: 40px; display: inline-flex; align-items: center; }
+  .lang-switch:hover { background: var(--sand-100); }
+  .site-menu { border-top: 1px solid var(--line); background: var(--paper); max-height: calc(100dvh - var(--header-h)); overflow: auto; }
+  .site-menu__grid { display: grid; gap: var(--space-5); grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); padding-block: var(--space-5) var(--space-6); }
+  .site-menu ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
+  .site-menu li a { display: block; padding: 0.45rem 0; text-decoration: none; color: var(--charcoal); font-weight: 500; }
+  .site-menu li a[aria-current='page'] { color: var(--brown-700); }
+  .tabbar { position: fixed; inset-inline: 0; bottom: 0; z-index: 60; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--paper); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .tabbar a { display: grid; justify-items: center; gap: 0.1rem; padding: 0.45rem 0 0.5rem; font-size: 0.7rem; text-decoration: none; color: var(--muted); }
+  .tabbar a[aria-current='page'] { color: var(--olive-700); font-weight: 600; }
+  :global(body) { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+  @media (min-width: 960px) {
+    .site-header__nav { display: flex; }
+    .tabbar { display: none; }
+    :global(body) { padding-bottom: 0; }
+  }
+</style>

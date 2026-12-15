@@ -1,0 +1,44 @@
+{
+  "id": "lagom-cafe",
+  "slug": "lagom-cafe",
+  "name": {
+    "ar": "لاغوم كافيه",
+    "en": "Lagom Cafe"
+  },
+  "aliases": [
+    "Lagom",
+    "لاقوم"
+  ],
+  "category": "cafe",
+  "tags": [
+    "near-uns"
+  ],
+  "lat": 24.433365,
+  "lng": 39.65527,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مقهى ولاونج قريب من سكن الأنس على طريق الملك عبدالله.",
+    "en": "A café-lounge close to UNS near King Abdullah Road."
+  },
+  "why": {
+    "ar": "خيار قريب للجلسة المسائية.",
+    "en": "A nearby option for an evening sit-down."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "setting": "indoor",
+  "verificationStatus": "needs-verification",
+  "editorialBasis": "unverified",
+  "curated": false,
+  "operationalStatus": "unknown"
+}

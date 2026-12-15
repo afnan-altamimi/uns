@@ -1,0 +1,76 @@
+{
+  "id": "king-fahd-park",
+  "slug": "king-fahd-park",
+  "name": {
+    "ar": "حديقة الملك فهد المركزية",
+    "en": "King Fahd Central Park"
+  },
+  "aliases": [
+    "King Fahad Park",
+    "حديقة الملك فهد",
+    "central park"
+  ],
+  "category": "park",
+  "tags": [
+    "park",
+    "family",
+    "evening"
+  ],
+  "lat": 24.418433,
+  "lng": 39.607332,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "من أكبر حدائق المدينة، جنوب قباء، بمساحات خضراء وممرات للمشي ومركز المدينة للفنون.",
+    "en": "One of Madinah’s largest parks, south of Quba, with lawns, walking paths and the Madinah Arts Center."
+  },
+  "why": {
+    "ar": "متنفس مسائي للعائلات قريب نسبيًا من سكن الأنس، ويمكن ربطه بزيارة مركز الفنون ومقهى «سول» المختص بجواره.",
+    "en": "An evening escape for families, fairly close to UNS — pair it with the Arts Center and Soul Specialty Coffee next door."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "List Magazine — Best museums in Madinah (Nov 2026)",
+      "url": "https://www.listmag.com/en/see-do/art-culture/best-museums-in-medina-madinah",
+      "supports": [
+        "hours",
+        "tickets",
+        "editorial"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "List Magazine — Best cafés in Madinah (Dec 2026)",
+      "url": "https://www.listmag.com/en/eat-drink/casual/best-cafes-medina-madinah",
+      "supports": [
+        "editorial",
+        "menu"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "bestTime": {
+    "ar": "بعد العصر وفي المساء.",
+    "en": "Late afternoon and evening."
+  },
+  "verificationStatus": "needs-verification",
+  "editorialBasis": "editorial",
+  "priceRange": "free",
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "children"
+  ],
+  "notes": "Park extent/centroid uncertain in Overture (two records); refine with OSM polygon.",
+  "operationalStatus": "unknown"
+}

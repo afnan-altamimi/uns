@@ -1,0 +1,46 @@
+{
+  "id": "saqifah-bani-saidah",
+  "slug": "saqifah-bani-saidah",
+  "name": {
+    "ar": "سقيفة بني ساعدة",
+    "en": "Saqifah of Banu Sa’idah"
+  },
+  "aliases": [
+    "Saqifa",
+    "Saqifah garden"
+  ],
+  "category": "historical",
+  "tags": [
+    "history",
+    "walk"
+  ],
+  "lat": 24.471122,
+  "lng": 39.607197,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "موضع تاريخي قرب المسجد النبوي اجتمع فيه الصحابة بعد وفاة النبي ﷺ وبويع فيه أبو بكر الصديق بالخلافة.",
+    "en": "A historic site near the Prophet’s Mosque where the Companions gathered after the Prophet’s death and pledged allegiance to Abu Bakr."
+  },
+  "why": {
+    "ar": "مكان صغير لكنه يحمل لحظة سياسية مفصلية في التاريخ الإسلامي؛ يمكن ضمه لجولة مشي حول الحرم.",
+    "en": "Small, but tied to a pivotal moment in Islamic history; easy to add to a walk around the Haram."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "needs-verification",
+  "editorialBasis": "verified-fact",
+  "priceRange": "free",
+  "setting": "outdoor",
+  "notes": "Coordinates from a single Overture record (confidence 0.72); confirm on the ground.",
+  "operationalStatus": "unknown"
+}

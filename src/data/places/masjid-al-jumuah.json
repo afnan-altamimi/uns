@@ -1,0 +1,59 @@
+{
+  "id": "masjid-al-jumuah",
+  "slug": "masjid-al-jumuah",
+  "name": {
+    "ar": "مسجد الجمعة",
+    "en": "Masjid al-Jumu'ah"
+  },
+  "aliases": [
+    "Jumuah mosque",
+    "Friday Mosque",
+    "Bani Salim"
+  ],
+  "category": "religious",
+  "tags": [
+    "hijrah",
+    "history"
+  ],
+  "lat": 24.445489,
+  "lng": 39.615278,
+  "coordinateSource": "wikidata",
+  "summary": {
+    "ar": "المسجد القائم حيث صلى النبي ﷺ أول جمعة بعد هجرته، شمال مسجد قباء بنحو ٩٠٠ متر.",
+    "en": "The mosque where the Prophet ﷺ led the first Friday prayer after the Hijrah, about 900 m north of Quba Mosque."
+  },
+  "why": {
+    "ar": "محطة قصيرة تكمل قصة الهجرة بين قباء والمسجد النبوي، وتقع على مسار «جادة قباء».",
+    "en": "A short stop that completes the Hijrah story between Quba and the Prophet’s Mosque, right on the Quba Avenue route."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (ar) — مسجد الجمعة",
+      "url": "https://ar.wikipedia.org/wiki/مسجد_الجمعة",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "duration": {
+    "ar": "١٥–٢٠ دقيقة",
+    "en": "15–20 minutes"
+  },
+  "verificationStatus": "verified",
+  "editorialBasis": "verified-fact",
+  "priceRange": "free",
+  "setting": "indoor",
+  "operationalStatus": "operating"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "coffee-address-king-abdullah",
+  "slug": "coffee-address-king-abdullah",
+  "name": {
+    "ar": "عنوان القهوة (طريق الملك عبدالله الفرعي)",
+    "en": "Coffee Address (King Abdullah Branch Rd)"
+  },
+  "aliases": [
+    "Address cafe",
+    "عنوان"
+  ],
+  "category": "cafe",
+  "tags": [
+    "chain"
+  ],
+  "lat": 24.421101,
+  "lng": 39.621669,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "فرع لعلامة قهوة سعودية على طريق الملك عبدالله الفرعي.",
+    "en": "A branch of a Saudi coffee brand on King Abdullah Branch Road."
+  },
+  "why": {
+    "ar": "محطة قهوة على الطريق بين السكن وقباء.",
+    "en": "A coffee stop on the way between UNS and Quba."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Coffee Address (official website)",
+      "url": "http://addresscafe.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "http://addresscafe.sa/",
+  "setting": "indoor",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "curated": false,
+  "operationalStatus": "unknown"
+}

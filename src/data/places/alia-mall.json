@@ -1,0 +1,47 @@
+{
+  "id": "alia-mall",
+  "slug": "alia-mall",
+  "name": {
+    "ar": "العالية مول (هايبر بنده)",
+    "en": "Al-Alia Mall (Hyper Panda)"
+  },
+  "aliases": [
+    "Alia Mall",
+    "Aliat Mall",
+    "Hyper Panda",
+    "بنده"
+  ],
+  "category": "mall",
+  "tags": [
+    "near-uns",
+    "groceries"
+  ],
+  "lat": 24.41501,
+  "lng": 39.618833,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مجمع تجاري قريب من سكن الأنس يضم هايبر بنده للتموين ومتاجر ومطاعم.",
+    "en": "A nearby mall anchored by a Hyper Panda supermarket, with shops and eateries."
+  },
+  "why": {
+    "ar": "أقرب مجمع كبير لتموين الأسبوع والاحتياجات اليومية.",
+    "en": "The closest large centre for a weekly grocery run and everyday needs."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "partially-verified",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial"
+}

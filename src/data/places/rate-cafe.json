@@ -1,0 +1,47 @@
+{
+  "id": "rate-cafe",
+  "slug": "rate-cafe",
+  "name": {
+    "ar": "ريت كافيه",
+    "en": "Rate Cafe"
+  },
+  "aliases": [
+    "Rate"
+  ],
+  "category": "cafe",
+  "tags": [
+    "near-uns"
+  ],
+  "lat": 24.427852,
+  "lng": 39.650463,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مقهى في حي الروابي على بعد نحو كيلومتر من سكن الأنس.",
+    "en": "A café in Ar Rawabi, about a kilometre from UNS."
+  },
+  "why": {
+    "ar": "من أقرب المقاهي المستقلة إلى السكن لقهوة الصباح.",
+    "en": "One of the nearest independent cafés for a morning coffee."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "neighborhood": {
+    "ar": "الروابي",
+    "en": "Ar Rawabi"
+  },
+  "setting": "indoor",
+  "verificationStatus": "needs-verification",
+  "editorialBasis": "unverified",
+  "curated": false,
+  "operationalStatus": "unknown"
+}

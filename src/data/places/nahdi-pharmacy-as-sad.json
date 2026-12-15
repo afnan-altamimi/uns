@@ -1,0 +1,54 @@
+{
+  "id": "nahdi-pharmacy-as-sad",
+  "slug": "nahdi-pharmacy-as-sad",
+  "name": {
+    "ar": "صيدلية النهدي (حي السد)",
+    "en": "Nahdi Pharmacy (As Sad)"
+  },
+  "aliases": [
+    "Nahdi",
+    "النهدي",
+    "pharmacy"
+  ],
+  "category": "pharmacy",
+  "tags": [
+    "near-uns"
+  ],
+  "lat": 24.422337,
+  "lng": 39.637387,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "فرع لسلسلة صيدليات النهدي السعودية قرب بوليفارد المحمدية.",
+    "en": "A branch of Saudi pharmacy chain Nahdi near Al Mohammadiyah Boulevard."
+  },
+  "why": {
+    "ar": "أقرب صيدلية سلسلة كبيرة إلى سكن الأنس.",
+    "en": "The nearest large-chain pharmacy to UNS."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Nahdi (official website)",
+      "url": "https://www.nahdionline.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://www.nahdionline.com/",
+  "phone": "+966920024673",
+  "verificationStatus": "verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

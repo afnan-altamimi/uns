@@ -1,0 +1,64 @@
+{
+  "id": "masjid-al-ghamama",
+  "slug": "masjid-al-ghamama",
+  "name": {
+    "ar": "مسجد الغمامة",
+    "en": "Al-Ghamama Mosque"
+  },
+  "aliases": [
+    "Ghamamah",
+    "Masjid Ghamama",
+    "Mosque of the Cloud"
+  ],
+  "category": "historical",
+  "tags": [
+    "ottoman",
+    "architecture",
+    "history"
+  ],
+  "lat": 24.465757,
+  "lng": 39.606953,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مسجد تاريخي جنوب غرب المسجد النبوي، في موضع مصلى العيد الذي صلى فيه النبي ﷺ.",
+    "en": "A historic mosque southwest of the Prophet’s Mosque, on the site of the Eid prayer ground used by the Prophet ﷺ."
+  },
+  "why": {
+    "ar": "من أجمل نماذج العمارة العثمانية الباقية في المدينة، بحجارته البازلتية السوداء وقبابه الست، على بُعد خطوات من الحرم.",
+    "en": "One of the finest surviving examples of Ottoman-era architecture in Madinah, with black basalt walls and six domes, a few steps from the Haram."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (ar) — مسجد الغمامة",
+      "url": "https://ar.wikipedia.org/wiki/مسجد_الغمامة",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "duration": {
+    "ar": "١٠–١٥ دقيقة",
+    "en": "10–15 minutes"
+  },
+  "visitorAccess": {
+    "ar": "لا تُقام فيه الصلاة حاليًا لقربه من المسجد النبوي؛ يُشاهد من الخارج.",
+    "en": "Prayers are not currently held here because of its proximity to the Prophet’s Mosque; view it from outside."
+  },
+  "verificationStatus": "verified",
+  "editorialBasis": "verified-fact",
+  "priceRange": "free",
+  "setting": "outdoor",
+  "operationalStatus": "unknown"
+}

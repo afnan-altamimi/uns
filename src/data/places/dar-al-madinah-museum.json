@@ -1,0 +1,84 @@
+{
+  "id": "dar-al-madinah-museum",
+  "slug": "dar-al-madinah-museum",
+  "name": {
+    "ar": "متحف دار المدينة",
+    "en": "Dar Al Madinah Museum"
+  },
+  "aliases": [
+    "Dar al-Madinah",
+    "Madinah museum",
+    "دار المدينة للتراث العمراني"
+  ],
+  "category": "museum",
+  "tags": [
+    "museum",
+    "heritage",
+    "architecture"
+  ],
+  "lat": 24.476891,
+  "lng": 39.687963,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "متحف خاص عن تاريخ المدينة والعمارة النبوية وتراث أهلها، بمجسمات ومخطوطات وقطع من كسوة الكعبة.",
+    "en": "A private museum on Madinah’s history, the architecture of the Prophet’s Mosque and local heritage, with models, manuscripts and pieces of the Kaaba’s kiswah."
+  },
+  "why": {
+    "ar": "أفضل مكان لفهم المدينة قبل أن تتجول فيها: المجسمات تشرح كيف كانت المدينة وبيوتها وتوسعات المسجد النبوي عبر العصور.",
+    "en": "The best place to understand the city before exploring it: its models show old Madinah, its houses and the expansions of the Prophet’s Mosque over time."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best museums in Madinah (Nov 2026)",
+      "url": "https://www.listmag.com/en/see-do/art-culture/best-museums-in-medina-madinah",
+      "supports": [
+        "hours",
+        "tickets",
+        "editorial"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Dar Al Madinah Museum (official website)",
+      "url": "https://dar-almadinah.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "duration": {
+    "ar": "٦٠–٩٠ دقيقة",
+    "en": "60–90 minutes"
+  },
+  "hours": {
+    "ar": "حسب List Magazine (نوفمبر ٢٠٢٦): ١١ص–٦م يوميًا عدا الجمعة. تحقق قبل الزيارة.",
+    "en": "Per List Magazine (Nov 2026): 11am–6pm daily except Friday. Confirm before visiting."
+  },
+  "neighborhood": {
+    "ar": "مدينة المعرفة الاقتصادية، قرب محطة قطار الحرمين",
+    "en": "Knowledge Economic City, near the Haramain railway station"
+  },
+  "website": "https://dar-almadinah.com/",
+  "featured": true,
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "verified-fact",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "priceRange": "$",
+  "audience": [
+    "families",
+    "pilgrims"
+  ],
+  "operationalStatus": "unknown"
+}

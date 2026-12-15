@@ -1,0 +1,62 @@
+{
+  "id": "soul-specialty-coffee",
+  "slug": "soul-specialty-coffee",
+  "name": {
+    "ar": "سول للقهوة المختصة",
+    "en": "Soul Specialty Coffee"
+  },
+  "aliases": [
+    "Soul coffee",
+    "سول"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee",
+  "tags": [
+    "specialty",
+    "near-uns",
+    "saudi-coffee"
+  ],
+  "lat": 24.41925,
+  "lng": 39.620516,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مقهى مختص مضيء بجوار حديقة الملك فهد: قهوة سعودية، V60، سبانش لاتيه، ودونات الزعتر بالشوكولاتة.",
+    "en": "A light-filled specialty café by King Fahd Park: Saudi coffee, V60, Spanish latte and a thyme-chocolate doughnut."
+  },
+  "why": {
+    "ar": "من أقرب المقاهي المختصة المميزة إلى سكن الأنس، ويجمع القهوة السعودية مع المختصة.",
+    "en": "One of the closest standout specialty cafés to UNS, combining Saudi and specialty coffee."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best cafés in Madinah (Dec 2026)",
+      "url": "https://www.listmag.com/en/eat-drink/casual/best-cafes-medina-madinah",
+      "supports": [
+        "editorial",
+        "menu"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "featured": true,
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "couples",
+    "solo",
+    "remote-workers"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "operationalStatus": "unknown"
+}

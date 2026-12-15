@@ -1,0 +1,78 @@
+{
+  "id": "central-dates-market",
+  "slug": "central-dates-market",
+  "name": {
+    "ar": "السوق المركزي للتمور والخضار",
+    "en": "Central Dates & Produce Market"
+  },
+  "aliases": [
+    "Souq al-Tumoor",
+    "Dates market",
+    "سوق التمور",
+    "سوق التمر"
+  ],
+  "category": "market",
+  "tags": [
+    "dates",
+    "ajwa",
+    "gifts"
+  ],
+  "lat": 24.462387,
+  "lng": 39.583309,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "السوق المركزي للخضار والفاكهة واللحوم، وفيه قسم واسع للتمور بأسعار الجملة.",
+    "en": "The central wholesale market for produce and meat, with a large dates section at wholesale prices."
+  },
+  "why": {
+    "ar": "لشراء تمر المدينة بكميات وبأسعار أفضل من محلات الحرم، مع تنوع كبير (العجوة، الصفاوي، العنبرة، المبروم، الصقعي…). البائعون معتادون على طلب التذوق.",
+    "en": "To buy Madinah dates in quantity at better prices than near the Haram, with a wide range — Ajwa, Safawi, Anbara, Mabroom, Sukkari and more. Vendors expect you to ask for a taste."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best markets and souqs in Madinah (Mar 2025)",
+      "url": "https://www.listmag.com/en/see-do/shopping/best-markets-souqs-in-medina-madinah",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "HalalBooking — Madinah food guide",
+      "url": "https://halalbooking.com/en/umrah/madinah/food-guide",
+      "supports": [
+        "editorial",
+        "prices"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "special": {
+    "ar": "التفاوض المهذب مقبول. اطلب تغليفًا محكمًا (فاكيوم) إن كنت مسافرًا.",
+    "en": "Polite bargaining is fine. Ask for vacuum packing if you are flying."
+  },
+  "bestTime": {
+    "ar": "الصباح؛ يزدهر السوق في موسم جني التمر (الصيف).",
+    "en": "Mornings; busiest and freshest during the summer harvest."
+  },
+  "featured": true,
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "setting": "both",
+  "priceRange": "$",
+  "audience": [
+    "families",
+    "pilgrims"
+  ],
+  "operationalStatus": "unknown"
+}

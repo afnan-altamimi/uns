@@ -1,0 +1,73 @@
+{
+  "id": "hejaz-railway-museum",
+  "slug": "hejaz-railway-museum",
+  "name": {
+    "ar": "متحف سكة حديد الحجاز (محطة العنبرية)",
+    "en": "Hejaz Railway Museum (Al-Anbariyah Station)"
+  },
+  "aliases": [
+    "Hijaz railway",
+    "Anbariya station",
+    "سكة الحجاز",
+    "Hejaz station"
+  ],
+  "category": "museum",
+  "tags": [
+    "ottoman",
+    "railway",
+    "architecture"
+  ],
+  "lat": 24.461669,
+  "lng": 39.600192,
+  "coordinateSource": "wikidata",
+  "summary": {
+    "ar": "محطة القطار العثمانية التاريخية في المدينة، آخر محطات سكة حديد الحجاز، وتحولت إلى متحف.",
+    "en": "The historic Ottoman terminus of the Hejaz Railway in Madinah, now a museum."
+  },
+  "why": {
+    "ar": "مبنى حجري جميل وقاطرات أصلية وقضبان تاريخية؛ زيارة ممتعة للعائلات وعشاق العمارة وتاريخ المدينة الحديث.",
+    "en": "A handsome stone station with original locomotives and historic track — a rewarding stop for families, architecture lovers and anyone curious about modern Madinah history."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (en) — Hejaz Railway Museum",
+      "url": "https://en.wikipedia.org/wiki/Hejaz_Railway_Museum",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Visit Saudi — Hijaz Railway Museum",
+      "url": "https://www.visitsaudi.com/en/madinah/attractions/hijaz-railway-museum-in-madinah",
+      "supports": [
+        "official",
+        "editorial"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "special": {
+    "ar": "افتُتح المتحف عام ٢٠٠٦م في مبنى المحطة المرمم.",
+    "en": "The museum opened in 2006 in the restored station building."
+  },
+  "duration": {
+    "ar": "٤٥–٦٠ دقيقة",
+    "en": "45–60 minutes"
+  },
+  "hours": {
+    "ar": "تحقق من المواعيد قبل الزيارة.",
+    "en": "Check opening hours before visiting."
+  },
+  "verificationStatus": "verified",
+  "editorialBasis": "verified-fact",
+  "setting": "both",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "children"
+  ],
+  "operationalStatus": "unknown"
+}

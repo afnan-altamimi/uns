@@ -1,0 +1,65 @@
+{
+  "id": "mount-uhud",
+  "slug": "mount-uhud",
+  "name": {
+    "ar": "جبل أحد",
+    "en": "Mount Uhud"
+  },
+  "aliases": [
+    "Jabal Uhud",
+    "Ohud",
+    "Uhud"
+  ],
+  "category": "historical",
+  "tags": [
+    "uhud",
+    "mountain",
+    "view",
+    "seerah"
+  ],
+  "lat": 24.510229,
+  "lng": 39.606414,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "جبل أحمر شمال المدينة بارتفاع يقارب ١٠٧٧ مترًا، شهد سفحه غزوة أحد سنة ٣ هـ (٦٢٥م).",
+    "en": "A red granite massif north of the city, about 1,077 m high, at whose foot the Battle of Uhud took place in 3 AH (625 CE)."
+  },
+  "why": {
+    "ar": "قال عنه النبي ﷺ: «أُحُدٌ جبلٌ يحبنا ونحبه». منظره عند الغروب من ساحة الشهداء من أجمل مشاهد المدينة.",
+    "en": "The Prophet ﷺ said: “Uhud is a mountain that loves us and we love it.” Its view at sunset from the martyrs’ plaza is one of Madinah’s finest sights."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (en) — Mount Uhud",
+      "url": "https://en.wikipedia.org/wiki/Mount_Uhud",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "OpenStreetMap node 4548441566 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/4548441566",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "visitorAccess": {
+    "ar": "صعود الجبل نفسه غير مهيأ للزوار، ويكفي مشاهدته من ساحة الشهداء وجبل الرماة.",
+    "en": "The mountain itself is not set up for climbing; enjoy it from the martyrs’ plaza and the Archers’ Hill."
+  },
+  "verificationStatus": "verified",
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "operating",
+  "priceRange": "free",
+  "setting": "outdoor",
+  "audience": [
+    "pilgrims",
+    "families"
+  ]
+}

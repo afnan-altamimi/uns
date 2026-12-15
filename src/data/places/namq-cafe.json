@@ -1,0 +1,73 @@
+{
+  "id": "namq-cafe",
+  "slug": "namq-cafe",
+  "name": {
+    "ar": "نمق كافيه",
+    "en": "Namq Cafe"
+  },
+  "aliases": [
+    "Namq",
+    "نمق"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee",
+  "tags": [
+    "specialty",
+    "24h",
+    "late-night"
+  ],
+  "lat": 24.483308,
+  "lng": 39.572601,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مقهى دافئ في سلطانة قرب الجامعة الإسلامية: قهوة سعودية، فلات وايت، وكورتادو بالباشن فروت.",
+    "en": "A cosy café in the Sultana area near the Islamic University: Saudi coffee, flat whites and a passion-fruit cortado."
+  },
+  "why": {
+    "ar": "مفتوح على مدار الساعة حسب List Magazine — مناسب بعد العشاء أو قبل الفجر.",
+    "en": "Open 24 hours per List Magazine — handy after Isha or before Fajr."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best cafés in Madinah (Dec 2026)",
+      "url": "https://www.listmag.com/en/eat-drink/casual/best-cafes-medina-madinah",
+      "supports": [
+        "editorial",
+        "menu"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Namq Cafe (official website)",
+      "url": "https://www.namqcafe.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "hours": {
+    "ar": "حسب List Magazine: ٢٤ ساعة.",
+    "en": "Per List Magazine: 24 hours."
+  },
+  "website": "https://www.namqcafe.com/",
+  "setting": "indoor",
+  "audience": [
+    "solo",
+    "couples",
+    "remote-workers"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "operationalStatus": "unknown"
+}

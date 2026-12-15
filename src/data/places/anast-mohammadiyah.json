@@ -1,0 +1,57 @@
+{
+  "id": "anast-mohammadiyah",
+  "slug": "anast-mohammadiyah",
+  "name": {
+    "ar": "آنست (بوليفارد المحمدية)",
+    "en": "Anast (Al Mohammadiyah Boulevard)"
+  },
+  "aliases": [
+    "Anast",
+    "ice cream",
+    "آيس كريم"
+  ],
+  "category": "dessert",
+  "tags": [
+    "near-uns",
+    "ice-cream",
+    "family"
+  ],
+  "lat": 24.421911,
+  "lng": 39.635473,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "محل آيس كريم وحلويات في بوليفارد المحمدية، على بُعد دقائق من سكن الأنس.",
+    "en": "An ice-cream and dessert spot at Al Mohammadiyah Boulevard, minutes from UNS."
+  },
+  "why": {
+    "ar": "نزهة حلوة مسائية قريبة للعائلات والأطفال.",
+    "en": "A sweet evening outing close by for families with children."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Anast (official website)",
+      "url": "https://www.anast.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://www.anast.sa/",
+  "priceRange": "$",
+  "familyFriendly": true,
+  "setting": "both",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "operationalStatus": "unknown"
+}

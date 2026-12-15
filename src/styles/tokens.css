@@ -1,0 +1,50 @@
+/* UNS Residence design tokens. See docs/BRAND_GUIDELINES.md. */
+:root {
+  /* Core palette */
+  --olive-900: #2b3224;
+  --olive-800: #353e2d;
+  --olive-700: #424c38; /* primary */
+  --olive-500: #66704f;
+  --olive-200: #cdd2bf;
+  --ivory: #f5f0e6; /* page */
+  --paper: #fbf8f2; /* raised surfaces */
+  --sand-100: #ede5d8;
+  --sand-300: #e0d4c1;
+  --sand: #cbb99f;
+  --brown: #947455; /* accent, decorative only */
+  --brown-700: #765a40; /* accent text: AA on ivory */
+  --charcoal: #292b26;
+  --muted: #5d5f57; /* secondary text: AA on ivory */
+  --line: rgba(41, 43, 38, 0.12);
+  --danger: #9a3a2f;
+
+  /* Typography */
+  --font-ar-display: 'Reem Kufi Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-en-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+
+  --step--1: clamp(0.82rem, 0.8rem + 0.1vw, 0.88rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 1.9rem);
+  --step-3: clamp(1.8rem, 1.45rem + 1.6vw, 2.7rem);
+  --step-4: clamp(2.2rem, 1.6rem + 2.8vw, 3.9rem);
+
+  /* Space & shape */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --arch: 999px 999px var(--radius-m) var(--radius-m);
+  --shadow-1: 0 1px 2px rgba(41, 43, 38, 0.06), 0 2px 8px rgba(41, 43, 38, 0.05);
+  --shadow-2: 0 6px 24px rgba(41, 43, 38, 0.12);
+  --container: 1180px;
+  --header-h: 64px;
+}

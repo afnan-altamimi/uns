@@ -1,0 +1,76 @@
+{
+  "id": "quba-mosque",
+  "slug": "quba-mosque",
+  "name": {
+    "ar": "مسجد قباء",
+    "en": "Quba Mosque"
+  },
+  "aliases": [
+    "Masjid Quba",
+    "Qubaa",
+    "Kuba",
+    "قبا"
+  ],
+  "category": "religious",
+  "tags": [
+    "hijrah",
+    "prayer",
+    "saturday"
+  ],
+  "lat": 24.43917,
+  "lng": 39.61722,
+  "coordinateSource": "wikidata",
+  "summary": {
+    "ar": "أول مسجد بُني في الإسلام، أسسه النبي ﷺ عند وصوله إلى المدينة مهاجرًا عام ٦٢٢م.",
+    "en": "The first mosque built in Islam, founded by the Prophet ﷺ on his arrival in Madinah in 622 CE."
+  },
+  "why": {
+    "ar": "ورد في الحديث أن من تطهر في بيته ثم أتى مسجد قباء فصلى فيه كان له كأجر عمرة؛ ولذلك يحرص الزوار على الصلاة فيه، خاصة يوم السبت اقتداءً بالنبي ﷺ. وهو الأقرب من المعالم الكبرى إلى سكن الأنس.",
+    "en": "A hadith states that whoever purifies himself at home and then prays in Quba Mosque receives a reward like that of an Umrah, so visitors make a point of praying here, especially on Saturdays as the Prophet ﷺ did. It is also the closest major landmark to UNS Residence."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (en) — Quba Mosque",
+      "url": "https://en.wikipedia.org/wiki/Quba_Mosque",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "description": {
+    "ar": "المبنى الحالي اكتمل عام ١٩٨٦م ويتسع لنحو عشرين ألف مصلٍّ، ويجري مشروع توسعة لرفع طاقته الاستيعابية. يرتبط بالمسجد النبوي عبر «جادة قباء» المخصصة للمشاة.",
+    "en": "The current building was completed in 1986 and holds around 20,000 worshippers; an expansion project is under way. It is linked to the Prophet’s Mosque by the pedestrian Quba Avenue."
+  },
+  "bestTime": {
+    "ar": "صباح السبت بعد الشروق، أو بين المغرب والعشاء.",
+    "en": "Saturday morning after sunrise, or between Maghrib and Isha."
+  },
+  "duration": {
+    "ar": "٣٠–٦٠ دقيقة",
+    "en": "30–60 minutes"
+  },
+  "featured": true,
+  "verificationStatus": "verified",
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "operating",
+  "priceRange": "free",
+  "reservation": "not-needed",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "eye-specialist-center",
+  "slug": "eye-specialist-center",
+  "name": {
+    "ar": "المركز التخصصي للعيون",
+    "en": "Eye Specialist Center"
+  },
+  "aliases": [
+    "ESC",
+    "عيون",
+    "eye clinic"
+  ],
+  "category": "clinic",
+  "tags": [
+    "near-uns"
+  ],
+  "lat": 24.436163,
+  "lng": 39.634716,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مركز خاص لطب العيون قريب من سكن الأنس.",
+    "en": "A private ophthalmology centre close to UNS."
+  },
+  "why": {
+    "ar": "مفيد لمن يحتاج فحص نظر أو عناية بالعين أثناء الإقامة.",
+    "en": "Useful if you need an eye check or eye care during your stay."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Eye Specialist Center (official website)",
+      "url": "http://www.esc.med.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "http://www.esc.med.sa/",
+  "phone": "+966148493344",
+  "verificationStatus": "partially-verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

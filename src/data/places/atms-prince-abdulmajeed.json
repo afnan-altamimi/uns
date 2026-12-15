@@ -1,0 +1,61 @@
+{
+  "id": "atms-prince-abdulmajeed",
+  "slug": "atms-prince-abdulmajeed",
+  "name": {
+    "ar": "صرافات الأهلي والعربي (طريق الأمير عبدالمجيد)",
+    "en": "SNB & Arab National Bank ATMs (Prince Abdulmajeed Rd)"
+  },
+  "aliases": [
+    "ATM",
+    "Alahli",
+    "SNB",
+    "Arab Bank",
+    "صراف"
+  ],
+  "category": "atm",
+  "tags": [
+    "near-uns",
+    "cash",
+    "24h"
+  ],
+  "lat": 24.445463,
+  "lng": 39.643108,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "صرافان آليان متجاوران يعملان على مدار الساعة قرب مستشفى المدينة الوطني.",
+    "en": "Two 24/7 ATMs side by side near Madina National Hospital."
+  },
+  "why": {
+    "ar": "سحب نقدي على مدار الساعة قريب من السكن.",
+    "en": "Round-the-clock cash close to UNS."
+  },
+  "sources": [
+    {
+      "title": "OpenStreetMap node 4805820921 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/4805820921",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "OpenStreetMap node 4805827821 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/4805827821",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "hours": {
+    "ar": "٢٤/٧ حسب OpenStreetMap.",
+    "en": "24/7 per OpenStreetMap."
+  },
+  "verificationStatus": "partially-verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "al-noor-mall",
+  "slug": "al-noor-mall",
+  "name": {
+    "ar": "النور مول",
+    "en": "Al Noor Mall"
+  },
+  "aliases": [
+    "Noor Mall",
+    "Alnoor"
+  ],
+  "category": "mall",
+  "tags": [
+    "mall"
+  ],
+  "lat": 24.496016,
+  "lng": 39.595744,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مركز تسوق كبير شمال غرب المدينة بمتاجر أزياء وإلكترونيات ومطاعم.",
+    "en": "A large mall northwest of the centre with fashion, electronics and a food court."
+  },
+  "why": {
+    "ar": "من المراكز المعروفة في المدينة، ويصلح لاحتياجات التسوق العامة.",
+    "en": "One of the city’s best-known malls, good for general shopping needs."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Cenomi Centers — Al Noor Mall (operator)",
+      "url": "https://mall.cenomicenters.com/en/malls/al-noor-mall",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://mall.cenomicenters.com/en/malls/al-noor-mall",
+  "verificationStatus": "partially-verified",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial"
+}

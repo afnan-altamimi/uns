@@ -1,0 +1,70 @@
+{
+  "id": "jabal-al-rumah",
+  "slug": "jabal-al-rumah",
+  "name": {
+    "ar": "جبل الرماة",
+    "en": "Jabal al-Rumah (Archers' Hill)"
+  },
+  "aliases": [
+    "Archers Hill",
+    "Jabal Rumat",
+    "Ainain",
+    "جبل عينين"
+  ],
+  "category": "historical",
+  "tags": [
+    "uhud",
+    "view",
+    "seerah"
+  ],
+  "lat": 24.502283,
+  "lng": 39.612141,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "التل الصغير الذي وضع عليه النبي ﷺ الرماة يوم أحد، مقابل مقبرة الشهداء.",
+    "en": "The small hill where the Prophet ﷺ stationed the archers at Uhud, facing the martyrs’ cemetery."
+  },
+  "why": {
+    "ar": "صعوده سهل ويمنحك إطلالة على ساحة المعركة وجبل أحد، فتفهم لماذا كان ترك الرماة مواقعهم نقطة تحول في الغزوة.",
+    "en": "An easy climb with a view over the battlefield and Mount Uhud — the best place to understand why the archers leaving their posts changed the course of the battle."
+  },
+  "sources": [
+    {
+      "title": "OpenStreetMap node 4548415100 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/4548415100",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Wikipedia (en) — Mount Uhud",
+      "url": "https://en.wikipedia.org/wiki/Mount_Uhud",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "duration": {
+    "ar": "٢٠–٣٠ دقيقة",
+    "en": "20–30 minutes"
+  },
+  "accessibility": {
+    "ar": "سلالم ومنحدرات ترابية؛ قد يصعب على كبار السن.",
+    "en": "Steps and gravel slopes; may be difficult for older visitors."
+  },
+  "verificationStatus": "verified",
+  "editorialBasis": "verified-fact",
+  "priceRange": "free",
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "pilgrims"
+  ],
+  "operationalStatus": "unknown"
+}

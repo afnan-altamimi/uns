@@ -1,0 +1,61 @@
+{
+  "id": "haramain-railway-madinah",
+  "slug": "haramain-railway-madinah",
+  "name": {
+    "ar": "محطة قطار الحرمين السريع – المدينة المنورة",
+    "en": "Haramain High-Speed Railway — Madinah Station"
+  },
+  "aliases": [
+    "HHR",
+    "Haramain train",
+    "قطار الحرمين",
+    "train station"
+  ],
+  "category": "transport",
+  "tags": [
+    "train",
+    "makkah",
+    "jeddah"
+  ],
+  "lat": 24.474415,
+  "lng": 39.702602,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "محطة قطار الحرمين في مدينة المعرفة الاقتصادية، تربط المدينة بمكة وجدة ومطار الملك عبدالعزيز ومدينة الملك عبدالله الاقتصادية.",
+    "en": "The Haramain railway station in Knowledge Economic City, linking Madinah with Makkah, Jeddah, King Abdulaziz Airport and KAEC."
+  },
+  "why": {
+    "ar": "أسرع وأريح طريقة للتنقل بين المدينة ومكة وجدة؛ احجز مبكرًا في المواسم.",
+    "en": "The fastest, most comfortable way between Madinah, Makkah and Jeddah; book early in peak seasons."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Haramain High Speed Railway (official booking site)",
+      "url": "https://sar.hhr.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "reservationNote": {
+    "ar": "احجز التذاكر من الموقع أو التطبيق الرسمي.",
+    "en": "Book tickets on the official website or app."
+  },
+  "website": "https://sar.hhr.sa/",
+  "reservation": "required",
+  "verificationStatus": "partially-verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "shing-yang",
+  "slug": "shing-yang",
+  "name": {
+    "ar": "شينغ يانغ",
+    "en": "Shing Yang"
+  },
+  "aliases": [
+    "Chinese",
+    "صيني"
+  ],
+  "category": "restaurant",
+  "subcategory": "Chinese",
+  "tags": [
+    "international",
+    "chinese",
+    "celebration"
+  ],
+  "lat": 24.476843,
+  "lng": 39.658055,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مطعم صيني راقٍ بديكور أنيق: ديم سم، شوربات، نودلز ومأكولات بحرية.",
+    "en": "An upscale Chinese restaurant with elegant décor: dim sum, soups, noodles and seafood."
+  },
+  "why": {
+    "ar": "حين تحتاج تغييرًا عن المطبخ العربي أو مكانًا لمناسبة عائلية.",
+    "en": "For a change from Arabic food or a family celebration."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best places to eat in Madinah (Nov 2026)",
+      "url": "https://www.listmag.com/en/eat-and-drink/casual/best-places-to-eat-in-medina-madinah",
+      "supports": [
+        "editorial",
+        "menu"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "priceRange": "$$$",
+  "familyFriendly": true,
+  "setting": "indoor",
+  "reservation": "recommended",
+  "audience": [
+    "families",
+    "couples"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "operationalStatus": "unknown"
+}

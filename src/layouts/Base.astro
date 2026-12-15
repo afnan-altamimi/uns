@@ -1,0 +1,79 @@
+---
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+import '@fontsource/ibm-plex-sans-arabic/latin-400.css';
+import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
+import '@fontsource-variable/reem-kufi/wght.css';
+import '@fontsource-variable/fraunces/wght.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../config/site';
+import { dir, t, altPath, type Lang } from '../i18n/ui';
+import type { NavKey } from '../config/navigation';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  active?: NavKey;
+  image?: string;
+  jsonLd?: object | object[];
+  /** Pages like the map hide the footer and use full height. */
+  app?: boolean;
+}
+const { lang, title, description, active, image, jsonLd, app = false } = Astro.props;
+const s = t(lang);
+const path = Astro.url.pathname;
+const canonical = new URL(path, SITE.url).href;
+const arUrl = new URL(altPath(path, 'ar'), SITE.url).href;
+const enUrl = new URL(altPath(path, 'en'), SITE.url).href;
+const fullTitle = title === SITE.brand.name[lang] ? `${SITE.brand.name[lang]} | ${SITE.brand.tagline[lang]}` : `${title} | ${SITE.brand.name[lang]}`;
+const ogImage = new URL(image ?? '/brand/og-default.png', SITE.url).href;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<!doctype html>
+<html lang={lang} dir={dir(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {SITE.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ar" href={arUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={arUrl} />
+    <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#424C38" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.brand.name[lang]} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_US' : 'ar_SA'} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+    <script is:inline>
+      // Remember the visitor's language choice (Arabic is the default).
+      try { localStorage.setItem('uns:lang', document.documentElement.lang); } catch (e) {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body class:list={[{ 'is-app': app }]}>
+    <a class="skip-link" href="#main">{s.skip}</a>
+    <Header lang={lang} active={active} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    {!app && <Footer lang={lang} />}
+    <div class="toast" role="status" aria-live="polite" id="toast"></div>
+    <script>
+      import { initSaveButtons } from '../scripts/saved-ui';
+      initSaveButtons();
+    </script>
+  </body>
+</html>

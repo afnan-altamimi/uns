@@ -1,0 +1,63 @@
+{
+  "id": "alraya-mahzur",
+  "slug": "alraya-mahzur",
+  "name": {
+    "ar": "أسواق الراية (مهزور)",
+    "en": "Al Raya Supermarket (Mahzur)"
+  },
+  "aliases": [
+    "Alraya",
+    "الراية",
+    "supermarket"
+  ],
+  "category": "supermarket",
+  "tags": [
+    "near-uns",
+    "groceries"
+  ],
+  "lat": 24.442132,
+  "lng": 39.656562,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "سوبرماركت من سلسلة الراية على طريق القصيم–ينبع، الأقرب من نوعه إلى سكن الأنس.",
+    "en": "An Al Raya supermarket on the Qassim–Yanbu road, the nearest of its kind to UNS."
+  },
+  "why": {
+    "ar": "لتموين الإقامة: خضار وفواكه ومخبوزات ومستلزمات يومية.",
+    "en": "For stocking up: produce, bakery items and daily essentials."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "OpenStreetMap node 4620577990 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/4620577990",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Al Raya (official website)",
+      "url": "https://www.alraya.com.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://www.alraya.com.sa/",
+  "verificationStatus": "verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "miqat-dhul-hulayfah",
+  "slug": "miqat-dhul-hulayfah",
+  "name": {
+    "ar": "مسجد ذي الحليفة (ميقات أبيار علي)",
+    "en": "Dhul Hulayfah Miqat Mosque (Abyar Ali)"
+  },
+  "aliases": [
+    "Miqat",
+    "Abyar Ali",
+    "Bir Ali",
+    "Masjid al-Shajarah",
+    "آبار علي",
+    "ميقات"
+  ],
+  "category": "religious",
+  "tags": [
+    "umrah",
+    "ihram"
+  ],
+  "lat": 24.414016,
+  "lng": 39.543316,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "ميقات أهل المدينة للإحرام بالحج والعمرة، على الطرف الغربي لوادي العقيق.",
+    "en": "The miqat for pilgrims setting out from Madinah for Umrah or Hajj, on the western side of Wadi al-Aqiq."
+  },
+  "why": {
+    "ar": "إن كنت متجهًا إلى مكة للعمرة فهنا تُحرم؛ والمسجد مهيأ بدورات مياه وأماكن للاغتسال، ومئذنته الحلزونية علامة مميزة.",
+    "en": "If you are heading to Makkah for Umrah, this is where you enter ihram; the mosque has washing facilities, and its spiral minaret is a landmark."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (ar) — مسجد ذي الحليفة",
+      "url": "https://ar.wikipedia.org/wiki/مسجد_ذي_الحليفة",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "verified-fact",
+  "priceRange": "free",
+  "setting": "indoor",
+  "operationalStatus": "operating",
+  "audience": [
+    "pilgrims"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "maternity-children-hospital",
+  "slug": "maternity-children-hospital",
+  "name": {
+    "ar": "مستشفى النساء والولادة والأطفال",
+    "en": "Maternity and Children Hospital"
+  },
+  "aliases": [
+    "MCH",
+    "Maternity hospital",
+    "مستشفى الولادة",
+    "King Salman Medical City"
+  ],
+  "category": "hospital",
+  "tags": [
+    "near-uns",
+    "emergency",
+    "children"
+  ],
+  "lat": 24.43976,
+  "lng": 39.639299,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مستشفى حكومي للنساء والولادة والأطفال، من مستشفيات مدينة الملك سلمان الطبية، وهو أقرب مستشفى إلى سكن الأنس.",
+    "en": "A government maternity and children’s hospital, part of King Salman Medical City, and the nearest hospital to UNS."
+  },
+  "why": {
+    "ar": "للعائلات المسافرة مع أطفال أو حوامل: طوارئ أطفال وولادة على بُعد نحو كيلومتر.",
+    "en": "For families travelling with children or expectant mothers: paediatric and maternity emergency care about a kilometre away."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Ministry of Health — Madinah hospitals complex named after King Salman (2021)",
+      "url": "https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2021-02-01-008.aspx",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "neighborhood": {
+    "ar": "مهزور",
+    "en": "Mahzur"
+  },
+  "phone": "+966148499999",
+  "verificationStatus": "verified",
+  "operationalStatus": "operating",
+  "curated": true,
+  "editorialBasis": "verified-fact"
+}

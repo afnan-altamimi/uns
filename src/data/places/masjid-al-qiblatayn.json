@@ -1,0 +1,69 @@
+{
+  "id": "masjid-al-qiblatayn",
+  "slug": "masjid-al-qiblatayn",
+  "name": {
+    "ar": "مسجد القبلتين",
+    "en": "Masjid al-Qiblatayn"
+  },
+  "aliases": [
+    "Qiblatain",
+    "Qiblatayn",
+    "Two Qiblas"
+  ],
+  "category": "religious",
+  "tags": [
+    "history",
+    "prayer"
+  ],
+  "lat": 24.484086,
+  "lng": 39.578908,
+  "coordinateSource": "wikidata",
+  "summary": {
+    "ar": "المسجد الذي يُروى أن الأمر بتحويل القبلة من بيت المقدس إلى الكعبة نزل فيه سنة ٢ هـ.",
+    "en": "The mosque where, by tradition, the command to change the qibla from Jerusalem to Makkah was revealed in 2 AH."
+  },
+  "why": {
+    "ar": "من أبرز محطات الزيارة التاريخية في المدينة، ويحكي لحظة فارقة في تاريخ الإسلام. عمارته البيضاء الحديثة بقبتيها جميلة، والمكان هادئ نسبيًا مقارنة بالحرم.",
+    "en": "One of the key historical stops in Madinah, telling of a defining moment in Islamic history. Its white modern architecture with twin domes is striking, and it is calmer than the Haram."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (en) — Masjid al-Qiblatayn",
+      "url": "https://en.wikipedia.org/wiki/Masjid_al-Qiblatayn",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "special": {
+    "ar": "أُعيد بناؤه عام ١٩٨٧م. تختلف الروايات في تفاصيل الحادثة (وقت الصلاة ومكانها)، لذا نقدمها كما وردت في المصادر التاريخية المتداولة.",
+    "en": "Rebuilt in 1987. Accounts differ on details of the event (which prayer and exactly where), so we present it as the commonly reported tradition."
+  },
+  "duration": {
+    "ar": "٢٠–٤٠ دقيقة",
+    "en": "20–40 minutes"
+  },
+  "verificationStatus": "verified",
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "operating",
+  "priceRange": "free",
+  "reservation": "not-needed",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families"
+  ]
+}

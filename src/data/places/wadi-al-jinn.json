@@ -1,0 +1,69 @@
+{
+  "id": "wadi-al-jinn",
+  "slug": "wadi-al-jinn",
+  "name": {
+    "ar": "وادي البيضاء (وادي الجن)",
+    "en": "Wadi al-Baida (“Wadi al-Jinn”)"
+  },
+  "aliases": [
+    "Wadi Jinn",
+    "Magnetic hill",
+    "وادي الجن",
+    "البيضاء"
+  ],
+  "category": "experience",
+  "tags": [
+    "day-trip",
+    "desert",
+    "drive"
+  ],
+  "lat": 24.72278,
+  "lng": 39.44444,
+  "coordinateSource": "wikidata",
+  "summary": {
+    "ar": "وادٍ صحراوي شمال غرب المدينة بنحو ٣٠ كم، اشتهر بظاهرة تحرك السيارات صعودًا كما يبدو، وهي خداع بصري.",
+    "en": "A desert valley about 30 km northwest of Madinah, famous for cars that seem to roll uphill — an optical illusion."
+  },
+  "why": {
+    "ar": "مشوار عصري ممتع خارج المدينة بين جبال بركانية داكنة؛ التجربة تعتمد على وهم بصري معروف وليست ظاهرة غامضة.",
+    "en": "A fun late-afternoon drive out of the city among dark volcanic hills; the effect is a well-known optical illusion, not anything mysterious."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (en) — Wadi Al Baida",
+      "url": "https://en.wikipedia.org/wiki/Wadi_Al_Baida",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "special": {
+    "ar": "نفت هيئة تطوير منطقة المدينة عام ٢٠٢٠ أي تفسيرات غيبية للظاهرة، وهي من نوع «تلال الجاذبية» المعروفة عالميًا.",
+    "en": "In 2020 the Al Madinah Region Development Authority rejected supernatural explanations; it is a classic “gravity hill”."
+  },
+  "bestTime": {
+    "ar": "العصر في الأشهر المعتدلة (نوفمبر–مارس).",
+    "en": "Late afternoon in the cooler months (November–March)."
+  },
+  "duration": {
+    "ar": "٢–٣ ساعات ذهابًا وإيابًا",
+    "en": "2–3 hours round trip"
+  },
+  "visitorAccess": {
+    "ar": "تحتاج سيارة. لا خدمات كثيرة في الطريق؛ خذ ماءً كافيًا، وتجنب القيادة الليلية والصيف وقت الظهيرة.",
+    "en": "You need a car. Services are sparse; carry water, and avoid midday summer heat and night driving."
+  },
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "verified-fact",
+  "priceRange": "free",
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "operationalStatus": "unknown"
+}

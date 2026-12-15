@@ -1,0 +1,52 @@
+{
+  "id": "united-clinics",
+  "slug": "united-clinics",
+  "name": {
+    "ar": "العيادات المتحدة",
+    "en": "United Clinics"
+  },
+  "aliases": [
+    "United Medical Clinics",
+    "عيادات"
+  ],
+  "category": "clinic",
+  "tags": [
+    "near-uns"
+  ],
+  "lat": 24.432775,
+  "lng": 39.633947,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "مجمع عيادات عامة قريب جدًا من سكن الأنس.",
+    "en": "A general medical clinic complex very close to UNS."
+  },
+  "why": {
+    "ar": "لزيارة طبيب عام دون الذهاب إلى مستشفى.",
+    "en": "For a GP visit without going to a hospital."
+  },
+  "sources": [
+    {
+      "title": "OpenStreetMap node 7997293655 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/7997293655",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "partially-verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

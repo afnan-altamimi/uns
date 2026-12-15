@@ -1,0 +1,73 @@
+{
+  "id": "raslania",
+  "slug": "raslania",
+  "name": {
+    "ar": "رسلانية",
+    "en": "Raslania"
+  },
+  "aliases": [
+    "Raslaniya",
+    "رسلانيه"
+  ],
+  "category": "cafe",
+  "subcategory": "Saudi coffee",
+  "tags": [
+    "saudi-coffee",
+    "outdoor",
+    "gifts"
+  ],
+  "lat": 24.471799,
+  "lng": 39.661674,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مقهى بنكهات سعودية: لاتيه الكليجا، لاتيه جوز الهند السعودي، وقهوة بالهيل مع التمر، وجلسات خارجية.",
+    "en": "A café with Saudi flavours — kleija latte, Saudi coconut latte, cardamom signature coffee with dates — and lovely outdoor seating."
+  },
+  "why": {
+    "ar": "تجربة قهوة «محلية» بامتياز، ويبيع دلال وفناجين بتصميم أنيق تصلح هدايا.",
+    "en": "A distinctly local coffee experience; it also sells elegant dallah pots and cups that make good gifts."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best cafés in Madinah (Dec 2026)",
+      "url": "https://www.listmag.com/en/eat-drink/casual/best-cafes-medina-madinah",
+      "supports": [
+        "editorial",
+        "menu"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Raslania (official website)",
+      "url": "http://raslania.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "hours": {
+    "ar": "حسب List Magazine: على مدار الساعة.",
+    "en": "Per List Magazine: open 24/7."
+  },
+  "website": "http://raslania.sa/",
+  "setting": "both",
+  "audience": [
+    "couples",
+    "groups"
+  ],
+  "verificationStatus": "needs-verification",
+  "editorialBasis": "editorial",
+  "notes": "Overture confidence 0.53 for this branch location; verify.",
+  "operationalStatus": "unknown"
+}

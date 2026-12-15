@@ -1,0 +1,52 @@
+{
+  "id": "emirates-nbd-atm-boulevard",
+  "slug": "emirates-nbd-atm-boulevard",
+  "name": {
+    "ar": "صراف بنك الإمارات دبي الوطني (بوليفارد المحمدية)",
+    "en": "Emirates NBD ATM (Al Mohammadiyah Boulevard)"
+  },
+  "aliases": [
+    "ATM",
+    "صراف"
+  ],
+  "category": "atm",
+  "tags": [
+    "near-uns",
+    "cash"
+  ],
+  "lat": 24.421844,
+  "lng": 39.635138,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "صراف آلي داخل بوليفارد المحمدية.",
+    "en": "An ATM inside Al Mohammadiyah Boulevard."
+  },
+  "why": {
+    "ar": "سحب نقدي قريب مع مشوار العشاء.",
+    "en": "Cash close by during an evening out."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Emirates NBD KSA — branches & ATMs",
+      "url": "https://www.emiratesnbd.com.sa/en-sa/branches-atms",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "partially-verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

@@ -1,0 +1,74 @@
+{
+  "id": "agate-al-qaswa",
+  "slug": "agate-al-qaswa",
+  "name": {
+    "ar": "أقاتي (القصواء)",
+    "en": "Agate Café & Restaurant (Al Qaswa)"
+  },
+  "aliases": [
+    "Agate",
+    "Aqati"
+  ],
+  "category": "restaurant",
+  "subcategory": "International",
+  "tags": [
+    "international",
+    "brunch",
+    "late-night"
+  ],
+  "lat": 24.426388,
+  "lng": 39.595559,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مطعم ومقهى عصري بنوافذ ممتدة وقائمة عالمية: سوشي ومشويات ومعكرونة وبيتزا.",
+    "en": "A contemporary café-restaurant with floor-to-ceiling windows and an international menu: sushi, grills, pasta and pizza."
+  },
+  "why": {
+    "ar": "يناسب المجموعات المختلفة الأذواق، ويفتح من الصباح الباكر حتى ساعات متأخرة.",
+    "en": "Good for groups with mixed tastes, open from early morning until late."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best places to eat in Madinah (Nov 2026)",
+      "url": "https://www.listmag.com/en/eat-and-drink/casual/best-places-to-eat-in-medina-madinah",
+      "supports": [
+        "editorial",
+        "menu"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Agate (official website)",
+      "url": "http://agateksa.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "hours": {
+    "ar": "حسب List Magazine: ٦ص–٢ بعد منتصف الليل.",
+    "en": "Per List Magazine: 6am–2am."
+  },
+  "website": "http://agateksa.com/",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "groups",
+    "couples",
+    "families"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "operationalStatus": "unknown"
+}

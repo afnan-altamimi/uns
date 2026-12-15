@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import { langPaths } from '../../i18n/paths';
+import type { Lang } from '../../i18n/ui';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+---
+<Base lang={lang} title={lang === 'ar' ? 'سكن الأنس' : 'UNS Residence'} description="placeholder"><p>home</p></Base>

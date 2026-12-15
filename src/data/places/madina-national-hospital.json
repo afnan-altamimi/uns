@@ -1,0 +1,54 @@
+{
+  "id": "madina-national-hospital",
+  "slug": "madina-national-hospital",
+  "name": {
+    "ar": "مستشفى المدينة الوطني",
+    "en": "Madina National Hospital"
+  },
+  "aliases": [
+    "MNH",
+    "National Hospital"
+  ],
+  "category": "hospital",
+  "tags": [
+    "near-uns",
+    "private"
+  ],
+  "lat": 24.445643,
+  "lng": 39.642376,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مستشفى خاص على طريق الأمير عبدالمجيد (الحزام) على بُعد نحو ٢ كم من سكن الأنس.",
+    "en": "A private hospital on Prince Abdulmajeed Road (Al-Hezam), about 2 km from UNS."
+  },
+  "why": {
+    "ar": "بديل خاص قريب للعيادات والطوارئ لمن لديه تأمين أو يفضل القطاع الخاص.",
+    "en": "A nearby private option for clinics and emergencies, if you have insurance or prefer private care."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Madina National Hospital (official website)",
+      "url": "http://www.mnh.com.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "http://www.mnh.com.sa/",
+  "phone": "+966148444444",
+  "verificationStatus": "verified",
+  "operationalStatus": "operating",
+  "curated": true,
+  "editorialBasis": "verified-fact"
+}

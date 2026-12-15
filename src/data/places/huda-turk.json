@@ -1,0 +1,60 @@
+{
+  "id": "huda-turk",
+  "slug": "huda-turk",
+  "name": {
+    "ar": "مطعم هدى ترك",
+    "en": "Huda Turk Restaurant"
+  },
+  "aliases": [
+    "Turkish",
+    "تركي",
+    "pide"
+  ],
+  "category": "restaurant",
+  "subcategory": "Turkish",
+  "tags": [
+    "turkish",
+    "near-haram"
+  ],
+  "lat": 24.470356,
+  "lng": 39.602153,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مطعم تركي قريب من الحرم: بيدا وكباب وأطباق تركية مألوفة.",
+    "en": "A Turkish restaurant near the Haram: pide, kebabs and familiar Turkish staples."
+  },
+  "why": {
+    "ar": "وجبة سريعة ومشبعة بين الصلوات في المنطقة المركزية.",
+    "en": "A quick, filling meal between prayers in the central area."
+  },
+  "sources": [
+    {
+      "title": "HalalBooking — Madinah food guide",
+      "url": "https://halalbooking.com/en/umrah/madinah/food-guide",
+      "supports": [
+        "editorial",
+        "prices"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "operationalStatus": "unknown"
+}

@@ -1,0 +1,192 @@
+---
+/**
+ * The interactive map + synchronised list. Server-renders the controls and a
+ * no-JS list; src/scripts/map-explorer.ts takes over in the browser.
+ */
+import 'maplibre-gl/dist/maplibre-gl.css';
+import '../../styles/explorer.css';
+import Icon from '../Icon.astro';
+import { t, href, type Lang } from '../../i18n/ui';
+import { GROUPS, CATEGORIES } from '../../config/categories';
+import { ICONS } from '../../config/icons';
+import { MAP, PRIMARY_PROPERTY } from '../../config/site';
+import { clientPayload } from '../../lib/data';
+import type { EnrichedPlace } from '../../lib/places-core';
+import { formatDistance } from '../../lib/geo';
+
+interface Props {
+  lang: Lang;
+  places: EnrichedPlace[];
+  /** Initial filters (overridden by URL params). */
+  initial?: { group?: string; radius?: number | null; walkable?: boolean };
+  /** 'full' = the dedicated map page; 'embed' = a section on another page. */
+  mode?: 'full' | 'embed';
+  heading?: string;
+}
+const { lang, places, initial = {}, mode = 'full', heading } = Astro.props;
+const s = t(lang);
+const groupsPresent = GROUPS.filter((g) => places.some((p) => p.group === g.id));
+const catsPresent = CATEGORIES.filter((c) => places.some((p) => p.category === c.id));
+
+const config = {
+  lang,
+  property: { lat: PRIMARY_PROPERTY.lat, lng: PRIMARY_PROPERTY.lng, name: PRIMARY_PROPERTY.name[lang] },
+  styleUrl: MAP.styleUrl,
+  attribution: MAP.attribution,
+  distances: MAP.distanceFilters,
+  groups: GROUPS.map((g) => ({ id: g.id, color: g.color, label: g.label[lang] })),
+  categories: CATEGORIES.map((c) => ({ id: c.id, group: c.group, icon: c.icon, label: c.label[lang] })),
+  icons: ICONS,
+  placeBase: href(lang, 'places'),
+  initial,
+  mode,
+  strings: {
+    results: lang, // formatted client-side
+    noResults: s.noResults,
+    straightLine: s.straightLine,
+    walkRoute: s.walkRoute,
+    walk: s.walk,
+    drive: s.drive,
+    directions: s.directions,
+    details: s.details,
+    save: s.save,
+    saved: s.saved,
+    addToPlan: s.addToPlan,
+    inPlan: s.inPlan,
+    share: s.share,
+    copied: s.copied,
+    featured: s.featured,
+    close: s.close,
+    mapError: s.mapError,
+    locationDenied: s.locationDenied,
+    locationAsk: s.locationAsk,
+    resetToUns: s.resetToUns,
+    straightLineNote: s.straightLineNote,
+    walkRouteNote: s.walkRouteNote,
+    fromUns: s.fromUns,
+    you: lang === 'ar' ? 'أنت هنا' : 'You are here',
+  },
+};
+const payload = clientPayload(places);
+---
+<section class:list={['explorer', `explorer--${mode}`]} data-explorer aria-label={heading ?? s.nav.map}>
+  <div class="explorer__panel" data-panel>
+    <div class="explorer__controls">
+      <div class="search">
+        <Icon name="search" />
+        <label class="visually-hidden" for={`q-${mode}`}>{s.search}</label>
+        <input id={`q-${mode}`} type="search" placeholder={s.searchPlaceholder} autocomplete="off" enterkeyhint="search" data-q />
+      </div>
+      <div class="chips" role="group" aria-label={s.filters} data-groups>
+        <button type="button" class="chip" aria-pressed="true" data-group="">{s.allCategories}</button>
+        {groupsPresent.map((g) => (
+          <button type="button" class="chip" aria-pressed="false" data-group={g.id} style={`--c:${g.color}`}><span class="dot"></span>{g.label[lang]}</button>
+        ))}
+      </div>
+      <div class="chips chips--sub" role="group" aria-label={lang === 'ar' ? 'التصنيف الفرعي' : 'Subcategory'} data-cats hidden>
+        {catsPresent.map((c) => (
+          <button type="button" class="chip" aria-pressed="false" data-cat={c.id} data-cat-group={c.group}>{c.label[lang]}</button>
+        ))}
+      </div>
+      <div class="chips" role="group" aria-label={s.distance} data-radii>
+        {MAP.distanceFilters.map((km) => (
+          <button type="button" class="chip" aria-pressed="false" data-radius={km}>{s.within(km)}</button>
+        ))}
+        <button type="button" class="chip" aria-pressed="true" data-radius="">{s.allMadinah}</button>
+      </div>
+      <details class="more-filters">
+        <summary><Icon name="filter" size={16} /> {s.filters}</summary>
+        <div class="chips">
+          <button type="button" class="chip" aria-pressed="false" data-toggle="featured">{s.featuredOnly}</button>
+          <button type="button" class="chip" aria-pressed="false" data-toggle="family">{s.familyFriendly}</button>
+          <button type="button" class="chip" aria-pressed="false" data-toggle="saved">{s.savedOnly}</button>
+          <button type="button" class="chip" aria-pressed="false" data-setting="indoor">{s.indoor}</button>
+          <button type="button" class="chip" aria-pressed="false" data-setting="outdoor">{s.outdoor}</button>
+          {(['$', '$$', '$$$'] as const).map((pr) => (
+            <button type="button" class="chip" aria-pressed="false" data-price={pr}>{s.priceValues[pr]}</button>
+          ))}
+        </div>
+      </details>
+      <div class="explorer__status">
+        <p class="count" aria-live="polite" data-count>{s.results(places.length)}</p>
+        <button type="button" class="linkish" data-clear hidden>{s.clearFilters}</button>
+      </div>
+    </div>
+    <div class="explorer__detail" data-detail hidden></div>
+    <ol class="explorer__list" data-list>
+      {places.map((p) => (
+        <li data-id={p.id}>
+          <a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a>
+          <span class="muted small"> · {formatDistance(p.distanceM, lang)} ({s.straightLine})</span>
+        </li>
+      ))}
+    </ol>
+    <p class="explorer__empty" data-empty hidden>{s.noResults}</p>
+    <p class="explorer__note small muted">{s.straightLineNote}</p>
+  </div>
+
+  <div class="explorer__map" data-map-wrap>
+    <div class="map" data-map role="region" aria-label={s.nav.map}>
+      <p class="map__status" data-map-status>{s.mapLoading}</p>
+    </div>
+    <div class="map-tools" role="toolbar" aria-label={lang === 'ar' ? 'أدوات الخريطة' : 'Map tools'}>
+      <button type="button" class="tool" data-tool="reset" title={s.resetToUns} aria-label={s.resetToUns}><Icon name="home" /></button>
+      <button type="button" class="tool" data-tool="fit" title={s.fitResults} aria-label={s.fitResults}><Icon name="fit" /></button>
+      <button type="button" class="tool" data-tool="locate" title={s.myLocation} aria-label={s.myLocation}><Icon name="locate" /></button>
+      <button type="button" class="tool" data-tool="fullscreen" title={s.fullscreen} aria-label={s.fullscreen} aria-pressed="false"><Icon name="expand" /></button>
+    </div>
+    <button type="button" class="view-toggle btn" data-view-toggle aria-pressed="false">
+      <Icon name="list" /><span data-view-label data-map={s.mapView} data-list={s.listView}>{s.listView}</span>
+    </button>
+  </div>
+  <script type="application/json" data-config set:html={JSON.stringify(config)} />
+  <script type="application/json" data-places set:html={JSON.stringify(payload)} />
+</section>
+
+<script>
+  import { initExplorer } from '../../scripts/map-explorer';
+  document.querySelectorAll<HTMLElement>('[data-explorer]').forEach((el) => initExplorer(el));
+</script>
+
+<style>
+  .explorer { --panel-w: 410px; position: relative; display: grid; background: var(--paper); }
+  .explorer--full { height: calc(100dvh - var(--header-h) - 60px - env(safe-area-inset-bottom)); }
+  .explorer--embed { height: min(78vh, 680px); border: 1px solid var(--line); border-radius: var(--radius-l); overflow: hidden; }
+  .explorer__panel { position: absolute; inset-inline: 0; bottom: 0; z-index: 5; max-height: 46%; display: flex; flex-direction: column; background: var(--paper); border-top: 1px solid var(--line); border-radius: var(--radius-l) var(--radius-l) 0 0; box-shadow: 0 -8px 24px rgba(41,43,38,.10); overflow: auto; overscroll-behavior: contain; transition: max-height .25s ease; }
+  .explorer__panel::before { content: ''; display: block; width: 40px; height: 4px; border-radius: 4px; background: var(--sand); margin: 8px auto 0; flex: none; }
+  .explorer[data-view='list'] .explorer__panel { max-height: 100%; border-radius: 0; }
+  .explorer__controls { position: sticky; top: 0; z-index: 2; background: var(--paper); padding: var(--space-3) var(--space-4) var(--space-2); display: grid; gap: var(--space-2); border-bottom: 1px solid var(--line); }
+  .search { display: flex; align-items: center; gap: .5rem; background: var(--ivory); border: 1px solid var(--line); border-radius: 999px; padding-inline: .9rem; min-height: 46px; color: var(--muted); }
+  .search:focus-within { border-color: var(--olive-500); box-shadow: 0 0 0 3px rgba(66,76,56,.12); }
+  .search input { flex: 1; border: 0; background: transparent; min-width: 0; padding: .5rem 0; font-size: 16px; outline: none; color: var(--charcoal); }
+  .chips { display: flex; gap: .4rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips--sub .chip { min-height: 32px; font-size: .78rem; }
+  .more-filters summary { cursor: pointer; font-size: var(--step--1); font-weight: 600; color: var(--olive-700); display: inline-flex; align-items: center; gap: .35rem; list-style: none; min-height: 32px; }
+  .more-filters summary::-webkit-details-marker { display: none; }
+  .more-filters .chips { margin-top: .4rem; flex-wrap: wrap; }
+  .explorer__status { display: flex; justify-content: space-between; align-items: center; }
+  .count { margin: 0; font-size: var(--step--1); font-weight: 600; color: var(--muted); }
+  .linkish { background: none; border: 0; color: var(--brown-700); text-decoration: underline; cursor: pointer; font-size: var(--step--1); padding: .25rem; }
+  .explorer__list { list-style: none; margin: 0; padding: var(--space-2) var(--space-3) var(--space-4); display: grid; gap: var(--space-2); }
+  .explorer__empty, .explorer__note { padding-inline: var(--space-4); }
+  .explorer__map { position: relative; height: 100%; }
+  .map { position: absolute; inset: 0; background: #ebe6db; }
+  .map__status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font-size: var(--step--1); text-align: center; padding: 2rem; }
+  .map-tools { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 4; display: grid; gap: 6px; }
+  .tool { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--olive-800); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow-1); }
+  .tool:hover { background: var(--ivory); }
+  .tool[aria-pressed='true'] { background: var(--olive-700); color: var(--ivory); }
+  .view-toggle { position: absolute; z-index: 6; top: 12px; inset-inline-start: 12px; box-shadow: var(--shadow-2); }
+  .explorer[data-view='list'] .view-toggle { position: fixed; top: auto; bottom: calc(72px + env(safe-area-inset-bottom)); inset-inline-start: 50%; transform: translateX(-50%); }
+  :global([dir='rtl']) .explorer[data-view='list'] .view-toggle { transform: translateX(50%); }
+  .explorer.is-fullscreen { position: fixed; inset: 0; z-index: 100; height: 100dvh; border-radius: 0; }
+
+  @media (min-width: 960px) {
+    .explorer { grid-template-columns: var(--panel-w) 1fr; }
+    .explorer__panel { position: relative; inset: auto; max-height: none; height: 100%; border-radius: 0; border-top: 0; border-inline-end: 1px solid var(--line); box-shadow: none; }
+    .explorer__panel::before { display: none; }
+    .explorer--full { height: calc(100dvh - var(--header-h)); }
+    .view-toggle { display: none; }
+  }
+</style>

@@ -1,0 +1,70 @@
+{
+  "id": "bahrya-seafood",
+  "slug": "bahrya-seafood",
+  "name": {
+    "ar": "المطاعم البحرية",
+    "en": "Bahrya Seafood Restaurant"
+  },
+  "aliases": [
+    "Bahriya",
+    "seafood",
+    "سمك"
+  ],
+  "category": "restaurant",
+  "subcategory": "Seafood",
+  "tags": [
+    "seafood",
+    "family"
+  ],
+  "lat": 24.471907,
+  "lng": 39.554331,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مطعم مأكولات بحرية تختار فيه سمكك من المعروض ويُطهى كما تحب.",
+    "en": "A seafood restaurant where you pick your catch from the display and choose how it is cooked."
+  },
+  "why": {
+    "ar": "تجربة «اختر وجبتك» الحجازية المعروفة، بكميات سخية؛ مناسب للعائلات والمجموعات.",
+    "en": "The classic Hijazi pick-your-fish experience with generous portions — good for families and groups."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best places to eat in Madinah (Nov 2026)",
+      "url": "https://www.listmag.com/en/eat-and-drink/casual/best-places-to-eat-in-medina-madinah",
+      "supports": [
+        "editorial",
+        "menu"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Bahrya (official website)",
+      "url": "http://www.bahrya.com",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "http://www.bahrya.com",
+  "priceRange": "$$",
+  "familyFriendly": true,
+  "setting": "indoor",
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "operationalStatus": "unknown"
+}

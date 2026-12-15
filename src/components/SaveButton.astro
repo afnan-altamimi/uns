@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { t, type Lang } from '../i18n/ui';
+interface Props { lang: Lang; id: string; withLabel?: boolean }
+const { lang, id, withLabel = false } = Astro.props;
+const s = t(lang);
+---
+<button type="button" class:list={['save-btn', withLabel ? 'btn btn--ghost' : 'btn btn--ghost btn--icon']} data-save={id}
+  aria-pressed="false" aria-label={s.save} data-label-on={s.saved} data-label-off={s.save}>
+  <Icon name="heart" />
+  {withLabel && <span data-label>{s.save}</span>}
+</button>
+<style>
+  .save-btn[aria-pressed='true'] { color: #fff; }
+  .save-btn[aria-pressed='true'] :global(svg) { fill: currentColor; }
+</style>

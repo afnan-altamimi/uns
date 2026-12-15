@@ -1,0 +1,46 @@
+{
+  "id": "nafi-station",
+  "slug": "nafi-station",
+  "name": {
+    "ar": "محطة نافع",
+    "en": "Nafi Fuel Station"
+  },
+  "aliases": [
+    "Nafi",
+    "بنزين",
+    "petrol",
+    "gas station"
+  ],
+  "category": "fuel",
+  "tags": [
+    "near-uns",
+    "car"
+  ],
+  "lat": 24.44023,
+  "lng": 39.662962,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "محطة وقود شرق سكن الأنس.",
+    "en": "A fuel station east of UNS."
+  },
+  "why": {
+    "ar": "لمن يستأجر سيارة: تعبئة قريبة قبل المشاوير.",
+    "en": "For car renters: a nearby fill-up before day trips."
+  },
+  "sources": [
+    {
+      "title": "OpenStreetMap node 5139582941 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/5139582941",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "needs-verification",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

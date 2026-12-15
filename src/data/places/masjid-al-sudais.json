@@ -1,0 +1,43 @@
+{
+  "id": "masjid-al-sudais",
+  "slug": "masjid-al-sudais",
+  "name": {
+    "ar": "مسجد السديس",
+    "en": "Al-Sudais Mosque"
+  },
+  "aliases": [
+    "Sudais mosque"
+  ],
+  "category": "mosque",
+  "tags": [
+    "near-uns",
+    "prayer"
+  ],
+  "lat": 24.426959,
+  "lng": 39.652271,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "مسجد في حي الروابي شرق سكن الأنس.",
+    "en": "A mosque in Ar Rawabi, east of UNS."
+  },
+  "why": {
+    "ar": "مسجد قريب آخر لصلاة الجماعة.",
+    "en": "Another nearby mosque for prayers."
+  },
+  "sources": [
+    {
+      "title": "OpenStreetMap node 5404931623 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/5404931623",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "needs-verification",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

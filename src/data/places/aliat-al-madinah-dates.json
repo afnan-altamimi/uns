@@ -1,0 +1,57 @@
+{
+  "id": "aliat-al-madinah-dates",
+  "slug": "aliat-al-madinah-dates",
+  "name": {
+    "ar": "مزارع عالية المدينة للتمور",
+    "en": "Aliat Al-Madinah Dates"
+  },
+  "aliases": [
+    "Alia dates",
+    "عجوة",
+    "Ajwa"
+  ],
+  "category": "gifts",
+  "tags": [
+    "dates",
+    "ajwa",
+    "local-brand"
+  ],
+  "lat": 24.46728,
+  "lng": 39.60642,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "علامة تمور مدينية من مزارع العالية، تبيع العجوة وأصناف المدينة مغلفة للهدايا.",
+    "en": "A Madinah dates brand from the Al-Aliya orchards selling Ajwa and other local varieties in gift packaging."
+  },
+  "why": {
+    "ar": "هدية التمر من المدينة تقليد أصيل؛ والشراء من منتج محلي يدعم مزارع المنطقة.",
+    "en": "Dates from Madinah are the classic gift, and buying from a local producer supports the region’s farms."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Aliat Al-Madinah (official website)",
+      "url": "https://aliaalmadina.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://aliaalmadina.com/",
+  "verificationStatus": "needs-verification",
+  "setting": "indoor",
+  "notes": "Overture point shares coordinates with other records near the Haram (possible generic geocode). Verify shop location on the official site.",
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial",
+  "reviewStatus": "draft"
+}

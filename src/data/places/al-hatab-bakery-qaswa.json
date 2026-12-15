@@ -1,0 +1,56 @@
+{
+  "id": "al-hatab-bakery-qaswa",
+  "slug": "al-hatab-bakery-qaswa",
+  "name": {
+    "ar": "أفران الحطب (القصواء)",
+    "en": "Afran Al Hatab Bakery (Al Qaswa)"
+  },
+  "aliases": [
+    "Al Hatab",
+    "فطائر",
+    "fatayer"
+  ],
+  "category": "bakery",
+  "tags": [
+    "breakfast",
+    "bakery"
+  ],
+  "lat": 24.426248,
+  "lng": 39.595755,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مخبز سعودي معروف بالفطائر والمعجنات والخبز الطازج من الفرن.",
+    "en": "A Saudi bakery chain known for fresh-from-the-oven fatayer, pastries and bread."
+  },
+  "why": {
+    "ar": "فطور سريع وخفيف أو زاد للطريق: فطائر الجبن والزعتر واللحم.",
+    "en": "A quick breakfast or road snack: cheese, za’atar and meat fatayer."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Afran Al Hatab (official website)",
+      "url": "https://alhatab.com.sa/ar",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://alhatab.com.sa/ar",
+  "priceRange": "$",
+  "familyFriendly": true,
+  "setting": "indoor",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "operationalStatus": "unknown"
+}

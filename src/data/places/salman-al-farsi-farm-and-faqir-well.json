@@ -1,0 +1,94 @@
+{
+  "id": "salman-al-farsi-farm-and-faqir-well",
+  "slug": "salman-al-farsi-farm-and-faqir-well",
+  "name": {
+    "ar": "مزرعة سلمان الفارسي وبئر الفقير",
+    "en": "Salman al-Farsi Orchard & Al-Faqir Well"
+  },
+  "aliases": [
+    "Bir al-Faqir",
+    "Salman Farsi well",
+    "بئر سلمان",
+    "Salman al-Farsi farm"
+  ],
+  "category": "historical",
+  "tags": [
+    "near-uns",
+    "palms",
+    "seerah",
+    "well"
+  ],
+  "lat": 24.44659,
+  "lng": 39.631553,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "بستان نخيل وبئر تاريخية في حي الشريبات تُنسب إلى قصة عتق الصحابي سلمان الفارسي رضي الله عنه، على بُعد دقائق من سكن الأنس.",
+    "en": "A palm orchard and historic well in Ash-Shuraybat linked to the story of how the Companion Salman al-Farsi won his freedom — minutes from UNS Residence."
+  },
+  "why": {
+    "ar": "قصة إنسانية مؤثرة في مكانها، بين نخيل العالية الذي اشتهرت به هذه الجهة من المدينة. أُعيد تأهيل البئر وافتُتحت للزوار بمقاعد حجرية ولوحة تعريفية.",
+    "en": "A moving story told in its own setting, among the palms that this side of Madinah is known for. The well was restored and reopened to visitors with stone benches and an information plaque."
+  },
+  "sources": [
+    {
+      "title": "OpenStreetMap node 10207889818 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/10207889818",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Saudipedia — Al-Faqir Well",
+      "url": "https://saudipedia.com/article/12233/جغرافيا/آبار/بئر-الفقير",
+      "supports": [
+        "history",
+        "location"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Arab News (13 Mar 2024) — Historic Al-Faqir Well reopens",
+      "url": "https://www.pressreader.com/saudi-arabia/arab-news/20240313/281689734785798",
+      "supports": [
+        "access"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "special": {
+    "ar": "تُروى القصة في كتب السيرة: غرس النبي ﷺ بيده فسيلًا من ثلاثمئة نخلة كانت ثمن حرية سلمان. أما تحديد البستان الحالي بعينه فهو مما تتناقله المصادر المحلية.",
+    "en": "The story appears in the Seerah: the Prophet ﷺ planted by hand saplings among the 300 palms that were the price of Salman’s freedom. Identifying this exact orchard rests on local tradition."
+  },
+  "visitorAccess": {
+    "ar": "أوقات الزيارة غير منشورة رسميًا؛ يُفضل الزيارة نهارًا.",
+    "en": "Visiting hours are not officially published; daytime visits are best."
+  },
+  "neighborhood": {
+    "ar": "الشريبات",
+    "en": "Ash-Shuraybat"
+  },
+  "featured": true,
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "verified-fact",
+  "priceRange": "free",
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "pilgrims",
+    "couples"
+  ],
+  "operationalStatus": "unknown"
+}

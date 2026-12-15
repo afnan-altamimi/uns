@@ -1,0 +1,70 @@
+{
+  "id": "prophets-mosque-architecture-exhibition",
+  "slug": "prophets-mosque-architecture-exhibition",
+  "name": {
+    "ar": "معرض عمارة المسجد النبوي",
+    "en": "Prophet's Mosque Architecture Exhibition"
+  },
+  "aliases": [
+    "Masjid Nabawi museum",
+    "Prophet’s Mosque Museum",
+    "expansion exhibition"
+  ],
+  "category": "museum",
+  "tags": [
+    "museum",
+    "architecture",
+    "free"
+  ],
+  "lat": 24.465886,
+  "lng": 39.60868,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "معرض مجاني بجوار المسجد النبوي يشرح توسعات المسجد عبر التاريخ بالمجسمات والصور والعروض التفاعلية.",
+    "en": "A free exhibition next to the Prophet’s Mosque explaining its expansions through history with models, photographs and interactive displays."
+  },
+  "why": {
+    "ar": "مدخل مثالي لزيارة الحرم: ترى كيف كان المسجد في عهد النبي ﷺ ثم كيف كبر عبر القرون.",
+    "en": "An ideal prelude to visiting the Haram: see the mosque as it was in the Prophet’s time and how it grew over the centuries."
+  },
+  "sources": [
+    {
+      "title": "OpenStreetMap node 5124269757 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/5124269757",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "List Magazine — Best museums in Madinah (Nov 2026)",
+      "url": "https://www.listmag.com/en/see-do/art-culture/best-museums-in-medina-madinah",
+      "supports": [
+        "hours",
+        "tickets",
+        "editorial"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "duration": {
+    "ar": "٣٠–٤٥ دقيقة",
+    "en": "30–45 minutes"
+  },
+  "hours": {
+    "ar": "حسب List Magazine: ١٠ص–٧م، والدخول مجاني. تحقق قبل الزيارة.",
+    "en": "Per List Magazine: 10am–7pm, free entry. Confirm before visiting."
+  },
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "verified-fact",
+  "priceRange": "free",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families"
+  ],
+  "operationalStatus": "unknown"
+}

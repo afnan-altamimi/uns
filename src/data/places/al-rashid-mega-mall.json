@@ -1,0 +1,56 @@
+{
+  "id": "al-rashid-mega-mall",
+  "slug": "al-rashid-mega-mall",
+  "name": {
+    "ar": "الراشد ميغا مول",
+    "en": "Al-Rashid Mega Mall"
+  },
+  "aliases": [
+    "Rashid Mall",
+    "الراشد مول"
+  ],
+  "category": "mall",
+  "tags": [
+    "mall",
+    "family"
+  ],
+  "lat": 24.48747,
+  "lng": 39.64916,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "من أكبر مراكز التسوق في المدينة، بمتاجر عالمية ومطاعم ومنطقة ترفيه للأطفال.",
+    "en": "One of Madinah’s largest malls, with international brands, restaurants and a children’s play area."
+  },
+  "why": {
+    "ar": "خيار عملي للتسوق ليلًا أو في الأيام الحارة، ومناسب للعائلات.",
+    "en": "A practical choice for evening shopping or hot days, and good for families."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Bonyan (operator) — Al-Rashid Mega Mall",
+      "url": "http://saudibonyan.com.sa/en/malls-and-retails/8/al-rashid-mega-mall",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families"
+  ],
+  "operationalStatus": "unknown"
+}

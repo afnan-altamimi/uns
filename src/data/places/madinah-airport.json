@@ -1,0 +1,53 @@
+{
+  "id": "madinah-airport",
+  "slug": "madinah-airport",
+  "name": {
+    "ar": "مطار الأمير محمد بن عبدالعزيز الدولي",
+    "en": "Prince Mohammad bin Abdulaziz International Airport (MED)"
+  },
+  "aliases": [
+    "MED",
+    "Madinah airport",
+    "مطار المدينة"
+  ],
+  "category": "transport",
+  "tags": [
+    "airport",
+    "arrival"
+  ],
+  "lat": 24.544692,
+  "lng": 39.699455,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مطار المدينة المنورة الدولي شمال شرق المدينة.",
+    "en": "Madinah’s international airport, northeast of the city."
+  },
+  "why": {
+    "ar": "بوابة الوصول الرئيسية للمدينة؛ والحافلة رقم ٤٠٠ تربطه بالمسجد النبوي على مدار الساعة.",
+    "en": "The main gateway to Madinah; bus route 400 links it to the Prophet’s Mosque around the clock."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Saudi Gazette (30 Mar 2026) — Madinah Buses 15-route schedule",
+      "url": "https://saudigazette.com.sa/article/660097/saudi-arabia/madinah-buses-announces-schedule-of-new-15-route-services",
+      "supports": [
+        "transport"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "partially-verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

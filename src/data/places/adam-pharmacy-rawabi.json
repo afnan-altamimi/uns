@@ -1,0 +1,52 @@
+{
+  "id": "adam-pharmacy-rawabi",
+  "slug": "adam-pharmacy-rawabi",
+  "name": {
+    "ar": "صيدلية آدم (الروابي)",
+    "en": "Adam Pharmacy (Ar Rawabi)"
+  },
+  "aliases": [
+    "Adam",
+    "آدم"
+  ],
+  "category": "pharmacy",
+  "tags": [
+    "near-uns"
+  ],
+  "lat": 24.428382,
+  "lng": 39.654124,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "فرع لصيدليات آدم على طريق علي بن أبي طالب في حي الروابي.",
+    "en": "A branch of Adam Pharmacies on Ali ibn Abi Talib Road in Ar Rawabi."
+  },
+  "why": {
+    "ar": "صيدلية قريبة شرق السكن.",
+    "en": "A pharmacy close by to the east."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Adam Pharmacies (official website)",
+      "url": "https://www.adamonline.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://www.adamonline.com/",
+  "verificationStatus": "partially-verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

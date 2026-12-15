@@ -1,0 +1,44 @@
+{
+  "id": "masjid-al-hikmah",
+  "slug": "masjid-al-hikmah",
+  "name": {
+    "ar": "مسجد الحكمة",
+    "en": "Al-Hikmah Mosque"
+  },
+  "aliases": [
+    "Hikma mosque",
+    "مسجد"
+  ],
+  "category": "mosque",
+  "tags": [
+    "near-uns",
+    "prayer"
+  ],
+  "lat": 24.431673,
+  "lng": 39.635035,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "من أقرب المساجد المسجلة في الخرائط إلى سكن الأنس.",
+    "en": "One of the closest mapped mosques to UNS."
+  },
+  "why": {
+    "ar": "لصلاة الجماعة في الحي.",
+    "en": "For congregational prayers in the neighbourhood."
+  },
+  "sources": [
+    {
+      "title": "OpenStreetMap node 7997317704 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/7997317704",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "needs-verification",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

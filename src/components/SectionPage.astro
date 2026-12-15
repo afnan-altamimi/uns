@@ -1,0 +1,64 @@
+---
+/** Generic guide section (restaurants, cafés, heritage…). Lists places by category. */
+import Base from '../layouts/Base.astro';
+import PlaceCard from './PlaceCard.astro';
+import MapExplorer from './map/MapExplorer.astro';
+import PageHero from './PageHero.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { CATEGORY_BY_ID, GROUP_BY_ID, type GroupId } from '../config/categories';
+import { PLACES } from '../lib/data';
+import type { NavKey } from '../config/navigation';
+
+interface Props {
+  lang: Lang;
+  nav: NavKey;
+  group: GroupId;
+  title: string;
+  description: string;
+  intro: string;
+  eyebrow?: string;
+  /** Optional ordering of categories and per-category notes. */
+  sections?: { categories: string[]; title?: string; note?: string }[];
+}
+const { lang, nav, group, title, description, intro, eyebrow, sections } = Astro.props;
+const s = t(lang);
+const places = PLACES.filter((p) => p.group === group);
+const sorted = (arr: typeof places) => [...arr].sort((a, b) => Number(b.featured) - Number(a.featured) || a.distanceM - b.distanceM);
+const groups = sections ?? [...new Set(places.map((p) => p.category))].map((c) => ({ categories: [c] }));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: title,
+  itemListElement: sorted(places).map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.name[lang], url: new URL(href(lang, `places/${p.slug}`), Astro.site).href })),
+};
+---
+<Base lang={lang} title={title} description={description} active={nav} jsonLd={jsonLd}>
+  <PageHero eyebrow={eyebrow ?? GROUP_BY_ID[group].label[lang]} title={title} lead={intro} />
+  <section class="section section--tight">
+    <div class="container">
+      <MapExplorer lang={lang} places={places} mode="embed" initial={{ group }} heading={title} />
+    </div>
+  </section>
+  {groups.map((g) => {
+    const items = sorted(places.filter((p) => g.categories.includes(p.category)));
+    if (!items.length) return null;
+    return (
+      <section class="section section--tight">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>{g.title ?? CATEGORY_BY_ID[g.categories[0]].label[lang]}</h2>
+              {g.note && <p class="muted">{g.note}</p>}
+            </div>
+          </div>
+          <div class="grid">{items.map((p) => <PlaceCard lang={lang} place={p} />)}</div>
+        </div>
+      </section>
+    );
+  })}
+  <section class="section section--tight">
+    <div class="container">
+      <p class="callout small">{s.editorialNote} {s.straightLineNote}</p>
+    </div>
+  </section>
+</Base>

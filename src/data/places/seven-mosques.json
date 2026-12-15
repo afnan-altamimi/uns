@@ -1,0 +1,60 @@
+{
+  "id": "seven-mosques",
+  "slug": "seven-mosques",
+  "name": {
+    "ar": "المساجد السبعة",
+    "en": "The Seven Mosques (Al-Khandaq)"
+  },
+  "aliases": [
+    "Sab’ah Masajid",
+    "Masjid al-Fath",
+    "Khandaq",
+    "Trench"
+  ],
+  "category": "historical",
+  "tags": [
+    "khandaq",
+    "seerah",
+    "history"
+  ],
+  "lat": 24.476806,
+  "lng": 39.595602,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مجموعة مساجد صغيرة عند سفح جبل سلع، في موضع غزوة الخندق (٥ هـ)، وأشهرها مسجد الفتح.",
+    "en": "A group of small mosques at the foot of Mount Sal’, on the site of the Battle of the Trench (5 AH); the best known is Masjid al-Fath."
+  },
+  "why": {
+    "ar": "تجمع بين التاريخ والمكان: هنا حُفر الخندق حول المدينة. بجوارها اليوم مسجد الخندق الكبير.",
+    "en": "History on location: this is where the trench was dug around the city. The large Al-Khandaq Mosque stands beside them today."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Madinah Municipality (Amanah) — religious sites",
+      "url": "https://www.amana-md.gov.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "special": {
+    "ar": "تسميتها «السبعة» شعبية؛ ونسبة كل مسجد إلى صحابي بعينه غير ثابتة تاريخيًا.",
+    "en": "The name “Seven” is popular usage; attributing each mosque to a specific Companion is not historically established."
+  },
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "verified-fact",
+  "priceRange": "free",
+  "setting": "outdoor",
+  "operationalStatus": "unknown"
+}

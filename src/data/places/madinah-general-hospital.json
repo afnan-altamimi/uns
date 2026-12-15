@@ -1,0 +1,54 @@
+{
+  "id": "madinah-general-hospital",
+  "slug": "madinah-general-hospital",
+  "name": {
+    "ar": "مستشفى المدينة المنورة العام",
+    "en": "Al Madinah General Hospital"
+  },
+  "aliases": [
+    "Madinah Hospital",
+    "General Hospital",
+    "مستشفى المدينة"
+  ],
+  "category": "hospital",
+  "tags": [
+    "near-uns",
+    "emergency"
+  ],
+  "lat": 24.442601,
+  "lng": 39.640712,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مستشفى حكومي عام ضمن مدينة الملك سلمان الطبية، بطوارئ للبالغين.",
+    "en": "A government general hospital within King Salman Medical City, with adult emergency care."
+  },
+  "why": {
+    "ar": "أقرب مستشفى عام بطوارئ للبالغين إلى سكن الأنس.",
+    "en": "The nearest general hospital with adult emergency care to UNS."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Ministry of Health — Madinah hospitals complex named after King Salman (2021)",
+      "url": "https://www.moh.gov.sa/en/ministry/mediacenter/news/pages/news-2021-02-01-008.aspx",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "phone": "+966148136001",
+  "verificationStatus": "verified",
+  "operationalStatus": "operating",
+  "curated": true,
+  "editorialBasis": "verified-fact"
+}

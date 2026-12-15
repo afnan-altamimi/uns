@@ -1,0 +1,54 @@
+{
+  "id": "quba-market",
+  "slug": "quba-market",
+  "name": {
+    "ar": "سوق قباء الشعبي",
+    "en": "Quba Popular Market"
+  },
+  "aliases": [
+    "Souq Quba",
+    "Quba souk"
+  ],
+  "category": "market",
+  "tags": [
+    "souvenirs",
+    "souq"
+  ],
+  "lat": 24.461878,
+  "lng": 39.607434,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "سوق شعبي قرب ساحة قباء بالمحلات والبسطات: عبايات، نحاسيات، أدوات منزلية وتذكارات.",
+    "en": "A traditional market near Quba Square with shops and stalls selling abayas, copperware, household goods and souvenirs."
+  },
+  "why": {
+    "ar": "أجواء سوق شعبي حقيقي وأسعار معقولة للهدايا البسيطة، مع بسطات أكل.",
+    "en": "A real popular-market atmosphere and fair prices for simple gifts, with food stalls."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best markets and souqs in Madinah (Mar 2025)",
+      "url": "https://www.listmag.com/en/see-do/shopping/best-markets-souqs-in-medina-madinah",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "needs-verification",
+  "editorialBasis": "visitor-reported",
+  "setting": "outdoor",
+  "priceRange": "$",
+  "notes": "List Magazine places it in Quba Square near the Prophet’s Mosque; Overture point used. Verify exact location.",
+  "operationalStatus": "unknown"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "holy-quran-exhibition",
+  "slug": "holy-quran-exhibition",
+  "name": {
+    "ar": "معرض القرآن الكريم",
+    "en": "The Holy Quran Exhibition"
+  },
+  "aliases": [
+    "Quran museum",
+    "Quran exhibition"
+  ],
+  "category": "museum",
+  "tags": [
+    "museum",
+    "quran"
+  ],
+  "lat": 24.465884,
+  "lng": 39.609471,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "معرض قرب المسجد النبوي عن تاريخ كتابة المصحف وجمعه وفنونه.",
+    "en": "An exhibition near the Prophet’s Mosque on the history, compilation and art of the Qur’an."
+  },
+  "why": {
+    "ar": "زيارة قصيرة وهادئة تناسب ما بين الصلوات، وتعرّفك بتاريخ المصحف بأسلوب مبسط.",
+    "en": "A short, calm visit that fits between prayers and introduces the history of the Mushaf in an accessible way."
+  },
+  "sources": [
+    {
+      "title": "OpenStreetMap node 4417050108 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/4417050108",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Holy Quran Exhibition (website listed in OpenStreetMap)",
+      "url": "http://www.alquranalkarim.net",
+      "supports": [
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "needs-verification",
+  "editorialBasis": "editorial",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "notes": "Opening hours and fees not verified.",
+  "operationalStatus": "unknown"
+}

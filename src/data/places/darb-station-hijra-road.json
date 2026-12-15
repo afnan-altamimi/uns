@@ -1,0 +1,51 @@
+{
+  "id": "darb-station-hijra-road",
+  "slug": "darb-station-hijra-road",
+  "name": {
+    "ar": "محطة درب (طريق الهجرة)",
+    "en": "Darb Station (Al Hijra Road)"
+  },
+  "aliases": [
+    "Darb",
+    "درب"
+  ],
+  "category": "fuel",
+  "tags": [
+    "car"
+  ],
+  "lat": 24.439729,
+  "lng": 39.616118,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "محطة وقود من شبكة «درب» على طريق الهجرة قرب قباء.",
+    "en": "A Darb network fuel station on Al Hijra Road near Quba."
+  },
+  "why": {
+    "ar": "على الطريق نحو قباء ومكة.",
+    "en": "On the way towards Quba and the Makkah road."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Darb Stations (official website)",
+      "url": "https://darbstations.com.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "partially-verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

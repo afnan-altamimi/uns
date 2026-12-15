@@ -1,0 +1,64 @@
+{
+  "id": "al-baqi",
+  "slug": "al-baqi",
+  "name": {
+    "ar": "بقيع الغرقد",
+    "en": "Al-Baqi Cemetery"
+  },
+  "aliases": [
+    "Baqi",
+    "Jannat al-Baqi",
+    "البقيع",
+    "Jannatul Baqi"
+  ],
+  "category": "religious",
+  "tags": [
+    "history",
+    "ziyarah"
+  ],
+  "lat": 24.4669,
+  "lng": 39.6164,
+  "coordinateSource": "wikidata",
+  "summary": {
+    "ar": "أقدم مقابر المسلمين في المدينة، شرق المسجد النبوي، ويُدفن فيه عدد كبير من الصحابة وآل البيت وأمهات المؤمنين.",
+    "en": "Madinah’s oldest Islamic cemetery, east of the Prophet’s Mosque, resting place of many Companions, members of the Prophet’s family and Mothers of the Believers."
+  },
+  "why": {
+    "ar": "زيارة البقيع والسلام على أهله سُنة كان النبي ﷺ يفعلها، وهو مكان للتأمل والدعاء في قلب المدينة القديمة.",
+    "en": "Visiting Al-Baqi and greeting those buried there is a practice of the Prophet ﷺ; it is a place of reflection and prayer at the old heart of the city."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (en) — Al-Baqi Cemetery",
+      "url": "https://en.wikipedia.org/wiki/Al-Baqi_Cemetery",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "visitorAccess": {
+    "ar": "تُفتح المقبرة للزوار من الرجال في أوقات محددة (غالبًا بعد الفجر وبعد العصر) وتتغير حسب الموسم؛ وعادةً تكون الزيارة للنساء من خارج السور. تحقق من المواعيد في الموقع.",
+    "en": "The cemetery opens to male visitors at set times (usually after Fajr and after Asr), which vary by season; women generally visit from outside the wall. Confirm times on site."
+  },
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "operating",
+  "priceRange": "free",
+  "setting": "outdoor",
+  "audience": [
+    "pilgrims"
+  ],
+  "notes": "Opening windows not verified from an official source; flagged in research backlog."
+}

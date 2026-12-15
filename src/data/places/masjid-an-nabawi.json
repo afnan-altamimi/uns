@@ -1,0 +1,91 @@
+{
+  "id": "masjid-an-nabawi",
+  "slug": "masjid-an-nabawi",
+  "name": {
+    "ar": "المسجد النبوي الشريف",
+    "en": "Al-Masjid an-Nabawi (The Prophet's Mosque)"
+  },
+  "aliases": [
+    "Masjid Nabawi",
+    "Prophets Mosque",
+    "Haram Madinah",
+    "الحرم النبوي",
+    "المسجد النبوي",
+    "Masjid al-Nabawi"
+  ],
+  "category": "religious",
+  "tags": [
+    "haram",
+    "rawdah",
+    "prayer",
+    "pilgrims"
+  ],
+  "lat": 24.46833,
+  "lng": 39.61083,
+  "coordinateSource": "wikidata",
+  "summary": {
+    "ar": "قلب المدينة المنورة وثاني الحرمين الشريفين، أسسه النبي ﷺ عام ١ هـ (٦٢٢م) ويضم الروضة الشريفة والحجرة النبوية.",
+    "en": "The heart of Madinah and Islam's second holiest mosque, founded by the Prophet ﷺ in 622 CE, home to the Rawdah and the Prophet's resting place."
+  },
+  "why": {
+    "ar": "هو سبب قدوم أغلب الزوار إلى المدينة؛ الصلاة فيه والسلام على النبي ﷺ وصاحبيه تجربة روحية لا تُقارن، وساحاته المظللة بالمظلات العملاقة من أجمل ما في المدينة.",
+    "en": "For most visitors it is the reason to come to Madinah: praying here and greeting the Prophet ﷺ and his two companions is a spiritual experience like no other, and the vast shaded courtyards are among the most beautiful spaces in the city."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (en) — Al-Masjid an-Nabawi",
+      "url": "https://en.wikipedia.org/wiki/Al-Masjid_an-Nabawi",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "General Authority for the Care of the Two Holy Mosques (official)",
+      "url": "https://wmn.gov.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "description": {
+    "ar": "بُني المسجد أول مرة بعد الهجرة مباشرة، وتوالت توسعاته عبر العصور حتى أصبح من أكبر المساجد في العالم. يضم الروضة الشريفة بين المنبر والحجرة النبوية، والقبة الخضراء التي تعلو الحجرة. ساحاته مفتوحة على مدار الساعة، وتُفتح المظلات في ساعات النهار.",
+    "en": "First built immediately after the Hijrah, the mosque has been expanded through the centuries into one of the largest in the world. It contains the Rawdah between the minbar and the Prophet’s chamber, crowned by the Green Dome. The courtyards are open around the clock, with giant umbrellas opening during the day."
+  },
+  "bestTime": {
+    "ar": "بعد صلاة الفجر وبعد العشاء حين يخف الزحام وتعتدل الحرارة.",
+    "en": "After Fajr or after Isha, when crowds thin and the air is cooler."
+  },
+  "duration": {
+    "ar": "ساعة إلى ثلاث ساعات لكل زيارة",
+    "en": "1–3 hours per visit"
+  },
+  "accessibility": {
+    "ar": "عربات متاحة ومداخل مهيأة لذوي الإعاقة، مع مصاعد للسطح والأدوار.",
+    "en": "Wheelchairs and accessible entrances are available, with lifts to upper levels."
+  },
+  "parking": {
+    "ar": "مواقف تحت الأرض حول الحرم؛ الأسهل الوصول بسيارة أجرة أو الحافلة رقم ٤٠٠ من المطار.",
+    "en": "Underground car parks surround the mosque; a taxi or bus is usually easier."
+  },
+  "visitorAccess": {
+    "ar": "زيارة الروضة الشريفة تتطلب حجز تصريح مجاني عبر تطبيق «نسك»، والمواعيد منفصلة للرجال والنساء. التزم باللباس المحتشم وبتعليمات المنظمين. المسجد مكان عبادة للمسلمين.",
+    "en": "Visiting the Rawdah requires a free time-slot permit booked in the Nusuk app, with separate times for men and women. Dress modestly and follow the stewards. The mosque is a place of worship for Muslims."
+  },
+  "featured": true,
+  "verificationStatus": "verified",
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "operating",
+  "priceRange": "free",
+  "reservation": "not-needed",
+  "setting": "both",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families",
+    "elderly"
+  ]
+}

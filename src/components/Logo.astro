@@ -1,0 +1,35 @@
+---
+import type { Lang } from '../i18n/ui';
+interface Props { lang: Lang; reverse?: boolean; size?: 'm' | 'l' }
+const { lang, reverse = false, size = 'm' } = Astro.props;
+---
+<span class:list={['logo', `logo--${size}`, { 'logo--reverse': reverse }]} lang="ar">
+  <svg class="logo__emblem" viewBox="0 0 64 64" aria-hidden="true">
+    <path d="M14 58V29a18 18 0 0 1 36 0v29" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linejoin="round" />
+    <path d="M24 58V36a8 8 0 0 1 16 0v22z" class="logo__door" />
+    <circle cx="32" cy="23.5" r="2.7" class="logo__lamp" />
+    <path d="M8 58h48" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
+  </svg>
+  <span class="logo__words">
+    <span class="logo__ar">سكن الأنس</span>
+    <span class="logo__en" lang="en">UNS Residence</span>
+  </span>
+  <span class="visually-hidden">{lang === 'ar' ? 'الصفحة الرئيسية' : 'Home'}</span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--olive-700); }
+  .logo__emblem { width: 2.3rem; height: 2.3rem; flex: none; }
+  .logo__door { fill: var(--sand); }
+  .logo__lamp { fill: var(--brown); }
+  .logo__words { display: grid; line-height: 1; gap: 0.3rem; }
+  .logo__ar { font-family: var(--font-ar-display); font-weight: 600; font-size: 1.35rem; color: var(--olive-800); }
+  .logo__en { font-family: var(--font-body); font-weight: 600; font-size: 0.6rem; letter-spacing: 0.32em; text-transform: uppercase; color: var(--brown-700); }
+  .logo--l .logo__emblem { width: 3.6rem; height: 3.6rem; }
+  .logo--l .logo__ar { font-size: 2.1rem; }
+  .logo--l .logo__en { font-size: 0.75rem; }
+  .logo--reverse { color: var(--ivory); }
+  .logo--reverse .logo__ar { color: var(--ivory); }
+  .logo--reverse .logo__en { color: var(--sand); }
+  .logo--reverse .logo__door { fill: var(--brown); }
+  .logo--reverse .logo__lamp { fill: var(--sand); }
+</style>

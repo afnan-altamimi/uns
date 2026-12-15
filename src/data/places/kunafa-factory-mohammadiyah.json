@@ -1,0 +1,55 @@
+{
+  "id": "kunafa-factory-mohammadiyah",
+  "slug": "kunafa-factory-mohammadiyah",
+  "name": {
+    "ar": "مصنع الكنافة (المحمدية)",
+    "en": "Kunafa Factory (Al Mohammadiyah)"
+  },
+  "aliases": [
+    "Kunafa",
+    "Knafeh",
+    "كنافة"
+  ],
+  "category": "dessert",
+  "tags": [
+    "near-uns",
+    "sweets"
+  ],
+  "lat": 24.420589,
+  "lng": 39.635078,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "محل كنافة قريب من سكن الأنس قرب بوليفارد المحمدية.",
+    "en": "A kunafa shop near UNS by Al Mohammadiyah Boulevard."
+  },
+  "why": {
+    "ar": "الكنافة بالقشطة من حلويات المدينة الشعبية المعروفة؛ وهذا أقرب خيار لتجربتها.",
+    "en": "Kunafa with cream is a well-loved sweet in Madinah; this is the nearest place to try it."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Saudipedia — popular dishes of the Madinah region",
+      "url": "https://saudipedia.com/الأكلات-الشعبية-في-منطقة-المدينة-المنورة",
+      "supports": [
+        "culture"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "priceRange": "$",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "verificationStatus": "needs-verification",
+  "editorialBasis": "editorial",
+  "operationalStatus": "unknown"
+}

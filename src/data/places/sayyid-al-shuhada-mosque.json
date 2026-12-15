@@ -1,0 +1,74 @@
+{
+  "id": "sayyid-al-shuhada-mosque",
+  "slug": "sayyid-al-shuhada-mosque",
+  "name": {
+    "ar": "مسجد سيد الشهداء",
+    "en": "Sayyid al-Shuhada Mosque"
+  },
+  "aliases": [
+    "Shuhada Uhud",
+    "Hamza mosque",
+    "مقبرة شهداء أحد",
+    "Uhud martyrs"
+  ],
+  "category": "religious",
+  "tags": [
+    "uhud",
+    "history",
+    "seerah"
+  ],
+  "lat": 24.503415,
+  "lng": 39.612909,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مسجد حديث عند سفح جبل أحد بجوار مقبرة شهداء غزوة أحد، ومنهم حمزة بن عبد المطلب رضي الله عنه.",
+    "en": "A modern mosque at the foot of Mount Uhud beside the cemetery of the martyrs of the Battle of Uhud, including Hamzah ibn Abd al-Muttalib."
+  },
+  "why": {
+    "ar": "هنا تُروى قصة غزوة أحد (٣ هـ) في مكانها: الجبل، وجبل الرماة، ومقبرة الشهداء. الساحة المحيطة واسعة وتصلح للتأمل وقراءة السيرة.",
+    "en": "This is where the story of the Battle of Uhud (3 AH) is told on the ground itself: the mountain, the Archers’ Hill and the martyrs’ cemetery. The surrounding plaza is spacious and well suited to reflection."
+  },
+  "sources": [
+    {
+      "title": "Wikipedia (en) — Mount Uhud",
+      "url": "https://en.wikipedia.org/wiki/Mount_Uhud",
+      "supports": [
+        "history",
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "special": {
+    "ar": "بُني المسجد الحالي عام ٢٠١٧م على بُعد نحو ٢٠٠ متر من المقبرة.",
+    "en": "The current mosque was built in 2017, about 200 m from the cemetery."
+  },
+  "bestTime": {
+    "ar": "الصباح الباكر أو قبيل المغرب؛ تجنب حرارة الظهيرة صيفًا.",
+    "en": "Early morning or before sunset; avoid the midday heat in summer."
+  },
+  "duration": {
+    "ar": "٤٥–٩٠ دقيقة مع جبل الرماة",
+    "en": "45–90 minutes with the Archers’ Hill"
+  },
+  "verificationStatus": "verified",
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "operating",
+  "priceRange": "free",
+  "setting": "both",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families"
+  ]
+}

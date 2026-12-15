@@ -1,0 +1,67 @@
+{
+  "id": "al-romansiah-salam",
+  "slug": "al-romansiah-salam",
+  "name": {
+    "ar": "مطاعم الرومانسية (فرع السلام)",
+    "en": "Al Romansiah (Salam branch)"
+  },
+  "aliases": [
+    "Romansiah",
+    "Romansiyah",
+    "كبسة",
+    "مندي",
+    "kabsa",
+    "mandi"
+  ],
+  "category": "restaurant",
+  "subcategory": "Saudi cuisine",
+  "tags": [
+    "saudi",
+    "kabsa",
+    "family",
+    "sharing"
+  ],
+  "lat": 24.466683,
+  "lng": 39.545873,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "سلسلة سعودية شهيرة للمأكولات الشعبية: كبسة، مندي، مظبي، وصحون كبيرة للمشاركة.",
+    "en": "A popular Saudi chain for home-style rice dishes — kabsa, mandi, madhbi — served on large sharing platters."
+  },
+  "why": {
+    "ar": "إن أردت تجربة الطبق السعودي اليومي كما تأكله العائلات، بسعر معقول وكميات تكفي المجموعة.",
+    "en": "The easy way to try everyday Saudi rice dishes the way families eat them, at fair prices and in portions for groups."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Al Romansiah (official website)",
+      "url": "https://alromansiah.com/",
+      "supports": [
+        "official",
+        "menu"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://alromansiah.com/",
+  "priceRange": "$",
+  "familyFriendly": true,
+  "setting": "indoor",
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "operationalStatus": "unknown"
+}

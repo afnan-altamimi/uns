@@ -1,0 +1,74 @@
+{
+  "id": "albaik-near-uns",
+  "slug": "albaik-near-uns",
+  "name": {
+    "ar": "البيك (قرب سكن الأنس)",
+    "en": "AlBaik (near UNS)"
+  },
+  "aliases": [
+    "Al Baik",
+    "Albaik",
+    "بروستد",
+    "broasted"
+  ],
+  "category": "restaurant",
+  "subcategory": "Fast food",
+  "tags": [
+    "near-uns",
+    "fast-food",
+    "iconic",
+    "late-night"
+  ],
+  "lat": 24.444639,
+  "lng": 39.650462,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "فرع لسلسلة البيك الحجازية الشهيرة بالدجاج المقلي (البروستد) والجمبري، الأقرب إلى سكن الأنس.",
+    "en": "A branch of AlBaik, the famous Hijazi fried-chicken chain (also known for its shrimp), the closest to UNS."
+  },
+  "why": {
+    "ar": "وجبة سعودية «لا بد منها» عند كثير من الزوار، بسعر اقتصادي وخدمة سريعة.",
+    "en": "A Saudi “must-try” for many visitors — cheap, fast and consistent."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "OpenStreetMap node 4108764201 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/4108764201",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "AlBaik (official website)",
+      "url": "https://www.albaik.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://www.albaik.com/",
+  "priceRange": "$",
+  "familyFriendly": true,
+  "setting": "indoor",
+  "audience": [
+    "families",
+    "groups",
+    "solo"
+  ],
+  "verificationStatus": "verified",
+  "editorialBasis": "editorial",
+  "operationalStatus": "operating"
+}

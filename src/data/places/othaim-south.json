@@ -1,0 +1,52 @@
+{
+  "id": "othaim-south",
+  "slug": "othaim-south",
+  "name": {
+    "ar": "أسواق العثيم (جنوب السكن)",
+    "en": "Othaim Markets (south of UNS)"
+  },
+  "aliases": [
+    "Othaim",
+    "العثيم"
+  ],
+  "category": "supermarket",
+  "tags": [
+    "groceries"
+  ],
+  "lat": 24.405408,
+  "lng": 39.65493,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "فرع لأسواق العثيم جنوب سكن الأنس.",
+    "en": "A branch of Othaim Markets south of UNS."
+  },
+  "why": {
+    "ar": "بديل للتموين بأسعار معتدلة.",
+    "en": "An alternative for groceries at moderate prices."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Othaim Markets (official website)",
+      "url": "https://www.othaimmarkets.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "https://www.othaimmarkets.com/",
+  "verificationStatus": "partially-verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

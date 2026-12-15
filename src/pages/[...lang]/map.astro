@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import MapExplorer from '../../components/map/MapExplorer.astro';
+import { langPaths } from '../../i18n/paths';
+import { t, type Lang } from '../../i18n/ui';
+import { PLACES } from '../../lib/data';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+const title = s.nav.map;
+const description = lang === 'ar'
+  ? 'خريطة تفاعلية لأماكن المدينة المنورة حول سكن الأنس: مطاعم، مقاهٍ، معالم، تسوق وخدمات، مع فلاتر للمسافة والتصنيف.'
+  : 'An interactive map of Madinah around UNS Residence: restaurants, cafés, landmarks, shopping and services, with distance and category filters.';
+---
+<Base lang={lang} title={title} description={description} active="map" app>
+  <h1 class="visually-hidden">{title}</h1>
+  <MapExplorer lang={lang} places={PLACES} mode="full" />
+</Base>

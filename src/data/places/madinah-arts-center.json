@@ -1,0 +1,67 @@
+{
+  "id": "madinah-arts-center",
+  "slug": "madinah-arts-center",
+  "name": {
+    "ar": "مركز المدينة للفنون",
+    "en": "Madinah Arts Center"
+  },
+  "aliases": [
+    "Madinah Arts Centre",
+    "art gallery",
+    "معرض فنون"
+  ],
+  "category": "culture",
+  "tags": [
+    "art",
+    "exhibitions",
+    "free"
+  ],
+  "lat": 24.416569,
+  "lng": 39.608989,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "صالة فنون معاصرة داخل حديقة الملك فهد جنوب قباء، تعرض أعمال فنانين من المدينة والحجاز.",
+    "en": "A contemporary art space inside King Fahd Park south of Quba, showing artists from Madinah and the Hijaz."
+  },
+  "why": {
+    "ar": "وجه آخر للمدينة: فن معاصر ومعارض متجددة ودخول مجاني غالبًا، وقريب نسبيًا من سكن الأنس.",
+    "en": "Another side of Madinah: contemporary art, changing exhibitions and usually free entry — and relatively close to UNS."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best museums in Madinah (Nov 2026)",
+      "url": "https://www.listmag.com/en/see-do/art-culture/best-museums-in-medina-madinah",
+      "supports": [
+        "hours",
+        "tickets",
+        "editorial"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "hours": {
+    "ar": "حسب List Magazine: ٩ص–١٠م، مغلق الأحد؛ بعض المعارض الزائرة برسوم رمزية.",
+    "en": "Per List Magazine: 9am–10pm, closed Sundays; some visiting shows charge a small fee."
+  },
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "setting": "indoor",
+  "familyFriendly": true,
+  "priceRange": "free",
+  "audience": [
+    "couples",
+    "solo",
+    "families"
+  ],
+  "operationalStatus": "unknown"
+}

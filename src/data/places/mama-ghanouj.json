@@ -1,0 +1,70 @@
+{
+  "id": "mama-ghanouj",
+  "slug": "mama-ghanouj",
+  "name": {
+    "ar": "ماما غنوج",
+    "en": "Mama Ghanouj"
+  },
+  "aliases": [
+    "Mama Ghannouj",
+    "شامي",
+    "levantine"
+  ],
+  "category": "restaurant",
+  "subcategory": "Levantine",
+  "tags": [
+    "levantine",
+    "breakfast",
+    "family"
+  ],
+  "lat": 24.467489,
+  "lng": 39.579698,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مطعم شامي بأجواء بيتية: فلافل وحمص وبابا غنوج وفطور شامي وعصائر طازجة.",
+    "en": "A home-style Levantine restaurant: falafel, hummus, baba ghanouj, Levantine breakfast and fresh juices."
+  },
+  "why": {
+    "ar": "خيار مريح للإفطار أو الغداء الخفيف، وفيه دور علوي مناسب للمجموعات.",
+    "en": "A relaxed choice for breakfast or a light lunch, with an upstairs room suited to groups."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best places to eat in Madinah (Nov 2026)",
+      "url": "https://www.listmag.com/en/eat-and-drink/casual/best-places-to-eat-in-medina-madinah",
+      "supports": [
+        "editorial",
+        "menu"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Mama Ghanouj (official website)",
+      "url": "http://www.mamaghanouj.com.sa",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "website": "http://www.mamaghanouj.com.sa",
+  "familyFriendly": true,
+  "setting": "indoor",
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "operationalStatus": "unknown"
+}

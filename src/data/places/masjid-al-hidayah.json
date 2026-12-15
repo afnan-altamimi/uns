@@ -1,0 +1,43 @@
+{
+  "id": "masjid-al-hidayah",
+  "slug": "masjid-al-hidayah",
+  "name": {
+    "ar": "مسجد الهداية",
+    "en": "Al-Hidayah Mosque"
+  },
+  "aliases": [
+    "Hidaya mosque"
+  ],
+  "category": "mosque",
+  "tags": [
+    "near-uns",
+    "prayer"
+  ],
+  "lat": 24.433881,
+  "lng": 39.632362,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "مسجد في حي العهن قريب من سكن الأنس.",
+    "en": "A mosque in Al Ihn close to UNS."
+  },
+  "why": {
+    "ar": "بديل قريب لصلاة الجماعة.",
+    "en": "A nearby alternative for prayers."
+  },
+  "sources": [
+    {
+      "title": "OpenStreetMap node 3583287655 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/3583287655",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "needs-verification",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "shifa-taibah-polyclinic",
+  "slug": "shifa-taibah-polyclinic",
+  "name": {
+    "ar": "مجمع شفاء طيبة الطبي",
+    "en": "Shifa Taibah Polyclinic"
+  },
+  "aliases": [
+    "Shifa clinic",
+    "شفاء"
+  ],
+  "category": "clinic",
+  "tags": [
+    "near-uns"
+  ],
+  "lat": 24.447085,
+  "lng": 39.644461,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مجمع عيادات على طريق سعد بن خيثمة (الحزام سابقًا).",
+    "en": "A polyclinic on Saad bin Khaythama Road (formerly Al-Hezam)."
+  },
+  "why": {
+    "ar": "عيادات متعددة التخصصات على بعد دقائق بالسيارة.",
+    "en": "Multi-speciality clinics a few minutes’ drive away."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "verificationStatus": "partially-verified",
+  "curated": true,
+  "editorialBasis": "verified-fact",
+  "operationalStatus": "unknown"
+}

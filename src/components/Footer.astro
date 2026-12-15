@@ -1,0 +1,45 @@
+---
+import Logo from './Logo.astro';
+import { t, href, type Lang } from '../i18n/ui';
+import { NAV_GROUPS, NAV_PATH } from '../config/navigation';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t(lang);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo lang={lang} reverse size="l" />
+      <p>{s.footerNote}</p>
+      <p class="small">{s.notBooking}</p>
+    </div>
+    {NAV_GROUPS.map((g) => (
+      <div>
+        <p class="eyebrow">{s.navGroups[g.key]}</p>
+        <ul>{g.items.map((k) => <li><a href={href(lang, NAV_PATH[k])}>{s.nav[k]}</a></li>)}</ul>
+      </div>
+    ))}
+  </div>
+  <div class="container site-footer__base small">
+    <span>© {year} {lang === 'ar' ? 'سكن الأنس' : 'UNS Residence'}</span>
+    <span>
+      {lang === 'ar' ? 'بيانات الخرائط' : 'Map data'} ©
+      <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>,
+      <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a> ·
+      <a href={href(lang, 'about') + '#sources'}>{lang === 'ar' ? 'المصادر والتحقق' : 'Sources & verification'}</a>
+    </span>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--olive-900); color: var(--sand-300); padding-block: var(--space-7) var(--space-5); margin-top: var(--space-8); }
+  .site-footer a { color: var(--ivory); text-decoration: none; }
+  .site-footer a:hover { color: var(--sand); text-decoration: underline; }
+  .site-footer__grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+  .site-footer__brand { grid-column: 1 / -1; max-width: 46ch; }
+  .site-footer__brand p { margin-top: var(--space-4); }
+  .site-footer .eyebrow { color: var(--sand); }
+  .site-footer ul { list-style: none; padding: 0; margin: var(--space-3) 0 0; display: grid; gap: 0.35rem; }
+  .site-footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); border-top: 1px solid rgba(245, 240, 230, 0.14); margin-top: var(--space-6); padding-top: var(--space-4); }
+  @media (min-width: 960px) { .site-footer__brand { grid-column: auto; } }
+</style>

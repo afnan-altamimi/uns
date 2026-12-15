@@ -1,0 +1,78 @@
+{
+  "id": "king-fahd-quran-complex",
+  "slug": "king-fahd-quran-complex",
+  "name": {
+    "ar": "مجمع الملك فهد لطباعة المصحف الشريف",
+    "en": "King Fahd Glorious Quran Printing Complex"
+  },
+  "aliases": [
+    "Quran printing",
+    "Mujamma",
+    "مجمع المصحف",
+    "KFGQPC"
+  ],
+  "category": "culture",
+  "tags": [
+    "quran",
+    "tour"
+  ],
+  "lat": 24.515264,
+  "lng": 39.540101,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "أكبر مؤسسة لطباعة المصحف في العالم، تأسس عام ١٤٠٥هـ، وينتج ملايين النسخ والترجمات سنويًا.",
+    "en": "The world’s largest Qur’an printing institution, founded in 1405 AH, producing millions of copies and translations each year."
+  },
+  "why": {
+    "ar": "جولة الزوار تُريك مراحل طباعة المصحف من المراجعة إلى التجليد، ويحصل الزائر غالبًا على نسخة هدية.",
+    "en": "The visitor tour shows how the Mushaf is produced from review to binding, and visitors often receive a complimentary copy."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah portal — King Fahd Glorious Quran Printing Complex",
+      "url": "https://visitmadinahsa.com/en/Details/21",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "King Fahd Glorious Quran Printing Complex (official)",
+      "url": "https://qurancomplex.gov.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-15",
+  "hours": {
+    "ar": "حسب بوابة زوروا المدينة: الأحد–الخميس ٨:٠٠–١١:٣٠ صباحًا.",
+    "en": "Per the Visit Madinah portal: Sunday–Thursday, 8:00–11:30 am."
+  },
+  "reservationNote": {
+    "ar": "يلزم التسجيل المسبق عبر موقع المجمع.",
+    "en": "Advance registration on the complex’s website is required."
+  },
+  "website": "https://qurancomplex.gov.sa/",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "verified-fact",
+  "setting": "indoor",
+  "priceRange": "free",
+  "reservation": "required",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families"
+  ],
+  "operationalStatus": "unknown"
+}
