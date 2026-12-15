@@ -1,8 +1,190 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PlaceCard from '../../components/PlaceCard.astro';
+import Icon from '../../components/Icon.astro';
+import ArchArt from '../../components/ArchArt.astro';
+import ItineraryCard from '../../components/ItineraryCard.astro';
 import { langPaths } from '../../i18n/paths';
-import type { Lang } from '../../i18n/ui';
+import { t, href, type Lang } from '../../i18n/ui';
+import { PLACES, PLACE_BY_ID, ITINERARIES, byGroup } from '../../lib/data';
+import { GROUPS } from '../../config/categories';
+import { SITE, PRIMARY_PROPERTY } from '../../config/site';
+import { formatDistance } from '../../lib/geo';
+import { HOME } from '../../data/guides/home';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+const c = HOME[lang];
+const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en');
+
+const anchors = ['masjid-an-nabawi', 'quba-mosque', 'sayyid-al-shuhada-mosque', 'haramain-railway-madinah', 'madinah-airport']
+  .map((id) => PLACE_BY_ID.get(id))
+  .filter((p): p is NonNullable<typeof p> => !!p);
+const essentials = byGroup('essentials').filter((p) => ['supermarket', 'pharmacy', 'hospital', 'mosque', 'atm'].includes(p.category));
+const nearestPerCat = ['pharmacy', 'supermarket', 'hospital', 'mosque', 'atm']
+  .map((cat) => essentials.find((p) => p.category === cat))
+  .filter((p): p is NonNullable<typeof p> => !!p);
+const featured = PLACES.filter((p) => p.featured).slice(0, 6);
+const food = [...byGroup('food'), ...byGroup('coffee')].filter((p) => p.curated && p.verificationStatus !== 'needs-verification').sort((a, b) => Number(b.featured) - Number(a.featured)).slice(0, 6);
+const heritage = byGroup('heritage').filter((p) => p.verificationStatus === 'verified').slice(0, 6);
+const counts = GROUPS.map((g) => ({ g, n: PLACES.filter((p) => p.group === g.id).length })).filter((x) => x.n);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.brand.name[lang],
+  alternateName: SITE.brand.name[lang === 'ar' ? 'en' : 'ar'],
+  inLanguage: lang,
+  url: new URL(href(lang), Astro.site).href,
+  description: c.metaDescription,
+};
 ---
-<Base lang={lang} title={lang === 'ar' ? 'سكن الأنس' : 'UNS Residence'} description="placeholder"><p>home</p></Base>
+<Base lang={lang} title={SITE.brand.name[lang]} description={c.metaDescription} active="home" jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1 class="display">{SITE.brand.tagline[lang]}</h1>
+        <p class="lead">{c.lead}</p>
+        <div class="hero__cta">
+          <a class="btn btn--light" href={href(lang, 'map')}><Icon name="map" /> {s.exploreMap}</a>
+          <a class="btn btn--outline-light" href={href(lang, 'plan')}><Icon name="clock" /> {s.nav.plan}</a>
+        </div>
+        <p class="hero__note small">{s.notBooking}</p>
+      </div>
+      <div class="hero__art" aria-hidden="true"><ArchArt /></div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container where">
+      <div>
+        <p class="eyebrow">{c.whereEyebrow}</p>
+        <h2>{c.whereTitle}</h2>
+        <p>{c.whereText}</p>
+        <a class="btn btn--ghost" href={href(lang, 'around')}>{s.nav.around} <Icon name={lang === 'ar' ? 'directions' : 'directions'} size={18} /></a>
+      </div>
+      <ul class="anchors" aria-label={c.anchorsLabel}>
+        {anchors.map((p) => (
+          <li>
+            <a href={href(lang, `places/${p.slug}`)}>
+              <span class="anchors__name">{p.name[lang]}</span>
+              <span class="anchors__d">{formatDistance(p.distanceM, lang)}</span>
+            </a>
+          </li>
+        ))}
+        <li class="anchors__note small muted">{s.straightLineNote}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">{s.nav.map}</p>
+          <h2>{c.mapTitle}</h2>
+          <p class="muted">{c.mapText}</p>
+        </div>
+        <a class="btn" href={href(lang, 'map')}><Icon name="map" /> {s.exploreMap}</a>
+      </div>
+      <ul class="counts">
+        {counts.map(({ g, n }) => (
+          <li style={`--c:${g.color}`}>
+            <a href={`${href(lang, 'map')}?g=${g.id}`}><span class="counts__n">{nf.format(n)}</span><span class="counts__l">{g.label[lang]}</span></a>
+          </li>
+        ))}
+      </ul>
+      <h3 class="sub">{c.essentialsTitle}</h3>
+      <div class="grid">{nearestPerCat.map((p) => <PlaceCard lang={lang} place={p} compact />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow">{s.featuredOnly}</p><h2>{c.featuredTitle}</h2></div>
+        <a href={`${href(lang, 'map')}?featured=1`}>{s.seeAll}</a>
+      </div>
+      <div class="grid">{featured.map((p) => <PlaceCard lang={lang} place={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow">{s.nav.restaurants} · {s.nav.cafes}</p><h2>{c.foodTitle}</h2><p class="muted">{c.foodText}</p></div>
+        <a href={href(lang, 'restaurants')}>{s.seeAll}</a>
+      </div>
+      <div class="grid">{food.map((p) => <PlaceCard lang={lang} place={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow">{s.nav.heritage}</p><h2>{c.heritageTitle}</h2><p class="muted">{c.heritageText}</p></div>
+        <a href={href(lang, 'heritage')}>{s.seeAll}</a>
+      </div>
+      <div class="grid">{heritage.map((p) => <PlaceCard lang={lang} place={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--olive">
+    <div class="container">
+      <div class="section-head">
+        <div><p class="eyebrow eyebrow--light">{s.nav.plan}</p><h2>{c.plansTitle}</h2><p>{c.plansText}</p></div>
+        <a class="btn btn--light" href={href(lang, 'plan')}>{s.seeAll}</a>
+      </div>
+      <div class="grid">{ITINERARIES.slice(0, 3).map((it) => <ItineraryCard lang={lang} itinerary={it} />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container seasons">
+      <div>
+        <p class="eyebrow">{c.seasonsEyebrow}</p>
+        <h2>{c.seasonsTitle}</h2>
+      </div>
+      <ul>
+        {c.seasons.map((x) => (<li><h3>{x.title}</h3><p>{x.text}</p>{x.source && <p class="small muted">{lang === 'ar' ? 'المصدر' : 'Source'}: <a href={x.source.url} rel="noopener">{x.source.title}</a></p>}</li>))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--olive-700); color: var(--ivory); overflow: hidden; position: relative; }
+  .hero::after { content: ''; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, rgba(0,0,0,.08)); pointer-events: none; }
+  .hero__grid { display: grid; gap: var(--space-6); align-items: center; padding-block: var(--space-7) var(--space-7); position: relative; z-index: 1; }
+  .hero h1 { color: var(--ivory); font-size: var(--step-4); max-width: 14ch; margin-bottom: var(--space-4); }
+  .hero .lead { color: var(--sand-300); }
+  .hero .eyebrow { color: var(--sand); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: var(--space-5); }
+  .hero__note { color: var(--sand); margin-top: var(--space-4); opacity: 0.9; }
+  .hero__art { justify-self: center; width: min(100%, 420px); }
+  :global(.btn--outline-light) { background: transparent; color: var(--ivory); border-color: rgba(245,240,230,.45); }
+  :global(.btn--outline-light:hover) { background: rgba(245,240,230,.1); color: var(--ivory); }
+  .where { display: grid; gap: var(--space-6); align-items: start; }
+  .anchors { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .anchors a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.85rem 1rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-m); text-decoration: none; color: var(--charcoal); }
+  .anchors a:hover { border-color: var(--brown); }
+  .anchors__name { font-weight: 600; }
+  .anchors__d { color: var(--brown-700); font-weight: 600; white-space: nowrap; }
+  .counts { list-style: none; padding: 0; margin: 0 0 var(--space-6); display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-3); }
+  .counts a { display: grid; gap: 0.2rem; padding: var(--space-4); border-radius: var(--radius-m); background: var(--ivory); border: 1px solid var(--line); border-top: 4px solid var(--c); text-decoration: none; color: var(--charcoal); }
+  .counts__n { font-size: var(--step-2); font-weight: 700; color: var(--olive-900); line-height: 1; }
+  .counts__l { font-size: var(--step--1); color: var(--muted); }
+  .sub { margin-bottom: var(--space-4); }
+  .section--olive .eyebrow { color: var(--sand); }
+  .section--olive a:not(.btn) { color: var(--ivory); }
+  .seasons { display: grid; gap: var(--space-6); }
+  .seasons ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .seasons li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-5); }
+  .seasons h3 { font-size: var(--step-1); }
+  @media (min-width: 900px) {
+    .hero__grid { grid-template-columns: 1.2fr 1fr; padding-block: var(--space-8); }
+    .where { grid-template-columns: 1fr 1fr; }
+    .seasons { grid-template-columns: 1fr 2fr; }
+  }
+</style>

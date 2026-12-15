@@ -1,0 +1,90 @@
+{
+  "id": "relaxed-day",
+  "order": 9,
+  "audience": [
+    "relaxed"
+  ],
+  "title": {
+    "ar": "يوم هادئ",
+    "en": "A relaxed day"
+  },
+  "summary": {
+    "ar": "يوم بلا عجلة قرب سكن الأنس: صلاة في قباء، قهوة، حديقة، وتمشية مسائية.",
+    "en": "An unhurried day near UNS: prayer at Quba, coffee, a park and an evening stroll."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "على مهل",
+        "en": "Slowly"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 60
+            },
+            {
+              "place": "rate-cafe",
+              "minutes": 45,
+              "meal": "coffee"
+            }
+          ],
+          "transport": {
+            "ar": "مسافة قصيرة بالسيارة من سكن الأنس.",
+            "en": "A short drive from UNS."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "lagom-cafe",
+              "minutes": 60,
+              "meal": "lunch"
+            }
+          ],
+          "rest": {
+            "ar": "قيلولة في السكن.",
+            "en": "A nap at UNS."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "salman-al-farsi-farm-and-faqir-well",
+              "minutes": 30
+            },
+            {
+              "place": "king-fahd-park",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "mohammadiyah-boulevard",
+              "minutes": 90,
+              "meal": "dinner"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "كل محطات هذا اليوم ضمن نحو ٤ كم بخط مستقيم من السكن.",
+      "en": "Every stop today is within about 4 km of UNS in a straight line."
+    },
+    {
+      "ar": "مواعيد العمل في هذا البرنامج غير مدرجة عمدًا لأنها تتغير؛ تحقق منها قبل الذهاب.",
+      "en": "Opening hours are deliberately not listed here because they change; confirm before you go."
+    }
+  ]
+}

@@ -32,3 +32,13 @@
 .uns-marker span { font: 600 12px/1 var(--font-body); background: #424c38; color: #f5f0e6; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
 .user-marker { width: 18px; height: 18px; border-radius: 50%; background: #2f6fb0; border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(47, 111, 176, 0.25); }
 .maplibregl-ctrl-attrib { font-family: system-ui, sans-serif; }
+
+/* Personal lists (saved places, my plan) — rendered on the client. */
+.pl-item { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-3); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-3) var(--space-4); }
+.pl-item__n { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 700; font-size: 0.9rem; }
+.pl-item__dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--c); }
+.pl-item__body { display: grid; gap: 0.15rem; min-width: 0; }
+.pl-item__body a { font-weight: 700; color: var(--olive-900); }
+.pl-item__meta { font-size: 0.85rem; color: var(--muted); }
+.pl-item__tools { display: flex; gap: 0.25rem; }
+.pl-item__tools .btn[disabled] { opacity: 0.35; pointer-events: none; }

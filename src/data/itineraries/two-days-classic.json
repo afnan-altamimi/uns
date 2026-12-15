@@ -1,0 +1,196 @@
+{
+  "id": "two-days-classic",
+  "order": 2,
+  "audience": [
+    "first-time",
+    "religious",
+    "history"
+  ],
+  "title": {
+    "ar": "يومان في المدينة",
+    "en": "Two days in Madinah"
+  },
+  "summary": {
+    "ar": "يوم للحرم ومحيطه، ويوم لقباء وأحد والمساجد التاريخية.",
+    "en": "A day for the Haram and its surroundings, and a day for Quba, Uhud and the historic mosques."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "الحرم ومحيطه",
+        "en": "The Haram and around it"
+      },
+      "segments": [
+        {
+          "period": "dawn",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 120
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة أو تطبيق نقل؛ المسافة من سكن الأنس نحو ٥ كم بخط مستقيم، والوقت الفعلي يتبع الزحام وأوقات الصلاة.",
+            "en": "By car or ride-hailing app; about 5 km from UNS in a straight line. Actual time depends on traffic and prayer times."
+          }
+        },
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "al-baqi",
+              "minutes": 30
+            },
+            {
+              "place": "saqifah-bani-saidah",
+              "minutes": 20
+            },
+            {
+              "place": "masjid-al-ghamama",
+              "minutes": 20
+            }
+          ],
+          "transport": {
+            "ar": "المعالم المحيطة بالمسجد النبوي متقاربة ويمكن التنقل بينها مشيًا.",
+            "en": "The sites around the Prophet's Mosque are close together and can be walked between."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "huda-turk",
+              "minutes": 60,
+              "meal": "lunch"
+            }
+          ],
+          "rest": {
+            "ar": "راحة في السكن.",
+            "en": "Rest at UNS."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "as-safiyyah-museum",
+              "minutes": 75
+            },
+            {
+              "place": "hejaz-railway-museum",
+              "minutes": 45
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 60,
+              "note": {
+                "ar": "صلاة المغرب أو العشاء.",
+                "en": "Maghrib or Isha prayer."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "قباء وأحد",
+        "en": "Quba and Uhud"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 60
+            },
+            {
+              "place": "masjid-al-jumuah",
+              "minutes": 20
+            }
+          ],
+          "transport": {
+            "ar": "مسافة قصيرة بالسيارة من سكن الأنس.",
+            "en": "A short drive from UNS."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "mount-uhud",
+              "minutes": 45
+            },
+            {
+              "place": "sayyid-al-shuhada-mosque",
+              "minutes": 30
+            },
+            {
+              "place": "jabal-al-rumah",
+              "minutes": 30
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة؛ منطقة أحد شمال المدينة.",
+            "en": "By car; the Uhud area is north of the city."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "masjid-al-qiblatayn",
+              "minutes": 30
+            },
+            {
+              "place": "seven-mosques",
+              "minutes": 45
+            }
+          ],
+          "rest": {
+            "ar": "خذ استراحة قصيرة قبل العصر.",
+            "en": "Take a short break before Asr."
+          }
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "central-dates-market",
+              "minutes": 60,
+              "note": {
+                "ar": "لشراء التمور هدايا.",
+                "en": "For dates to take home."
+              }
+            },
+            {
+              "place": "soul-specialty-coffee",
+              "minutes": 45,
+              "meal": "coffee"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "رتّب المواعيد حول أوقات الصلاة، وتحقق من أوقاتها اليومية من مصدر رسمي.",
+      "en": "Plan around prayer times, and check the day's times from an official source."
+    },
+    {
+      "ar": "في أشهر الصيف اجعل الزيارات الخارجية في الصباح الباكر أو بعد العصر، واحمل الماء.",
+      "en": "In the summer months keep outdoor visits to early morning or late afternoon, and carry water."
+    },
+    {
+      "ar": "مواعيد العمل في هذا البرنامج غير مدرجة عمدًا لأنها تتغير؛ تحقق منها قبل الذهاب.",
+      "en": "Opening hours are deliberately not listed here because they change; confirm before you go."
+    }
+  ]
+}

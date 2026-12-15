@@ -1,0 +1,97 @@
+{
+  "id": "first-time-visitor",
+  "order": 5,
+  "audience": [
+    "first-time"
+  ],
+  "title": {
+    "ar": "الزيارة الأولى",
+    "en": "First-time visitor"
+  },
+  "summary": {
+    "ar": "أبسط طريق لتعرّف المدينة لأول مرة: الحرم، قباء، ومتحف يشرح تاريخها.",
+    "en": "The simplest way to get to know Madinah: the Haram, Quba and a museum that explains its history."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "يوم التعارف",
+        "en": "Getting oriented"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 90
+            },
+            {
+              "place": "prophets-mosque-architecture-exhibition",
+              "minutes": 45
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة أو تطبيق نقل؛ المسافة من سكن الأنس نحو ٥ كم بخط مستقيم، والوقت الفعلي يتبع الزحام وأوقات الصلاة.",
+            "en": "By car or ride-hailing app; about 5 km from UNS in a straight line. Actual time depends on traffic and prayer times."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "huda-turk",
+              "minutes": 60,
+              "meal": "lunch"
+            }
+          ],
+          "rest": {
+            "ar": "راحة في السكن.",
+            "en": "Rest at UNS."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 60
+            },
+            {
+              "place": "dar-al-madinah-museum",
+              "minutes": 90
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "mohammadiyah-boulevard",
+              "minutes": 90,
+              "meal": "dinner"
+            }
+          ],
+          "transport": {
+            "ar": "مسافة قصيرة بالسيارة من سكن الأنس.",
+            "en": "A short drive from UNS."
+          }
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "زيارة الروضة الشريفة تتطلب حجز موعد عبر تطبيق نسك.",
+      "en": "Visiting the Rawdah requires a booked slot through the Nusuk app."
+    },
+    {
+      "ar": "رتّب المواعيد حول أوقات الصلاة، وتحقق من أوقاتها اليومية من مصدر رسمي.",
+      "en": "Plan around prayer times, and check the day's times from an official source."
+    },
+    {
+      "ar": "اقرأ صفحة «دليل الزائر» لمعرفة النقل وآداب الزيارة.",
+      "en": "Read the Visitor Essentials page for transport and visiting etiquette."
+    }
+  ]
+}

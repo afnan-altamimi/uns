@@ -1,0 +1,94 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Icon from '../../../components/Icon.astro';
+import { t, href, type Lang } from '../../../i18n/ui';
+import { ITINERARIES, PLACE_BY_ID } from '../../../lib/data';
+import { PRIMARY_PROPERTY } from '../../../config/site';
+import { categoryColor, CATEGORY_BY_ID } from '../../../config/categories';
+import { formatDistance, multiStopUrl } from '../../../lib/geo';
+import type { Itinerary } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return ITINERARIES.flatMap((it) => [
+    { params: { lang: undefined, id: it.id }, props: { lang: 'ar' as Lang, it } },
+    { params: { lang: 'en', id: it.id }, props: { lang: 'en' as Lang, it } },
+  ]);
+}
+const { lang, it } = Astro.props as { lang: Lang; it: Itinerary };
+const s = t(lang);
+const place = (id: string) => PLACE_BY_ID.get(id)!;
+const allIds = [...new Set(it.days.flatMap((d) => d.segments.flatMap((g) => g.stops.map((x) => x.place))))];
+const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en');
+const L = lang === 'ar'
+  ? { dayRoute: 'افتح مسار اليوم في خرائط Google', estimate: 'المدد تقديرية.', tips: 'ملاحظات', back: 'كل البرامج', fromUns: 'من سكن الأنس' }
+  : { dayRoute: 'Open this day\'s route in Google Maps', estimate: 'Durations are estimates.', tips: 'Notes', back: 'All itineraries', fromUns: 'from UNS' };
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'TouristTrip', name: it.title[lang], description: it.summary[lang],
+  itinerary: { '@type': 'ItemList', itemListElement: allIds.map((id, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: place(id).name[lang], geo: { '@type': 'GeoCoordinates', latitude: place(id).lat, longitude: place(id).lng } } })) },
+};
+---
+<Base lang={lang} title={it.title[lang]} description={it.summary[lang]} active="plan" jsonLd={jsonLd}>
+  <PageHero eyebrow={s.nav.plan} title={it.title[lang]} lead={it.summary[lang]}>
+    <div class="actions">
+      <button type="button" class="btn" data-copy-itin={allIds.join(',')} data-toast={s.copiedItinerary}><Icon name="plus" /> {s.copyItinerary}</button>
+      <button type="button" class="btn btn--ghost" data-share={href(lang, `plan/${it.id}`)} data-title={it.title[lang]} data-copied={s.copied}><Icon name="share" /> {s.share}</button>
+    </div>
+  </PageHero>
+  <div class="container narrow section">
+    {it.days.map((d, di) => {
+      const stops = d.segments.flatMap((g) => g.stops.map((x) => place(x.place)));
+      return (
+        <section class="day">
+          <h2><span class="day__n">{s.day} {nf.format(di + 1)}</span> {d.title[lang]}</h2>
+          {d.intro?.[lang] && <p>{d.intro[lang]}</p>}
+          {d.segments.map((g) => (
+            <div class="seg">
+              <h3 class="seg__period">{s.periods[g.period]}</h3>
+              {g.transport?.[lang] && <p class="seg__note"><Icon name="car" size={16} /> {g.transport[lang]}</p>}
+              <ol class="stops">
+                {g.stops.map((x) => { const p = place(x.place); return (
+                  <li style={`--c:${categoryColor(p.category)}`}>
+                    <span class="dot" aria-hidden="true"></span>
+                    <div>
+                      <a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a>
+                      <span class="stop-meta">{CATEGORY_BY_ID[p.category].label[lang]} · ~{nf.format(x.minutes)} {s.minutes}{x.meal && <> · {s.meals[x.meal]}</>} · {formatDistance(p.distanceM, lang)} {L.fromUns} ({s.straightLine})</span>
+                      {x.note?.[lang] && <p class="stop-note">{x.note[lang]}</p>}
+                    </div>
+                  </li>); })}
+              </ol>
+              {g.rest?.[lang] && <p class="seg__note seg__rest">{g.rest[lang]}</p>}
+            </div>
+          ))}
+          <a class="btn btn--ghost" href={multiStopUrl([PRIMARY_PROPERTY, ...stops])} target="_blank" rel="noopener"><Icon name="directions" /> {L.dayRoute}</a>
+        </section>
+      );
+    })}
+    <p class="muted">{L.estimate}</p>
+    {it.tips.length > 0 && (
+      <aside class="callout"><h2 class="h4">{L.tips}</h2><ul>{it.tips.map((tip) => <li>{tip[lang]}</li>)}</ul></aside>
+    )}
+    <p><a href={href(lang, 'plan')}>{L.back}</a></p>
+  </div>
+</Base>
+<script>
+  import { addToPlan } from '../../../lib/storage';
+  import { toast } from '../../../scripts/saved-ui';
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-itin]').forEach((b) =>
+    b.addEventListener('click', () => { addToPlan(b.dataset.copyItin!.split(',')); toast(b.dataset.toast!); }));
+</script>
+<style>
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .day { margin-bottom: var(--space-7); }
+  .day__n { display: inline-block; font-size: 0.8rem; font-family: var(--font-body); color: var(--brown-700); background: var(--sand-100); padding: 0.1rem 0.6rem; border-radius: 999px; vertical-align: middle; margin-inline-end: 0.4rem; }
+  .seg { border-inline-start: 2px solid var(--sand); padding-inline-start: var(--space-4); margin-block: var(--space-4); }
+  .seg__period { font-size: 1rem; color: var(--brown-700); margin: 0 0 var(--space-2); }
+  .seg__note { font-size: 0.9rem; color: var(--muted); display: flex; gap: 0.4rem; align-items: start; }
+  .seg__rest { font-style: italic; }
+  .stops { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+  .stops li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; }
+  .stops .dot { width: 0.8rem; height: 0.8rem; border-radius: 50%; background: var(--c); margin-top: 0.45rem; }
+  .stops a { font-weight: 700; }
+  .stop-meta { display: block; font-size: 0.85rem; color: var(--muted); }
+  .stop-note { margin: 0.2rem 0 0; font-size: 0.9rem; }
+</style>

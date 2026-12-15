@@ -1,0 +1,93 @@
+{
+  "id": "food-and-coffee",
+  "order": 8,
+  "audience": [
+    "food"
+  ],
+  "title": {
+    "ar": "الطعام والقهوة",
+    "en": "Food and coffee"
+  },
+  "summary": {
+    "ar": "يوم يتبع المائدة: فطور، قهوة مختصة، غداء سعودي، وحلويات.",
+    "en": "A day built around the table: breakfast, specialty coffee, a Saudi lunch and sweets."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "يوم المذاق",
+        "en": "A day of flavours"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "al-hatab-bakery-qaswa",
+              "minutes": 30,
+              "meal": "breakfast"
+            },
+            {
+              "place": "soul-specialty-coffee",
+              "minutes": 45,
+              "meal": "coffee"
+            }
+          ]
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "al-romansiah-salam",
+              "minutes": 75,
+              "meal": "lunch"
+            }
+          ],
+          "rest": {
+            "ar": "راحة في السكن.",
+            "en": "Rest at UNS."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "raslania",
+              "minutes": 60,
+              "meal": "coffee"
+            },
+            {
+              "place": "central-dates-market",
+              "minutes": 45
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "kunafa-factory-mohammadiyah",
+              "minutes": 30,
+              "meal": "snack"
+            },
+            {
+              "place": "albaik-near-uns",
+              "minutes": 45,
+              "meal": "dinner"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "مواعيد العمل في هذا البرنامج غير مدرجة عمدًا لأنها تتغير؛ تحقق منها قبل الذهاب.",
+      "en": "Opening hours are deliberately not listed here because they change; confirm before you go."
+    },
+    {
+      "ar": "لا يقدّم الدليل تقييمات؛ الاختيار مبني على التنوع والقرب من السكن.",
+      "en": "This guide does not give ratings; picks are based on variety and closeness to UNS."
+    }
+  ]
+}

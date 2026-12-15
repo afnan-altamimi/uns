@@ -1,0 +1,231 @@
+{
+  "id": "three-days-complete",
+  "order": 3,
+  "audience": [
+    "first-time",
+    "history",
+    "food"
+  ],
+  "title": {
+    "ar": "ثلاثة أيام في المدينة",
+    "en": "Three days in Madinah"
+  },
+  "summary": {
+    "ar": "برنامج متوازن: العبادة والتاريخ والمتاحف وتجربة الطعام والقهوة في المدينة.",
+    "en": "A balanced plan: worship, history, museums, and Madinah's food and coffee."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "المسجد النبوي",
+        "en": "The Prophet's Mosque"
+      },
+      "segments": [
+        {
+          "period": "dawn",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 120
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة أو تطبيق نقل؛ المسافة من سكن الأنس نحو ٥ كم بخط مستقيم، والوقت الفعلي يتبع الزحام وأوقات الصلاة.",
+            "en": "By car or ride-hailing app; about 5 km from UNS in a straight line. Actual time depends on traffic and prayer times."
+          }
+        },
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "prophets-mosque-architecture-exhibition",
+              "minutes": 45
+            },
+            {
+              "place": "holy-quran-exhibition",
+              "minutes": 45
+            }
+          ],
+          "transport": {
+            "ar": "المعالم المحيطة بالمسجد النبوي متقاربة ويمكن التنقل بينها مشيًا.",
+            "en": "The sites around the Prophet's Mosque are close together and can be walked between."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "huda-turk",
+              "minutes": 60,
+              "meal": "lunch"
+            }
+          ],
+          "rest": {
+            "ar": "راحة في السكن.",
+            "en": "Rest at UNS."
+          }
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 60
+            },
+            {
+              "place": "saadeddin-pastry",
+              "minutes": 30,
+              "meal": "snack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "قباء وأحد والمساجد التاريخية",
+        "en": "Quba, Uhud and the historic mosques"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 60
+            },
+            {
+              "place": "salman-al-farsi-farm-and-faqir-well",
+              "minutes": 30
+            }
+          ],
+          "transport": {
+            "ar": "مسافة قصيرة بالسيارة من سكن الأنس.",
+            "en": "A short drive from UNS."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "mount-uhud",
+              "minutes": 45
+            },
+            {
+              "place": "sayyid-al-shuhada-mosque",
+              "minutes": 30
+            },
+            {
+              "place": "mama-ghanouj",
+              "minutes": 75,
+              "meal": "lunch"
+            }
+          ]
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "masjid-al-qiblatayn",
+              "minutes": 30
+            },
+            {
+              "place": "seven-mosques",
+              "minutes": 45
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "mohammadiyah-boulevard",
+              "minutes": 90,
+              "meal": "dinner"
+            }
+          ],
+          "transport": {
+            "ar": "مسافة قصيرة بالسيارة من سكن الأنس.",
+            "en": "A short drive from UNS."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "المتاحف والأسواق",
+        "en": "Museums and markets"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "dar-al-madinah-museum",
+              "minutes": 90
+            },
+            {
+              "place": "as-safiyyah-museum",
+              "minutes": 75
+            }
+          ]
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "al-romansiah-salam",
+              "minutes": 75,
+              "meal": "lunch"
+            }
+          ],
+          "rest": {
+            "ar": "راحة في السكن.",
+            "en": "Rest at UNS."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "hejaz-railway-museum",
+              "minutes": 45
+            },
+            {
+              "place": "central-dates-market",
+              "minutes": 60
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "raslania",
+              "minutes": 60,
+              "meal": "coffee"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "رتّب المواعيد حول أوقات الصلاة، وتحقق من أوقاتها اليومية من مصدر رسمي.",
+      "en": "Plan around prayer times, and check the day's times from an official source."
+    },
+    {
+      "ar": "زيارة الروضة الشريفة تتطلب حجز موعد عبر تطبيق نسك.",
+      "en": "Visiting the Rawdah requires a booked slot through the Nusuk app."
+    },
+    {
+      "ar": "في أشهر الصيف اجعل الزيارات الخارجية في الصباح الباكر أو بعد العصر، واحمل الماء.",
+      "en": "In the summer months keep outdoor visits to early morning or late afternoon, and carry water."
+    },
+    {
+      "ar": "مواعيد العمل في هذا البرنامج غير مدرجة عمدًا لأنها تتغير؛ تحقق منها قبل الذهاب.",
+      "en": "Opening hours are deliberately not listed here because they change; confirm before you go."
+    }
+  ]
+}

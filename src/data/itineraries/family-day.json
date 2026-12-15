@@ -1,0 +1,98 @@
+{
+  "id": "family-day",
+  "order": 6,
+  "audience": [
+    "family"
+  ],
+  "title": {
+    "ar": "يوم للعائلة",
+    "en": "A family day"
+  },
+  "summary": {
+    "ar": "مزيج من المتاحف المناسبة للعائلة والحدائق ومكان مريح للعشاء.",
+    "en": "Family-friendly museums, parks and an easy place for dinner."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "يوم عائلي",
+        "en": "Family day"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 45
+            },
+            {
+              "place": "as-safiyyah-museum",
+              "minutes": 90,
+              "note": {
+                "ar": "متحف وحديقة تناسب الأطفال.",
+                "en": "A museum and garden that suit children."
+              }
+            }
+          ]
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "mama-ghanouj",
+              "minutes": 75,
+              "meal": "lunch"
+            }
+          ],
+          "rest": {
+            "ar": "راحة في السكن.",
+            "en": "Rest at UNS."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "king-fahd-park",
+              "minutes": 75
+            }
+          ],
+          "transport": {
+            "ar": "مسافة قصيرة بالسيارة من سكن الأنس.",
+            "en": "A short drive from UNS."
+          }
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "anast-mohammadiyah",
+              "minutes": 30,
+              "meal": "snack"
+            },
+            {
+              "place": "mohammadiyah-boulevard",
+              "minutes": 75,
+              "meal": "dinner"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "في أشهر الصيف اجعل الزيارات الخارجية في الصباح الباكر أو بعد العصر، واحمل الماء.",
+      "en": "In the summer months keep outdoor visits to early morning or late afternoon, and carry water."
+    },
+    {
+      "ar": "مواعيد العمل في هذا البرنامج غير مدرجة عمدًا لأنها تتغير؛ تحقق منها قبل الذهاب.",
+      "en": "Opening hours are deliberately not listed here because they change; confirm before you go."
+    },
+    {
+      "ar": "احمل ماءً وقبعات للأطفال في الأماكن المفتوحة.",
+      "en": "Bring water and hats for children at outdoor sites."
+    }
+  ]
+}

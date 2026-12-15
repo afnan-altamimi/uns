@@ -1,0 +1,255 @@
+{
+  "id": "five-days-slow",
+  "order": 4,
+  "audience": [
+    "first-time",
+    "relaxed",
+    "family"
+  ],
+  "title": {
+    "ar": "خمسة أيام بإيقاع هادئ",
+    "en": "Five unhurried days"
+  },
+  "summary": {
+    "ar": "خمسة أيام بأنشطة أقل في كل يوم، مع رحلة يوم إلى وادي الجن ووقت حر قرب السكن.",
+    "en": "Five days with fewer stops per day, a day trip to Wadi Al-Jinn and free time near UNS."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "الوصول والمسجد النبوي",
+        "en": "Arrival and the Prophet's Mosque"
+      },
+      "segments": [
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 120
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة أو تطبيق نقل؛ المسافة من سكن الأنس نحو ٥ كم بخط مستقيم، والوقت الفعلي يتبع الزحام وأوقات الصلاة.",
+            "en": "By car or ride-hailing app; about 5 km from UNS in a straight line. Actual time depends on traffic and prayer times."
+          }
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "huda-turk",
+              "minutes": 60,
+              "meal": "dinner"
+            }
+          ]
+        }
+      ],
+      "intro": {
+        "ar": "يوم خفيف بعد السفر.",
+        "en": "A light day after travelling."
+      }
+    },
+    {
+      "title": {
+        "ar": "قباء والحي القريب",
+        "en": "Quba and the nearby area"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 60
+            },
+            {
+              "place": "quba-market",
+              "minutes": 45
+            }
+          ],
+          "transport": {
+            "ar": "مسافة قصيرة بالسيارة من سكن الأنس.",
+            "en": "A short drive from UNS."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "salman-al-farsi-farm-and-faqir-well",
+              "minutes": 30
+            },
+            {
+              "place": "lagom-cafe",
+              "minutes": 45,
+              "meal": "coffee"
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "king-fahd-park",
+              "minutes": 60
+            },
+            {
+              "place": "mohammadiyah-boulevard",
+              "minutes": 90,
+              "meal": "dinner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "أحد والتاريخ",
+        "en": "Uhud and history"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "mount-uhud",
+              "minutes": 45
+            },
+            {
+              "place": "sayyid-al-shuhada-mosque",
+              "minutes": 30
+            },
+            {
+              "place": "jabal-al-rumah",
+              "minutes": 30
+            }
+          ]
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "mama-ghanouj",
+              "minutes": 75,
+              "meal": "lunch"
+            }
+          ],
+          "rest": {
+            "ar": "راحة في السكن.",
+            "en": "Rest at UNS."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "seven-mosques",
+              "minutes": 45
+            },
+            {
+              "place": "masjid-al-qiblatayn",
+              "minutes": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "رحلة يوم إلى وادي الجن",
+        "en": "Day trip to Wadi Al-Jinn"
+      },
+      "segments": [
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "wadi-al-jinn",
+              "minutes": 150,
+              "note": {
+                "ar": "خارج المدينة؛ تحقق من الطريق والطقس قبل الخروج.",
+                "en": "Outside the city; check the road and weather before setting out."
+              }
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة؛ نحو ٤٠ كم بخط مستقيم شمال غرب السكن.",
+            "en": "By car; about 40 km in a straight line north-west of UNS."
+          }
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "albaik-near-uns",
+              "minutes": 45,
+              "meal": "dinner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "المتاحف والهدايا",
+        "en": "Museums and gifts"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "dar-al-madinah-museum",
+              "minutes": 90
+            },
+            {
+              "place": "as-safiyyah-museum",
+              "minutes": 75
+            }
+          ]
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "central-dates-market",
+              "minutes": 60
+            },
+            {
+              "place": "arabian-oud-hezam",
+              "minutes": 30
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 60
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "رتّب المواعيد حول أوقات الصلاة، وتحقق من أوقاتها اليومية من مصدر رسمي.",
+      "en": "Plan around prayer times, and check the day's times from an official source."
+    },
+    {
+      "ar": "في أشهر الصيف اجعل الزيارات الخارجية في الصباح الباكر أو بعد العصر، واحمل الماء.",
+      "en": "In the summer months keep outdoor visits to early morning or late afternoon, and carry water."
+    },
+    {
+      "ar": "وادي الجن رحلة بالسيارة خارج المدينة؛ لا تذهب في أوقات المطر أو السيول.",
+      "en": "Wadi Al-Jinn is a drive outside the city; avoid it during rain or flash-flood warnings."
+    },
+    {
+      "ar": "مواعيد العمل في هذا البرنامج غير مدرجة عمدًا لأنها تتغير؛ تحقق منها قبل الذهاب.",
+      "en": "Opening hours are deliberately not listed here because they change; confirm before you go."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "id": "heritage-and-culture",
+  "order": 10,
+  "audience": [
+    "history",
+    "culture"
+  ],
+  "title": {
+    "ar": "التراث والثقافة",
+    "en": "Heritage and culture"
+  },
+  "summary": {
+    "ar": "متاحف وعمارة وفنون: محطة الحجاز، دار المدينة، مركز المدينة للفنون ومجمع الملك فهد.",
+    "en": "Museums, architecture and art: the Hejaz Railway, Dar Al Madinah, the Madinah Arts Center and the King Fahd Complex."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "يوم الثقافة",
+        "en": "Culture day"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "king-fahd-quran-complex",
+              "minutes": 90,
+              "note": {
+                "ar": "الزيارات قد تتطلب ترتيبًا مسبقًا؛ تحقق قبل الذهاب.",
+                "en": "Tours may need arranging in advance; check before going."
+              }
+            }
+          ]
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "dar-al-madinah-museum",
+              "minutes": 90
+            },
+            {
+              "place": "coffee-address-king-abdullah",
+              "minutes": 30,
+              "meal": "coffee"
+            }
+          ]
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "hejaz-railway-museum",
+              "minutes": 45
+            },
+            {
+              "place": "as-safiyyah-museum",
+              "minutes": 75
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "madinah-arts-center",
+              "minutes": 60
+            },
+            {
+              "place": "swiss-butter",
+              "minutes": 75,
+              "meal": "dinner"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "مواعيد العمل في هذا البرنامج غير مدرجة عمدًا لأنها تتغير؛ تحقق منها قبل الذهاب.",
+      "en": "Opening hours are deliberately not listed here because they change; confirm before you go."
+    },
+    {
+      "ar": "يمكن نقل أي محطة إلى «خطتي» وإعادة ترتيبها.",
+      "en": "Any stop can be copied to My Plan and reordered."
+    }
+  ]
+}

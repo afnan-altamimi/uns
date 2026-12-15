@@ -56,6 +56,7 @@ interface State {
 }
 
 const WALKABLE_MAX = 1500;
+const FALLBACK_STYLE = '/map/fallback-style.json';
 
 export function initExplorer(root: HTMLElement) {
   const cfg = JSON.parse(root.querySelector('[data-config]')!.textContent!) as Config;
@@ -287,7 +288,8 @@ export function initExplorer(root: HTMLElement) {
     const wrap = $('[data-map]');
     const status = $('[data-map-status]');
     try {
-      const ml = await import('maplibre-gl');
+      const [ml, worker] = await Promise.all([import('maplibre-gl'), import('maplibre-gl/dist/maplibre-gl-worker.mjs?url')]);
+      ml.setWorkerUrl(worker.default);
       map = new ml.Map({
         container: wrap,
         style: cfg.styleUrl,
@@ -312,19 +314,24 @@ export function initExplorer(root: HTMLElement) {
       el.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 58V29a18 18 0 0 1 36 0v29" fill="none" stroke="#F5F0E6" stroke-width="5" stroke-linejoin="round"/><path d="M24 58V36a8 8 0 0 1 16 0v22z" fill="#CBB99F"/><circle cx="32" cy="23.5" r="3.4" fill="#CBB99F"/></svg><span>${esc(cfg.property.name)}</span>`;
       new ml.Marker({ element: el, anchor: 'bottom' }).setLngLat([cfg.property.lng, cfg.property.lat]).addTo(map);
 
+      let usedFallback = false;
       map.on('error', (e) => {
-        // Tile/style failures: keep the list usable and tell the user once.
-        if (!mapReady) {
-          status.textContent = S.mapError;
-          status.hidden = false;
-        }
         console.warn('[map]', e.error?.message ?? e);
+        // If the tile provider is unreachable before the first load, switch to the
+        // bundled offline basemap (major roads only) so markers still have context.
+        if (!mapReady && !usedFallback && map) {
+          usedFallback = true;
+          root.dataset.basemap = 'fallback';
+          map.setStyle(FALLBACK_STYLE);
+          status.textContent = S.basemapFallback;
+          status.classList.add('is-banner');
+        }
       });
 
       map.on('load', () => {
         if (!map) return;
         mapReady = true;
-        status.hidden = true;
+        if (!usedFallback) status.hidden = true;
         brandStyle(map);
         for (const c of cfg.categories) {
           if (!map.hasImage(`cat-${c.id}`)) map.addImage(`cat-${c.id}`, iconImage(c.icon), { pixelRatio: 2 });

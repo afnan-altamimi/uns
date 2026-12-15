@@ -1,5 +1,7 @@
 @import './tokens.css';
 
+[hidden] { display: none !important; }
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -99,3 +101,5 @@ html[lang='en'] .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; fo
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+.container.narrow { width: min(100% - 2.5rem, 820px); }
+.h4 { font-size: var(--step-1); margin-top: 0; }

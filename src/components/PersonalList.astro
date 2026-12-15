@@ -1,0 +1,53 @@
+---
+/**
+ * Client-rendered list backed by localStorage: "saved" places or "my plan".
+ * The place payload is embedded so the list works offline and with no server.
+ */
+import Icon from './Icon.astro';
+import '../styles/explorer.css';
+import { t, href, type Lang } from '../i18n/ui';
+import { PLACES } from '../lib/data';
+import { CATEGORY_BY_ID, categoryColor } from '../config/categories';
+interface Props { lang: Lang; mode: 'saved' | 'plan' }
+const { lang, mode } = Astro.props;
+const s = t(lang);
+const payload = Object.fromEntries(PLACES.map((p) => [p.id, {
+  n: p.name[lang], c: CATEGORY_BY_ID[p.category].label[lang], col: categoryColor(p.category),
+  lat: p.lat, lng: p.lng, d: Math.round(p.distanceM), u: href(lang, `places/${p.slug}`),
+}]));
+const strings = {
+  empty: mode === 'saved' ? s.savedEmpty : s.planEmpty,
+  moveUp: s.moveUp, moveDown: s.moveDown, remove: s.remove, straight: s.straightLine,
+  shared: lang === 'ar' ? 'هذه خطة مشتركة عبر رابط. هل تريد إضافتها إلى خطتك؟' : 'This is a plan shared by link. Add it to your plan?',
+  importBtn: lang === 'ar' ? 'أضف إلى خطتي' : 'Add to my plan',
+  copied: s.copied, cleared: lang === 'ar' ? 'مُسحت الخطة' : 'Plan cleared',
+  confirmClear: lang === 'ar' ? 'اضغط مرة أخرى للتأكيد' : 'Tap again to confirm',
+};
+---
+<div class="personal" data-personal={mode} data-lang={lang}>
+  <script type="application/json" data-places set:html={JSON.stringify(payload)} />
+  <script type="application/json" data-strings set:html={JSON.stringify(strings)} />
+  <div class="personal__import callout" data-import hidden>
+    <p>{strings.shared}</p>
+    <button type="button" class="btn" data-import-btn>{strings.importBtn}</button>
+  </div>
+  <p class="personal__empty" data-empty>{strings.empty}</p>
+  <ol class="personal__list" data-list></ol>
+  {mode === 'plan' && (
+    <div class="personal__actions" data-actions hidden>
+      <a class="btn" data-route target="_blank" rel="noopener"><Icon name="directions" /> {s.openRoute}</a>
+      <button type="button" class="btn btn--ghost" data-share-plan><Icon name="share" /> {s.share}</button>
+      <button type="button" class="btn btn--ghost" data-clear>{s.clearPlan}</button>
+    </div>
+  )}
+  {mode === 'plan' && <p class="personal__note muted" data-actions-note hidden>{lang === 'ar' ? 'يفتح المسار أول ١٠ محطات من سكن الأنس بالترتيب الذي اخترته.' : 'The route opens the first 10 stops from UNS Residence in your chosen order.'}</p>}
+</div>
+<script>
+  import { initPersonal } from '../scripts/personal';
+  document.querySelectorAll<HTMLElement>('[data-personal]').forEach(initPersonal);
+</script>
+<style>
+  .personal__empty { color: var(--muted); padding: var(--space-5); background: var(--paper); border: 1px dashed var(--line); border-radius: var(--radius-m); }
+  .personal__list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); counter-reset: stop; }
+  .personal__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+</style>

@@ -1,0 +1,108 @@
+{
+  "id": "religious-historical",
+  "order": 7,
+  "audience": [
+    "religious",
+    "history"
+  ],
+  "title": {
+    "ar": "المدينة الدينية والتاريخية",
+    "en": "Religious and historical Madinah"
+  },
+  "summary": {
+    "ar": "المساجد والمواضع المرتبطة بالسيرة النبوية بترتيب جغرافي يقلل التنقل.",
+    "en": "Mosques and sites linked to the Prophet's life, in a geographic order that cuts travel."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "مواضع السيرة",
+        "en": "Sites of the Seerah"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 60
+            },
+            {
+              "place": "masjid-al-jumuah",
+              "minutes": 20
+            }
+          ],
+          "transport": {
+            "ar": "مسافة قصيرة بالسيارة من سكن الأنس.",
+            "en": "A short drive from UNS."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 90
+            },
+            {
+              "place": "al-baqi",
+              "minutes": 30
+            },
+            {
+              "place": "masjid-al-ghamama",
+              "minutes": 20
+            },
+            {
+              "place": "saqifah-bani-saidah",
+              "minutes": 20
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة أو تطبيق نقل؛ المسافة من سكن الأنس نحو ٥ كم بخط مستقيم، والوقت الفعلي يتبع الزحام وأوقات الصلاة.",
+            "en": "By car or ride-hailing app; about 5 km from UNS in a straight line. Actual time depends on traffic and prayer times."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "masjid-al-qiblatayn",
+              "minutes": 30
+            },
+            {
+              "place": "seven-mosques",
+              "minutes": 45
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "sayyid-al-shuhada-mosque",
+              "minutes": 30
+            },
+            {
+              "place": "mount-uhud",
+              "minutes": 45
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "رتّب المواعيد حول أوقات الصلاة، وتحقق من أوقاتها اليومية من مصدر رسمي.",
+      "en": "Plan around prayer times, and check the day's times from an official source."
+    },
+    {
+      "ar": "ما يُذكر في الدليل عن السيرة مأخوذ من مصادر منشورة؛ راجع المصادر في صفحة كل مكان.",
+      "en": "Seerah notes in this guide come from published sources; see the sources on each place page."
+    },
+    {
+      "ar": "في أشهر الصيف اجعل الزيارات الخارجية في الصباح الباكر أو بعد العصر، واحمل الماء.",
+      "en": "In the summer months keep outdoor visits to early morning or late afternoon, and carry water."
+    }
+  ]
+}
