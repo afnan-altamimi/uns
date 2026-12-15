@@ -398,7 +398,7 @@ export function initExplorer(root: HTMLElement) {
           if (!f || !map) return;
           const src = map.getSource('places') as GeoJSONSource;
           const z = await src.getClusterExpansionZoom(f.properties.cluster_id);
-          map.easeTo({ center: (f.geometry as GeoJSON.Point).coordinates as [number, number], zoom: z + 0.3 });
+          map.easeTo({ center: (f.geometry as { coordinates: number[] }).coordinates as [number, number], zoom: z + 0.3 });
         });
         for (const layer of ['place-dot', 'place-icon']) {
           map.on('click', layer, (e: MapLayerMouseEvent) => {

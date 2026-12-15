@@ -24,7 +24,7 @@ const { lang, nav, group, title, description, intro, eyebrow, sections } = Astro
 const s = t(lang);
 const places = PLACES.filter((p) => p.group === group);
 const sorted = (arr: typeof places) => [...arr].sort((a, b) => Number(b.featured) - Number(a.featured) || a.distanceM - b.distanceM);
-const groups = sections ?? [...new Set(places.map((p) => p.category))].map((c) => ({ categories: [c] }));
+const groups: { categories: string[]; title?: string; note?: string }[] = sections ?? [...new Set(places.map((p) => p.category))].map((c) => ({ categories: [c] }));
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',

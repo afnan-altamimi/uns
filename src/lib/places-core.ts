@@ -8,7 +8,7 @@ export interface WalkInfo {
   meters: number;
   minutes: number;
   /** Metres from the place / property to the nearest mapped path. */
-  snapMeters: number;
+  snapM: number;
 }
 
 export interface EnrichedPlace extends Place {

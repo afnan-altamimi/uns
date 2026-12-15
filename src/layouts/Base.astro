@@ -60,7 +60,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     <script is:inline>
       // Remember the visitor's language choice (Arabic is the default).
-      try { localStorage.setItem('uns:lang', document.documentElement.lang); } catch (e) {}
+      try { localStorage.setItem('uns:lang', document.documentElement.lang); } catch { /* storage unavailable */ }
     </script>
     <slot name="head" />
   </head>
