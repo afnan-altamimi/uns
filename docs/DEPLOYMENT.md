@@ -1,6 +1,13 @@
 # Deployment
 
-**Nothing is publicly deployed.** Public deployment, a custom domain and indexing all require the owner's approval.
+## Production (approved by the owner on 2026-12-15)
+- `main` is the production branch. Hosting: **Cloudflare Pages** (free plan) connected to the private GitHub repo, so every push to `main` deploys automatically; other branches get private-looking preview URLs.
+- Build settings: framework preset *Astro*, build command `npm run build`, output directory `dist`, Node from `.nvmrc` (22).
+- Environment variable (Production): `PUBLIC_SITE_URL=https://<project>.pages.dev`. Do **not** set `PUBLIC_ALLOW_INDEXING` until the owner approves indexing.
+- Indexing is blocked three ways: `<meta name="robots" content="noindex">`, `robots.txt` Disallow, and the `X-Robots-Tag` header in `public/_headers`.
+- No domain purchase, no paid plan.
+
+Earlier note (before approval): public deployment, a custom domain and indexing all require the owner's approval.
 
 ## Private preview (now)
 ### GitHub Codespaces (recommended)
