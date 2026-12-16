@@ -32,7 +32,7 @@ const roadPath = (rank: number) =>
   gj.features
     .filter((f) => f.properties.r === rank)
     .flatMap((f) => (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates) as number[][][])
-    .map((ln) => 'M' + ln.map(([lng, lat]) => { const [u, v] = toUV(lat, lng); return `${(u * VW).toFixed(1)} ${(v * VH).toFixed(1)}`; }).join('L'))
+    .map((ln) => 'M' + ln.map(([lng, lat]) => { const [u, v] = toUV(lat, lng); return `${Math.round(u * VW)} ${Math.round(v * VH)}`; }).join('L'))
     .join('');
 const major = roadPath(1);
 const minor = roadPath(2);
@@ -86,7 +86,7 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
     <div class="beat beat--1">
       <p class="beat__kicker mono">{c.arrivalKicker} · {coord}</p>
       <h1 class="arrival" id="journey-title">
-        {words.map((w, i) => <span class="arrival__w" style={`--i:${i}`}>{w}</span>)}
+        {words.map((w, i) => <Fragment>{i > 0 && ' '}<span class="arrival__w" style={`--i:${i}`}>{w}</span></Fragment>)}
       </h1>
       <p class="arrival__alt" lang={ar ? 'en' : 'ar'}>{SITE.brand.tagline[ar ? 'en' : 'ar']}</p>
       <div class="arrival__foot">
@@ -189,8 +189,8 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
   :global(html[lang='ar']) .arrival { line-height: 1.35; }
   .arrival__w { display: inline-block; animation: wordIn 1.6s var(--ease) both; animation-delay: calc(0.35s + var(--i) * 0.16s); }
   @keyframes wordIn {
-    from { opacity: 0; filter: blur(18px); transform: translate3d(0, 0.18em, 0); font-variation-settings: 'HEXP' 100; }
-    to { opacity: 1; filter: blur(0); transform: none; font-variation-settings: 'HEXP' 0; }
+    from { opacity: 0; filter: blur(18px); transform: translate3d(0, 0.18em, 0); }
+    to { opacity: 1; filter: blur(0); transform: none; }
   }
   .arrival__alt { margin: 1.2rem 0 0; font-family: var(--font-display); font-weight: 300; color: var(--sand); font-size: clamp(1rem, 0.8rem + 0.8vw, 1.35rem); animation: fadeIn 1.4s var(--ease) 1.4s both; }
   .beat--1 .beat__kicker { animation: fadeIn 1.2s var(--ease) 0.1s both; margin-bottom: clamp(1.5rem, 4vh, 3rem); }

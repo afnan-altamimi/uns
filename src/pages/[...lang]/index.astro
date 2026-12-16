@@ -33,3 +33,9 @@ const jsonLd = {
   <Journeys lang={lang} />
   <Closing lang={lang} />
 </Base>
+
+<script>
+  import { initProgress } from '../../scripts/immersive/scroll';
+  // Pass-through scenes (exploration aperture, journeys, closing ridge) read --p.
+  initProgress();
+</script>

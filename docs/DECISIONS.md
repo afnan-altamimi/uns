@@ -20,3 +20,6 @@
 | 16 | 2026-12-15 | Generative place artwork instead of flat placeholders | Elevated look without unlicensed photos |
 | 17 | 2026-12-15 | Production on GitHub Pages at /uns/, repo made public by the owner, deploy from `gh-pages` via CI | Owner wanted the same setup as the personal site; free plan has no Pages for private repos |
 | 18 | 2026-12-16 | Hide 28 Overture-only places whose location no second source confirmed; fix Swiss Butter, Bahrya, As-Safiyyah from Google-derived listings | Owner reported wrong map positions; owner chose hide-until-confirmed. List in `scripts/authoring/run_all.py` (UNCONFIRMED) |
+| 19 | 2026-12-16 | Immersive v3 home: native-scroll scenes (`--p`), three.js terrain from SRTM (AWS Terrain Tiles), no GSAP | Owner's immersive redesign brief; scroll is never hijacked, one less dependency, three.js lazy-loaded only with WebGL2 and no reduced-motion |
+| 20 | 2026-12-16 | Readex Pro replaces Alexandria/Reem Kufi; text wordmark + location-mark icon replace the arch emblem | Brief: new contemporary type and wordmark, no decorative arches; Readex covers Arabic and Latin with a width axis for motion |
+| 21 | 2026-12-16 | Data vignettes instead of photos in the chapters | No licensed photos; brief forbids fabricated imagery. Vignettes are drawn from real roads and true bearing to UNS |

@@ -6,6 +6,9 @@ import '@fontsource/ibm-plex-sans-arabic/latin-600.css';
 import '@fontsource-variable/readex-pro/full.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
+// Preload the display face for the current script so the hero headline does not shift on swap.
+import readexArabic from '@fontsource-variable/readex-pro/files/readex-pro-arabic-full-normal.woff2?url';
+import readexLatin from '@fontsource-variable/readex-pro/files/readex-pro-latin-full-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE } from '../config/site';
@@ -41,6 +44,7 @@ const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <html lang={lang} dir={dir(lang)}>
   <head>
     <meta charset="utf-8" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href={lang === 'ar' ? readexArabic : readexLatin} />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />

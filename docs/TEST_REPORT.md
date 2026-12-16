@@ -1,5 +1,25 @@
 # Test report
 
+## v3 immersive redesign — 2026-12-16 (development sandbox, Node 22, Chrome via Playwright)
+| Check | Result |
+| --- | --- |
+| `npm run validate` | ✅ data OK (44 published places, 28 hidden drafts) |
+| `npm run check` | ✅ 0 errors, 0 warnings |
+| `npm run lint` | ✅ 0 problems |
+| `npm test` | ✅ 24/24 |
+| `astro build` | ✅ 135 pages |
+| Playwright (desktop, iPhone 13, Pixel 7) | ✅ 132/132, including axe on 11 pages × 3 profiles and the new `tests/e2e/immersive.spec.ts` (7 × 3): one h1 + skip-to-map, native scroll drives `--p` (no hijack), reduced motion → still scene, no WebGL → still scene, 7 chapters linking to live place pages with straight-line labels, exploration opens the real map, journeys/closing links |
+
+Performance (local `astro preview`, so no network latency; Chromium with SwiftShader WebGL):
+| Profile | FCP | LCP | CLS | Terrain ready |
+| --- | --- | --- | --- | --- |
+| Desktop 1440×900, `/` | 216 ms | 216 ms | 0 | 0.7 s |
+| Mobile 390×844, 4× CPU slowdown, `/` | 452 ms | 868 ms | 0 | 1.6 s |
+| Mobile, 4× CPU, `/en/` | 372 ms | 372 ms | 0 | 1.5 s |
+
+Sizes (gzip): home HTML 95 KB (inline road vignettes), initial JS < 10 KB, three.js terrain chunk 134 KB (lazy, after first paint, only with WebGL2 and no reduced motion), MapLibre 303 KB (lazy, when the map scene is near), terrain data 122 KB (DEM + relief), fonts ≈ 226 KB.
+
+
 Re-run after the v2 redesign on 2026-12-15 in the development sandbox: all checks below still pass (Playwright 111/111 across desktop, iPhone and Android, including axe).
 
 Original run on 2026-12-15 in the development sandbox (Node 22, Google Chrome via Playwright `channel: 'chrome'`).

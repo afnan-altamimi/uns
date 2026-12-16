@@ -33,7 +33,7 @@ const line = `M${pts.join(' L')}`;
   </svg>
 </section>
 <style>
-  .closing { --p: 0; position: relative; overflow: hidden; background: linear-gradient(180deg, var(--ink) 0%, #2a2a20 55%, #4a4235 100%); color: var(--ivory); padding-top: clamp(8rem, 22vh, 14rem); min-height: 100svh; display: grid; grid-template-rows: 1fr auto; }
+  .closing { --p: 1; position: relative; overflow: hidden; background: linear-gradient(180deg, var(--ink) 0%, #2a2a20 55%, #4a4235 100%); color: var(--ivory); padding-top: clamp(8rem, 22vh, 14rem); min-height: 100svh; display: grid; grid-template-rows: 1fr auto; }
   .closing__sun { position: absolute; left: 50%; bottom: 8vh; width: 60vw; aspect-ratio: 1; transform: translate(-50%, calc((1 - var(--p)) * 30%)); border-radius: 50%; background: radial-gradient(circle, rgba(203, 185, 159, 0.4), rgba(148, 116, 85, 0.12) 45%, transparent 70%); pointer-events: none; }
   .closing__inner { position: relative; z-index: 1; text-align: center; display: grid; justify-items: center; gap: 1rem; }
   .closing__title { font-size: clamp(3rem, 1rem + 9vw, 10rem); font-weight: 300; line-height: 1.1; margin: 0; color: var(--ivory); font-variation-settings: 'HEXP' calc(var(--p) * 70); }

@@ -45,10 +45,10 @@ const journeys = ids.map((id) => ITINERARIES.find((x) => x.id === id)).filter((x
   </div>
 </section>
 <style>
-  .journeys { --p: 0; background: var(--ivory); color: var(--charcoal); padding-block: clamp(6rem, 16vh, 11rem); }
+  .journeys { --p: 1; background: var(--ivory); color: var(--charcoal); padding-block: clamp(6rem, 16vh, 11rem); }
   .journeys__head { display: grid; gap: 1.2rem; margin-bottom: clamp(3rem, 8vh, 5rem); }
   .kick { display: flex; gap: 0.9rem; margin: 0; font-size: 0.8rem; color: var(--brown-700); }
-  .kick span { font-family: var(--font-mono); opacity: 0.6; color: var(--charcoal); }
+  .kick span { font-family: var(--font-mono); opacity: 0.75; color: var(--charcoal); }
   .journeys__title { font-size: clamp(2.8rem, 1rem + 7vw, 8rem); font-weight: 300; line-height: 1; margin: 0; color: var(--olive-900); font-variation-settings: 'HEXP' calc(var(--p) * 60); }
   :global(html[lang='ar']) .journeys__title { line-height: 1.25; }
   .journeys__text { max-width: 46ch; color: var(--muted); font-size: var(--t-m); line-height: 1.6; margin: 0; }

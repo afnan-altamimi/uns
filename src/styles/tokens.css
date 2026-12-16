@@ -69,3 +69,9 @@
   --header-h: 72px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* HEXP stretches glyphs horizontally; in Arabic it breaks the visual joining of
+   letters, so typographic width motion is Latin-only. */
+html[lang='ar'] :is(.chapter__title, .chapters__title, .closing__title, .explore__title, .journeys__title, .route__title, .beat__title, .arrival__w) {
+  font-variation-settings: 'HEXP' 0 !important;
+}

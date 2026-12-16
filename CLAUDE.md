@@ -18,12 +18,14 @@ UNS Residence (سكن الأنس) Madinah visitor guide. Read `docs/PROJECT_STAT
 - Places were authored with `scripts/authoring/*.py`; `python scripts/authoring/run_all.py` regenerates all JSON. Edit the script, not only the JSON, or the next regeneration loses the change.
 - Walking routes: `python scripts/routing/walking_routes.py <overture-segments.parquet>`.
 - New images need a licence and credit; otherwise the brand placeholder is used.
+- Home terrain (v3): `python scripts/terrain/build_terrain.py` (needs pillow + numpy) fetches SRTM Terrarium tiles from AWS and writes `public/terrain/*` and `src/data/terrain/*`. Home scenes live in `src/components/immersive/`; scroll progress in `src/scripts/immersive/scroll.ts`.
 
 ## Before committing
 `npm run validate && npm run check && npm run lint && npm test && npx astro build && npx playwright test --trace off`
 
 ## Stack notes
 - Astro 7 static, routes in `src/pages/[...lang]/` with `langPaths()`; Arabic at `/`, English at `/en/`; `trailingSlash: 'always'`.
+- Home: no scroll hijacking; scenes read a CSS `--p` set from native scroll. three.js terrain loads only with WebGL2, no reduced motion and not on low-end devices; otherwise a still relief is shown.
 - MapLibre GL 6 is lazy-loaded; worker set via `?url` import + `setWorkerUrl`. Arabic shaping is native (no RTL plugin).
 - Basemap: OpenFreeMap (no key) with offline fallback `public/map/fallback-style.json` + Overture roads.
 - Playwright uses system Chrome (`channel: 'chrome'`); tests block the tile host to exercise the fallback.

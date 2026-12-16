@@ -55,7 +55,7 @@ export const HOME = {
     approachText: 'Madinah sits in a basin ringed by volcanic lava fields, with Mount Uhud rising to the north. What you see is its real terrain and its actual roads.',
     artNote: 'An artistic view built on real data: SRTM elevation, exaggerated ×3.2 vertically, and roads from Overture Maps. Not a navigation map.',
     unsKicker: 'UNS Residence · Al Ihn',
-    unsTitle: 'Where uns begins',
+    unsTitle: 'Where the warmth begins',
     unsText: 'Your starting point in south-east Madinah. Every distance in this guide is measured from here.',
     rings: 'Rings: 1, 3, 5 and 10 km in a straight line',
     chaptersKicker: 'Experience Madinah',
