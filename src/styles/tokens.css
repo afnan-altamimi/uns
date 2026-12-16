@@ -1,4 +1,4 @@
-/* UNS Residence design tokens — editorial system (v2). See docs/BRAND_GUIDELINES.md. */
+/* UNS Residence design tokens — immersive system (v3). See docs/BRAND_GUIDELINES.md. */
 :root {
   /* Core palette (brand) */
   --olive-700: #424c38; /* primary */
@@ -9,6 +9,8 @@
 
   /* Derived tones */
   --night: #20251b;     /* cinematic dark sections */
+  --ink: #161913;       /* deepest scene tone */
+  --dusk: #2e2a22;      /* warm shadow between charcoal and brown */
   --olive-900: #2b3224;
   --olive-800: #353e2d;
   --olive-500: #66704f;
@@ -25,9 +27,12 @@
   --danger: #9a3a2f;
 
   /* Typography */
-  --font-display: 'Alexandria Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  /* Readex Pro: one variable family for Arabic and Latin display, with a
+     width-like HEXP axis (0–100) used for typographic motion. */
+  --font-display: 'Readex Pro Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
   --font-body: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-logo: 'Reem Kufi Variable', 'IBM Plex Sans Arabic', sans-serif;
+  --font-logo: var(--font-display);
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   /* kept for older components */
   --font-ar-display: var(--font-display);
   --font-en-display: var(--font-display);

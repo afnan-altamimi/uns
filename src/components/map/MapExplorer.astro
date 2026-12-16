@@ -182,9 +182,9 @@ const payload = clientPayload(places);
   .map { position: absolute; inset: 0; background: #ebe5d8; }
   .map__status:global(.is-banner) { inset: auto; top: 72px; inset-inline-start: 14px; inset-inline-end: 70px; text-align: start; font-size: 0.78rem; padding: 0.55rem 0.9rem; background: color-mix(in srgb, var(--night) 88%, transparent); color: var(--on-dark); border: 0; border-radius: 12px; z-index: 3; display: block; backdrop-filter: blur(10px); max-width: 440px; }
   .map__status { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--muted); font-size: var(--step--1); text-align: center; padding: 2rem; }
-  .map-tools { position: absolute; top: 14px; inset-inline-end: 14px; z-index: 4; display: grid; gap: 1px; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-2); }
-  .tool { width: 46px; height: 46px; border: 0; background: color-mix(in srgb, var(--night) 90%, transparent); color: var(--ivory); display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(10px); transition: background 0.3s, color 0.3s; }
-  .tool:hover { background: var(--olive-700); }
+  .map-tools { position: absolute; top: 14px; inset-inline-end: 14px; z-index: 4; display: grid; gap: 8px; }
+  .tool { width: 44px; height: 44px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--ivory) 82%, transparent); color: var(--night); box-shadow: 0 1px 0 rgba(22, 25, 19, 0.08), 0 6px 18px rgba(22, 25, 19, 0.12); display: grid; place-items: center; cursor: pointer; backdrop-filter: blur(10px); transition: background 0.3s, color 0.3s; }
+  .tool:hover { background: var(--night); color: var(--ivory); }
   .tool[aria-pressed='true'] { background: var(--sand); color: var(--night); }
   .view-toggle { position: absolute; z-index: 6; top: 14px; inset-inline-start: 14px; background: var(--night); border-color: var(--night); box-shadow: var(--shadow-2); }
   .explorer[data-view='list'] .view-toggle { position: fixed; top: auto; bottom: calc(96px + env(safe-area-inset-bottom)); inset-inline-start: 50%; transform: translateX(-50%); }

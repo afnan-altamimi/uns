@@ -1,0 +1,21 @@
+{
+  "bounds": {
+    "south": 24.335,
+    "north": 24.565,
+    "west": 39.475,
+    "east": 39.765
+  },
+  "size": [
+    512,
+    443
+  ],
+  "elevation": {
+    "min": 579.1,
+    "max": 1084.0
+  },
+  "meters": {
+    "width": 29388,
+    "height": 25432
+  },
+  "source": "AWS Terrain Tiles (Terrarium), Mapzen / AWS Open Data; SRTM and other open DEMs"
+}

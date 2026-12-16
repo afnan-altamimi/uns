@@ -313,7 +313,7 @@ export function initExplorer(root: HTMLElement) {
       el.className = 'uns-marker';
       el.setAttribute('role', 'img');
       el.setAttribute('aria-label', cfg.property.name);
-      el.innerHTML = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 58V29a18 18 0 0 1 36 0v29" fill="none" stroke="#F5F0E6" stroke-width="5" stroke-linejoin="round"/><path d="M24 58V36a8 8 0 0 1 16 0v22z" fill="#CBB99F"/><circle cx="32" cy="23.5" r="3.4" fill="#CBB99F"/></svg><span>${esc(cfg.property.name)}</span>`;
+      el.innerHTML = `<span>${esc(cfg.property.name)}</span>`;
       new ml.Marker({ element: el, anchor: 'bottom' }).setLngLat([cfg.property.lng, cfg.property.lat]).addTo(map);
 
       let usedFallback = false;
