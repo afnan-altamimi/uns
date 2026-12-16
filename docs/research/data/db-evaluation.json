@@ -1,0 +1,444 @@
+{
+ "generated": "2026-12-16",
+ "notes": "Principle: a place on the live guide must answer *why here, why now* better than Google Maps. Landmarks stay regardless of social presence. Chains and services move to a quiet map layer. Unconfirmed places stay hidden until a Google Maps link or a site visit confirms them.",
+ "places": {
+  "masjid-an-nabawi": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "The reason most visitors come; verified (Wikidata).",
+   "next": "Add visit practicalities: Rawdah permit via Nusuk, gates, busy times, Monday/Thursday iftar mention only with a source."
+  },
+  "quba-mosque": {
+   "decision": "Improve",
+   "layer": "discover",
+   "why": "Core landmark; verified. Socially it now sits inside a wider outing (Quba Walkway, Maqsad Quba, winter events).",
+   "next": "Present as the anchor of a \"Quba evening\" outing with Maqsad Quba and the walkway."
+  },
+  "masjid-al-qiblatayn": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Major religious landmark; verified.",
+   "next": "Short why + best time + how long; no change of substance."
+  },
+  "masjid-al-jumuah": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Major religious landmark; verified.",
+   "next": "Short why + best time + how long; no change of substance."
+  },
+  "sayyid-al-shuhada-mosque": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Major religious landmark; verified.",
+   "next": "Short why + best time + how long; no change of substance."
+  },
+  "al-baqi": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Major religious landmark; verified.",
+   "next": "Short why + best time + how long; no change of substance."
+  },
+  "mount-uhud": {
+   "decision": "Improve",
+   "layer": "discover",
+   "why": "Landmark and a rising activity: hiking/summit trips (ask_almadina 2026-01-26, Hiking Taiba); winter events in the Uhud area (MDA 2026-27).",
+   "next": "Add \"Uhud morning\" experience: martyrs site + Archers' Hill + optional guided hike (organiser link, no price unless sourced)."
+  },
+  "jabal-al-rumah": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Stands with Uhud; verified.",
+   "next": "Merge into the Uhud outing card, keep own page."
+  },
+  "seven-mosques": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Historic Khandaq site; part of MDA winter areas.",
+   "next": "Pair with Al-Khandaq area; verify current access."
+  },
+  "masjid-al-ghamama": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Historic mosque near the Haram; verified.",
+   "next": "Show inside the \"around the Haram\" walk, not as a standalone card on home."
+  },
+  "salman-al-farsi-farm-and-faqir-well": {
+   "decision": "Improve",
+   "layer": "discover",
+   "why": "Rare story site near Quba; low social presence but high local importance.",
+   "next": "Add opening reality (often closed/fenced) after verification; place in Quba outing."
+  },
+  "saqifah-bani-saidah": {
+   "decision": "Needs verification",
+   "layer": "discover",
+   "why": "Historic, but status and access unclear.",
+   "next": "Confirm whether it is visitable; otherwise show as a stop-on-the-way note only."
+  },
+  "miqat-dhul-hulayfah": {
+   "decision": "Keep",
+   "layer": "visit",
+   "why": "Practical for pilgrims heading to Makkah.",
+   "next": "Move to Your Visit → \"Going to Makkah\"; keep on map."
+  },
+  "as-safiyyah-museum": {
+   "decision": "Improve",
+   "layer": "discover",
+   "why": "Strongest repeat recommendation among English-speaking visitors (theblondemuslim 2025-05-29, arianauzma 2025-09-23): free, garden, food court, walking distance from the Haram.",
+   "next": "Add \"free entry\", \"with kids\", \"45–60 min\", food court; verify hours."
+  },
+  "hejaz-railway-museum": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Distinct heritage building; verified.",
+   "next": "Add hours after verification."
+  },
+  "king-fahd-quran-complex": {
+   "decision": "Improve",
+   "layer": "discover",
+   "why": "Unique visit; tours need checking.",
+   "next": "Verify visitor tour rules and booking."
+  },
+  "prophets-mosque-architecture-exhibition": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Free, next to the Haram; easy add-on.",
+   "next": "Use in \"around the Haram\" outing."
+  },
+  "dar-al-madinah-museum": {
+   "decision": "Needs verification",
+   "layer": "discover",
+   "why": "Private museum; good content but hours/fees unknown.",
+   "next": "Verify current hours and ticketing before promoting."
+  },
+  "holy-quran-exhibition": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Location/identity uncertain (OSM only).",
+   "next": "Confirm it exists and is open; otherwise internal."
+  },
+  "madinah-arts-center": {
+   "decision": "Improve",
+   "layer": "discover",
+   "why": "Named by MDA as an experience provider in Winter 2026-27.",
+   "next": "Link to the season calendar instead of fixed text."
+  },
+  "madinah-heritage-quarter": {
+   "decision": "Needs verification",
+   "layer": "discover",
+   "why": "May overlap with \"Al-Hay\" heritage project in Al-Mughaisilah, the most-covered heritage destination on TikTok (med.loc 2024-03, 2024-12; Friday Market 2026-12).",
+   "next": "Check if this is the same place; if not, add Al-Hay as its own destination and decide which to show."
+  },
+  "wadi-al-jinn": {
+   "decision": "Improve",
+   "layer": "discover",
+   "why": "Famous curiosity 30 km away; worth only as a half-day drive.",
+   "next": "Label as day trip with honest expectation (optical illusion), car needed."
+  },
+  "king-fahd-park": {
+   "decision": "Improve",
+   "layer": "discover",
+   "why": "Large park; one of MDA's 9 winter areas; Social Farm is next to it.",
+   "next": "Rebuild as an area page: park + Arts Center + Social Farm (booking)."
+  },
+  "quba-walkway": {
+   "decision": "Improve",
+   "layer": "discover",
+   "why": "Signature walk Haram↔Quba; official MDA destination.",
+   "next": "Make it the spine of the Quba outing; add best time (after Asr in winter)."
+  },
+  "swiss-butter": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Repeat recommendation by English-speaking visitor creators (youhadmeathalal 2025-01-09); location fixed from Google link.",
+   "next": "Add what to order only from multiple sources; keep one line."
+  },
+  "soul-specialty-coffee": {
+   "decision": "Keep",
+   "layer": "discover",
+   "why": "Independent creator coverage (osamajamal.m 2025-03-30): family section, opens early; near UNS.",
+   "next": "Keep; add opening time only once re-verified."
+  },
+  "bahrya-seafood": {
+   "decision": "Needs verification",
+   "layer": "discover",
+   "why": "Location fixed, but no independent social recommendation found in 12 months.",
+   "next": "Seek 2 independent recent mentions; otherwise move to map layer."
+  },
+  "agate-al-qaswa": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Single list-site source; no recent social mention.",
+   "next": "Downgrade to map unless recent recommendations appear."
+  },
+  "central-dates-market": {
+   "decision": "Improve",
+   "layer": "discover",
+   "why": "Dates are the top gift; clips in Dec 2025–Jun 2026 point to a NEW central dates market and the Ajwa haraj.",
+   "next": "Verify whether the coordinates are the old or the new market; add \"morning haraj\" timing only if sourced."
+  },
+  "aliat-al-madinah-dates": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Brand shop; location from Overture only.",
+   "next": "Verify branch; keep as a gift option, not a highlight."
+  },
+  "quba-market": {
+   "decision": "Needs verification",
+   "layer": "discover",
+   "why": "Popular-market character fits \"local Madinah\", but location is unconfirmed.",
+   "next": "Verify location; if confirmed, add to Quba outing."
+  },
+  "mohammadiyah-boulevard": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Closest food strip to UNS; useful for \"where now\" near UNS.",
+   "next": "Confirm location and current tenants; show on map as an area, not as a recommendation."
+  },
+  "al-noor-mall": {
+   "decision": "Keep",
+   "layer": "map",
+   "why": "Practical (shopping, food courts, family play); not a reason to visit Madinah.",
+   "next": "Map + \"near me\" only; remove from Discover lists."
+  },
+  "al-rashid-mega-mall": {
+   "decision": "Keep",
+   "layer": "map",
+   "why": "Practical (shopping, food courts, family play); not a reason to visit Madinah.",
+   "next": "Map + \"near me\" only; remove from Discover lists."
+  },
+  "alia-mall": {
+   "decision": "Keep",
+   "layer": "map",
+   "why": "Practical (shopping, food courts, family play); not a reason to visit Madinah.",
+   "next": "Map + \"near me\" only; remove from Discover lists."
+  },
+  "haramain-railway-madinah": {
+   "decision": "Keep",
+   "layer": "visit",
+   "why": "Arrival and departure; essential.",
+   "next": "Move to Your Visit → Getting around; add bus routes 400 (airport–Haram) and 130 (Meeqat–HHR) from Madinah Buses."
+  },
+  "madinah-airport": {
+   "decision": "Keep",
+   "layer": "visit",
+   "why": "Arrival and departure; essential.",
+   "next": "Move to Your Visit → Getting around; add bus routes 400 (airport–Haram) and 130 (Meeqat–HHR) from Madinah Buses."
+  },
+  "madina-national-hospital": {
+   "decision": "Keep",
+   "layer": "map",
+   "why": "Health services; practical.",
+   "next": "Map utility layer + Your Visit → Health; never in Discover."
+  },
+  "eye-specialist-center": {
+   "decision": "Keep",
+   "layer": "map",
+   "why": "Health services; practical.",
+   "next": "Map utility layer + Your Visit → Health; never in Discover."
+  },
+  "shifa-taibah-polyclinic": {
+   "decision": "Keep",
+   "layer": "map",
+   "why": "Health services; practical.",
+   "next": "Map utility layer + Your Visit → Health; never in Discover."
+  },
+  "united-clinics": {
+   "decision": "Keep",
+   "layer": "map",
+   "why": "Health services; practical.",
+   "next": "Map utility layer + Your Visit → Health; never in Discover."
+  },
+  "nahdi-pharmacy-shuraybat": {
+   "decision": "Keep",
+   "layer": "map",
+   "why": "Pharmacy near UNS.",
+   "next": "Utility layer."
+  },
+  "atms-prince-abdulmajeed": {
+   "decision": "Keep",
+   "layer": "map",
+   "why": "Cash near UNS.",
+   "next": "Utility layer."
+  },
+  "nafi-station": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "OSM-only fuel station.",
+   "next": "Verify."
+  },
+  "masjid-al-hidayah": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Neighbourhood mosques near UNS; useful for prayer times, OSM-only.",
+   "next": "Verify names/locations; utility layer."
+  },
+  "masjid-al-hikmah": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Neighbourhood mosques near UNS; useful for prayer times, OSM-only.",
+   "next": "Verify names/locations; utility layer."
+  },
+  "masjid-al-sudais": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Neighbourhood mosques near UNS; useful for prayer times, OSM-only.",
+   "next": "Verify names/locations; utility layer."
+  },
+  "raslania": {
+   "decision": "Replace",
+   "layer": "discover",
+   "why": "The social signal is for the Raslaniya branch on top of Jabal Ayr (soonmadinah 2025-01-20), a view experience; the DB point is a city branch with unconfirmed location.",
+   "next": "Replace with the Jabal Ayr summit experience (Raslaniya as an inside-the-destination detail) after verifying access."
+  },
+  "albaik-near-uns": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Everyday services near UNS; valuable for guests but locations unconfirmed (hidden since 2026-12-16).",
+   "next": "Confirm with a Google Maps link from the owner or a site check; then utility layer."
+  },
+  "othaim-south": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Everyday services near UNS; valuable for guests but locations unconfirmed (hidden since 2026-12-16).",
+   "next": "Confirm with a Google Maps link from the owner or a site check; then utility layer."
+  },
+  "alraya-mahzur": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Everyday services near UNS; valuable for guests but locations unconfirmed (hidden since 2026-12-16).",
+   "next": "Confirm with a Google Maps link from the owner or a site check; then utility layer."
+  },
+  "nahdi-pharmacy-as-sad": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Everyday services near UNS; valuable for guests but locations unconfirmed (hidden since 2026-12-16).",
+   "next": "Confirm with a Google Maps link from the owner or a site check; then utility layer."
+  },
+  "adam-pharmacy-rawabi": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Everyday services near UNS; valuable for guests but locations unconfirmed (hidden since 2026-12-16).",
+   "next": "Confirm with a Google Maps link from the owner or a site check; then utility layer."
+  },
+  "darb-station-hijra-road": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Everyday services near UNS; valuable for guests but locations unconfirmed (hidden since 2026-12-16).",
+   "next": "Confirm with a Google Maps link from the owner or a site check; then utility layer."
+  },
+  "emirates-nbd-atm-boulevard": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Everyday services near UNS; valuable for guests but locations unconfirmed (hidden since 2026-12-16).",
+   "next": "Confirm with a Google Maps link from the owner or a site check; then utility layer."
+  },
+  "al-dar-hospital": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Hospitals; verified-status in data but hidden pending location check.",
+   "next": "Confirm locations; utility layer + Your Visit → Health."
+  },
+  "madinah-general-hospital": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Hospitals; verified-status in data but hidden pending location check.",
+   "next": "Confirm locations; utility layer + Your Visit → Health."
+  },
+  "maternity-children-hospital": {
+   "decision": "Needs verification",
+   "layer": "map",
+   "why": "Hospitals; verified-status in data but hidden pending location check.",
+   "next": "Confirm locations; utility layer + Your Visit → Health."
+  },
+  "barns-hijra-road": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "Generic cafés with no independent recent recommendation found; adds noise next to stronger options (Sense, Forty Four X, Jiran, Kiffa, Row).",
+   "next": "Keep in data as internal; revisit only if they appear in independent recommendations."
+  },
+  "coffee-address-king-abdullah": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "Generic cafés with no independent recent recommendation found; adds noise next to stronger options (Sense, Forty Four X, Jiran, Kiffa, Row).",
+   "next": "Keep in data as internal; revisit only if they appear in independent recommendations."
+  },
+  "lagom-cafe": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "Generic cafés with no independent recent recommendation found; adds noise next to stronger options (Sense, Forty Four X, Jiran, Kiffa, Row).",
+   "next": "Keep in data as internal; revisit only if they appear in independent recommendations."
+  },
+  "namq-cafe": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "Generic cafés with no independent recent recommendation found; adds noise next to stronger options (Sense, Forty Four X, Jiran, Kiffa, Row).",
+   "next": "Keep in data as internal; revisit only if they appear in independent recommendations."
+  },
+  "rate-cafe": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "Generic cafés with no independent recent recommendation found; adds noise next to stronger options (Sense, Forty Four X, Jiran, Kiffa, Row).",
+   "next": "Keep in data as internal; revisit only if they appear in independent recommendations."
+  },
+  "anast-mohammadiyah": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "Chains or generic sweet shops; no Madinah-specific reason to go.",
+   "next": "Internal. Sweets slot goes to Madinah-specific options (Taeqa, Al-Hubayshi for gifts, heritage Madani sweets) after verification."
+  },
+  "kunafa-factory-mohammadiyah": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "Chains or generic sweet shops; no Madinah-specific reason to go.",
+   "next": "Internal. Sweets slot goes to Madinah-specific options (Taeqa, Al-Hubayshi for gifts, heritage Madani sweets) after verification."
+  },
+  "rose-sweets": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "Chains or generic sweet shops; no Madinah-specific reason to go.",
+   "next": "Internal. Sweets slot goes to Madinah-specific options (Taeqa, Al-Hubayshi for gifts, heritage Madani sweets) after verification."
+  },
+  "saadeddin-pastry": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "Chains or generic sweet shops; no Madinah-specific reason to go.",
+   "next": "Internal. Sweets slot goes to Madinah-specific options (Taeqa, Al-Hubayshi for gifts, heritage Madani sweets) after verification."
+  },
+  "al-romansiah-salam": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "National chains or unremarkable; no reason to choose them in Madinah over local options.",
+   "next": "Internal. Map may still show them later as generic POIs from the basemap, not as recommendations."
+  },
+  "huda-turk": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "National chains or unremarkable; no reason to choose them in Madinah over local options.",
+   "next": "Internal. Map may still show them later as generic POIs from the basemap, not as recommendations."
+  },
+  "mama-ghanouj": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "National chains or unremarkable; no reason to choose them in Madinah over local options.",
+   "next": "Internal. Map may still show them later as generic POIs from the basemap, not as recommendations."
+  },
+  "shing-yang": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "National chains or unremarkable; no reason to choose them in Madinah over local options.",
+   "next": "Internal. Map may still show them later as generic POIs from the basemap, not as recommendations."
+  },
+  "al-hatab-bakery-qaswa": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "National chains or unremarkable; no reason to choose them in Madinah over local options.",
+   "next": "Internal. Map may still show them later as generic POIs from the basemap, not as recommendations."
+  },
+  "arabian-oud-hezam": {
+   "decision": "Remove from public guide",
+   "layer": "internal",
+   "why": "National perfume chain; oud is a valid gift idea but this branch adds nothing specific.",
+   "next": "Gift collection should point to Madinah-specific gifts (Ajwa, local sweets, crafts at Al-Hay Friday Market) instead."
+  }
+ }
+}
