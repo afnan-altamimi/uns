@@ -63,5 +63,10 @@
     "solo",
     "families"
   ],
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "discover",
+  "when": [
+    "afternoon",
+    "evening"
+  ]
 }

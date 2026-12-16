@@ -49,5 +49,6 @@
   "setting": "indoor",
   "familyFriendly": true,
   "operationalStatus": "unknown",
-  "editorialBasis": "editorial"
+  "editorialBasis": "editorial",
+  "layer": "map"
 }

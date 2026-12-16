@@ -60,5 +60,10 @@
   "editorialBasis": "verified-fact",
   "priceRange": "free",
   "setting": "outdoor",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "discover",
+  "when": [
+    "morning",
+    "afternoon"
+  ]
 }

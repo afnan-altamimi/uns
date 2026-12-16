@@ -1,0 +1,76 @@
+{
+  "id": "ayr-sunset",
+  "order": 6,
+  "title": {
+    "ar": "غروب عير وعشاء في الهواء الطلق",
+    "en": "Ayr at sunset, dinner outdoors"
+  },
+  "promise": {
+    "ar": "إطلالة على المدينة كلها من جبل عير قبيل المغرب، ثم عشاء في سوشيال فارم.",
+    "en": "The whole city from Jabal Ayr before Maghrib, then dinner at Social Farm."
+  },
+  "why": {
+    "ar": "أقوى إطلالة في المدينة وأقرب عشاء خارجي مميز، والاثنان جنوب الأنس.",
+    "en": "The strongest view in Madinah and the nearest standout outdoor dinner, both south of UNS."
+  },
+  "area": {
+    "ar": "جنوب المدينة",
+    "en": "South Madinah"
+  },
+  "stops": [
+    {
+      "place": "jabal-ayr",
+      "minutes": 90
+    },
+    {
+      "place": "social-farm",
+      "minutes": 120
+    }
+  ],
+  "duration": {
+    "ar": "ثلاث إلى أربع ساعات",
+    "en": "3–4 hours"
+  },
+  "bestTime": {
+    "ar": "قبيل المغرب في الشتاء.",
+    "en": "Before Maghrib in winter."
+  },
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "family": false,
+  "booking": {
+    "ar": "سوشيال فارم: يُفضَّل الحجز (MyTable).",
+    "en": "Social Farm: booking recommended (MyTable)."
+  },
+  "tips": [
+    {
+      "ar": "طريق قمة عير غير مسفلت؛ دفع رباعي أو صعود مشيًا.",
+      "en": "The Ayr summit road is unpaved: a 4×4, or hike up."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wanderlog — Jabal Ayr (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/5568933",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "details.sa — Madinah Winter weekend: Jabal Ayr trip (30 Nov 2026)",
+      "url": "https://details.sa/ar/archives/16226",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Wanderlog — Social Farm (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/13489159",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Visit Madinah (MDA season site) — Social Farm (entry and seating fees)",
+      "url": "https://visitmadinahsa.com/sa-en/destinations/Social-Farm",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastReviewed": "2026-12-16"
+}

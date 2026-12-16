@@ -1,38 +1,32 @@
-/** Grouped navigation. Keys map to UI.nav labels and to page paths. */
-export type NavKey =
-  | 'home' | 'map' | 'around' | 'discover' | 'restaurants' | 'cafes' | 'heritage'
-  | 'experiences' | 'shopping' | 'plan' | 'essentials' | 'saved' | 'about';
+/**
+ * Three sections, nothing more (owner-approved IA, 2026-12-16):
+ * Discover (what is worth it), Map (what is near me), Your visit (plans, saved, practical).
+ * Home and About sit outside the count.
+ */
+export type NavKey = 'home' | 'discover' | 'map' | 'visit' | 'about';
 
 export const NAV_PATH: Record<NavKey, string> = {
   home: '',
-  map: 'map',
-  around: 'around',
   discover: 'discover',
-  restaurants: 'restaurants',
-  cafes: 'cafes',
-  heritage: 'heritage',
-  experiences: 'experiences',
-  shopping: 'shopping',
-  plan: 'plan',
-  essentials: 'essentials',
-  saved: 'saved',
+  map: 'map',
+  visit: 'visit',
   about: 'about',
 };
 
-/** Top bar shows these; the rest live in the grouped menu. */
-export const PRIMARY_NAV: NavKey[] = ['map', 'around', 'discover', 'plan', 'essentials'];
-
-export const NAV_GROUPS: { key: 'explore' | 'plan' | 'uns'; items: NavKey[] }[] = [
-  { key: 'explore', items: ['map', 'discover', 'restaurants', 'cafes', 'heritage', 'experiences', 'shopping'] },
-  { key: 'plan', items: ['around', 'plan', 'essentials', 'saved'] },
-  { key: 'uns', items: ['home', 'about'] },
-];
+/** The three main sections, in order. */
+export const PRIMARY_NAV: NavKey[] = ['discover', 'map', 'visit'];
 
 /** Mobile bottom tab bar. */
 export const TAB_NAV: { key: NavKey; icon: string }[] = [
   { key: 'home', icon: 'home' },
-  { key: 'map', icon: 'map' },
   { key: 'discover', icon: 'pin' },
-  { key: 'plan', icon: 'clock' },
-  { key: 'saved', icon: 'heart' },
+  { key: 'map', icon: 'map' },
+  { key: 'visit', icon: 'clock' },
 ];
+
+/** One-line promise of each section, for the menu. */
+export const NAV_PROMISE: Record<'discover' | 'map' | 'visit', { ar: string; en: string }> = {
+  discover: { ar: 'ما يستحق: مشاوير ومختارات وبحث واحد لكل شيء.', en: 'What is worth it: outings, collections and one search for everything.' },
+  map: { ar: 'ما حولك أو حول الأنس الآن، وكوّن مشوارك.', en: 'What is around you or UNS right now, and build your own outing.' },
+  visit: { ar: 'خطط جاهزة، ومحفوظاتك، والمعلومات العملية.', en: 'Ready plans, your saved places, and the practical information.' },
+};

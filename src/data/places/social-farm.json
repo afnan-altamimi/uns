@@ -1,0 +1,123 @@
+{
+  "id": "social-farm",
+  "slug": "social-farm",
+  "name": {
+    "ar": "سوشيال فارم",
+    "en": "Social Farm"
+  },
+  "aliases": [
+    "Social Farm",
+    "سوشل فارم",
+    "سوشيال"
+  ],
+  "category": "experience",
+  "tags": [
+    "dinner",
+    "outdoor",
+    "winter",
+    "near-uns"
+  ],
+  "lat": 24.415097,
+  "lng": 39.613049,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "وجهة مسائية بجوار حديقة الملك فهد، فيها جلسات خارجية في منطقة جبلية ومطاعم ومقاهٍ في مكان واحد.",
+    "en": "An evening destination beside King Fahd Park, with outdoor seating on a rocky hillside and restaurants and cafés in one place."
+  },
+  "why": {
+    "ar": "الخيار الأقرب من الأنس لعشاء في الهواء الطلق بأجواء مختلفة. يمدحه الزوار على الأجواء، ويلاحظ كثير منهم أن الأسعار مرتفعة.",
+    "en": "The nearest option to UNS for an open-air dinner with a different atmosphere. Visitors praise the setting, and many note that prices are high."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Social Farm (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/13489159",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Visit Madinah (MDA season site) — Social Farm (entry and seating fees)",
+      "url": "https://visitmadinahsa.com/sa-en/destinations/Social-Farm",
+      "supports": [
+        "editorial",
+        "season"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Al-Madina — Madinah Winter 2026–27 launched with 109 events (1 Nov 2026)",
+      "url": "https://www.al-madina.com/article/1011552",
+      "supports": [
+        "season"
+      ],
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "bestTime": {
+    "ar": "بعد المغرب في الشتاء.",
+    "en": "After Maghrib in winter."
+  },
+  "hours": {
+    "ar": "مساءً حتى ساعات متأخرة من الليل بحسب قائمة Google (ديسمبر ٢٠٢٦).",
+    "en": "Evening until late at night according to its Google listing (December 2026)."
+  },
+  "reservationNote": {
+    "ar": "ذكر صناع المحتوى الحجز عبر تطبيق MyTable، وتذكر صفحة الموسم رسوم حجز مقعد ١٠ ريالات للشخص و٢٠ لمنطقة VIP.",
+    "en": "Creators mention booking through the MyTable app, and the season page lists a seat booking fee of 10 SAR per person (20 SAR in the VIP area)."
+  },
+  "inside": [
+    {
+      "ar": "منطقة جلوس على الجبل ومنطقة VIP بشاشات",
+      "en": "A hillside seating area and a VIP area with screens"
+    },
+    {
+      "ar": "عدة مطاعم ومقاهٍ، ومصلى ودورات مياه",
+      "en": "Several restaurants and cafés, a prayer room and restrooms"
+    }
+  ],
+  "reservation": "recommended",
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@med.loc/video/7349935849301150983",
+      "platform": "tiktok",
+      "creator": "med.loc",
+      "date": "2024-03-24",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@a.med_m/video/7349933026450672898",
+      "platform": "tiktok",
+      "creator": "a.med_m",
+      "date": "2024-03-24",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@soonmadinah/video/7456101466055478535",
+      "platform": "tiktok",
+      "creator": "soonmadinah",
+      "date": "2025-01-04",
+      "paid": false
+    }
+  ],
+  "when": [
+    "evening",
+    "night"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "couples",
+    "groups"
+  ],
+  "operationalStatus": "operating",
+  "hoursChecked": "2026-12-16",
+  "verificationStatus": "verified",
+  "editorialBasis": "editorial",
+  "layer": "discover"
+}

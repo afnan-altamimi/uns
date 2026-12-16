@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
   await page.route(/tiles\.openfreemap\.org/, (r) => r.abort());
 });
 
-const pages = ['', 'en/', 'map/', 'en/around/', 'essentials/', 'en/plan/', 'plan/one-day-essentials/', 'en/places/quba-mosque/', 'heritage/', 'en/saved/', 'about/'];
+const pages = ['', 'en/', 'map/', 'discover/', 'en/discover/', 'visit/', 'en/visit/', 'visit/plan/three-days/', 'outings/haram-between-prayers/', 'en/places/quba-mosque/', 'places/al-mirbad-farm/', 'about/'];
 for (const p of pages) {
   test(`no serious accessibility violations: /${p}`, async ({ page }) => {
     await page.goto(`/${p}`);

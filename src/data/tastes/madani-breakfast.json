@@ -1,0 +1,54 @@
+{
+  "id": "madani-breakfast",
+  "order": 1,
+  "title": {
+    "ar": "الفطور المديني",
+    "en": "Madani breakfast"
+  },
+  "what": {
+    "ar": "كبدة، فول، تقاطيع، ومعها الخبز الطازج: فطور شعبي يقصده أهل المدينة قبل الزوار.",
+    "en": "Liver, fuul, taqatee and fresh bread: a popular breakfast locals go for before visitors do."
+  },
+  "where": [
+    {
+      "place": "al-hayy-mughaisilah",
+      "note": {
+        "ar": "«شعيب» و«تقميرة» في بيوت مُرمَّمة.",
+        "en": "Shuaib and Taqmira, in restored houses."
+      }
+    },
+    {
+      "place": "al-mirbad-farm",
+      "note": {
+        "ar": "«ريف أبو أسيد».",
+        "en": "Reef Abu Usaid."
+      }
+    }
+  ],
+  "when": {
+    "ar": "الصباح.",
+    "en": "Morning."
+  },
+  "tags": [
+    "breakfast",
+    "madani-food",
+    "كبدة",
+    "فول",
+    "تقاطيع",
+    "liver",
+    "fuul"
+  ],
+  "sources": [
+    {
+      "title": "Al Arabiya (TikTok) — popular Madani breakfast (Aug 2025)",
+      "url": "https://www.tiktok.com/@alarabiya.ksa/video/7539890896091778309",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Visit Saudi — Al Hayy District",
+      "url": "https://visitsaudi.com/en/madinah/attractions/alhayy",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastReviewed": "2026-12-16"
+}

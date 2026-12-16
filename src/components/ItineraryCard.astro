@@ -9,7 +9,7 @@ const stops = it.days.flatMap((d) => d.segments.flatMap((sg) => sg.stops)).lengt
 const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en');
 const days = lang === 'ar' ? (it.days.length === 1 ? 'يوم' : it.days.length === 2 ? 'يومان' : 'أيام') : it.days.length === 1 ? 'day' : 'days';
 ---
-<a class="itin" href={href(lang, `plan/${it.id}`)}>
+<a class="itin" href={href(lang, `visit/plan/${it.id}`)}>
   <span class="itin__days"><span class="itin__n">{nf.format(it.days.length)}</span><span class="itin__u">{days}</span></span>
   <span class="itin__body">
     <span class="itin__title">{it.title[lang]}</span>

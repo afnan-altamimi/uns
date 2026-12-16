@@ -67,5 +67,6 @@
     "groups"
   ],
   "operationalStatus": "unknown",
-  "reviewStatus": "draft"
+  "reviewStatus": "draft",
+  "layer": "map"
 }

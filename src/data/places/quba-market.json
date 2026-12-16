@@ -51,5 +51,6 @@
   "priceRange": "$",
   "notes": "List Magazine places it in Quba Square near the Prophet’s Mosque; Overture point used. Verify exact location.",
   "operationalStatus": "unknown",
-  "reviewStatus": "draft"
+  "reviewStatus": "draft",
+  "layer": "discover"
 }

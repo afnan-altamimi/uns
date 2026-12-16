@@ -1,0 +1,108 @@
+{
+  "id": "with-family",
+  "order": 3,
+  "audience": [
+    "family"
+  ],
+  "title": {
+    "ar": "يوم مع العائلة",
+    "en": "A day with the family"
+  },
+  "summary": {
+    "ar": "متحف تفاعلي وحديقة، ثم ممشى قباء، ثم أمسية بين الطيور والألعاب في المربد.",
+    "en": "An interactive museum and garden, then Quba Walkway, then an evening of birds and play at Al-Mirbad."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "يوم عائلي هادئ",
+        "en": "An easy family day"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "as-safiyyah-museum",
+              "minutes": 90,
+              "note": {
+                "ar": "متحف وحديقة وساحة طعام بجوار الحرم.",
+                "en": "A museum, garden and food court next to the Haram."
+              }
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة أو تطبيق نقل؛ الوقت الفعلي يتبع الزحام وأوقات الصلاة.",
+            "en": "By car or ride-hailing; actual time depends on traffic and prayer times."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "museum-prophets-biography",
+              "minutes": 45
+            }
+          ],
+          "rest": {
+            "ar": "عد إلى السكن للراحة وقت الظهيرة.",
+            "en": "Head back to UNS to rest through the midday heat."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 40
+            },
+            {
+              "place": "quba-walkway",
+              "minutes": 45,
+              "note": {
+                "ar": "جزء قصير من الممشى؛ تتوفر عربات غولف ودراجات بحسب الزوار.",
+                "en": "A short stretch of the walkway; visitors mention golf carts and bikes."
+              }
+            }
+          ],
+          "transport": {
+            "ar": "قريب من سكن الأنس بالسيارة.",
+            "en": "A short drive from UNS."
+          }
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "al-mirbad-farm",
+              "minutes": 120,
+              "meal": "dinner",
+              "note": {
+                "ar": "محمية الطيور ومنطقة الألعاب والجسر المعلّق.",
+                "en": "The bird sanctuary, play area and suspension bridge."
+              }
+            }
+          ],
+          "transport": {
+            "ar": "قريب من سكن الأنس بالسيارة.",
+            "en": "A short drive from UNS."
+          }
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "في الصيف اجعل المحطات الخارجية في الصباح الباكر أو بعد العصر، واحمل الماء.",
+      "en": "In summer keep outdoor stops to early morning or late afternoon, and carry water."
+    },
+    {
+      "ar": "المواعيد تتغير؛ تأكد من مواعيد كل مكان قبل الذهاب.",
+      "en": "Hours change; confirm each place's hours before you go."
+    },
+    {
+      "ar": "كل محطات هذا اليوم ضمن نحو ٦ كم بخط مستقيم من السكن.",
+      "en": "Every stop today is within about 6 km of UNS in a straight line."
+    }
+  ]
+}

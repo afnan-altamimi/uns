@@ -1,0 +1,87 @@
+{
+  "id": "reef-al-bustan",
+  "slug": "reef-al-bustan",
+  "name": {
+    "ar": "ريف البستان",
+    "en": "Reef Al-Bustan"
+  },
+  "aliases": [
+    "Reef Al Bustan",
+    "Rif Al Bustan",
+    "ريف البستان"
+  ],
+  "category": "park",
+  "tags": [
+    "palms",
+    "family",
+    "dates",
+    "evening"
+  ],
+  "lat": 24.496429,
+  "lng": 39.602988,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "حديقة نخيل شمال المدينة فيها نوافير وممرات ومحمية طيور وجلسات خاصة ومحلات تمور ومقاهٍ وألعاب أطفال.",
+    "en": "A palm garden in the north of the city with fountains, paths, a bird sanctuary, private seating, date shops, cafés and a play area."
+  },
+  "why": {
+    "ar": "نزهة مسائية عائلية بين النخيل قرب أحد، ويذكر الزوار أن التمور فيها جيدة. الأفضل في المساء لأن الحر نهارًا شديد.",
+    "en": "A family evening among the palms near Uhud, and visitors say the dates sold there are good. Go in the evening; daytime heat is strong."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Reef Al Bustan Garden (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/8412751",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "bestTime": {
+    "ar": "المساء.",
+    "en": "Evening."
+  },
+  "duration": {
+    "ar": "ساعة إلى ساعتين",
+    "en": "1–2 hours"
+  },
+  "hours": {
+    "ar": "من العصر حتى بعد منتصف الليل بحسب قائمة Google (ديسمبر ٢٠٢٦).",
+    "en": "From the afternoon until after midnight according to its Google listing (December 2026)."
+  },
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@soonmadinah/video/7580392284446051592",
+      "platform": "tiktok",
+      "creator": "soonmadinah",
+      "date": "2025-12-05",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@manaratalmusafir/video/7520354268600126728",
+      "platform": "tiktok",
+      "creator": "manaratalmusafir",
+      "date": "2025-06-26",
+      "paid": true
+    }
+  ],
+  "when": [
+    "evening",
+    "night"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "children"
+  ],
+  "operationalStatus": "operating",
+  "hoursChecked": "2026-12-16",
+  "verificationStatus": "verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

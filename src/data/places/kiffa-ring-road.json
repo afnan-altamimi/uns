@@ -1,0 +1,63 @@
+{
+  "id": "kiffa-ring-road",
+  "slug": "kiffa-ring-road",
+  "name": {
+    "ar": "مقهى ومحمصة كِفّة (الدائري)",
+    "en": "Kiffa Roasters (Ring Road)"
+  },
+  "aliases": [
+    "Kiffa",
+    "Kaffa",
+    "كفة",
+    "كفه",
+    "كِفّة"
+  ],
+  "category": "cafe",
+  "tags": [
+    "specialty-coffee",
+    "work-friendly"
+  ],
+  "lat": 24.482872,
+  "lng": 39.652582,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "محمصة ومقهى قهوة مختصة بتصميم صناعي حديث على طريق الملك عبدالله الفرعي.",
+    "en": "A specialty roastery and café with an industrial-modern interior on King Abdullah Branch Road."
+  },
+  "why": {
+    "ar": "اسم يتكرر عند محبي القهوة في المدينة؛ يمدح الزوار السبانش لاتيه والفلات وايت، ويذكرون أن الصباح (نحو العاشرة) أهدأ وقت.",
+    "en": "A name coffee lovers in Madinah keep repeating; visitors praise the Spanish latte and flat white and say mid-morning (around 10) is the calmest time."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Kiffa Roasters — Ring Road (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/7455579",
+      "supports": [
+        "coordinates",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "neighborhood": {
+    "ar": "شظاة",
+    "en": "Shadhah"
+  },
+  "social": [],
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "audience": [
+    "solo",
+    "remote-workers",
+    "couples"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

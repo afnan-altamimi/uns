@@ -1,0 +1,61 @@
+{
+  "id": "mirbad-evening",
+  "order": 2,
+  "title": {
+    "ar": "أمسية قرب الأنس",
+    "en": "An evening near UNS"
+  },
+  "promise": {
+    "ar": "بئر غرس، ثم أمسية كاملة في مزرعة المربد بين الطيور والمقاهي والفطور المديني.",
+    "en": "Ghars Well, then a full evening at Al-Mirbad Farm among the birds, cafés and Madani food."
+  },
+  "why": {
+    "ar": "كل شيء في حي العهن وجاره قربان؛ أسهل أول أمسية لضيف الأنس.",
+    "en": "Everything is in Al-Ihn and neighbouring Qurban; the easiest first evening for a UNS guest."
+  },
+  "area": {
+    "ar": "العهن وقربان",
+    "en": "Al-Ihn and Qurban"
+  },
+  "stops": [
+    {
+      "place": "ghars-well",
+      "minutes": 20
+    },
+    {
+      "place": "al-mirbad-farm",
+      "minutes": 120
+    }
+  ],
+  "duration": {
+    "ar": "ساعتان ونصف تقريبًا",
+    "en": "About 2.5 hours"
+  },
+  "bestTime": {
+    "ar": "بعد المغرب.",
+    "en": "After Maghrib."
+  },
+  "when": [
+    "evening",
+    "night"
+  ],
+  "family": true,
+  "sources": [
+    {
+      "title": "Wanderlog — Ghars well (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/2188917",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Bayut blog — مزرعة المربد (15 Oct 2024, updated 12 Nov 2024)",
+      "url": "https://www.bayut.sa/blog/%D8%A7%D9%83%D8%AA%D8%B4%D9%81-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/%D9%85%D8%B2%D8%B1%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D8%A8%D8%AF/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Wanderlog — ROW café, Al-Hijrah Rd, Qurban (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/7455578",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastReviewed": "2026-12-16"
+}

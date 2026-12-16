@@ -57,5 +57,6 @@
   "operationalStatus": "operating",
   "audience": [
     "pilgrims"
-  ]
+  ],
+  "layer": "visit"
 }

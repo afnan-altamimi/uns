@@ -1,0 +1,173 @@
+---
+/** An outing: a few stops in one area, why it works, when to go and the route from UNS. */
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import SaveButton from '../../../components/SaveButton.astro';
+import RouteSketch from '../../../components/guide/RouteSketch.astro';
+import { t, href, type Lang } from '../../../i18n/ui';
+import { g } from '../../../i18n/guide';
+import { OUTINGS, PLACE_BY_ID } from '../../../lib/data';
+import { PRIMARY_PROPERTY } from '../../../config/site';
+import { CATEGORY_BY_ID, categoryColor } from '../../../config/categories';
+import { formatDistance, multiStopUrl, haversine, directionsUrl } from '../../../lib/geo';
+import type { Outing } from '../../../lib/schema';
+
+export function getStaticPaths() {
+  return OUTINGS.flatMap((o) => [
+    { params: { lang: undefined, id: o.id }, props: { lang: 'ar' as Lang, o } },
+    { params: { lang: 'en', id: o.id }, props: { lang: 'en' as Lang, o } },
+  ]);
+}
+const { lang, o } = Astro.props as { lang: Lang; o: Outing };
+const s = t(lang);
+const G = g(lang);
+const ar = lang === 'ar';
+const nf = new Intl.NumberFormat(ar ? 'ar-SA' : 'en');
+const stops = o.stops.map((st) => ({ ...st, p: PLACE_BY_ID.get(st.place)! }));
+const ids = stops.map((x) => x.p.id);
+const others = OUTINGS.filter((x) => x.id !== o.id).slice(0, 6);
+const nextTwo = [...others.filter((x) => x.when.some((w) => o.when.includes(w))), ...others].filter((x, i, a) => a.indexOf(x) === i).slice(0, 2);
+const fromUns = stops[0].p.distanceM;
+const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(ar ? 'ar-SA-u-ca-gregory' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'TouristTrip', name: o.title[lang], description: o.promise[lang],
+  itinerary: { '@type': 'ItemList', itemListElement: stops.map((x, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Place', name: x.p.name[lang], geo: { '@type': 'GeoCoordinates', latitude: x.p.lat, longitude: x.p.lng } } })) },
+};
+---
+<Base lang={lang} title={o.title[lang]} description={o.promise[lang]} active="discover" jsonLd={jsonLd}>
+  <article class="outing">
+    <header class="o-hero section--dark">
+      <div class="container o-hero__grid">
+        <div class="o-hero__text">
+          <p class="eyebrow"><a href={href(lang, 'discover') + '?type=outing'}>{G.outing}</a> · {o.area[lang]}</p>
+          <h1>{o.title[lang]}</h1>
+          <p class="o-promise">{o.promise[lang]}</p>
+          <dl class="o-facts">
+            <div><dt>{G.duration}</dt><dd>{o.duration[lang]}</dd></div>
+            <div><dt>{G.bestTime}</dt><dd>{o.bestTime[lang]}</dd></div>
+            <div><dt>{G.area}</dt><dd>{o.area[lang]} · {formatDistance(fromUns, lang)} {G.fromUns} <span class="o-muted">({G.straight})</span></dd></div>
+            <div><dt>{G.booking}</dt><dd>{o.booking?.[lang] || G.noBooking}</dd></div>
+            {o.family && <div><dt>{s.goodFor}</dt><dd>{G.family}</dd></div>}
+          </dl>
+          <div class="o-actions">
+            <a class="btn btn--light" href={multiStopUrl([PRIMARY_PROPERTY, ...stops.map((x) => x.p)])} target="_blank" rel="noopener"><Icon name="directions" /> {G.openRoute}</a>
+            <button type="button" class="btn btn--outline-light" data-plan-all={ids.join(',')} data-toast={s.copiedItinerary}><Icon name="plus" /> {G.addAllToPlan}</button>
+            <button type="button" class="btn btn--outline-light btn--icon" data-share={href(lang, `outings/${o.id}`)} data-title={o.title[lang]} data-copied={s.copied} aria-label={s.share}><Icon name="share" /></button>
+          </div>
+          <p class="o-note">{G.routeNote}</p>
+        </div>
+        <RouteSketch lang={lang} route label={`${o.title[lang]}: ${stops.map((x) => x.p.name[lang]).join('، ')}`}
+          points={stops.map((x, i) => ({ lat: x.p.lat, lng: x.p.lng, label: x.p.name[lang], n: i + 1 }))} w={560} h={520} />
+      </div>
+    </header>
+
+    <section class="section o-why">
+      <div class="container narrow">
+        <p class="eyebrow">{ar ? 'لماذا هذا المشوار' : 'Why this outing'}</p>
+        <p class="statement">{o.why[lang]}</p>
+      </div>
+    </section>
+
+    <section class="o-stops" aria-label={G.stopsN(stops.length)}>
+      <div class="container narrow">
+        <ol class="stops">
+          {stops.map((x, i) => {
+            const prev = i === 0 ? PRIMARY_PROPERTY : stops[i - 1].p;
+            const d = haversine(prev.lat, prev.lng, x.p.lat, x.p.lng);
+            return (
+              <li class="stop" style={`--c:${categoryColor(x.p.category)}`}>
+                <span class="stop__n" aria-hidden="true">{nf.format(i + 1)}</span>
+                <div class="stop__body">
+                  <p class="stop__meta">{CATEGORY_BY_ID[x.p.category].label[lang]} · ~{nf.format(x.minutes)} {s.minutes} · {formatDistance(d, lang)} {i === 0 ? G.fromUns : (ar ? 'من المحطة السابقة' : 'from the previous stop')} <span class="muted">({G.straight})</span>
+                    {x.p.operationalStatus === 'temporarily-closed' && <span class="badge">{G.closedTemp}</span>}</p>
+                  <h2 class="stop__name"><a href={href(lang, `places/${x.p.slug}`)}>{x.p.name[lang]}</a></h2>
+                  <p class="stop__text">{x.note?.[lang] || x.p.summary[lang]}</p>
+                  {x.p.inside.length > 0 && <p class="stop__inside"><strong>{G.inside}:</strong> {x.p.inside.map((v) => v[lang]).join(ar ? '، ' : ', ')}</p>}
+                  {x.p.pinPrecision === 'area' && <p class="stop__pin small muted">{G.pinArea}</p>}
+                  <div class="stop__tools">
+                    <a class="btn btn--ghost" href={directionsUrl(x.p, { origin: i === 0 ? undefined : prev, mode: 'driving' })} target="_blank" rel="noopener"><Icon name="directions" size={18} /> {s.directions}</a>
+                    <SaveButton lang={lang} id={x.p.id} withLabel />
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+
+    {o.tips.length > 0 && (
+      <section class="section--tight">
+        <div class="container narrow">
+          <h2 class="h4">{G.tips}</h2>
+          <ul class="o-tips">{o.tips.map((tip) => <li>{tip[lang]}</li>)}</ul>
+        </div>
+      </section>
+    )}
+
+    <section class="section--tight o-sources">
+      <div class="container narrow">
+        <p class="small muted">{s.editorialNote} {ar ? 'آخر مراجعة:' : 'Last reviewed:'} {fmtDate(o.lastReviewed)}.</p>
+        {o.sources.length > 0 && (
+          <details>
+            <summary class="small">{s.sources} ({nf.format(o.sources.length)})</summary>
+            <ul class="small">{o.sources.map((src) => <li><a href={src.url} target="_blank" rel="noopener">{src.title}</a></li>)}</ul>
+          </details>
+        )}
+      </div>
+    </section>
+
+    <section class="section o-more section--paper">
+      <div class="container">
+        <p class="eyebrow">{ar ? 'مشاوير أخرى' : 'More outings'}</p>
+        <div class="o-more__list">
+          {nextTwo.map((x) => (
+            <a class="o-more__item" href={href(lang, `outings/${x.id}`)}>
+              <span class="o-more__area">{x.area[lang]} · {x.duration[lang]}</span>
+              <strong>{x.title[lang]}</strong>
+              <span>{x.promise[lang]}</span>
+            </a>
+          ))}
+        </div>
+        <a class="link-arrow" href={href(lang, 'discover') + '?type=outing'}>{ar ? 'كل المشاوير' : 'All outings'} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </article>
+</Base>
+<style>
+  .o-hero { padding-block: clamp(3rem, 1rem + 6vw, 7rem); }
+  .o-hero__grid { display: grid; gap: var(--space-7); align-items: center; }
+  @media (min-width: 980px) { .o-hero__grid { grid-template-columns: 1.1fr 1fr; } }
+  .o-hero h1 { font-size: var(--t-xxl); margin-bottom: var(--space-4); }
+  .o-hero .eyebrow a { color: inherit; }
+  .o-promise { font-size: var(--t-m); line-height: 1.6; color: var(--on-dark-muted); max-width: 40ch; }
+  .o-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-4) var(--space-5); margin: var(--space-6) 0; padding-block: var(--space-5); border-block: 1px solid var(--line-dark); }
+  .o-facts dt { font-size: 0.75rem; color: var(--sand); font-weight: 600; margin-bottom: 0.15rem; }
+  .o-facts dd { margin: 0; font-size: 0.95rem; line-height: 1.6; }
+  .o-muted { color: var(--on-dark-muted); font-size: 0.85em; }
+  .o-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .o-note { margin: var(--space-4) 0 0; font-size: 0.82rem; color: var(--on-dark-muted); }
+  .o-why .statement { max-width: 32ch; }
+  .stops { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+  .stop { display: grid; grid-template-columns: 3.5rem 1fr; gap: var(--space-4); padding-bottom: var(--space-7); position: relative; }
+  .stop::before { content: ''; position: absolute; inset-inline-start: 1.75rem; top: 3.4rem; bottom: 0.5rem; width: 1px; background: var(--line); }
+  .stop:last-child::before { display: none; }
+  .stop__n { width: 3.5rem; height: 3.5rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--c); color: var(--olive-900); font-family: var(--font-display); font-size: 1.3rem; background: var(--ivory); position: relative; }
+  .stop__meta { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0.3rem 0 0.3rem; font-size: 0.82rem; color: var(--muted); }
+  .stop__name { font-size: var(--t-l); margin: 0 0 var(--space-3); }
+  .stop__name a { color: var(--olive-900); text-decoration: none; }
+  .stop__name a:hover { color: var(--brown-700); }
+  .stop__text { max-width: 60ch; }
+  .stop__inside { font-size: 0.95rem; color: var(--charcoal); }
+  .stop__tools { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+  .o-tips { padding-inline-start: 1.2rem; }
+  .o-tips li { margin-bottom: 0.4rem; }
+  .o-sources details { margin-top: var(--space-3); }
+  .o-more__list { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
+  @media (min-width: 900px) { .o-more__list { grid-template-columns: 1fr 1fr; } }
+  .o-more__item { display: grid; gap: 0.35rem; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-l); text-decoration: none; color: var(--charcoal); transition: border-color 0.3s; }
+  .o-more__item:hover { border-color: var(--olive-700); color: var(--charcoal); }
+  .o-more__item strong { font-family: var(--font-display); font-weight: 500; font-size: var(--t-m); color: var(--olive-900); }
+  .o-more__area { font-size: 0.8rem; color: var(--brown-700); font-weight: 600; }
+  .o-more__item span:last-child { color: var(--muted); font-size: 0.95rem; }
+</style>

@@ -1,0 +1,30 @@
+{
+  "id": "taste-of-madinah",
+  "order": 4,
+  "title": {
+    "ar": "طعم المدينة",
+    "en": "Taste of Madinah"
+  },
+  "promise": {
+    "ar": "ما يستحق أن تأكله وتشربه هنا.",
+    "en": "What is worth eating and drinking here."
+  },
+  "items": [
+    {
+      "kind": "taste",
+      "id": "madani-breakfast"
+    },
+    {
+      "kind": "taste",
+      "id": "ajwa-dates"
+    },
+    {
+      "kind": "taste",
+      "id": "specialty-coffee"
+    },
+    {
+      "kind": "outing",
+      "id": "hayy-morning"
+    }
+  ]
+}

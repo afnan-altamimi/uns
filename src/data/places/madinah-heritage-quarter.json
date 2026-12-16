@@ -54,5 +54,6 @@
   "familyFriendly": true,
   "verificationStatus": "needs-verification",
   "operationalStatus": "unknown",
-  "editorialBasis": "editorial"
+  "editorialBasis": "editorial",
+  "layer": "discover"
 }

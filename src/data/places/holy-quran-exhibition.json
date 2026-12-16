@@ -50,5 +50,6 @@
   "setting": "indoor",
   "familyFriendly": true,
   "notes": "Opening hours and fees not verified.",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "internal"
 }

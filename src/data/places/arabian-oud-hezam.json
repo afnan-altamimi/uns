@@ -54,5 +54,6 @@
   "setting": "indoor",
   "operationalStatus": "unknown",
   "editorialBasis": "editorial",
-  "reviewStatus": "draft"
+  "reviewStatus": "draft",
+  "layer": "internal"
 }

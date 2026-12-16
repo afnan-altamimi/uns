@@ -1,0 +1,84 @@
+{
+  "id": "haram-between-prayers",
+  "order": 3,
+  "title": {
+    "ar": "بين صلاتين حول الحرم",
+    "en": "Between two prayers at the Haram"
+  },
+  "promise": {
+    "ar": "متحف وحديقة الصافية، ثم معرض عمارة المسجد النبوي ومتحف السيرة، ومسجد الغمامة.",
+    "en": "As-Safiyyah museum and garden, the Prophet's Mosque architecture exhibition, the Seerah museum and Al-Ghamama Mosque."
+  },
+  "why": {
+    "ar": "أفضل استخدام لساعة أو ساعتين قرب الحرم؛ يمتدحه الزوار من خارج المملكة كثيرًا.",
+    "en": "The best use of an hour or two near the Haram, and a favourite of visitors from abroad."
+  },
+  "area": {
+    "ar": "المنطقة المركزية",
+    "en": "Central area"
+  },
+  "stops": [
+    {
+      "place": "as-safiyyah-museum",
+      "minutes": 60
+    },
+    {
+      "place": "prophets-mosque-architecture-exhibition",
+      "minutes": 30
+    },
+    {
+      "place": "museum-prophets-biography",
+      "minutes": 45
+    },
+    {
+      "place": "masjid-al-ghamama",
+      "minutes": 15
+    }
+  ],
+  "duration": {
+    "ar": "ساعتان",
+    "en": "About 2 hours"
+  },
+  "bestTime": {
+    "ar": "بعد الفجر أو بين الظهر والعصر.",
+    "en": "After Fajr, or between Dhuhr and Asr."
+  },
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "family": true,
+  "sources": [
+    {
+      "title": "Wanderlog — As Safiyyah Museum & Park (Google Maps location)",
+      "url": "https://wanderlog.com/place/details/8480215/as-safiyyah-museum--park",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "List Magazine — Best museums in Madinah (Nov 2026)",
+      "url": "https://www.listmag.com/en/see-do/art-culture/best-museums-in-medina-madinah",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "OpenStreetMap node 5124269757 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/5124269757",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Wanderlog — The International Fair and Museum of the Prophet's Biography and Islamic Civilization (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/3811198",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Wikipedia (ar) — مسجد الغمامة",
+      "url": "https://ar.wikipedia.org/wiki/مسجد_الغمامة",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastReviewed": "2026-12-16"
+}

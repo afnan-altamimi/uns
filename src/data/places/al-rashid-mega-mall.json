@@ -52,5 +52,6 @@
   "audience": [
     "families"
   ],
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "map"
 }

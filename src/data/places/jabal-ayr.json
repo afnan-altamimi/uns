@@ -1,0 +1,133 @@
+{
+  "id": "jabal-ayr",
+  "slug": "jabal-ayr",
+  "name": {
+    "ar": "جبل عير",
+    "en": "Jabal Ayr"
+  },
+  "aliases": [
+    "Mount Ayr",
+    "Jabal Eer",
+    "Jabal Air",
+    "عير",
+    "جبل عير",
+    "Raslania Ayr",
+    "رسلانية عير"
+  ],
+  "category": "experience",
+  "tags": [
+    "view",
+    "sunrise",
+    "nature",
+    "winter",
+    "mountain"
+  ],
+  "lat": 24.389214,
+  "lng": 39.574352,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "جبل جنوب المدينة يُطل على المدينة كلها، وفي قمته مقهى، وتُقام عليه في الشتاء رحلات للشروق وليالي اكتمال القمر.",
+    "en": "A mountain south of the city with a view over all of Madinah, a café at the top, and winter sunrise trips and full-moon nights."
+  },
+  "why": {
+    "ar": "أقوى تجربة إطلالة في المدينة، وجديدة نسبيًا على الزوار. وفي الحديث أن حرم المدينة ما بين عير إلى ثور، فالجبل حدّ الحرم من الجنوب.",
+    "en": "The strongest view experience in Madinah, and fairly new to visitors. In the hadith, the sanctuary of Madinah runs from Ayr to Thawr, so the mountain marks its southern edge."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Jabal Ayr (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/5568933",
+      "supports": [
+        "coordinates",
+        "access",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "details.sa — Madinah Winter weekend: Jabal Ayr trip (30 Nov 2026)",
+      "url": "https://details.sa/ar/archives/16226",
+      "supports": [
+        "season"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Visit Madinah (MDA season site) — Mount Ayr",
+      "url": "https://visitmadinahsa.com/sa-en/destinations/Mount-Ayr",
+      "supports": [
+        "editorial",
+        "season"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Wikipedia — Mount Ayr",
+      "url": "https://en.wikipedia.org/wiki/Mount_Ayr",
+      "supports": [
+        "history"
+      ],
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "bestTime": {
+    "ar": "الشروق أو قبيل المغرب في الشتاء.",
+    "en": "Sunrise, or just before Maghrib, in winter."
+  },
+  "duration": {
+    "ar": "ساعتان إلى ثلاث مع الطريق",
+    "en": "2–3 hours including the drive"
+  },
+  "visitorAccess": {
+    "ar": "الطريق إلى القمة غير مسفلت وشديد الانحدار؛ يذكر الزوار أنه يحتاج سيارة دفع رباعي وغيارًا منخفضًا في النزول، أو الصعود مشيًا. بعض الرحلات الموسمية تحتاج تسجيلًا مسبقًا لدى المنظم.",
+    "en": "The road to the top is unpaved and steep; visitors say it needs a 4×4 and a low gear on the way down, or you can hike up. Some seasonal trips need registration with the organiser."
+  },
+  "inside": [
+    {
+      "ar": "مقهى في القمة (فرع «رسلانية»، افتُتح مطلع ٢٠٢٥)",
+      "en": "A summit café (a Raslania branch, opened early 2025)"
+    },
+    {
+      "ar": "في برنامج الشتاء: «شروق على الجبل» أيام السبت، وليلة اكتمال القمر، ومخيم شتوي، ورحلات للنساء",
+      "en": "In the winter programme: Saturday sunrise on the mountain, full-moon nights, a winter camp and women's trips"
+    }
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@soonmadinah/video/7462069152660917512",
+      "platform": "tiktok",
+      "creator": "soonmadinah",
+      "date": "2025-01-20",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@alarabiya.ksa/video/7464641140248055045",
+      "platform": "tiktok",
+      "creator": "alarabiya.ksa",
+      "date": "2025-01-27",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@wheretogosaudi/video/7614861912563633428",
+      "platform": "tiktok",
+      "creator": "wheretogosaudi",
+      "date": "2026-03-08",
+      "paid": false
+    }
+  ],
+  "when": [
+    "morning",
+    "evening"
+  ],
+  "setting": "outdoor",
+  "audience": [
+    "couples",
+    "groups",
+    "solo"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "layer": "discover"
+}

@@ -1,0 +1,259 @@
+{
+  "id": "three-days",
+  "order": 2,
+  "audience": [
+    "first-time",
+    "history",
+    "food"
+  ],
+  "title": {
+    "ar": "ثلاثة أيام في المدينة",
+    "en": "Three days in Madinah"
+  },
+  "summary": {
+    "ar": "يوم للحرم وقباء، ويوم لأحد والشمال، ويوم للحي التراثي والتمور والإطلالات.",
+    "en": "A day for the Haram and Quba, a day for Uhud and the north, and a day for the heritage quarter, dates and views."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "الحرم وقباء",
+        "en": "The Haram and Quba"
+      },
+      "segments": [
+        {
+          "period": "dawn",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 120
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة أو تطبيق نقل؛ الوقت الفعلي يتبع الزحام وأوقات الصلاة.",
+            "en": "By car or ride-hailing; actual time depends on traffic and prayer times."
+          }
+        },
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "as-safiyyah-museum",
+              "minutes": 60
+            },
+            {
+              "place": "masjid-al-ghamama",
+              "minutes": 20
+            }
+          ],
+          "transport": {
+            "ar": "المحطات حول المسجد النبوي متقاربة ويمكن التنقل بينها مشيًا.",
+            "en": "The stops around the Prophet's Mosque are close together and walkable."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "prophets-mosque-architecture-exhibition",
+              "minutes": 40
+            }
+          ],
+          "rest": {
+            "ar": "عد إلى السكن للراحة وقت الظهيرة.",
+            "en": "Head back to UNS to rest through the midday heat."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 45
+            },
+            {
+              "place": "maqsad-quba",
+              "minutes": 60,
+              "meal": "coffee"
+            }
+          ],
+          "transport": {
+            "ar": "قريب من سكن الأنس بالسيارة.",
+            "en": "A short drive from UNS."
+          }
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "al-mirbad-farm",
+              "minutes": 120,
+              "meal": "dinner"
+            }
+          ],
+          "transport": {
+            "ar": "قريب من سكن الأنس بالسيارة.",
+            "en": "A short drive from UNS."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "أحد وشمال المدينة",
+        "en": "Uhud and the north"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "mount-uhud",
+              "minutes": 45
+            },
+            {
+              "place": "jabal-al-rumah",
+              "minutes": 30
+            },
+            {
+              "place": "uhud-viewpoint",
+              "minutes": 60,
+              "note": {
+                "ar": "اختياري: صعود قصير أو رحلة بالسيارة للإطلالة.",
+                "en": "Optional: a short climb or a ride up for the view."
+              }
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة؛ أحد شمال المدينة.",
+            "en": "By car; Uhud is north of the city."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "masjid-al-qiblatayn",
+              "minutes": 30
+            }
+          ],
+          "rest": {
+            "ar": "عد إلى السكن للراحة وقت الظهيرة.",
+            "en": "Head back to UNS to rest through the midday heat."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "seven-mosques",
+              "minutes": 40
+            },
+            {
+              "place": "kiffa-ring-road",
+              "minutes": 45,
+              "meal": "coffee"
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "reef-al-bustan",
+              "minutes": 90
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": {
+        "ar": "الحي التراثي والتمور والإطلالة",
+        "en": "Heritage, dates and a view"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "al-hayy-mughaisilah",
+              "minutes": 120,
+              "meal": "breakfast",
+              "note": {
+                "ar": "فطور مديني، وسوق الجمعة إن كان اليوم جمعة في موسم الشتاء.",
+                "en": "A Madani breakfast, and the Friday Market if it is a winter Friday."
+              }
+            },
+            {
+              "place": "central-dates-market",
+              "minutes": 45,
+              "note": {
+                "ar": "لشراء العجوة والتمور هدايا.",
+                "en": "For Ajwa and other dates to take home."
+              }
+            }
+          ]
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "museum-prophets-biography",
+              "minutes": 60
+            }
+          ],
+          "rest": {
+            "ar": "عد إلى السكن للراحة وقت الظهيرة.",
+            "en": "Head back to UNS to rest through the midday heat."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "jabal-ayr",
+              "minutes": 120,
+              "note": {
+                "ar": "قبيل المغرب للإطلالة؛ الطريق يحتاج دفعًا رباعيًا أو صعودًا مشيًا.",
+                "en": "Before Maghrib for the view; the road needs a 4×4, or hike up."
+              }
+            }
+          ]
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "social-farm",
+              "minutes": 120,
+              "meal": "dinner"
+            }
+          ],
+          "transport": {
+            "ar": "قريب من سكن الأنس بالسيارة.",
+            "en": "A short drive from UNS."
+          }
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "رتّب المحطات حول أوقات الصلاة، وتحقق من أوقاتها اليومية من مصدر رسمي.",
+      "en": "Plan the stops around prayer times, and check the day's times from an official source."
+    },
+    {
+      "ar": "زيارة الروضة الشريفة تتطلب حجز موعد مجاني عبر تطبيق «نسك».",
+      "en": "Visiting the Rawdah needs a free booked slot in the Nusuk app."
+    },
+    {
+      "ar": "في الصيف اجعل المحطات الخارجية في الصباح الباكر أو بعد العصر، واحمل الماء.",
+      "en": "In summer keep outdoor stops to early morning or late afternoon, and carry water."
+    },
+    {
+      "ar": "المواعيد تتغير؛ تأكد من مواعيد كل مكان قبل الذهاب.",
+      "en": "Hours change; confirm each place's hours before you go."
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "quba-evening",
+  "order": 1,
+  "title": {
+    "ar": "مساء قباء",
+    "en": "A Quba evening"
+  },
+  "promise": {
+    "ar": "صلِّ في قباء، ثم شاي وقهوة في مقصد قباء، وامشِ على ممشى قباء.",
+    "en": "Pray at Quba, have tea or coffee at Maqsad Quba, then walk the Quba Walkway."
+  },
+  "why": {
+    "ar": "أكثر خلطة تتكرر في توصيات أهل المدينة: معنى ومكان جميل ومشي، وعلى بعد دقائق من الأنس.",
+    "en": "The mix locals recommend most: meaning, a beautiful setting and a walk, minutes from UNS."
+  },
+  "area": {
+    "ar": "قباء",
+    "en": "Quba"
+  },
+  "stops": [
+    {
+      "place": "quba-mosque",
+      "minutes": 40
+    },
+    {
+      "place": "maqsad-quba",
+      "minutes": 60,
+      "note": {
+        "ar": "شاي أو قهوة بإطلالة على المسجد.",
+        "en": "Tea or coffee overlooking the mosque."
+      }
+    },
+    {
+      "place": "quba-walkway",
+      "minutes": 45,
+      "note": {
+        "ar": "امشِ جزءًا من الممشى باتجاه الحرم، أو كله إن أحببت (نحو ٣ كم).",
+        "en": "Walk part of the way towards the Haram, or all of it (about 3 km)."
+      }
+    }
+  ],
+  "duration": {
+    "ar": "ساعتان إلى ثلاث",
+    "en": "2–3 hours"
+  },
+  "bestTime": {
+    "ar": "بعد العصر في الشتاء.",
+    "en": "After Asr in winter."
+  },
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "family": true,
+  "tips": [
+    {
+      "ar": "من السنة زيارة مسجد قباء يوم السبت.",
+      "en": "Visiting Quba Mosque on a Saturday follows the Prophet's ﷺ practice."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Visit Madinah — Quba Walking Trail",
+      "url": "https://visitmadinahsa.com/en/Details/37",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Wikipedia (en) — Quba Mosque",
+      "url": "https://en.wikipedia.org/wiki/Quba_Mosque",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps — base land use from OpenStreetMap (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/base/",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Visit Madinah (MDA season site) — Maqsad Quba",
+      "url": "https://visitmadinahsa.com/sa-en/destinations/Maqsad-Quba",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Bayut blog — Quba Walkway guide",
+      "url": "https://www.bayut.sa/blog/en/area-guides/quba-walkway-historic-trail-connecting-two-sacred-sites",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastReviewed": "2026-12-16"
+}

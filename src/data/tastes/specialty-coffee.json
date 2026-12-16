@@ -1,0 +1,66 @@
+{
+  "id": "specialty-coffee",
+  "order": 3,
+  "title": {
+    "ar": "القهوة المختصة",
+    "en": "Specialty coffee"
+  },
+  "what": {
+    "ar": "القهوة المختصة أكثر ما يتحدث عنه أهل المدينة في الأكل والشرب، ومعها حلويات المقاهي.",
+    "en": "Specialty coffee is what Madinah talks about most in food and drink, together with café desserts."
+  },
+  "where": [
+    {
+      "place": "kiffa-ring-road",
+      "note": {
+        "ar": "السبانش لاتيه والفلات وايت.",
+        "en": "Spanish latte and flat white."
+      }
+    },
+    {
+      "place": "44x-specialty-coffee",
+      "note": {
+        "ar": "الفرنش توست بالكراميل.",
+        "en": "Caramel French toast."
+      }
+    },
+    {
+      "place": "soul-specialty-coffee",
+      "note": {
+        "ar": "الأقرب للأنس.",
+        "en": "The closest to UNS."
+      }
+    },
+    {
+      "place": "al-mirbad-farm",
+      "note": {
+        "ar": "مقهى «رو» داخل المزرعة.",
+        "en": "Row café inside the farm."
+      }
+    }
+  ],
+  "when": {
+    "ar": "أي وقت؛ الصباح أهدأ.",
+    "en": "Any time; mornings are calmer."
+  },
+  "tags": [
+    "coffee",
+    "cafe",
+    "قهوة",
+    "كافيه",
+    "كوفي"
+  ],
+  "sources": [
+    {
+      "title": "Wanderlog — Kiffa Roasters, Ring Road (Google listing data)",
+      "url": "https://wanderlog.com/place/details/7455579",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Wanderlog — 44X Specialty Coffee (Google listing data)",
+      "url": "https://wanderlog.com/place/details/3410644",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastReviewed": "2026-12-16"
+}

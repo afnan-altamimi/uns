@@ -74,5 +74,9 @@
     "pilgrims",
     "families"
   ],
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "discover",
+  "when": [
+    "morning"
+  ]
 }

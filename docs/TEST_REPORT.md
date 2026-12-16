@@ -1,5 +1,17 @@
 # Test report
 
+## Guide rebuild — 2026-12-16 (development sandbox, Node 22, Chrome via Playwright)
+| Check | Result |
+| --- | --- |
+| `npm run validate` | ✅ data OK (85 records: 55 built, 30 draft or internal · 7 outings · 3 tastes · 7 collections · 1 season) |
+| `npm run check` | ✅ 0 errors, 0 warnings |
+| `npm run lint` | ✅ 0 problems |
+| `npm test` | ✅ 32/32 (new `tests/unit/guide.test.ts`: guide references, validators, Discover types, date windows) |
+| `astro build` | ✅ 184 pages |
+| Playwright (desktop, iPhone 13, Pixel 7) | ✅ 162/162: page smoke tests, 8 old URLs forwarding, Discover search/chips/refinements/collections, outing route + copy to my outing, map type/distance/"suits now"/services/near UNS, saved, plans, axe on 12 pages × 3 profiles, hero tests and the new after-hero blocks |
+| Hero benchmark | unchanged or better, see PERFORMANCE.md "After the guide rebuild" |
+| Mobile overflow check (390 px) | no horizontal scroll on home, Discover, outing, Your visit, map, place |
+
 ## v3 immersive redesign — 2026-12-16 (development sandbox, Node 22, Chrome via Playwright)
 | Check | Result |
 | --- | --- |

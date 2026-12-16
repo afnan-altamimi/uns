@@ -1,0 +1,30 @@
+{
+  "id": "views-and-nature",
+  "order": 6,
+  "title": {
+    "ar": "إطلالات وطبيعة",
+    "en": "Views and nature"
+  },
+  "promise": {
+    "ar": "المدينة من فوق، وبين النخيل.",
+    "en": "Madinah from above, and among the palms."
+  },
+  "items": [
+    {
+      "kind": "outing",
+      "id": "ayr-sunset"
+    },
+    {
+      "kind": "outing",
+      "id": "uhud-morning"
+    },
+    {
+      "kind": "place",
+      "id": "reef-al-bustan"
+    },
+    {
+      "kind": "place",
+      "id": "wadi-al-jinn"
+    }
+  ]
+}

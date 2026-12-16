@@ -27,6 +27,10 @@ interface ClientPlace {
   pr: string | null;
   set: string | null;
   img: string | null;
+  t: string;
+  wh: string[];
+  cl: 0 | 1;
+  pa: 0 | 1;
 }
 interface Config {
   lang: L;
@@ -35,26 +39,29 @@ interface Config {
   attribution: string;
   distances: number[];
   groups: { id: string; color: string; label: string }[];
+  types: string[];
   categories: { id: string; group: string; icon: string; label: string }[];
   icons: Record<string, string>;
   placeBase: string;
-  initial: { group?: string; radius?: number | null; walkable?: boolean };
+  initial: { type?: string; radius?: number | null; walkable?: boolean };
   mode: 'full' | 'embed';
   strings: Record<string, string>;
 }
 
 interface State {
   q: string;
-  group: string;
-  cat: string;
+  /** Discover type; '' = everything except services. */
+  type: string;
   radius: number | null;
-  featured: boolean;
+  now: boolean;
   family: boolean;
   saved: boolean;
-  setting: string;
-  price: Set<string>;
   selected: string | null;
 }
+
+/** Old group ids (?g=) from before the 2026-12 rebuild. */
+const GROUP_TO_TYPE: Record<string, string> = { food: 'food', coffee: 'food', heritage: 'landmark', experiences: 'nature', shopping: 'shopping', essentials: 'service' };
+export const periodNow = (h = new Date().getHours()) => (h >= 4 && h < 12 ? 'morning' : h < 16 ? 'afternoon' : h < 21 ? 'evening' : 'night');
 
 const WALKABLE_MAX = 1500;
 const FALLBACK_STYLE = withBase('map/fallback-style.json');
@@ -79,37 +86,36 @@ export function initExplorer(root: HTMLElement) {
   const count = $('[data-count]');
   const detail = $('[data-detail]');
   const clearBtn = $('[data-clear]');
-  const catsBar = $('[data-cats]');
+  const nowNote = $('[data-now-note]');
+  let userPos: { lat: number; lng: number } | null = null;
+  const dist = (p: ClientPlace) => (userPos ? haversine(userPos.lat, userPos.lng, p.lat, p.lng) : p.d);
 
   // ---------- state ----------
   const params = new URLSearchParams(location.search);
   const prefs = isFull ? getPrefs() : {};
+  const near = isFull ? params.get('near') : null;
+  const askType = (isFull && (params.get('type') || GROUP_TO_TYPE[params.get('g') ?? ''])) || cfg.initial.type || '';
   const state: State = {
     q: (isFull && params.get('q')) || '',
-    group: (isFull && params.get('g')) || cfg.initial.group || '',
-    cat: (isFull && params.get('cat')) || '',
-    radius: isFull && params.has('r') ? Number(params.get('r')) || null : cfg.initial.radius ?? (isFull ? prefs.distance ?? null : null),
-    featured: isFull && params.get('featured') === '1',
+    type: cfg.types.includes(askType) ? askType : '',
+    radius: near === 'uns' ? 5 : isFull && params.has('r') ? Number(params.get('r')) || null : cfg.initial.radius ?? (isFull ? prefs.distance ?? null : null),
+    now: isFull && params.get('now') === '1',
     family: isFull && params.get('family') === '1',
     saved: isFull && params.get('saved') === '1',
-    setting: '',
-    price: new Set(),
     selected: (isFull && params.get('place')) || null,
   };
-  if (state.cat && catById[state.cat]) state.group = catById[state.cat].group;
+  if (state.radius && !cfg.distances.includes(state.radius)) state.radius = null;
 
   function filtered(): ClientPlace[] {
     const saved = state.saved ? new Set(getSaved()) : null;
     const q = normalize(state.q);
+    const period = periodNow();
     let res = places.filter((p) => {
-      if (state.group && p.g !== state.group) return false;
-      if (state.cat && p.c !== state.cat) return false;
+      if (state.type ? p.t !== state.type : p.t === 'service' && !q && !saved) return false;
       if (state.radius && p.d > state.radius * 1000) return false;
-      if (state.featured && !p.f) return false;
+      if (state.now && !p.wh.includes(period)) return false;
       if (state.family && p.fam !== true) return false;
       if (saved && !saved.has(p.id)) return false;
-      if (state.setting && !(p.set === state.setting || p.set === 'both')) return false;
-      if (state.price.size && !(p.pr && state.price.has(p.pr))) return false;
       if (cfg.initial.walkable && !(p.w && p.w[0] <= WALKABLE_MAX)) return false;
       return true;
     });
@@ -117,9 +123,9 @@ export function initExplorer(root: HTMLElement) {
       res = res
         .map((p) => ({ p, sc: Math.max(score(p.n.ar, p.h, state.q), score(p.n.en, p.h, state.q)) }))
         .filter((x) => x.sc > 0)
-        .sort((a, b) => b.sc - a.sc || a.p.d - b.p.d)
+        .sort((a, b) => b.sc - a.sc || dist(a.p) - dist(b.p))
         .map((x) => x.p);
-    }
+    } else if (userPos) res.sort((a, b) => dist(a) - dist(b));
     return res;
   }
 
@@ -129,6 +135,7 @@ export function initExplorer(root: HTMLElement) {
     `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${cfg.icons[name] ?? cfg.icons.pin}</svg>`;
 
   function distanceLabel(p: ClientPlace): string {
+    if (userPos) return `${formatDistance(dist(p), lang)} ${esc(S.fromYou)} <span class="muted">· ${esc(S.straightLine)}</span>`;
     if (p.w && p.w[0] <= WALKABLE_MAX)
       return `${formatMinutes(p.w[1], lang)} ${esc(S.walk)} <span class="muted">· ${esc(S.walkRoute)} (${formatDistance(p.w[0], lang)})</span>`;
     return `${formatDistance(p.d, lang)} <span class="muted">· ${esc(S.straightLine)}</span>`;
@@ -147,7 +154,7 @@ export function initExplorer(root: HTMLElement) {
           <button type="button" class="item__main" data-select="${p.id}" aria-label="${esc(p.n[lang])}">
             <span class="item__icon">${icon(cat?.icon ?? 'pin', 18)}</span>
             <span class="item__text">
-              <span class="item__name">${esc(p.n[lang])}${p.f ? ` <span class="badge">${esc(S.featured)}</span>` : ''}</span>
+              <span class="item__name">${esc(p.n[lang])}${p.cl ? ` <span class="badge">${esc(S.closedTemp)}</span>` : ''}</span>
               <span class="item__meta">${esc(cat?.label ?? '')} · ${distanceLabel(p)}</span>
             </span>
           </button>
@@ -157,8 +164,9 @@ export function initExplorer(root: HTMLElement) {
       .join('');
     empty.hidden = res.length > 0;
     count.textContent = countLabel(res.length);
-    const active = !!(state.q || state.group || state.cat || state.radius || state.featured || state.family || state.saved || state.setting || state.price.size);
+    const active = !!(state.q || state.type || state.radius || state.now || state.family || state.saved);
     clearBtn.hidden = !active;
+    nowNote.hidden = !state.now;
   }
 
   function renderDetail() {
@@ -175,11 +183,12 @@ export function initExplorer(root: HTMLElement) {
       <div class="detail" style="--c:${groupColor[p.g]}">
         <button type="button" class="detail__close" data-close aria-label="${esc(S.close)}">${icon('close', 18)}</button>
         ${p.img ? `<img class="detail__img" src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<div class="detail__band" aria-hidden="true"></div>'}
-        <p class="detail__cat"><span class="dot"></span>${esc(cat?.label ?? '')}${p.f ? ` · ${esc(S.featured)}` : ''}</p>
+        <p class="detail__cat"><span class="dot"></span>${esc(cat?.label ?? '')}${p.cl ? ` <span class="badge">${esc(S.closedTemp)}</span>` : ''}</p>
         <h2 class="detail__name">${esc(p.n[lang])}</h2>
         ${lang === 'en' ? `<p class="detail__alt" lang="ar">${esc(p.n.ar)}</p>` : ''}
         <p class="detail__summary">${esc(p.s[lang])}</p>
-        <p class="detail__dist" title="${esc(walkable ? S.walkRouteNote : S.straightLineNote)}">${icon('pin', 16)} ${distanceLabel(p)} ${esc(S.fromUns)}</p>
+        <p class="detail__dist" title="${esc(walkable ? S.walkRouteNote : S.straightLineNote)}">${icon('pin', 16)} ${distanceLabel(p)}${userPos ? '' : ` ${esc(S.fromUns)}`}</p>
+        ${p.pa ? `<p class="detail__pin small muted">${esc(S.pinArea)}</p>` : ''}
         <div class="detail__actions">
           <a class="btn" href="${url}">${esc(S.details)}</a>
           <a class="btn btn--ghost" href="${directionsUrl(p, { mode: 'walking' })}" target="_blank" rel="noopener">${icon('walk', 18)} ${esc(S.walk)}</a>
@@ -483,10 +492,9 @@ export function initExplorer(root: HTMLElement) {
   function syncUrl() {
     const p = new URLSearchParams();
     if (state.q) p.set('q', state.q);
-    if (state.group) p.set('g', state.group);
-    if (state.cat) p.set('cat', state.cat);
+    if (state.type) p.set('type', state.type);
     if (state.radius) p.set('r', String(state.radius));
-    if (state.featured) p.set('featured', '1');
+    if (state.now) p.set('now', '1');
     if (state.family) p.set('family', '1');
     if (state.saved) p.set('saved', '1');
     if (state.selected) p.set('place', state.selected);
@@ -500,16 +508,9 @@ export function initExplorer(root: HTMLElement) {
 
   function syncControls() {
     qInput.value = state.q;
-    setPressed('[data-group]', 'data-group', state.group);
+    setPressed('[data-type]', 'data-type', state.type);
     setPressed('[data-radius]', 'data-radius', state.radius ? String(state.radius) : '');
-    catsBar.hidden = !state.group;
-    $$('[data-cat]').forEach((b) => {
-      b.hidden = b.dataset.catGroup !== state.group;
-      b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat));
-    });
-    $$('[data-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(state[b.dataset.toggle as 'featured' | 'family' | 'saved'])));
-    $$('[data-setting]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setting === state.setting)));
-    $$('[data-price]').forEach((b) => b.setAttribute('aria-pressed', String(state.price.has(b.dataset.price!))));
+    $$('[data-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(state[b.dataset.toggle as 'now' | 'family' | 'saved'])));
   }
 
   function refresh(fit = false) {
@@ -532,15 +533,9 @@ export function initExplorer(root: HTMLElement) {
 
   root.addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
-    const g = t.closest<HTMLElement>('[data-group]');
-    if (g) {
-      state.group = g.dataset.group ?? '';
-      state.cat = '';
-      return refresh(true);
-    }
-    const c = t.closest<HTMLElement>('[data-cat]');
-    if (c) {
-      state.cat = state.cat === c.dataset.cat ? '' : c.dataset.cat!;
+    const ty = t.closest<HTMLElement>('[data-type]');
+    if (ty) {
+      state.type = ty.dataset.type ?? '';
       return refresh(true);
     }
     const r = t.closest<HTMLElement>('[data-radius]');
@@ -551,25 +546,12 @@ export function initExplorer(root: HTMLElement) {
     }
     const tg = t.closest<HTMLElement>('[data-toggle]');
     if (tg) {
-      const k = tg.dataset.toggle as 'featured' | 'family' | 'saved';
+      const k = tg.dataset.toggle as 'now' | 'family' | 'saved';
       state[k] = !state[k];
       return refresh(true);
     }
-    const st = t.closest<HTMLElement>('[data-setting]');
-    if (st) {
-      state.setting = state.setting === st.dataset.setting ? '' : st.dataset.setting!;
-      return refresh(true);
-    }
-    const pr = t.closest<HTMLElement>('[data-price]');
-    if (pr) {
-      const v = pr.dataset.price!;
-      if (state.price.has(v)) state.price.delete(v);
-      else state.price.add(v);
-      return refresh(true);
-    }
     if (t.closest('[data-clear]')) {
-      Object.assign(state, { q: '', group: '', cat: '', radius: null, featured: false, family: false, saved: false, setting: '' });
-      state.price.clear();
+      Object.assign(state, { q: '', type: '', radius: null, now: false, family: false, saved: false });
       if (isFull) setPrefs({ distance: null });
       return refresh(true);
     }
@@ -593,6 +575,7 @@ export function initExplorer(root: HTMLElement) {
       if (!inPlan(state.selected)) {
         addToPlan([state.selected]);
         toast(S.inPlan);
+        renderDetail();
       }
       return;
     }
@@ -640,16 +623,22 @@ export function initExplorer(root: HTMLElement) {
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
         const { latitude: lat, longitude: lng } = pos.coords;
+        const far = haversine(lat, lng, cfg.property.lat, cfg.property.lng) > 60000;
+        // Distances "from you" only make sense inside Madinah.
+        userPos = far ? null : { lat, lng };
+        if (far) toast(S.farAway);
+        refresh();
         const ml = await import('maplibre-gl');
         userMarker?.remove();
         const el = document.createElement('div');
         el.className = 'user-marker';
         el.setAttribute('aria-label', S.you);
-        if (map) {
+        const show = (tries = 0) => {
+          if (!map || !mapReady) return void (tries < 40 && setTimeout(() => show(tries + 1), 250));
           userMarker = new ml.Marker({ element: el }).setLngLat([lng, lat]).addTo(map);
-          const far = haversine(lat, lng, cfg.property.lat, cfg.property.lng) > 60000;
-          if (!far) map.flyTo({ center: [lng, lat], zoom: 15 });
-        }
+          if (!far) map.flyTo({ center: [lng, lat], zoom: 14.5 });
+        };
+        show();
       },
       () => toast(S.locationDenied),
       { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 },
@@ -674,6 +663,8 @@ export function initExplorer(root: HTMLElement) {
   if (isFull && prefs.view === 'list' && !matchMedia('(min-width: 960px)').matches) setView('list');
   refresh();
   renderDetail();
+  // ?near=me comes from a tap on "Near me now": ask for the location once.
+  if (near === 'me') locate();
 
   // Load the map when it is (nearly) visible; immediately on the map page.
   const mapEl = $('[data-map-wrap]');

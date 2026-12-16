@@ -1,0 +1,65 @@
+{
+  "id": "king-fahd-park-afternoon",
+  "order": 7,
+  "title": {
+    "ar": "عصر حديقة الملك فهد",
+    "en": "An afternoon at King Fahd Park"
+  },
+  "promise": {
+    "ar": "مشي في أكبر حدائق المدينة، ومعرض في مركز المدينة للفنون، ثم ممشى الهجرة.",
+    "en": "A walk in the city's largest park, an exhibition at the Madinah Arts Center, then the Hijrah Walkway."
+  },
+  "why": {
+    "ar": "هادئ وقريب من الأنس، ومناسب للعائلة، وفيه فعاليات الشتاء.",
+    "en": "Calm, close to UNS, good for families, and part of the winter programme."
+  },
+  "area": {
+    "ar": "حديقة الملك فهد",
+    "en": "King Fahd Park"
+  },
+  "stops": [
+    {
+      "place": "king-fahd-park",
+      "minutes": 60
+    },
+    {
+      "place": "madinah-arts-center",
+      "minutes": 45
+    },
+    {
+      "place": "hijrah-walkway",
+      "minutes": 40
+    }
+  ],
+  "duration": {
+    "ar": "ساعتان ونصف",
+    "en": "About 2.5 hours"
+  },
+  "bestTime": {
+    "ar": "بعد العصر.",
+    "en": "After Asr."
+  },
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "family": true,
+  "sources": [
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "List Magazine — Best museums in Madinah (Nov 2026)",
+      "url": "https://www.listmag.com/en/see-do/art-culture/best-museums-in-medina-madinah",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps — base land use from OpenStreetMap (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/base/",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastReviewed": "2026-12-16"
+}

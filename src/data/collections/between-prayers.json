@@ -1,0 +1,30 @@
+{
+  "id": "between-prayers",
+  "order": 3,
+  "title": {
+    "ar": "بين صلاتين",
+    "en": "Between two prayers"
+  },
+  "promise": {
+    "ar": "ساعة أو ساعتان قرب الحرم.",
+    "en": "An hour or two near the Haram."
+  },
+  "items": [
+    {
+      "kind": "outing",
+      "id": "haram-between-prayers"
+    },
+    {
+      "kind": "place",
+      "id": "as-safiyyah-museum"
+    },
+    {
+      "kind": "place",
+      "id": "museum-prophets-biography"
+    },
+    {
+      "kind": "place",
+      "id": "masjid-al-ghamama"
+    }
+  ]
+}

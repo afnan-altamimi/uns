@@ -5,10 +5,11 @@ import SaveButton from '../../../components/SaveButton.astro';
 import PlaceCard from '../../../components/PlaceCard.astro';
 import PlaceImage from '../../../components/PlaceImage.astro';
 import { t, href, type Lang } from '../../../i18n/ui';
-import { PLACES } from '../../../lib/data';
+import { PLACES, OUTINGS_FOR, TASTES } from '../../../lib/data';
+import { g } from '../../../i18n/guide';
+import { discoverType, TYPE_LABEL } from '../../../lib/guide-core';
 import { CATEGORY_BY_ID, GROUP_BY_ID } from '../../../config/categories';
 import { PRIMARY_PROPERTY } from '../../../config/site';
-import { NAV_PATH } from '../../../config/navigation';
 import { formatDistance, formatMinutes, directionsUrl, placeSearchUrl, haversine } from '../../../lib/geo';
 import type { EnrichedPlace } from '../../../lib/places-core';
 
@@ -22,8 +23,16 @@ const { lang, place: p } = Astro.props as { lang: Lang; place: EnrichedPlace };
 const s = t(lang);
 const cat = CATEGORY_BY_ID[p.category];
 const group = GROUP_BY_ID[cat.group];
+const G = g(lang);
 const walkable = !!p.walk && p.walk.meters <= 1500;
-const nearby = PLACES.filter((x) => x.id !== p.id)
+const dtype = discoverType(p.category);
+const crumb = dtype === 'service'
+  ? { label: s.nav.map, url: `${href(lang, 'map')}?type=service` }
+  : { label: TYPE_LABEL[dtype][lang], url: `${href(lang, 'discover')}?type=${dtype}` };
+const outings = OUTINGS_FOR(p.id);
+const tastes = TASTES.filter((x) => x.where.some((w) => w.place === p.id));
+const platformName: Record<string, string> = { tiktok: 'TikTok', instagram: 'Instagram', snapchat: 'Snapchat', x: 'X', youtube: 'YouTube', web: 'Web' };
+const nearby = PLACES.filter((x) => x.id !== p.id && (dtype === 'service' || discoverType(x.category) !== 'service'))
   .map((x) => ({ x, d: haversine(p.lat, p.lng, x.lat, x.lng) }))
   .sort((a, b) => a.d - b.d)
   .slice(0, 3)
@@ -54,12 +63,12 @@ const jsonLd = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: s.nav.home, item: new URL(href(lang), Astro.site).href },
-      ...(group.page ? [{ '@type': 'ListItem', position: 2, name: (s.nav as Record<string, string>)[group.page] ?? group.label[lang], item: new URL(href(lang, group.page), Astro.site).href }] : []),
+      { '@type': 'ListItem', position: 2, name: crumb.label, item: new URL(crumb.url, Astro.site).href },
       { '@type': 'ListItem', position: 3, name: p.name[lang] },
     ],
   },
 ];
-const facts: [string, string | undefined][] = [
+const allFacts: [string, string | undefined][] = [
   [s.hours, p.hours?.[lang]],
   [s.priceRange, p.priceRange ? (s.priceValues as Record<string, string>)[p.priceRange] : undefined],
   [s.reservation, p.reservation ? (s.reservationValues as Record<string, string>)[p.reservation] + (p.reservationNote?.[lang] ? ` — ${p.reservationNote[lang]}` : '') : undefined],
@@ -73,17 +82,18 @@ const facts: [string, string | undefined][] = [
   [s.parking, p.parking?.[lang]],
   [s.phone, p.phone],
 ];
-const groupPage = group.page ? NAV_PATH[group.page as keyof typeof NAV_PATH] ?? group.page : null;
+// Unknown fields stay empty: only hours is always shown, so visitors know to check them.
+const facts = allFacts.filter(([k, v]) => v || k === s.hours);
 ---
 <Base lang={lang} title={p.name[lang]} description={p.summary[lang]} image={p.image?.src} jsonLd={jsonLd}>
   <article class="place container">
     <nav class="crumbs small" aria-label={lang === 'ar' ? 'مسار التنقل' : 'Breadcrumb'}>
       <a href={href(lang)}>{s.nav.home}</a>
-      {groupPage && <><span aria-hidden="true">/</span><a href={href(lang, groupPage)}>{group.label[lang]}</a></>}
+      <span aria-hidden="true">/</span><a href={crumb.url}>{crumb.label}</a>
     </nav>
 
     <header class="place__head" style={`--c:${group.color}`}>
-      <p class="place__cat"><span class="dot"></span>{cat.label[lang]}{p.subcategory && ` · ${p.subcategory}`}{p.featured && <span class="badge">{s.featured}</span>}</p>
+      <p class="place__cat"><span class="dot"></span>{cat.label[lang]}{p.subcategory && ` · ${p.subcategory}`}{p.featured && <span class="badge">{s.featured}</span>}{p.operationalStatus === 'temporarily-closed' && <span class="badge badge--olive">{G.closedTemp}</span>}</p>
       <h1>{p.name[lang]}</h1>
       <p class="place__alt" lang={lang === 'ar' ? 'en' : 'ar'}>{p.name[lang === 'ar' ? 'en' : 'ar']}</p>
       <p class="lead">{p.summary[lang]}</p>
@@ -105,6 +115,45 @@ const groupPage = group.page ? NAV_PATH[group.page as keyof typeof NAV_PATH] ?? 
           {p.description?.[lang] && <p>{p.description[lang]}</p>}
           {p.special?.[lang] && (<><h3>{s.special}</h3><p>{p.special[lang]}</p></>)}
           {p.visitorAccess?.[lang] && <div class="callout"><strong>{s.visitorAccess}: </strong>{p.visitorAccess[lang]}</div>}
+          {p.inside.length > 0 && (
+            <>
+              <h3>{G.inside}</h3>
+              <ul class="inside">{p.inside.map((x) => <li>{x[lang]}</li>)}</ul>
+            </>
+          )}
+          {(outings.length > 0 || tastes.length > 0) && (
+            <div class="partof">
+              {outings.map((o) => (
+                <a class="partof__item" href={href(lang, `outings/${o.id}`)}>
+                  <span class="partof__k">{G.partOf}</span>
+                  <strong>{o.title[lang]}</strong>
+                  <span>{o.promise[lang]}</span>
+                </a>
+              ))}
+              {tastes.map((tt) => (
+                <a class="partof__item partof__item--taste" href={`${href(lang, 'discover')}?q=${encodeURIComponent(tt.title[lang])}`}>
+                  <span class="partof__k">{G.taste}</span>
+                  <strong>{tt.title[lang]}</strong>
+                  <span>{tt.where.find((w) => w.place === p.id)?.note?.[lang] || tt.what[lang]}</span>
+                </a>
+              ))}
+            </div>
+          )}
+          {p.social.length > 0 && (
+            <>
+              <h3>{G.seenOn}</h3>
+              <ul class="social">
+                {p.social.map((x) => (
+                  <li>
+                    <a href={x.url} target="_blank" rel="noopener nofollow">{platformName[x.platform]} · @{x.creator.replace(/^@/, '')}</a>
+                    {x.date && <span class="muted"> · {fmtDate(x.date)}</span>}
+                    {x.paid && <span class="badge">{G.paid}</span>}
+                  </li>
+                ))}
+              </ul>
+              <p class="small muted">{G.seenOnNote}</p>
+            </>
+          )}
           <p class="small muted">{(s.editorialBasis as Record<string, string>)[p.editorialBasis]} · {s.editorialNote}</p>
         </section>
       </div>
@@ -120,6 +169,7 @@ const groupPage = group.page ? NAV_PATH[group.page as keyof typeof NAV_PATH] ?? 
             <p class="dist"><Icon name="walk" /><span><strong>{formatMinutes(p.walk.minutes, lang)} {s.walk}</strong> <span class="muted">· {s.walkRoute} ({formatDistance(p.walk.meters, lang)})</span></span></p>
           )}
           <p class="small muted">{walkable ? s.walkRouteNote : s.straightLineNote}</p>
+          {p.pinPrecision === 'area' && <p class="small muted">{G.pinArea}</p>}
           <div class="dir-links">
             <a class="btn btn--ghost" href={directionsUrl(p, { origin: PRIMARY_PROPERTY, mode: 'walking' })} target="_blank" rel="noopener"><Icon name="walk" /> {s.walk}</a>
             <a class="btn btn--ghost" href={directionsUrl(p, { origin: PRIMARY_PROPERTY, mode: 'driving' })} target="_blank" rel="noopener"><Icon name="directions" /> {s.drive}</a>
@@ -183,6 +233,19 @@ const groupPage = group.page ? NAV_PATH[group.page as keyof typeof NAV_PATH] ?? 
   .facts div { display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem; font-size: 0.92rem; padding-block: 0.55rem; border-bottom: 1px solid var(--line); }
   .facts dt { color: var(--muted); }
   .facts dd { margin: 0; }
+  .inside { padding-inline-start: 1.2rem; }
+  .inside li { margin-bottom: 0.3rem; }
+  .partof { display: grid; gap: var(--space-3); margin-block: var(--space-6); }
+  .partof__item { display: grid; gap: 0.2rem; padding: var(--space-4) var(--space-5); border-radius: var(--radius-m); background: var(--night); color: var(--on-dark); text-decoration: none; }
+  .partof__item:hover { background: var(--ink); color: var(--on-dark); }
+  .partof__item--taste { background: var(--sand-100); color: var(--charcoal); border-inline-start: 3px solid var(--brown); }
+  .partof__item--taste:hover { background: var(--sand-300); color: var(--charcoal); }
+  .partof__k { font-size: 0.75rem; font-weight: 600; color: var(--sand); }
+  .partof__item--taste .partof__k { color: var(--brown-700); }
+  .partof__item strong { font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; }
+  .partof__item span:last-child { font-size: 0.92rem; opacity: 0.85; }
+  .social { list-style: none; padding: 0; display: grid; gap: 0.35rem; }
+  .social .badge { margin-inline-start: 0.4rem; }
   .sources { padding-inline-start: 1.1rem; margin: var(--space-3) 0 0; }
   .sources li { margin-bottom: 0.3rem; word-break: break-word; }
   .place > .section--tight { margin-top: var(--space-8); padding-top: var(--space-7); border-top: 1px solid var(--line); }

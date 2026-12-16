@@ -1,0 +1,71 @@
+{
+  "id": "44x-specialty-coffee",
+  "slug": "44x-specialty-coffee",
+  "name": {
+    "ar": "فورتي فور إكس للقهوة المختصة",
+    "en": "44X Specialty Coffee"
+  },
+  "aliases": [
+    "Forty Four X",
+    "فورتي فور",
+    "44 X",
+    "فورتي فور اكس"
+  ],
+  "category": "cafe",
+  "tags": [
+    "specialty-coffee",
+    "breakfast",
+    "dessert"
+  ],
+  "lat": 24.486349,
+  "lng": 39.647621,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مقهى قهوة مختصة على طريق الملك عبدالله الفرعي، معروف بفطوره وحلوياته وجلساته الداخلية والخارجية.",
+    "en": "A specialty coffee shop on King Abdullah Branch Road, known for its breakfast, sweets and indoor and outdoor seating."
+  },
+  "why": {
+    "ar": "من أكثر مقاهي المدينة المختصة تقييمًا وتكرارًا عند صناع المحتوى. يذكر الزوار الفرنش توست بالكراميل وحلى «جوي».",
+    "en": "One of Madinah's most-reviewed specialty cafés and a creator favourite. Visitors single out the caramel French toast and the \"Joy\" dessert."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — 44X Specialty Coffee (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/3410644",
+      "supports": [
+        "coordinates",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "neighborhood": {
+    "ar": "العريض",
+    "en": "Al-Aridh"
+  },
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@s82w1/video/7486920582689246481",
+      "platform": "tiktok",
+      "creator": "s82w1",
+      "date": "2025-03-28",
+      "paid": false
+    }
+  ],
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "setting": "both",
+  "audience": [
+    "couples",
+    "solo",
+    "remote-workers"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "museum-prophets-biography",
+  "slug": "museum-prophets-biography",
+  "name": {
+    "ar": "المعرض الدولي ومتحف السيرة النبوية والحضارة الإسلامية",
+    "en": "International Fair & Museum of the Prophet's Biography"
+  },
+  "aliases": [
+    "Seerah Museum",
+    "Prophet biography museum",
+    "متحف السيرة",
+    "معرض السيرة"
+  ],
+  "category": "museum",
+  "tags": [
+    "haram",
+    "museum",
+    "seerah"
+  ],
+  "lat": 24.465806,
+  "lng": 39.609354,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "متحف قرب المسجد النبوي يعرض السيرة النبوية بعروض تفاعلية وشاشات.",
+    "en": "A museum near the Prophet's Mosque presenting the Prophet's life through interactive displays."
+  },
+  "why": {
+    "ar": "خيار جيد بين صلاتين لمن يريد فهم السيرة بطريقة بصرية. يمدح الزوار العرض التفاعلي ونظافة المكان، ويرى بعضهم أن الجولة سريعة.",
+    "en": "A good choice between two prayers if you want to see the Prophet's biography told visually. Visitors praise the interactive displays and the upkeep; some find the tour rushed."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — The International Fair and Museum of the Prophet's Biography and Islamic Civilization (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/3811198",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "duration": {
+    "ar": "ساعة تقريبًا",
+    "en": "About an hour"
+  },
+  "visitorAccess": {
+    "ar": "لم نتحقق من المواعيد والرسوم الحالية؛ تأكد قبل الزيارة.",
+    "en": "We have not confirmed current hours or fees; check before visiting."
+  },
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "layer": "discover"
+}

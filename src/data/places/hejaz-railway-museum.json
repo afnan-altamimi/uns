@@ -46,9 +46,18 @@
         "editorial"
       ],
       "accessed": "2026-12-15"
+    },
+    {
+      "title": "Wanderlog — Railway Museum (listed closed; reviews Sep 2025–Apr 2026) (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/23309",
+      "supports": [
+        "status",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
     }
   ],
-  "lastVerified": "2026-12-15",
+  "lastVerified": "2026-12-16",
   "special": {
     "ar": "افتُتح المتحف عام ٢٠٠٦م في مبنى المحطة المرمم.",
     "en": "The museum opened in 2006 in the restored station building."
@@ -69,5 +78,10 @@
     "families",
     "children"
   ],
-  "operationalStatus": "unknown"
+  "operationalStatus": "temporarily-closed",
+  "layer": "map",
+  "visitorAccess": {
+    "ar": "المتحف مغلق للتجديد بحسب مراجعات الزوار (٢٠٢٥–٢٠٢٦)، ويبقى الفناء الخارجي ببعض العربات والمسجد المجاور متاحين.",
+    "en": "The museum is closed for renovation according to visitor reviews (2025–2026); the outdoor yard with a few carriages and the adjacent mosque remain accessible."
+  }
 }

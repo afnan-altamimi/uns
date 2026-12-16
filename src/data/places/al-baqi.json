@@ -60,5 +60,9 @@
   "audience": [
     "pilgrims"
   ],
-  "notes": "Opening windows not verified from an official source; flagged in research backlog."
+  "notes": "Opening windows not verified from an official source; flagged in research backlog.",
+  "layer": "discover",
+  "when": [
+    "morning"
+  ]
 }

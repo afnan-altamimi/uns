@@ -1,0 +1,61 @@
+{
+  "id": "hijrah-walkway",
+  "slug": "hijrah-walkway",
+  "name": {
+    "ar": "ممشى الهجرة",
+    "en": "Al-Hijrah Walkway"
+  },
+  "aliases": [
+    "Hijra walkway",
+    "ممشى الهجره"
+  ],
+  "category": "trail",
+  "tags": [
+    "walk",
+    "evening",
+    "dessert"
+  ],
+  "lat": 24.42484,
+  "lng": 39.59143,
+  "coordinateSource": "osm",
+  "summary": {
+    "ar": "ممشى على طريق الهجرة غرب حديقة الملك فهد، حوله محلات حلويات ومقاهٍ صغيرة.",
+    "en": "A walkway along Al-Hijrah Road west of King Fahd Park, lined with dessert shops and small cafés."
+  },
+  "why": {
+    "ar": "مكان للمشي المسائي القريب من الأنس، تفتح حوله محلات جديدة يتابعها أهل المدينة.",
+    "en": "An evening walk not far from UNS, with new shops opening along it that locals follow."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps — base land use from OpenStreetMap (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/base/",
+      "supports": [
+        "coordinates",
+        "name"
+      ],
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@soonmadinah/video/7429770600933100808",
+      "platform": "tiktok",
+      "creator": "soonmadinah",
+      "date": "2024-10-25",
+      "paid": false
+    }
+  ],
+  "pinPrecision": "area",
+  "when": [
+    "evening"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "priceRange": "free",
+  "verificationStatus": "partially-verified",
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial",
+  "layer": "discover"
+}

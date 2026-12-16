@@ -1,35 +1,8 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import PageHero from '../../../components/PageHero.astro';
-import ItineraryCard from '../../../components/ItineraryCard.astro';
-import PersonalList from '../../../components/PersonalList.astro';
+import Redirect from '../../../components/Redirect.astro';
 import { langPaths } from '../../../i18n/paths';
-import { t, href, type Lang } from '../../../i18n/ui';
-import { ITINERARIES } from '../../../lib/data';
+import { href, type Lang } from '../../../i18n/ui';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
-const s = t(lang);
-const its = [...ITINERARIES].sort((a, b) => a.order - b.order);
-const L = lang === 'ar'
-  ? { lead: 'برامج مقترحة جاهزة يمكنك نسخها إلى خطتك ثم تعديلها، أو ابدأ خطتك من الصفر بإضافة أماكن من الخريطة.', sugg: 'برامج مقترحة', mine: 'خطتي', mineLead: 'تُحفظ خطتك على هذا الجهاز فقط، دون حساب أو تسجيل. يمكنك مشاركتها برابط.' , note: 'الأوقات في البرامج تقديرية، والمسافات من سكن الأنس بخط مستقيم. رتّب يومك حول أوقات الصلاة.' }
-  : { lead: 'Ready-made itineraries you can copy into your own plan and adjust, or start from scratch by adding places from the map.', sugg: 'Suggested itineraries', mine: 'My plan', mineLead: 'Your plan is kept on this device only, with no account or sign-up. You can share it by link.', note: 'Times in these itineraries are estimates, and distances from UNS are straight-line. Plan your day around prayer times.' };
 ---
-<Base lang={lang} title={s.nav.plan} description={L.lead} active="plan">
-  <PageHero eyebrow={s.navGroups.plan} title={s.nav.plan} lead={L.lead}>
-    <a class="btn btn--ghost" href="#my-plan">{L.mine}</a>
-  </PageHero>
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><h2>{L.sugg}</h2><p class="muted">{L.note}</p></div>
-      <div class="itin-list">{its.map((it) => <ItineraryCard lang={lang} itinerary={it} />)}</div>
-    </div>
-  </section>
-  <section class="section section--paper" id="my-plan">
-    <div class="container narrow">
-      <div class="section-head"><h2>{L.mine}</h2><p>{L.mineLead}</p></div>
-      <PersonalList lang={lang} mode="plan" />
-      <p><a href={href(lang, 'map')}>{s.exploreMap}</a></p>
-    </div>
-  </section>
-</Base>
-<style>.itin-list { border-bottom: 1px solid var(--line); }</style>
+<Redirect to={href(lang, 'visit') + ''} hash="#plans" />

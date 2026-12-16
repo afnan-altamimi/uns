@@ -71,5 +71,6 @@
   "verificationStatus": "verified",
   "editorialBasis": "editorial",
   "operationalStatus": "operating",
-  "reviewStatus": "draft"
+  "reviewStatus": "draft",
+  "layer": "map"
 }

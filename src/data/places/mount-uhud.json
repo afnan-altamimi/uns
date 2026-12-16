@@ -61,5 +61,19 @@
   "audience": [
     "pilgrims",
     "families"
+  ],
+  "layer": "discover",
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@ask_almadina/video/7599704508632960263",
+      "platform": "tiktok",
+      "creator": "ask_almadina",
+      "date": "2026-01-26",
+      "paid": false
+    }
   ]
 }

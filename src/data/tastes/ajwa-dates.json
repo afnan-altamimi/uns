@@ -1,0 +1,52 @@
+{
+  "id": "ajwa-dates",
+  "order": 2,
+  "title": {
+    "ar": "العجوة وتمور المدينة",
+    "en": "Ajwa and Madinah dates"
+  },
+  "what": {
+    "ar": "العجوة أشهر تمور المدينة، ومعها العنبرة والسكري وغيرها. أهم هدية يأخذها الزائر.",
+    "en": "Ajwa is Madinah's best-known date, alongside Anbara, Sukkari and others. The gift every visitor takes home."
+  },
+  "where": [
+    {
+      "place": "central-dates-market",
+      "note": {
+        "ar": "اذهب صباحًا، والمساومة معتادة.",
+        "en": "Go in the morning; bargaining is normal."
+      }
+    },
+    {
+      "place": "reef-al-bustan",
+      "note": {
+        "ar": "محلات تمور بين النخيل.",
+        "en": "Date shops among the palms."
+      }
+    }
+  ],
+  "when": {
+    "ar": "الصباح للسوق.",
+    "en": "Morning, for the market."
+  },
+  "tags": [
+    "dates",
+    "gifts",
+    "عجوة",
+    "تمر",
+    "ajwa"
+  ],
+  "sources": [
+    {
+      "title": "Wanderlog — Madina Dates Market (Google listing data)",
+      "url": "https://wanderlog.com/place/details/10250202",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "TikTok @saad._949 — new central dates market (Dec 2025)",
+      "url": "https://www.tiktok.com/@saad._949/video/7588405121638223122",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastReviewed": "2026-12-16"
+}

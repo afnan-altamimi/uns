@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { t, href, altPath, type Lang } from '../i18n/ui';
-import { NAV_GROUPS, NAV_PATH, PRIMARY_NAV, TAB_NAV, type NavKey } from '../config/navigation';
+import { NAV_PATH, NAV_PROMISE, PRIMARY_NAV, TAB_NAV, type NavKey } from '../config/navigation';
 import { SITE } from '../config/site';
 interface Props { lang: Lang; active?: NavKey; overlay?: boolean }
 const { lang, active, overlay = false } = Astro.props;
@@ -21,7 +21,7 @@ let i = 0;
       ))}
     </nav>
     <div class="site-header__actions">
-      <a class="hbtn" href={href(lang, 'saved')} aria-label={s.nav.saved} data-saved-link>
+      <a class="hbtn" href={href(lang, 'visit') + '#saved'} aria-label={s.nav.saved} data-saved-link>
         <Icon name="heart" />
         <span class="count" data-saved-count hidden></span>
       </a>
@@ -35,18 +35,12 @@ let i = 0;
 </header>
 <div class="site-menu" id="site-menu" hidden data-menu>
   <div class="container site-menu__inner">
-    <div class="site-menu__groups">
-      {NAV_GROUPS.map((g) => (
-        <div class="site-menu__group">
-          <p class="eyebrow">{s.navGroups[g.key]}</p>
-          <ul>
-            {g.items.map((k) => (
-              <li><a href={href(lang, NAV_PATH[k])} aria-current={active === k ? 'page' : undefined}><span class="n" aria-hidden="true">{nf.format(++i)}</span>{s.nav[k]}</a></li>
-            ))}
-          </ul>
-        </div>
+    <ul class="site-menu__sections">
+      {PRIMARY_NAV.map((k) => (
+        <li><a href={href(lang, NAV_PATH[k])} aria-current={active === k ? 'page' : undefined}><span class="n" aria-hidden="true">{nf.format(++i)}</span><span><span class="t">{s.nav[k]}</span><span class="p">{NAV_PROMISE[k as 'discover' | 'map' | 'visit'][lang]}</span></span></a></li>
       ))}
-    </div>
+    </ul>
+    <p class="site-menu__more"><a href={href(lang)}>{s.nav.home}</a> · <a href={href(lang, 'about')}>{s.nav.about}</a></p>
     <p class="site-menu__tag" lang="ar">{SITE.brand.tagline.ar}</p>
   </div>
 </div>
@@ -114,16 +108,20 @@ let i = 0;
   @keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
   :global(html.menu-open) { overflow: hidden; }
   .site-menu__inner { display: grid; gap: var(--space-7); padding-block: var(--space-7) calc(var(--space-8) + 4rem); min-height: 100%; align-content: space-between; }
-  .site-menu__groups { display: grid; gap: var(--space-6); }
   .site-menu .eyebrow { color: var(--sand); margin-bottom: var(--space-3); }
   .site-menu ul { list-style: none; margin: 0; padding: 0; }
   .site-menu li a { display: flex; align-items: baseline; gap: 1rem; padding-block: 0.35rem; text-decoration: none; color: var(--on-dark); font-family: var(--font-display); font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem); font-weight: 400; line-height: 1.25; transition: color 0.3s, transform 0.5s var(--ease); }
+  .site-menu__sections .t { display: block; }
+  .site-menu__sections .p { display: block; font-family: var(--font-body); font-size: 0.95rem; color: var(--on-dark-muted); margin-top: 0.2rem; }
+  .site-menu__sections li { border-bottom: 1px solid var(--line-dark); padding-block: var(--space-4); }
+  .site-menu__more { margin: 0; color: var(--on-dark-muted); }
+  .site-menu__more a { color: var(--on-dark); }
   .site-menu li a .n { font-family: var(--font-body); font-size: 0.75rem; color: var(--sand); font-variant-numeric: tabular-nums; min-width: 1.5rem; }
   .site-menu li a:hover, .site-menu li a[aria-current='page'] { color: var(--sand); transform: translateX(6px); }
   :global([dir='rtl']) .site-menu li a:hover { transform: translateX(-6px); }
   .site-menu__tag { font-family: var(--font-display); font-size: var(--t-xl); color: rgba(245, 240, 230, 0.14); margin: 0; line-height: 1.1; }
 
-  .tabbar { position: fixed; inset-inline: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 70; display: grid; grid-template-columns: repeat(5, 1fr); background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 22px; box-shadow: var(--shadow-2); padding: 0.3rem; }
+  .tabbar { position: fixed; inset-inline: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 70; display: grid; grid-template-columns: repeat(4, 1fr); background: color-mix(in srgb, var(--night) 92%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 22px; box-shadow: var(--shadow-2); padding: 0.3rem; }
   .tabbar a { display: grid; justify-items: center; gap: 0.15rem; padding: 0.45rem 0 0.4rem; font-size: 0.68rem; text-decoration: none; color: rgba(245, 240, 230, 0.72); border-radius: 16px; transition: background 0.3s, color 0.3s; }
   .tabbar a[aria-current='page'] { color: var(--night); background: var(--ivory); font-weight: 600; }
   :global(body) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
@@ -133,16 +131,12 @@ let i = 0;
   :global(body.is-immersive) .site-header--overlay { background: linear-gradient(180deg, rgba(22, 25, 19, 0.55), transparent); color: var(--on-dark); }
   :global(body.is-immersive) .site-header--overlay.is-scrolled { background: rgba(22, 25, 19, 0.62); backdrop-filter: blur(16px) saturate(1.1); -webkit-backdrop-filter: blur(16px) saturate(1.1); color: var(--on-dark); border-bottom-color: transparent; }
   :global(body.is-immersive) .site-header--overlay :global(.logo) { --logo-ink: var(--ivory); --logo-sub: var(--sand); }
-  :global(body.is-immersive) .site-header__nav a:not([data-key='map']) { display: none; }
-  :global(body.is-immersive) .site-header__nav a[data-key='map'] { border: 1px solid rgba(245, 240, 230, 0.3); border-radius: 999px; padding: 0.45rem 1rem; opacity: 1; }
-  :global(body.is-immersive) .site-header__nav a[data-key='map']::after { display: none; }
   :global(body.is-immersive) .hbtn { display: none; }
   :global(body.is-immersive) { background: var(--ink); padding-bottom: 0; }
   :global(body.is-immersive) .tabbar { background: rgba(22, 25, 19, 0.7); box-shadow: none; border: 1px solid rgba(245, 240, 230, 0.1); }
-  @media (min-width: 640px) { .menu-btn__label { display: inline; } .site-menu__groups { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 700px) { :global(body.is-immersive) .site-header__nav { display: flex; } }
-  @media (min-width: 1060px) {
-    .site-header__nav { display: flex; }
+  @media (min-width: 640px) { .menu-btn__label { display: inline; } }
+  @media (min-width: 760px) { .site-header__nav { display: flex; } }
+  @media (min-width: 760px) {
     .tabbar { display: none; }
     :global(body) { padding-bottom: 0; }
   }

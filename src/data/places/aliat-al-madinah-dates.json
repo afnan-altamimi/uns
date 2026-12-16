@@ -53,5 +53,6 @@
   "notes": "Overture point shares coordinates with other records near the Haram (possible generic geocode). Verify shop location on the official site.",
   "operationalStatus": "unknown",
   "editorialBasis": "editorial",
-  "reviewStatus": "draft"
+  "reviewStatus": "draft",
+  "layer": "map"
 }

@@ -1,24 +1,8 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import PersonalList from '../../components/PersonalList.astro';
+import Redirect from '../../components/Redirect.astro';
 import { langPaths } from '../../i18n/paths';
-import { t, href, type Lang } from '../../i18n/ui';
+import { href, type Lang } from '../../i18n/ui';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
-const s = t(lang);
-const lead = lang === 'ar'
-  ? 'الأماكن التي حفظتها. تبقى على هذا الجهاز وفي هذا المتصفح فقط، ولا نرسلها إلى أي جهة.'
-  : 'The places you saved. They stay on this device and in this browser only, and are never sent anywhere.';
 ---
-<Base lang={lang} title={s.nav.saved} description={lead} active="saved">
-  <PageHero title={s.nav.saved} lead={lead} />
-  <div class="container narrow section">
-    <PersonalList lang={lang} mode="saved" />
-    <p class="links">
-      <a class="btn" href={href(lang, 'map') + '?saved=1'}>{lang === 'ar' ? 'اعرض المحفوظات على الخريطة' : 'Show saved places on the map'}</a>
-      <a class="btn btn--ghost" href={href(lang, 'plan') + '#my-plan'}>{s.myPlan}</a>
-    </p>
-  </div>
-</Base>
-<style>.links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }</style>
+<Redirect to={href(lang, 'visit') + ''} hash="#saved" />

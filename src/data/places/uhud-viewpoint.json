@@ -1,0 +1,91 @@
+{
+  "id": "uhud-viewpoint",
+  "slug": "uhud-viewpoint",
+  "name": {
+    "ar": "إطلالة جبل أحد",
+    "en": "Mount Uhud viewpoint"
+  },
+  "aliases": [
+    "Uhud viewpoint",
+    "Uhud summit",
+    "Uhud hike",
+    "قمة أحد",
+    "هايكنق أحد",
+    "Hiking Uhud"
+  ],
+  "category": "experience",
+  "tags": [
+    "view",
+    "hike",
+    "sunrise",
+    "uhud",
+    "history"
+  ],
+  "lat": 24.52374,
+  "lng": 39.61817,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "نقطة إطلالة على جبل أحد تُرى منها المدينة كاملة، يصلها الزوار بصعود قصير على طريق خدمة أو برحلة سيارة مدفوعة.",
+    "en": "A viewpoint on Mount Uhud overlooking the whole city, reached by a short climb on a service road or a paid ride up."
+  },
+  "why": {
+    "ar": "يحوّل زيارة أحد من وقفة تاريخية إلى تجربة: ترى ساحة الغزوة وجبل الرماة من فوق. يذكر الزوار أن الصعود مشيًا يأخذ ١٥ إلى ٢٠ دقيقة.",
+    "en": "It turns a visit to Uhud from a historical stop into an experience: you see the battlefield and Archers' Hill from above. Visitors say the walk up takes 15 to 20 minutes."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Jabal Uhud Viewpoint (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/12961174",
+      "supports": [
+        "coordinates",
+        "access",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "TX Saudi — Mount Uhud summit ride (listed by the MDA season site)",
+      "url": "https://txsaudi.com/",
+      "supports": [
+        "booking"
+      ],
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "bestTime": {
+    "ar": "الشروق، أو قبيل المغرب.",
+    "en": "Sunrise, or just before Maghrib."
+  },
+  "duration": {
+    "ar": "ساعة إلى ساعتين",
+    "en": "1–2 hours"
+  },
+  "visitorAccess": {
+    "ar": "الطريق ضيق ومنحدر. يذكر بعض الزوار أنهم دفعوا بين ٣٥ و٥٠ ريالًا لرحلة الصعود بالسيارة؛ تحقق من السعر عند الحجز.",
+    "en": "The track is narrow and steep. Some visitors say they paid 35–50 SAR for the ride up; confirm the price when you book."
+  },
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@ask_almadina/video/7599704508632960263",
+      "platform": "tiktok",
+      "creator": "ask_almadina",
+      "date": "2026-01-26",
+      "paid": false
+    }
+  ],
+  "when": [
+    "morning",
+    "evening"
+  ],
+  "setting": "outdoor",
+  "audience": [
+    "groups",
+    "solo",
+    "couples"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

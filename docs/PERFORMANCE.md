@@ -79,3 +79,20 @@ difference is the UNS ground pulse, which is no longer partly hidden by the terr
 ## Measuring on a real phone
 Open `https://afnan-altamimi.github.io/uns/?terrain=debug`: a small panel shows page fps, 3D fps, the current
 resolution and draw calls.
+
+## After the guide rebuild (2026-12-16)
+Same bench, same sandbox, live v3.1 (`b7d269d`) vs the rebuild, 2 runs each (`docs/perf/rebuild-before.txt`,
+`rebuild-after.txt`). The hero code is unchanged; the home no longer carries the chapters, the map aperture or the
+closing scene.
+
+| Profile | Metric | v3.1 live | Rebuild |
+|---|---|---|---|
+| desktop dpr2 | terrain ready | 1085 ms | 994 ms |
+| desktop dpr2 | load blocking time | 204 ms | 155 ms |
+| desktop dpr2 | scroll fps (SwiftShader) | 23 | 20.2 |
+| iPhone dpr3, CPU ×4 | terrain ready | 2096 ms | 1434 ms |
+| iPhone dpr3, CPU ×4 | scroll fps | 46.1 | 51.1 |
+| iPhone dpr3, CPU ×4 | jank frames | 32.9 % | 17.4 % |
+| both | GL draws when idle / past the hero | 0 | 0 |
+
+Scroll fps on desktop moves within run-to-run noise on the software renderer; the rest is unchanged or better.

@@ -77,5 +77,27 @@
     "children",
     "couples"
   ],
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "discover",
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@theblondemuslim/video/7510007123875564842",
+      "platform": "tiktok",
+      "creator": "theblondemuslim",
+      "date": "2025-05-29",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@arianauzma/video/7553280750439681283",
+      "platform": "tiktok",
+      "creator": "arianauzma",
+      "date": "2025-09-23",
+      "paid": false
+    }
+  ]
 }

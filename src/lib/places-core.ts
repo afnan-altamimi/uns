@@ -46,9 +46,12 @@ export function parseItineraries(raw: { file: string; data: unknown }[]): { itin
   return { itineraries: itineraries.sort((a, b) => a.order - b.order), errors };
 }
 
+/** A place is built into the site when it is published and not kept internal. */
+export const isBuilt = (p: Place) => p.reviewStatus === 'published' && p.layer !== 'internal';
+
 export function enrich(places: Place[], origin: Origin, walking: Record<string, WalkInfo> = {}): EnrichedPlace[] {
   return places
-    .filter((p) => p.reviewStatus === 'published')
+    .filter(isBuilt)
     .map((p) => ({
       ...p,
       distanceM: haversine(origin.lat, origin.lng, p.lat, p.lng),
@@ -64,6 +67,7 @@ export function enrich(places: Place[], origin: Origin, walking: Record<string, 
         ...p.tags,
         p.neighborhood?.ar,
         p.neighborhood?.en,
+        ...p.inside.flatMap((x) => [x.ar, x.en]),
       ]),
     }))
     .sort((a, b) => a.distanceM - b.distanceM);

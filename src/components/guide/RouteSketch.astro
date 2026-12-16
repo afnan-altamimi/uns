@@ -1,0 +1,67 @@
+---
+/** Static SVG sketch of a few places over the major roads, with UNS and the Haram as landmarks. */
+import { frame } from '../../lib/sketch';
+import { PRIMARY_PROPERTY, SITE } from '../../config/site';
+import { PLACE_BY_ID } from '../../lib/data';
+import type { Lang } from '../../i18n/ui';
+interface Pt { lat: number; lng: number; label: string; n?: number }
+interface Props { lang: Lang; points: Pt[]; route?: boolean; w?: number; h?: number; uns?: boolean; haram?: boolean; label: string; tone?: 'dark' | 'light'; minSpanM?: number; labels?: boolean; pad?: number }
+const { lang, points, route = false, w = 640, h = 420, uns = true, haram = true, label, tone = 'dark', minSpanM = 1500, labels = true, pad = 44 } = Astro.props;
+const H = PLACE_BY_ID.get('masjid-an-nabawi')!;
+const refs = [...(uns ? [{ ...PRIMARY_PROPERTY, label: SITE.brand.name[lang], kind: 'uns' }] : []), ...(haram ? [{ lat: H.lat, lng: H.lng, label: H.name[lang], kind: 'haram' }] : [])];
+const f = frame([...points, ...refs], w, h, pad, minSpanM);
+const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en');
+const path = points.map((p, i) => `${i ? 'L' : 'M'}${f.x(p).toFixed(1)} ${f.y(p).toFixed(1)}`).join('');
+// Labels go on the side with more room.
+const side = (p: { lat: number; lng: number }) => (f.x(p) > w * 0.62 ? 'end' : 'start');
+// Points that sit close to an earlier one put their label on the other side.
+const flip = new Set<{ lat: number; lng: number }>();
+points.forEach((p, i) => {
+  if (points.slice(0, i).some((q) => !flip.has(q) && Math.hypot(f.x(p) - f.x(q), f.y(p) - f.y(q)) < 34)) flip.add(p);
+});
+const anchor = (p: { lat: number; lng: number }) => (flip.has(p) ? (side(p) === 'end' ? 'start' : 'end') : side(p));
+const dx = (p: { lat: number; lng: number }) => (anchor(p) === 'end' ? -14 : 14);
+---
+<figure class:list={['sketch', `sketch--${tone}`]}>
+  <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={label} preserveAspectRatio="xMidYMid slice">
+    <path class="sketch__roads" d={f.roads} />
+    {route && <path class="sketch__route" d={path} />}
+    {refs.map((r) => (
+      <g class={`sketch__ref sketch__ref--${r.kind}`} transform={`translate(${f.x(r).toFixed(1)} ${f.y(r).toFixed(1)})`}>
+        {r.kind === 'uns' ? <rect x="-6" y="-6" width="12" height="12" transform="rotate(45)" /> : <circle r="6" />}
+        <text x={dx(r)} y="4" text-anchor={anchor(r)}>{r.label}</text>
+      </g>
+    ))}
+    {points.map((p) => (
+      <g class="sketch__pt" transform={`translate(${f.x(p).toFixed(1)} ${f.y(p).toFixed(1)})`}>
+        <circle r={p.n !== undefined ? 12 : labels ? 6 : 3.5} />
+        {p.n !== undefined && <text class="sketch__n" y="4.5" text-anchor="middle">{nf.format(p.n)}</text>}
+        {labels && <text class="sketch__label" x={dx(p) + (p.n !== undefined ? 6 : 0)} y="4" text-anchor={anchor(p)}>{p.label}</text>}
+      </g>
+    ))}
+  </svg>
+</figure>
+<style>
+  .sketch { margin: 0; border-radius: var(--radius-l); overflow: hidden; }
+  .sketch svg { width: 100%; height: auto; display: block; font-family: var(--font-body); }
+  .sketch--dark { background: var(--ink); }
+  .sketch--light { background: var(--sand-100); }
+  .sketch__roads { fill: none; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+  .sketch--dark .sketch__roads { stroke: rgba(245, 240, 230, 0.13); }
+  .sketch--light .sketch__roads { stroke: rgba(41, 43, 38, 0.14); }
+  .sketch__route { fill: none; stroke: var(--sand); stroke-width: 2; stroke-dasharray: 6 6; }
+  .sketch--light .sketch__route { stroke: var(--brown); }
+  .sketch__pt circle { fill: var(--sand); }
+  .sketch--light .sketch__pt circle { fill: var(--olive-700); }
+  .sketch__n { font-size: 12px; font-weight: 600; fill: var(--night); }
+  .sketch--light .sketch__n { fill: var(--ivory); }
+  .sketch__label { font-size: 13px; font-weight: 600; paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; }
+  .sketch--dark .sketch__label { fill: var(--ivory); stroke: var(--ink); }
+  .sketch--light .sketch__label { fill: var(--olive-900); stroke: var(--sand-100); }
+  .sketch__ref text { font-size: 11.5px; paint-order: stroke; stroke-width: 4px; stroke-linejoin: round; }
+  .sketch--dark .sketch__ref text { fill: var(--on-dark-muted); stroke: var(--ink); }
+  .sketch--light .sketch__ref text { fill: var(--muted); stroke: var(--sand-100); }
+  .sketch__ref--uns rect { fill: var(--brown); }
+  .sketch__ref--haram circle { fill: none; stroke: var(--sand); stroke-width: 1.5; }
+  .sketch--light .sketch__ref--haram circle { stroke: var(--olive-700); }
+</style>

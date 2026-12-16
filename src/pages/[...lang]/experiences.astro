@@ -1,11 +1,8 @@
 ---
-import SectionPage from '../../components/SectionPage.astro';
+import Redirect from '../../components/Redirect.astro';
 import { langPaths } from '../../i18n/paths';
-import { t, type Lang } from '../../i18n/ui';
+import { href, type Lang } from '../../i18n/ui';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
-const ar = lang === 'ar';
 ---
-<SectionPage lang={lang} nav="experiences" group="experiences" title={t(lang).nav.experiences}
-  description={ar ? 'تجارب وحدائق ورحلات يوم من المدينة المنورة.' : 'Experiences, parks and day trips from Madinah.'}
-  intro={ar ? 'بعد الزيارة والعبادة، للمدينة وجه آخر: حدائق للعائلة، ومساءات في الهواء الطلق، ورحلات يوم إلى الأودية والجبال القريبة. القائمة ما زالت تنمو.' : 'Beyond worship and ziyarah, Madinah has another side: family parks, open-air evenings and day trips to nearby valleys and mountains. This list is still growing.'} />
+<Redirect to={href(lang, 'discover') + '?type=nature'} hash="" />

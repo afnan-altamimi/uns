@@ -55,5 +55,20 @@
   ],
   "verificationStatus": "partially-verified",
   "editorialBasis": "editorial",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "discover",
+  "when": [
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@youhadmeathalal/video/7458002842805226795",
+      "platform": "tiktok",
+      "creator": "youhadmeathalal",
+      "date": "2025-01-09",
+      "paid": false
+    }
+  ]
 }

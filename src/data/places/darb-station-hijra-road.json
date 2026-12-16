@@ -48,5 +48,6 @@
   "curated": true,
   "editorialBasis": "verified-fact",
   "operationalStatus": "unknown",
-  "reviewStatus": "draft"
+  "reviewStatus": "draft",
+  "layer": "map"
 }

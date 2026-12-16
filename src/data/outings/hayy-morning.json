@@ -1,0 +1,69 @@
+{
+  "id": "hayy-morning",
+  "order": 4,
+  "title": {
+    "ar": "صباح الحي والتمور",
+    "en": "Heritage breakfast and dates"
+  },
+  "promise": {
+    "ar": "فطور مديني في بيوت المغيسلة القديمة، ثم سوق التمور لشراء العجوة.",
+    "en": "A Madani breakfast in the old houses of Al-Mughaisilah, then the dates market for Ajwa."
+  },
+  "why": {
+    "ar": "أكثر وجهة تكررت في الدراسة، مع أهم هدية يأخذها زائر المدينة.",
+    "en": "The destination that came up most in our study, plus the gift every visitor takes home."
+  },
+  "area": {
+    "ar": "المغيسلة والسوق المركزي",
+    "en": "Al-Mughaisilah and the central market"
+  },
+  "stops": [
+    {
+      "place": "al-hayy-mughaisilah",
+      "minutes": 120,
+      "note": {
+        "ar": "في الجمعة من موسم الشتاء: سوق الجمعة.",
+        "en": "On winter Fridays: the Friday Market."
+      }
+    },
+    {
+      "place": "central-dates-market",
+      "minutes": 45
+    }
+  ],
+  "duration": {
+    "ar": "ثلاث ساعات",
+    "en": "About 3 hours"
+  },
+  "bestTime": {
+    "ar": "صباح الجمعة في الشتاء، أو أي صباح.",
+    "en": "A winter Friday morning, or any morning."
+  },
+  "when": [
+    "morning"
+  ],
+  "family": true,
+  "sources": [
+    {
+      "title": "Visit Saudi — Al Hayy District",
+      "url": "https://visitsaudi.com/en/madinah/attractions/alhayy",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Visit Madinah (MDA season site) — Al-Hayy project",
+      "url": "https://visitmadinahsa.com/sa-en/destinations/Al-Hayy-project",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "List Magazine — Best markets and souqs in Madinah (Mar 2025)",
+      "url": "https://www.listmag.com/en/see-do/shopping/best-markets-souqs-in-medina-madinah",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "HalalBooking — Madinah food guide",
+      "url": "https://halalbooking.com/en/umrah/madinah/food-guide",
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastReviewed": "2026-12-16"
+}

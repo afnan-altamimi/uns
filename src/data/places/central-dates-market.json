@@ -17,9 +17,9 @@
     "ajwa",
     "gifts"
   ],
-  "lat": 24.462387,
-  "lng": 39.583309,
-  "coordinateSource": "overture",
+  "lat": 24.463211,
+  "lng": 39.582505,
+  "coordinateSource": "google-maps-link",
   "summary": {
     "ar": "السوق المركزي للخضار والفاكهة واللحوم، وفيه قسم واسع للتمور بأسعار الجملة.",
     "en": "The central wholesale market for produce and meat, with a large dates section at wholesale prices."
@@ -54,16 +54,25 @@
         "contact"
       ],
       "accessed": "2026-12-15"
+    },
+    {
+      "title": "Wanderlog — Madina Dates Market, Al Wabra (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/10250202",
+      "supports": [
+        "coordinates",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
     }
   ],
-  "lastVerified": "2026-12-15",
+  "lastVerified": "2026-12-16",
   "special": {
     "ar": "التفاوض المهذب مقبول. اطلب تغليفًا محكمًا (فاكيوم) إن كنت مسافرًا.",
     "en": "Polite bargaining is fine. Ask for vacuum packing if you are flying."
   },
   "bestTime": {
-    "ar": "الصباح؛ يزدهر السوق في موسم جني التمر (الصيف).",
-    "en": "Mornings; busiest and freshest during the summer harvest."
+    "ar": "الصباح الباكر لأفضل اختيار، والمساومة معتادة.",
+    "en": "Early morning for the best choice; bargaining is normal."
   },
   "featured": true,
   "verificationStatus": "partially-verified",
@@ -74,5 +83,25 @@
     "families",
     "pilgrims"
   ],
-  "operationalStatus": "unknown"
+  "operationalStatus": "operating",
+  "layer": "discover",
+  "when": [
+    "morning"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@saad._949/video/7588405121638223122",
+      "platform": "tiktok",
+      "creator": "saad._949",
+      "date": "2025-12-27",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@0_wwl/video/7649281501225389333",
+      "platform": "tiktok",
+      "creator": "0_wwl",
+      "date": "2026-06-09",
+      "paid": false
+    }
+  ]
 }

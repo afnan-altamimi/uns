@@ -1,0 +1,136 @@
+{
+  "id": "winter-2026-27",
+  "title": {
+    "ar": "شتاء المدينة ٢٠٢٦–٢٠٢٧",
+    "en": "Madinah Winter 2026–27"
+  },
+  "summary": {
+    "ar": "برنامج هيئة تطوير منطقة المدينة المنورة: ١٠٩ فعاليات وتجارب على ستة أشهر في تسع مناطق، منها قباء وأحد وجبل عير والمغيسلة وحديقة الملك فهد.",
+    "en": "The Madinah Region Development Authority programme: 109 events and experiences over six months in nine areas, including Quba, Uhud, Jabal Ayr, Al-Mughaisilah and King Fahd Park."
+  },
+  "from": "2026-11-01",
+  "to": "2027-04-30",
+  "link": "https://visitmadinahsa.com/ar/events",
+  "highlights": [
+    {
+      "title": {
+        "ar": "أسبوع المدينة الثقافي",
+        "en": "Madinah Culture Week"
+      },
+      "when": {
+        "ar": "١٠–١٧ ديسمبر",
+        "en": "10–17 December"
+      },
+      "from": "2026-12-10",
+      "to": "2026-12-17"
+    },
+    {
+      "title": {
+        "ar": "سوق الجمعة في الحي",
+        "en": "Friday Market at Al-Hayy"
+      },
+      "when": {
+        "ar": "كل جمعة حتى نهاية مارس",
+        "en": "Every Friday until the end of March"
+      },
+      "place": "al-hayy-mughaisilah",
+      "to": "2027-03-31",
+      "note": {
+        "ar": "أكل شعبي ومنتجات محلية وحرف.",
+        "en": "Street food, local products and crafts."
+      }
+    },
+    {
+      "title": {
+        "ar": "جولات «شارع الحي» الثقافية",
+        "en": "Al-Hayy Street cultural walks"
+      },
+      "when": {
+        "ar": "يوميًا حتى نهاية مارس",
+        "en": "Daily until the end of March"
+      },
+      "place": "al-hayy-mughaisilah",
+      "to": "2027-03-31"
+    },
+    {
+      "title": {
+        "ar": "شروق على الجبل",
+        "en": "Sunrise on the mountain"
+      },
+      "when": {
+        "ar": "أيام السبت، ديسمبر–مارس",
+        "en": "Saturdays, December–March"
+      },
+      "place": "jabal-ayr",
+      "from": "2026-12-01",
+      "to": "2027-03-31"
+    },
+    {
+      "title": {
+        "ar": "ليلة اكتمال القمر على قمة عير",
+        "en": "Full-moon night on Jabal Ayr"
+      },
+      "when": {
+        "ar": "ليلتا ١٤ و١٥ من كل شهر هجري حتى فبراير",
+        "en": "The 14th–15th of each lunar month until February"
+      },
+      "place": "jabal-ayr",
+      "to": "2027-02-28"
+    },
+    {
+      "title": {
+        "ar": "«فن فاكت» الشتوي في مركز المدينة للفنون",
+        "en": "Fun Fact Winter at the Madinah Arts Center"
+      },
+      "when": {
+        "ar": "٥–١١ مساءً: الإثنين، والأربعاء إلى السبت، حتى ٣١ مارس",
+        "en": "5–11 pm Monday and Wednesday–Saturday, until 31 March"
+      },
+      "place": "madinah-arts-center",
+      "to": "2027-03-31",
+      "note": {
+        "ar": "للعائلة والأطفال.",
+        "en": "For families and children."
+      }
+    },
+    {
+      "title": {
+        "ar": "شتاء المربد، وشتاء سوشيال فارم، وشتاء مقصد قباء",
+        "en": "Winter editions at Al-Mirbad, Social Farm and Maqsad Quba"
+      },
+      "when": {
+        "ar": "طوال الموسم",
+        "en": "All season"
+      }
+    },
+    {
+      "title": {
+        "ar": "مهرجان التمور والقهوة",
+        "en": "Dates and Coffee Festival"
+      },
+      "when": {
+        "ar": "٢٠–٢٥ فبراير",
+        "en": "20–25 February"
+      },
+      "from": "2027-02-01",
+      "to": "2027-02-25"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Al-Madina — Madinah Winter 2026–27 launched with 109 events (1 Nov 2026)",
+      "url": "https://www.al-madina.com/article/1011552",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "details.sa — Madinah Winter weekend, 4–5 Dec 2026 (30 Nov 2026)",
+      "url": "https://details.sa/ar/archives/16226",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Visit Madinah — events calendar",
+      "url": "https://visitmadinahsa.com/ar/events",
+      "accessed": "2026-12-16"
+    }
+  ]
+}

@@ -53,38 +53,21 @@ test('without WebGL the journey falls back to the still relief', async ({ page }
   await expect(page.locator('[data-journey] img, [data-journey] svg').first()).toBeAttached();
 });
 
-test('seven chapters with place vignettes that link to real place pages', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('[data-chapter]')).toHaveCount(7);
-  const links = page.locator('[data-chapter] .frame__name a');
-  expect(await links.count()).toBeGreaterThan(15);
-  const first = await links.first().getAttribute('href');
-  expect(first).toMatch(/\/places\/[a-z0-9-]+\/$/);
-  const res = await page.request.get(first!);
-  expect(res.status()).toBe(200);
-  // Every distance is labelled as straight-line.
-  const metas = await page.locator('[data-chapter] .frame__meta').allTextContents();
-  for (const m of metas) expect(m).toContain('بخط مستقيم');
-});
-
-test('exploration scene opens onto the real interactive map', async ({ page }) => {
-  await page.goto('/');
-  const explore = page.locator('.explore');
-  await explore.scrollIntoViewIfNeeded();
-  await expect(explore.locator('.explorer')).toBeVisible();
-  await expect(explore.locator('a.explore__cta')).toHaveAttribute('href', /\/map\/$/);
-  await expect.poll(() => readP(page, '.explore')).toBeGreaterThan(0);
-  await expect(explore.locator('.explorer__panel input').first()).toBeVisible();
-  await expect(explore.locator('[data-groups] .chip').first()).toBeVisible();
-});
-
-test('journeys and closing lead to plans, saved places, guide and map', async ({ page }) => {
+test('after the hero: today\'s picks, collections, map preview and your visit', async ({ page }) => {
   await page.goto('/en/');
-  const journeys = page.locator('.journeys');
-  expect(await journeys.locator('a[href*="/plan/"]').count()).toBeGreaterThan(0);
-  const closing = page.locator('.closing');
-  await expect(closing.locator('a[href$="/en/discover/"]')).toHaveCount(1);
-  await expect(closing.locator('a[href$="/en/map/"]')).toHaveCount(1);
+  // Exactly one set of picks is shown, for the visitor's time of day.
+  await expect(page.locator('[data-today] [data-period]:not([hidden])')).toHaveCount(1);
+  const picks = page.locator('[data-today] [data-period]:not([hidden]) a.pick');
+  await expect(picks).toHaveCount(3);
+  for (const href of await picks.evaluateAll((a) => a.map((x) => x.getAttribute('href')!))) {
+    expect((await page.request.get(href)).status()).toBe(200);
+  }
+  expect(await page.locator('.starts a[href*="/en/discover/?c="]').count()).toBeGreaterThanOrEqual(5);
+  await expect(page.locator('.around a[href$="/en/map/?near=uns"]').first()).toBeVisible();
+  await expect(page.locator('.around a[href$="/en/map/?near=me"]')).toHaveCount(1);
+  await expect(page.locator('.visitrow a[href*="/en/visit/#"]')).toHaveCount(3);
+  // The old scenes are gone: the home stays short.
+  await expect(page.locator('[data-chapter], .explore, .journeys, .closing')).toHaveCount(0);
 });
 
 test('terrain renders only on demand and stops off screen', async ({ page }) => {

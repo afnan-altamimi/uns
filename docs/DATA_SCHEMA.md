@@ -40,4 +40,7 @@ Every `place` must exist (checked).
 from `scripts/routing/walking_routes.py`.
 
 ## Client payload
-`clientPayload()` in `src/lib/data.ts` sends compact keys to the browser: `id, n, c, g, lat, lng, d, w, s, h, f, fam, pr, set, img`.
+`clientPayload()` in `src/lib/data.ts` sends compact keys to the browser: `id, n, c, g, lat, lng, d, w, s, h, f, fam, pr, set, img`, plus `t` (Discover type), `wh` (`when` tags), `cl` (temporarily closed) and `pa` (area pin).
+
+## Guide content (2026-12)
+Place fields `layer`, `inside`, `social`, `pinPrecision`, `when`, `hoursChecked`, and the `Outing`, `Taste`, `Collection` and `Season` schemas are defined in `src/lib/schema.ts`; see CONTENT_GUIDELINES.md.

@@ -58,5 +58,20 @@
   ],
   "verificationStatus": "partially-verified",
   "editorialBasis": "editorial",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "discover",
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@osamajamal.m/video/7487720886821276946",
+      "platform": "tiktok",
+      "creator": "osamajamal.m",
+      "date": "2025-03-30",
+      "paid": false
+    }
+  ]
 }

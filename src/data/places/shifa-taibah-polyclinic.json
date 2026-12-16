@@ -39,5 +39,6 @@
   "verificationStatus": "partially-verified",
   "curated": true,
   "editorialBasis": "verified-fact",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "map"
 }

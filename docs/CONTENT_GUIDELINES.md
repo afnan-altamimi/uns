@@ -10,3 +10,17 @@
 8. **Arabic first.** Write Arabic naturally (not translated word for word); English mirrors meaning. Use Western digits in data, locale digits in UI.
 9. **Respect.** Religious sites described with care; etiquette advice is practical, not preachy.
 10. **No booking language.** The property is "in preparation"; never "book now", prices or availability.
+
+## Guide content (2026-12 rebuild)
+- **Outings** (`src/data/outings/*.json`): 2–5 stops in one area, each a built place; promise (one line), why,
+  duration, best time, `when` tags, family, booking note only if needed, tips, sources. Keep sources pointing at what
+  supports each stop. Never claim UNS visited.
+- **Tastes** (`src/data/tastes/`): a dish or product and where to try it (built places), with at least one source.
+- **Collections** (`src/data/collections/`): 2+ items (outing / place / taste); optional `from`/`to` dates hide them
+  outside a season.
+- **Season** (`src/data/seasons/`): dated highlights that link to the official calendar; the site hides past ones.
+- **Place fields**: `layer`, `inside`, `social` (link and credit the creator; set `paid` for ads; never copy text or
+  invent engagement), `pinPrecision: area` when the pin marks a district, `when` tags. Edit them in
+  `scripts/authoring/destinations.py` (new places) or `curation.py` (existing places), then run `run_all.py`.
+- Verify a new place's pin against a Google-derived listing (e.g. Wanderlog place pages) or OSM, and check it is not
+  closed before publishing.

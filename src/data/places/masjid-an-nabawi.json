@@ -87,5 +87,12 @@
     "pilgrims",
     "families",
     "elderly"
+  ],
+  "layer": "discover",
+  "when": [
+    "morning",
+    "afternoon",
+    "evening",
+    "night"
   ]
 }

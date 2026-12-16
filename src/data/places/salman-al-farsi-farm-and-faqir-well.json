@@ -90,5 +90,9 @@
     "pilgrims",
     "couples"
   ],
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "discover",
+  "when": [
+    "morning"
+  ]
 }

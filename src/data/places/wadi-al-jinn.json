@@ -65,5 +65,10 @@
     "families",
     "groups"
   ],
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "discover",
+  "when": [
+    "morning",
+    "afternoon"
+  ]
 }

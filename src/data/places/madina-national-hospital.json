@@ -50,5 +50,6 @@
   "verificationStatus": "verified",
   "operationalStatus": "operating",
   "curated": true,
-  "editorialBasis": "verified-fact"
+  "editorialBasis": "verified-fact",
+  "layer": "map"
 }

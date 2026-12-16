@@ -1,0 +1,38 @@
+{
+  "id": "essentials",
+  "order": 2,
+  "title": {
+    "ar": "المعالم الأساسية",
+    "en": "The essential landmarks"
+  },
+  "promise": {
+    "ar": "ما لا تغادر المدينة دون زيارته.",
+    "en": "What you should not leave Madinah without seeing."
+  },
+  "items": [
+    {
+      "kind": "place",
+      "id": "masjid-an-nabawi"
+    },
+    {
+      "kind": "place",
+      "id": "quba-mosque"
+    },
+    {
+      "kind": "place",
+      "id": "masjid-al-qiblatayn"
+    },
+    {
+      "kind": "place",
+      "id": "mount-uhud"
+    },
+    {
+      "kind": "place",
+      "id": "al-baqi"
+    },
+    {
+      "kind": "place",
+      "id": "seven-mosques"
+    }
+  ]
+}

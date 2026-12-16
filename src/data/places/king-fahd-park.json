@@ -72,5 +72,10 @@
     "children"
   ],
   "notes": "Park extent/centroid uncertain in Overture (two records); refine with OSM polygon.",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "discover",
+  "when": [
+    "afternoon",
+    "evening"
+  ]
 }

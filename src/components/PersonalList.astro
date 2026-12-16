@@ -18,19 +18,21 @@ const payload = Object.fromEntries(PLACES.map((p) => [p.id, {
 const strings = {
   empty: mode === 'saved' ? s.savedEmpty : s.planEmpty,
   moveUp: s.moveUp, moveDown: s.moveDown, remove: s.remove, straight: s.straightLine,
-  shared: lang === 'ar' ? 'هذه خطة مشتركة عبر رابط. هل تريد إضافتها إلى خطتك؟' : 'This is a plan shared by link. Add it to your plan?',
-  importBtn: lang === 'ar' ? 'أضف إلى خطتي' : 'Add to my plan',
-  copied: s.copied, cleared: lang === 'ar' ? 'مُسحت الخطة' : 'Plan cleared',
+  shared: lang === 'ar' ? 'هذا مشوار مشترك عبر رابط. هل تريد إضافته إلى مشوارك؟' : 'This is an outing shared by link. Add it to your outing?',
+  importBtn: lang === 'ar' ? 'أضف إلى مشواري' : 'Add to my outing',
+  copied: s.copied, cleared: lang === 'ar' ? 'مُسح المشوار' : 'Outing cleared',
   confirmClear: lang === 'ar' ? 'اضغط مرة أخرى للتأكيد' : 'Tap again to confirm',
 };
 ---
 <div class="personal" data-personal={mode} data-lang={lang}>
   <script type="application/json" data-places set:html={JSON.stringify(payload)} />
   <script type="application/json" data-strings set:html={JSON.stringify(strings)} />
-  <div class="personal__import callout" data-import hidden>
-    <p>{strings.shared}</p>
-    <button type="button" class="btn" data-import-btn>{strings.importBtn}</button>
-  </div>
+  {mode === 'plan' && (
+    <div class="personal__import callout" data-import hidden>
+      <p>{strings.shared}</p>
+      <button type="button" class="btn" data-import-btn>{strings.importBtn}</button>
+    </div>
+  )}
   <p class="personal__empty" data-empty>{strings.empty}</p>
   <ol class="personal__list" data-list></ol>
   {mode === 'plan' && (

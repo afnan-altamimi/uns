@@ -52,5 +52,6 @@
   "editorialBasis": "editorial",
   "curated": false,
   "operationalStatus": "unknown",
-  "reviewStatus": "draft"
+  "reviewStatus": "draft",
+  "layer": "internal"
 }

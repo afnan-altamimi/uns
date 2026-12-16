@@ -1,0 +1,119 @@
+{
+  "id": "one-day",
+  "order": 1,
+  "audience": [
+    "first-time",
+    "pilgrims"
+  ],
+  "title": {
+    "ar": "يوم واحد في المدينة",
+    "en": "One day in Madinah"
+  },
+  "summary": {
+    "ar": "الحرم في الصباح، وقباء في العصر، وأمسية في مزرعة المربد قرب الأنس.",
+    "en": "The Haram in the morning, Quba in the afternoon, and an evening at Al-Mirbad Farm near UNS."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "أهم ما في المدينة في يوم",
+        "en": "The essentials in a day"
+      },
+      "segments": [
+        {
+          "period": "dawn",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 120,
+              "note": {
+                "ar": "صلاة الفجر ثم السلام على النبي ﷺ وصاحبيه.",
+                "en": "Fajr, then greeting the Prophet ﷺ and his two companions."
+              }
+            }
+          ],
+          "transport": {
+            "ar": "بالسيارة أو تطبيق نقل؛ الوقت الفعلي يتبع الزحام وأوقات الصلاة.",
+            "en": "By car or ride-hailing; actual time depends on traffic and prayer times."
+          }
+        },
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "as-safiyyah-museum",
+              "minutes": 60
+            },
+            {
+              "place": "prophets-mosque-architecture-exhibition",
+              "minutes": 40
+            }
+          ],
+          "transport": {
+            "ar": "المحطات حول المسجد النبوي متقاربة ويمكن التنقل بينها مشيًا.",
+            "en": "The stops around the Prophet's Mosque are close together and walkable."
+          }
+        },
+        {
+          "period": "midday",
+          "stops": [
+            {
+              "place": "museum-prophets-biography",
+              "minutes": 60
+            }
+          ],
+          "rest": {
+            "ar": "عد إلى السكن للراحة وقت الظهيرة.",
+            "en": "Head back to UNS to rest through the midday heat."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 45
+            },
+            {
+              "place": "maqsad-quba",
+              "minutes": 60,
+              "meal": "coffee"
+            }
+          ],
+          "transport": {
+            "ar": "قريب من سكن الأنس بالسيارة.",
+            "en": "A short drive from UNS."
+          }
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "al-mirbad-farm",
+              "minutes": 120,
+              "meal": "dinner"
+            }
+          ],
+          "transport": {
+            "ar": "قريب من سكن الأنس بالسيارة.",
+            "en": "A short drive from UNS."
+          }
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "رتّب المحطات حول أوقات الصلاة، وتحقق من أوقاتها اليومية من مصدر رسمي.",
+      "en": "Plan the stops around prayer times, and check the day's times from an official source."
+    },
+    {
+      "ar": "زيارة الروضة الشريفة تتطلب حجز موعد مجاني عبر تطبيق «نسك».",
+      "en": "Visiting the Rawdah needs a free booked slot in the Nusuk app."
+    },
+    {
+      "ar": "المواعيد تتغير؛ تأكد من مواعيد كل مكان قبل الذهاب.",
+      "en": "Hours change; confirm each place's hours before you go."
+    }
+  ]
+}

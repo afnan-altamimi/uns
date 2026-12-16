@@ -1,0 +1,173 @@
+{
+  "id": "al-hayy-mughaisilah",
+  "slug": "al-hayy-mughaisilah",
+  "name": {
+    "ar": "مشروع «الحي» في المغيسلة",
+    "en": "Al-Hayy, Al-Mughaisilah heritage quarter"
+  },
+  "aliases": [
+    "Al Hayy",
+    "Alhayy",
+    "Mughaisilah",
+    "Mughaisila",
+    "المغيسلة",
+    "الحي",
+    "شارع الحي",
+    "Friday Market",
+    "سوق الجمعة",
+    "Taqmira",
+    "تقميرة",
+    "Shuaib",
+    "شعيب"
+  ],
+  "category": "culture",
+  "tags": [
+    "heritage",
+    "breakfast",
+    "madani-food",
+    "market",
+    "winter",
+    "friday"
+  ],
+  "lat": 24.454471,
+  "lng": 39.605062,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "حيّ المغيسلة التاريخي جنوب غرب المسجد النبوي، أُعيد إحياؤه ببيوت مدينية قديمة تحولت إلى مطاعم فطور ومقاهٍ وسوق جمعة وجولات ثقافية.",
+    "en": "The historic Al-Mughaisilah district south-west of the Prophet's Mosque, revived with old Madani houses turned into breakfast places, cafés, a Friday market and cultural walks."
+  },
+  "why": {
+    "ar": "أكثر وجهة تكررت في محتوى المدينة خلال الدراسة، وأقرب شيء لتجربة «المدينة كما عاشها أهلها». الدخول بلا تذاكر، ويحتضن برنامج الشتاء سوق الجمعة والجولات الثقافية حتى نهاية مارس.",
+    "en": "The destination that came up most often in Madinah content during our study, and the closest thing to Madinah as its people lived it. Entry needs no ticket, and the winter programme brings a Friday market and cultural walks until the end of March."
+  },
+  "sources": [
+    {
+      "title": "Visit Saudi — Al Hayy District",
+      "url": "https://visitsaudi.com/en/madinah/attractions/alhayy",
+      "supports": [
+        "tickets",
+        "inside"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Visit Madinah (MDA season site) — Al-Hayy project",
+      "url": "https://visitmadinahsa.com/sa-en/destinations/Al-Hayy-project",
+      "supports": [
+        "editorial",
+        "season"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Okaz — المغيسلة (16 Jun 2025)",
+      "url": "https://www.okaz.com.sa/news/local/2200679",
+      "supports": [
+        "location",
+        "history"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "details.sa — Madinah Winter weekend: Friday Market, Al-Hayy Street (30 Nov 2026)",
+      "url": "https://details.sa/ar/archives/16226",
+      "supports": [
+        "season"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates",
+        "contact"
+      ],
+      "accessed": "2026-12-15"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "bestTime": {
+    "ar": "صباح الجمعة في موسم الشتاء، أو للفطور في أي صباح.",
+    "en": "Friday morning in the winter season, or any morning for breakfast."
+  },
+  "duration": {
+    "ar": "ساعتان إلى ثلاث",
+    "en": "2–3 hours"
+  },
+  "visitorAccess": {
+    "ar": "لا يحتاج الدخول إلى تذاكر. العلامة على الخريطة تشير إلى منطقة المشروع داخل حي المغيسلة، وليست مدخلًا محددًا.",
+    "en": "No ticket is needed. The map pin marks the project area inside Al-Mughaisilah, not a specific entrance."
+  },
+  "neighborhood": {
+    "ar": "المغيسلة",
+    "en": "Al-Mughaisilah"
+  },
+  "inside": [
+    {
+      "ar": "فطور «شعيب»",
+      "en": "Shuaib, a breakfast place"
+    },
+    {
+      "ar": "«تقميرة»: مخبز ومطعم في بيت مُرمَّم عمره نحو ٨٠ عامًا",
+      "en": "Taqmira, a bakery and restaurant in a restored house about 80 years old"
+    },
+    {
+      "ar": "«بيت سعف» للمطبخ السعودي و«إنتو سوشي» في بيت مديني تقليدي",
+      "en": "Bayt Sa'af (Saudi cuisine) and Into Sushi in a traditional Madani house"
+    },
+    {
+      "ar": "مقهى «رو الحي»",
+      "en": "Rou Al Hayy café"
+    },
+    {
+      "ar": "سوق الجمعة: أكل شعبي ومنتجات محلية وحرف (كل جمعة حتى نهاية مارس ٢٠٢٧)",
+      "en": "Friday Market: street food, local products and crafts (every Friday until the end of March 2027)"
+    },
+    {
+      "ar": "ثلاث جولات ثقافية يومية في «شارع الحي» حتى نهاية مارس",
+      "en": "Three daily cultural walks on Al-Hayy Street until the end of March"
+    }
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@med.loc/video/7445265249516653832",
+      "platform": "tiktok",
+      "creator": "med.loc",
+      "date": "2024-12-06",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@soonmadinah/video/7576000306509597960",
+      "platform": "tiktok",
+      "creator": "soonmadinah",
+      "date": "2025-11-23",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@travellerwalaa/video/7455639124645612818",
+      "platform": "tiktok",
+      "creator": "travellerwalaa",
+      "date": "2025-01-03",
+      "paid": false
+    }
+  ],
+  "pinPrecision": "area",
+  "when": [
+    "morning",
+    "evening"
+  ],
+  "setting": "both",
+  "familyFriendly": true,
+  "reservation": "not-needed",
+  "audience": [
+    "families",
+    "couples",
+    "pilgrims",
+    "groups"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "layer": "discover"
+}

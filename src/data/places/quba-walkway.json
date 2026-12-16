@@ -54,9 +54,18 @@
         "facilities"
       ],
       "accessed": "2026-12-15"
+    },
+    {
+      "title": "Wanderlog — Quba Avenue (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/8109242",
+      "supports": [
+        "facilities",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
     }
   ],
-  "lastVerified": "2026-12-15",
+  "lastVerified": "2026-12-16",
   "description": {
     "ar": "يمتد الممشى من الجهة الجنوبية للمسجد النبوي حتى مسجد قباء، ويمر قرب مسجد الغمامة ومسجد الجمعة وساحة قباء. علامة الخريطة هنا في منتصف المسار تقريبًا (محسوبة بين المسجدين)، وليست مدخلًا محددًا.",
     "en": "The walkway runs from the southern side of the Prophet's Mosque to Quba Mosque, passing near Al-Ghamama Mosque, Al-Jumu'ah Mosque and Quba Square. The map pin marks the approximate midpoint (computed between the two mosques), not a specific entrance."
@@ -77,6 +86,16 @@
     "pilgrims"
   ],
   "verificationStatus": "partially-verified",
-  "operationalStatus": "unknown",
-  "editorialBasis": "editorial"
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "layer": "discover",
+  "special": {
+    "ar": "يذكر الزوار توفر تأجير الدراجات وعربات الغولف على المسار، ومحلات وأكشاك طعام، وأجواء حيّة في رمضان.",
+    "en": "Visitors mention bike rental and golf-cart shuttles along the route, food kiosks and shops, and a lively atmosphere in Ramadan."
+  },
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ]
 }

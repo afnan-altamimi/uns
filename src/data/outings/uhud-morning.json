@@ -1,0 +1,78 @@
+{
+  "id": "uhud-morning",
+  "order": 5,
+  "title": {
+    "ar": "صباح أحد",
+    "en": "A morning at Uhud"
+  },
+  "promise": {
+    "ar": "مسجد سيد الشهداء وجبل الرماة، ثم صعود قصير لإطلالة على ساحة الغزوة والمدينة.",
+    "en": "Sayyid al-Shuhada Mosque and Archers' Hill, then a short climb for a view over the battlefield and the city."
+  },
+  "why": {
+    "ar": "التاريخ في مكانه، ثم الإطلالة التي تجعل القصة مفهومة.",
+    "en": "History where it happened, then the view that makes the story make sense."
+  },
+  "area": {
+    "ar": "أحد",
+    "en": "Uhud"
+  },
+  "stops": [
+    {
+      "place": "sayyid-al-shuhada-mosque",
+      "minutes": 30
+    },
+    {
+      "place": "jabal-al-rumah",
+      "minutes": 30
+    },
+    {
+      "place": "uhud-viewpoint",
+      "minutes": 60,
+      "note": {
+        "ar": "اختياري: صعود ١٥–٢٠ دقيقة أو رحلة بالسيارة.",
+        "en": "Optional: a 15–20 minute climb or a ride up."
+      }
+    }
+  ],
+  "duration": {
+    "ar": "ساعتان إلى ثلاث",
+    "en": "2–3 hours"
+  },
+  "bestTime": {
+    "ar": "الصباح الباكر.",
+    "en": "Early morning."
+  },
+  "when": [
+    "morning"
+  ],
+  "family": true,
+  "sources": [
+    {
+      "title": "Wikipedia (en) — Mount Uhud",
+      "url": "https://en.wikipedia.org/wiki/Mount_Uhud",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "OpenStreetMap node 4548415100 (via Daylight v1.58)",
+      "url": "https://www.openstreetmap.org/node/4548415100",
+      "accessed": "2026-12-15"
+    },
+    {
+      "title": "Wanderlog — Jabal Uhud Viewpoint (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/12961174",
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "TX Saudi — Mount Uhud summit ride (listed by the MDA season site)",
+      "url": "https://txsaudi.com/",
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastReviewed": "2026-12-16"
+}

@@ -52,6 +52,13 @@ export function initSaveButtons() {
       }
       return;
     }
+    const all = target.closest<HTMLButtonElement>('[data-plan-all]');
+    if (all) {
+      e.preventDefault();
+      addToPlan(all.dataset.planAll!.split(',').filter(Boolean));
+      if (all.dataset.toast) toast(all.dataset.toast);
+      return;
+    }
     const share = target.closest<HTMLButtonElement>('[data-share]');
     if (share) {
       e.preventDefault();

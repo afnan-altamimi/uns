@@ -70,5 +70,10 @@
   "audience": [
     "pilgrims",
     "families"
+  ],
+  "layer": "discover",
+  "when": [
+    "morning",
+    "afternoon"
   ]
 }

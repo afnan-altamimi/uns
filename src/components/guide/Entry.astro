@@ -1,0 +1,129 @@
+---
+/**
+ * One Discover entry: an outing (dark route panel), a place (editorial row)
+ * or a taste (text-led, with where to try it). Data attributes drive the
+ * client-side filters in src/scripts/discover.ts.
+ */
+import Icon from '../Icon.astro';
+import SaveButton from '../SaveButton.astro';
+import { href, t, type Lang } from '../../i18n/ui';
+import { g } from '../../i18n/guide';
+import { CATEGORY_BY_ID, categoryColor } from '../../config/categories';
+import { formatDistance, directionsUrl } from '../../lib/geo';
+import { PLACE_BY_ID } from '../../lib/data';
+import type { Entry } from '../../lib/guide';
+interface Props { lang: Lang; entry: Entry; n?: number; tone?: 'light' | 'dark' }
+const { lang, entry: e, n } = Astro.props;
+const s = t(lang);
+const G = g(lang);
+const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en');
+const num = n === undefined ? '' : nf.format(n).padStart(2, nf.format(0));
+const attrs = {
+  'data-entry': e.kind,
+  'data-type': e.type,
+  'data-when': e.when.join(' '),
+  'data-fam': e.family ? '1' : '0',
+  'data-free': e.free ? '1' : '0',
+  'data-dist': String(Math.round(e.dUns)),
+  'data-haram': String(Math.round(e.dHaram)),
+  'data-cols': e.cols.join(' '),
+  'data-q': e.q,
+  'data-key': e.key,
+  ...(e.searchOnly ? { 'data-search-only': '1', hidden: true } : {}),
+};
+const p = e.place;
+const o = e.outing;
+const tt = e.taste;
+const area = (x: { neighborhood?: { ar?: string; en?: string } }) => x.neighborhood?.[lang] || '';
+---
+{o && (
+  <article class="e e--outing" {...attrs}>
+    <a class="e__cover" href={href(lang, `outings/${o.id}`)}>
+      <p class="e__kicker"><span>{G.outing}</span><span>{o.area[lang]}</span><span>{o.duration[lang]}</span></p>
+      <h3 class="e__title">{o.title[lang]}</h3>
+      <p class="e__promise">{o.promise[lang]}</p>
+      <ol class="route" aria-label={G.stopsN(o.stops.length)}>
+        {o.stops.map((st, i) => (
+          <li><span class="route__n">{nf.format(i + 1)}</span><span class="route__name">{PLACE_BY_ID.get(st.place)!.name[lang]}</span></li>
+        ))}
+      </ol>
+      <span class="e__go">{G.startOuting} <span class="arrow" aria-hidden="true">→</span></span>
+    </a>
+  </article>
+)}
+{p && (
+  <article class="e e--place" style={`--c:${categoryColor(p.category)}`} {...attrs}>
+    {num && <span class="e__n" aria-hidden="true">{num}</span>}
+    <div class="e__body">
+      <p class="e__meta"><span class="dot" aria-hidden="true"></span>{CATEGORY_BY_ID[p.category].label[lang]}{area(p) && <span>· {area(p)}</span>}
+        <span class="e__dist" title={s.straightLineNote}>· {formatDistance(p.distanceM, lang)} {G.fromUns} <span class="muted">({G.straight})</span></span>
+        {p.operationalStatus === 'temporarily-closed' && <span class="badge">{G.closedTemp}</span>}
+      </p>
+      <h3 class="e__name"><a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a></h3>
+      <p class="e__sum">{p.summary[lang]}</p>
+    </div>
+    <div class="e__tools">
+      <a class="btn btn--ghost btn--icon" href={directionsUrl(p, { mode: 'driving' })} target="_blank" rel="noopener" aria-label={`${s.directions}: ${p.name[lang]}`}><Icon name="directions" size={18} /></a>
+      <SaveButton lang={lang} id={p.id} />
+    </div>
+  </article>
+)}
+{tt && (
+  <article class="e e--taste" {...attrs}>
+    <p class="e__kicker"><span>{G.taste}</span>{tt.when?.[lang] && <span>{tt.when[lang]}</span>}</p>
+    <h3 class="e__title">{tt.title[lang]}</h3>
+    <p class="e__promise">{tt.what[lang]}</p>
+    <p class="e__where-h">{G.whereToTry}</p>
+    <ul class="e__where">
+      {tt.where.map((w) => {
+        const wp = PLACE_BY_ID.get(w.place)!;
+        return <li><a href={href(lang, `places/${wp.slug}`)}>{wp.name[lang]}</a>{w.note?.[lang] && <span class="muted"> · {w.note[lang]}</span>}</li>;
+      })}
+    </ul>
+  </article>
+)}
+<style>
+  .e { position: relative; }
+  /* Outing: a dark route panel */
+  .e--outing .e__cover { display: grid; gap: var(--space-3); padding: clamp(1.5rem, 1rem + 2vw, 2.75rem); border-radius: var(--radius-l); background: var(--night); color: var(--on-dark); text-decoration: none; overflow: hidden; position: relative; isolation: isolate; transition: background 0.5s var(--ease); }
+  .e--outing .e__cover::before { content: ''; position: absolute; inset: auto -20% -60% auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(203, 185, 159, 0.16), transparent); z-index: -1; transition: transform 1.2s var(--ease); }
+  .e--outing .e__cover:hover { background: var(--ink); color: var(--on-dark); }
+  .e--outing .e__cover:hover::before { transform: scale(1.25); }
+  .e__kicker { display: flex; flex-wrap: wrap; gap: 0 0.9rem; margin: 0; font-size: 0.78rem; font-weight: 600; color: var(--sand); letter-spacing: 0.03em; }
+  html[lang='en'] .e__kicker { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.7rem; }
+  .e__kicker span + span::before { content: '·'; margin-inline-end: 0.9rem; opacity: 0.6; }
+  .e__title { font-size: var(--t-l); line-height: 1.15; margin: 0; color: inherit; font-weight: 400; }
+  .e--outing .e__title { color: var(--on-dark); font-size: clamp(1.45rem, 1.1rem + 1.4vw, 2.2rem); }
+  .e__promise { margin: 0; max-width: 46ch; color: var(--on-dark-muted); font-size: 1.02rem; }
+  .route { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 0; align-items: center; }
+  .route li { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.92rem; }
+  .route li + li::before { content: ''; width: clamp(1rem, 3vw, 2.25rem); height: 1px; background: var(--sand); opacity: 0.55; margin-inline: 0.5rem; }
+  .route__n { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 1px solid rgba(203, 185, 159, 0.6); font-size: 0.78rem; color: var(--sand); font-variant-numeric: tabular-nums; }
+  .e__go { display: inline-flex; gap: 0.6rem; align-items: center; margin-top: var(--space-3); font-weight: 600; font-size: var(--step--1); color: var(--ivory); }
+  .e__cover:hover .arrow { transform: translateX(4px); }
+  :global(html[dir='rtl']) .e__cover:hover .arrow { transform: scaleX(-1) translateX(4px); }
+
+  /* Place: numbered editorial row */
+  .e--place { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4); padding-block: var(--space-5); border-top: 1px solid var(--line); align-items: start; }
+  .e__n { font-family: var(--font-display); font-weight: 300; font-size: 1.05rem; color: var(--brown-700); font-variant-numeric: tabular-nums; min-width: 2ch; padding-top: 0.35rem; }
+  .e__body { min-width: 0; }
+  .e__meta { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin: 0 0 0.25rem; font-size: 0.8rem; color: var(--muted); }
+  .e__meta .muted { font-size: 0.74rem; }
+  .dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--c); flex: none; }
+  .e__name { font-size: var(--t-m); margin: 0 0 0.3rem; line-height: 1.3; }
+  .e__name a { color: var(--olive-900); text-decoration: none; }
+  .e__name a::after { content: ''; position: absolute; inset: 0; }
+  .e--place:hover .e__name a { color: var(--brown-700); }
+  .e__sum { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 64ch; }
+  .e__tools { display: flex; gap: 0.1rem; position: relative; z-index: 1; }
+  .e__tools :global(.btn--ghost) { border-color: transparent; width: 42px; min-height: 42px; }
+
+  /* Taste: text-led, brown accent */
+  .e--taste { padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); border-radius: var(--radius-l); background: var(--sand-100); border-inline-start: 3px solid var(--brown); display: grid; gap: var(--space-3); }
+  .e--taste .e__kicker { color: var(--brown-700); }
+  .e--taste .e__title { color: var(--olive-900); font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); }
+  .e--taste .e__promise { color: var(--charcoal); }
+  .e__where-h { margin: var(--space-2) 0 0; font-size: 0.78rem; font-weight: 600; color: var(--brown-700); }
+  .e__where { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; font-size: 0.95rem; }
+  .e__where a { font-weight: 600; }
+</style>

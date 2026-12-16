@@ -42,5 +42,6 @@
   "priceRange": "free",
   "setting": "outdoor",
   "notes": "Coordinates from a single Overture record (confidence 0.72); confirm on the ground.",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "layer": "discover"
 }

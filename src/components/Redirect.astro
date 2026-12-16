@@ -1,0 +1,27 @@
+---
+/**
+ * A moved page (2026-12 rebuild). Static hosting has no server redirects, so
+ * this sends visitors on with a meta refresh, keeping any hash when JS runs.
+ */
+import { withBase } from '../lib/base';
+import { SITE } from '../config/site';
+interface Props { to: string; hash?: string; keepHash?: boolean }
+const { to, hash = '', keepHash = true } = Astro.props;
+const target = to + hash;
+const abs = new URL(to, SITE.url).href;
+---
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>…</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={abs} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ to, hash, keepHash }}>
+      location.replace(to + (keepHash && location.hash ? location.hash : hash));
+    </script>
+    <link rel="icon" href={withBase('/brand/favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body><p><a href={target}>{target}</a></p></body>
+</html>

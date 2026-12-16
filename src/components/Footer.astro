@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { t, href, type Lang } from '../i18n/ui';
-import { NAV_GROUPS, NAV_PATH } from '../config/navigation';
+import { NAV_PATH, NAV_PROMISE, PRIMARY_NAV } from '../config/navigation';
 import { SITE } from '../config/site';
 interface Props { lang: Lang; compact?: boolean }
 const { lang, compact = false } = Astro.props;
@@ -13,7 +13,7 @@ const year = new Date().getFullYear();
   <div class="container">
     {!compact && <div class="site-footer__top">
       <p class="site-footer__tag" lang="ar">{SITE.brand.tagline.ar}</p>
-      <a class="btn btn--light" href={href(lang, 'map')}>{s.exploreMap} <Icon name="arrow" size={18} class="arrow" /></a>
+      <a class="btn btn--light" href={href(lang, 'discover')}>{s.nav.discover} <Icon name="arrow" size={18} class="arrow" /></a>
     </div>}
     <div class="site-footer__grid">
       <div class="site-footer__brand">
@@ -21,10 +21,10 @@ const year = new Date().getFullYear();
         <p>{s.footerNote}</p>
         <p class="small">{s.notBooking}</p>
       </div>
-      {NAV_GROUPS.map((g) => (
+      {PRIMARY_NAV.map((k) => (
         <div>
-          <p class="eyebrow">{s.navGroups[g.key]}</p>
-          <ul>{g.items.map((k) => <li><a href={href(lang, NAV_PATH[k])}>{s.nav[k]}</a></li>)}</ul>
+          <p class="eyebrow"><a href={href(lang, NAV_PATH[k])}>{s.nav[k]}</a></p>
+          <p class="small">{NAV_PROMISE[k as 'discover' | 'map' | 'visit'][lang]}</p>
         </div>
       ))}
     </div>
@@ -34,6 +34,7 @@ const year = new Date().getFullYear();
         {lang === 'ar' ? 'بيانات الخرائط' : 'Map data'} ©
         <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>,
         <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a> ·
+        <a href={href(lang, 'about')}>{s.nav.about}</a> ·
         <a href={href(lang, 'about') + '#sources'}>{lang === 'ar' ? 'المصادر والتحقق' : 'Sources & verification'}</a>
       </span>
     </div>

@@ -1,0 +1,26 @@
+{
+  "id": "first-evening",
+  "order": 1,
+  "title": {
+    "ar": "أول أمسية",
+    "en": "Your first evening"
+  },
+  "promise": {
+    "ar": "بداية سهلة قريبة من الأنس.",
+    "en": "An easy start close to UNS."
+  },
+  "items": [
+    {
+      "kind": "outing",
+      "id": "mirbad-evening"
+    },
+    {
+      "kind": "outing",
+      "id": "quba-evening"
+    },
+    {
+      "kind": "place",
+      "id": "social-farm"
+    }
+  ]
+}

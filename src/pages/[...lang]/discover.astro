@@ -1,71 +1,171 @@
 ---
+/**
+ * Discover: one search for everything (outings, tastes, places), simple type
+ * chips, a few refinements, and collections as shortcuts. Filtering is
+ * client-side over server-rendered entries, so the page works without JS.
+ */
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import PlaceCard from '../../components/PlaceCard.astro';
+import Entry from '../../components/guide/Entry.astro';
 import Icon from '../../components/Icon.astro';
 import { langPaths } from '../../i18n/paths';
 import { t, href, type Lang } from '../../i18n/ui';
-import { PLACES, featured } from '../../lib/data';
-import { GROUPS } from '../../config/categories';
+import { g } from '../../i18n/guide';
+import { TYPE_LABEL } from '../../lib/guide-core';
+import { entries } from '../../lib/guide';
+import { COLLECTIONS } from '../../lib/data';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 const s = t(lang);
-const ar = lang === 'ar';
-const nf = new Intl.NumberFormat(ar ? 'ar-SA' : 'en');
-const groupIcon: Record<string, string> = { food: 'plate', coffee: 'cup', heritage: 'dome', experiences: 'mountain', shopping: 'bag', essentials: 'cross' };
-const groupBlurb: Record<string, { ar: string; en: string }> = {
-  food: { ar: 'من الكبسة والمندي إلى المخابز والحلويات.', en: 'From kabsa and mandi to bakeries and sweets.' },
-  coffee: { ar: 'قهوة سعودية ومقاهٍ مختصة.', en: 'Saudi coffee and specialty cafés.' },
-  heritage: { ar: 'مساجد تاريخية ومعالم السيرة والمتاحف.', en: 'Historic mosques, Seerah sites and museums.' },
-  experiences: { ar: 'حدائق، ممشى قباء، ورحلات يوم.', en: 'Parks, the Quba Walkway and day trips.' },
-  shopping: { ar: 'التمور والعود والأسواق والمراكز التجارية.', en: 'Dates, oud, markets and malls.' },
-  essentials: { ar: 'صيدليات ومستشفيات وبقالات وصرافات قرب السكن.', en: 'Pharmacies, hospitals, groceries and ATMs near UNS.' },
+const G = g(lang);
+const all = entries();
+const groups = [
+  { id: 'outing', title: TYPE_LABEL.outing[lang], items: all.filter((e) => e.kind === 'outing') },
+  { id: 'taste', title: G.taste, items: all.filter((e) => e.kind === 'taste') },
+  { id: 'place', title: lang === 'ar' ? 'أماكن' : 'Places', items: all.filter((e) => e.kind === 'place') },
+];
+const types = ['outing', 'food', 'landmark', 'nature', 'shopping'] as const;
+const refine = ['family', 'near-uns', 'near-haram', 'free'] as const;
+const whens = ['morning', 'afternoon', 'evening', 'night'] as const;
+const nf = new Intl.NumberFormat(lang === 'ar' ? 'ar-SA' : 'en');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: G.discoverTitle,
+  itemListElement: all.filter((e) => e.kind === 'place' && !e.searchOnly).map((e, i) => ({
+    '@type': 'ListItem', position: i + 1, name: e.place!.name[lang], url: new URL(href(lang, `places/${e.place!.slug}`), Astro.site).href,
+  })),
 };
-const lead = ar
-  ? 'طيبة، دار الهجرة، ثاني الحرمين. مدينة يأتيها الزوار للصلاة في المسجد النبوي، ويجدون فيها أيضًا تاريخًا حيًّا وبساتين نخيل ومائدة كريمة. ابدأ من هنا.'
-  : 'Taybah, the city of the Hijrah, the second of the Two Holy Mosques. Visitors come to pray in the Prophet\'s Mosque, and also find living history, palm groves and a generous table. Start here.';
-const intro = ar
-  ? ['هاجر النبي ﷺ إلى المدينة عام 622م، فكانت أول عاصمة للدولة الإسلامية. وصل أولًا إلى قباء حيث أسس أول مسجد، ثم بنى المسجد النبوي في قلب المدينة.', 'حول هذين المسجدين تتوزع معالم السيرة: أحد شمالًا، والخندق غربًا، والبقيع شرق الحرم. وتشتهر المدينة بتمورها، وأشهرها العجوة.']
-  : ['The Prophet ﷺ migrated to Madinah in 622 CE, and it became the first capital of the Muslim community. He arrived first at Quba, where he founded the first mosque, then built the Prophet\'s Mosque at the heart of the city.', 'Around these two mosques lie the sites of the Seerah: Uhud to the north, the Trench to the west and Al-Baqi east of the Haram. The city is also famous for its dates, above all Ajwa.'];
 ---
-<Base lang={lang} title={s.nav.discover} description={lead} active="discover">
-  <PageHero eyebrow={ar ? 'المدينة المنورة' : 'Madinah'} title={s.nav.discover} lead={lead} />
-  <section class="section section--tight">
-    <div class="container narrow prose">{intro.map((p) => <p>{p}</p>)}
-      <p class="small muted">{ar ? 'المصدر:' : 'Source:'} <a href="https://en.wikipedia.org/wiki/Medina" target="_blank" rel="noopener">Wikipedia — Medina</a></p>
-    </div>
-  </section>
-  <section class="section section--paper">
-    <div class="container">
-      <h2 class="disc-h">{ar ? 'اكتشف المدينة بطريقة مختلفة' : 'Discover Madinah differently'}</h2>
-      <div class="cats">
-        {GROUPS.map((g) => {
-          const n = PLACES.filter((p) => p.group === g.id).length;
-          return n ? (
-            <a class="cat-tile" href={href(lang, g.page)} style={`--c:${g.color}`}>
-              <Icon name={groupIcon[g.id]} size={22} />
-              <strong>{g.label[lang]}</strong>
-              <span>{groupBlurb[g.id][lang]}</span>
-              <span class="cat-tile__n">{nf.format(n)} {ar ? 'مكان' : 'places'}</span>
-            </a>) : null;
-        })}
+<Base lang={lang} title={s.nav.discover} description={G.discoverLead} active="discover" jsonLd={jsonLd}>
+  <div class="disc" data-discover data-lang={lang}>
+    <header class="disc-head">
+      <div class="container">
+        <p class="eyebrow">{s.nav.discover}</p>
+        <h1>{G.discoverTitle}</h1>
+        <p class="lead">{G.discoverLead}</p>
+      </div>
+    </header>
+
+    <div class="disc-bar" data-bar>
+      <div class="container">
+        <form class="disc-search" role="search" data-form action="">
+          <label class="visually-hidden" for="disc-q">{s.search}</label>
+          <Icon name="search" size={20} />
+          <input id="disc-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder={G.searchAll} data-search />
+        </form>
+        <div class="disc-chips" role="group" aria-label={s.filters}>
+          <button type="button" class="chip" data-type-btn="" aria-pressed="true">{G.all}</button>
+          {types.map((ty) => <button type="button" class="chip" data-type-btn={ty} aria-pressed="false">{TYPE_LABEL[ty][lang]}</button>)}
+        </div>
+        <div class="disc-refine" role="group" aria-label={s.filters}>
+          {refine.map((r) => <button type="button" class="chip chip--s" data-f={r} aria-pressed="false">{G.refine[r]}</button>)}
+          <label class="disc-when">
+            <span>{G.whenLabel}</span>
+            <select data-when-sel>
+              <option value="">{G.all}</option>
+              {whens.map((w) => <option value={w}>{G.when[w]}</option>)}
+            </select>
+          </label>
+        </div>
       </div>
     </div>
-  </section>
-  <section class="section">
-    <div class="container">
-      <div class="section-head"><h2>{ar ? 'أماكن تبقى معك' : 'Places that stay with you'}</h2><a class="link-arrow" href={href(lang, 'map')}>{s.exploreMap}</a></div>
-      <div class="grid">{featured().map((p) => <PlaceCard lang={lang} place={p} />)}</div>
-    </div>
-  </section>
+
+    <section class="disc-cols" aria-labelledby="cols-h">
+      <div class="container">
+        <h2 id="cols-h" class="disc-cols__h">{G.collections}</h2>
+        <div class="cols-strip">
+          {COLLECTIONS.map((c) => (
+            <button type="button" class="col-card" data-col={c.id} data-from={c.from} data-to={c.to} aria-pressed="false">
+              <strong>{c.title[lang]}</strong>
+              <span>{c.promise[lang]}</span>
+              <span class="col-card__n">{nf.format(c.items.length)}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="disc-results" aria-labelledby="res-h">
+      <div class="container">
+        <div class="disc-status">
+          <h2 id="res-h" class="visually-hidden">{s.results}</h2>
+          <p class="disc-count" data-count aria-live="polite"></p>
+          <button type="button" class="link-arrow disc-clear" data-clear hidden>{G.clear}</button>
+        </div>
+        <p class="disc-none" data-none hidden>{G.none}</p>
+        {groups.map((gr) => (
+          <section class="disc-group" data-group={gr.id}>
+            <h3 class="disc-group__h"><span>{gr.title}</span><span class="disc-group__n" data-group-n></span></h3>
+            <div class:list={['disc-list', `disc-list--${gr.id}`]}>
+              {gr.items.map((e) => <Entry lang={lang} entry={e} />)}
+            </div>
+          </section>
+        ))}
+        <p class="callout small disc-note">{s.editorialNote} {s.straightLineNote}</p>
+      </div>
+    </section>
+    <script type="application/json" data-strings set:html={JSON.stringify({ results: [0, 1, 2, 3, 11].map((n) => G.results(n)), lang })} />
+  </div>
 </Base>
+
+<script>
+  import { initDiscover } from '../../scripts/discover';
+  document.querySelectorAll<HTMLElement>('[data-discover]').forEach(initDiscover);
+</script>
+
 <style>
-  .disc-h { margin-bottom: var(--space-7); max-width: 18ch; }
-  .cats { display: grid; border-bottom: 1px solid var(--line); }
-  .cat-tile { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: 'icon name n' 'icon blurb n'; column-gap: var(--space-5); row-gap: 0.15rem; align-items: center; padding-block: var(--space-5); border-top: 1px solid var(--line); color: var(--charcoal); text-decoration: none; transition: padding 0.5s var(--ease); }
-  .cat-tile:hover { color: var(--charcoal); padding-inline: var(--space-3); }
-  .cat-tile :global(.icon) { grid-area: icon; color: var(--c); width: 3rem; height: 3rem; border: 1px solid var(--c); border-radius: 50%; display: grid; place-items: center; }
-  .cat-tile strong { grid-area: name; font-family: var(--font-display); font-weight: 400; font-size: var(--t-l); color: var(--olive-900); line-height: 1.2; }
-  .cat-tile span:not(.cat-tile__n):not(.icon) { grid-area: blurb; color: var(--muted); font-size: 0.95rem; }
-  .cat-tile__n { grid-area: n; font-size: 0.85rem; color: var(--brown-700); white-space: nowrap; }
+  .disc { overflow-x: clip; }
+  .disc-head { padding-block: clamp(3rem, 1rem + 6vw, 7rem) var(--space-6); }
+  .disc-head h1 { font-size: var(--t-xxl); margin-bottom: var(--space-4); max-width: 14ch; }
+  .disc-head .lead { margin: 0; }
+
+  .disc-bar { position: sticky; top: var(--header-h); z-index: 20; background: color-mix(in srgb, var(--ivory) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-block: 1px solid var(--line); padding-block: var(--space-3); }
+  html:not(.js) .disc-bar, html:not(.js) .disc-cols { display: none; }
+  .disc-bar .container { display: grid; gap: var(--space-3); }
+  .disc-search { display: flex; align-items: center; gap: 0.6rem; border: 1px solid var(--line); border-radius: 999px; padding-inline: 1rem; background: var(--paper); min-height: 50px; }
+  .disc-search:focus-within { border-color: var(--olive-700); }
+  .disc-search :global(.icon) { color: var(--muted); }
+  .disc-search input { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; font-size: 1rem; padding-block: 0.7rem; }
+  .disc-chips, .disc-refine { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .disc-chips::-webkit-scrollbar, .disc-refine::-webkit-scrollbar { display: none; }
+  .chip--s { min-height: 36px; font-size: 0.8rem; padding-inline: 0.8rem; }
+  .disc-when { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; color: var(--muted); white-space: nowrap; padding-inline-start: 0.4rem; }
+  .disc-when select { border: 1px solid var(--line); border-radius: 999px; background: transparent; min-height: 36px; padding: 0 0.8rem; font-size: 0.8rem; color: var(--charcoal); }
+  @media (min-width: 900px) {
+    .disc-bar .container { grid-template-columns: minmax(18rem, 1fr) auto; align-items: center; }
+    .disc-refine { grid-column: 1 / -1; }
+  }
+
+  .disc-cols { padding-block: var(--space-6) 0; }
+  .disc-cols__h { font-size: 0.8rem; font-family: var(--font-body); font-weight: 600; color: var(--brown-700); margin-bottom: var(--space-3); letter-spacing: 0.04em; }
+  html[lang='en'] .disc-cols__h { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.72rem; }
+  .cols-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(14rem, 1fr); gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); padding-bottom: 0.25rem; }
+  .cols-strip::-webkit-scrollbar { display: none; }
+  .col-card { scroll-snap-align: start; display: grid; gap: 0.2rem; align-content: start; text-align: start; padding: var(--space-4) var(--space-4) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-m); background: transparent; cursor: pointer; position: relative; transition: background 0.3s var(--ease), border-color 0.3s; }
+  .col-card:hover { border-color: var(--olive-700); }
+  .col-card strong { font-family: var(--font-display); font-weight: 500; font-size: 1.1rem; color: var(--olive-900); padding-inline-end: 2rem; }
+  .col-card span { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+  .col-card .col-card__n { position: absolute; top: var(--space-4); inset-inline-end: var(--space-4); font-variant-numeric: tabular-nums; color: var(--brown-700); }
+  .col-card[aria-pressed='true'] { background: var(--night); border-color: var(--night); }
+  .col-card[aria-pressed='true'] :is(strong, span) { color: var(--on-dark); }
+  .col-card[aria-pressed='true'] .col-card__n { color: var(--sand); }
+
+  .disc-results { padding-block: var(--space-6) var(--section); }
+  .disc-status { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); min-height: 2rem; margin-bottom: var(--space-4); }
+  .disc-count { margin: 0; font-size: var(--step--1); color: var(--muted); }
+  .disc-clear { border: 0; background: none; cursor: pointer; font-size: var(--step--1); color: var(--olive-700); }
+  .disc-none { padding: var(--space-6); border: 1px dashed var(--line); border-radius: var(--radius-m); color: var(--muted); }
+  .disc-group { margin-top: var(--space-6); }
+  .disc-group__h { display: flex; align-items: baseline; gap: 0.75rem; font-size: var(--t-m); margin-bottom: var(--space-4); }
+  .disc-group__n { font-family: var(--font-body); font-size: 0.85rem; color: var(--brown-700); font-variant-numeric: tabular-nums; }
+  .disc-list--outing, .disc-list--taste { display: grid; gap: var(--space-4); }
+  @media (min-width: 900px) {
+    .disc-list--outing, .disc-list--taste { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 1200px) { .disc-list--taste { grid-template-columns: repeat(3, 1fr); } }
+  .disc-list--place { border-bottom: 1px solid var(--line); }
+  @media (min-width: 1000px) {
+    .disc-list--place { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: var(--space-7); }
+  }
+  .disc-note { margin-top: var(--space-7); }
 </style>

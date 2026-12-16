@@ -1,0 +1,70 @@
+{
+  "id": "ghars-well",
+  "slug": "ghars-well",
+  "name": {
+    "ar": "بئر غرس",
+    "en": "Ghars Well"
+  },
+  "aliases": [
+    "Bir Ghars",
+    "Gharas well",
+    "بير غرس"
+  ],
+  "category": "historical",
+  "tags": [
+    "history",
+    "well",
+    "near-uns",
+    "free"
+  ],
+  "lat": 24.445186,
+  "lng": 39.627217,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "بئر تاريخية في حي قربان، شرب منها النبي ﷺ وتوضأ، وأوصى أن يُغسَّل من مائها.",
+    "en": "A historic well in Qurban; the Prophet ﷺ drank from it, made ablution there, and asked to be washed with its water."
+  },
+  "why": {
+    "ar": "محطة قصيرة وهادئة على بعد دقائق من الأنس ومن مزرعة المربد، ومن أكثر الآبار التاريخية زيارة في المدينة.",
+    "en": "A short, quiet stop minutes from UNS and Al-Mirbad Farm, and one of the most visited historic wells in Madinah."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Ghars well (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/2188917",
+      "supports": [
+        "coordinates",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "duration": {
+    "ar": "١٥–٣٠ دقيقة",
+    "en": "15–30 minutes"
+  },
+  "visitorAccess": {
+    "ar": "الدخول مجاني بحسب قوائم الزوار، والمواعيد المنشورة متضاربة؛ تأكد قبل الذهاب.",
+    "en": "Entry is free according to visitor listings; published hours conflict, so check before you go."
+  },
+  "neighborhood": {
+    "ar": "قربان",
+    "en": "Qurban"
+  },
+  "priceRange": "free",
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "layer": "discover"
+}

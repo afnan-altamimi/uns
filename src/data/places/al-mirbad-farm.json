@@ -1,0 +1,157 @@
+{
+  "id": "al-mirbad-farm",
+  "slug": "al-mirbad-farm",
+  "name": {
+    "ar": "مزرعة المربد",
+    "en": "Al-Mirbad Farm"
+  },
+  "aliases": [
+    "Al Marbad",
+    "Almerbad",
+    "Merbad",
+    "المربد",
+    "مزرعة المربد",
+    "Row Mirbad"
+  ],
+  "category": "experience",
+  "tags": [
+    "farm",
+    "near-uns",
+    "family",
+    "breakfast",
+    "coffee",
+    "winter"
+  ],
+  "lat": 24.442561,
+  "lng": 39.627963,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مزرعة في حي العهن، نفس حي سكن الأنس، تجمع في مكان واحد مقاهي ومطاعم وفطورًا مدينيًا ومحمية طيور وألعاب أطفال وجسرًا معلقًا.",
+    "en": "A farm in Al-Ihn, the same district as UNS, with cafés, restaurants, a Madani breakfast house, a bird sanctuary, a kids' area and a suspension bridge in one place."
+  },
+  "why": {
+    "ar": "أقرب وجهة من نوعها للأنس، ومن أكثر الأماكن التي يكررها صناع المحتوى المحليون عند الحديث عن طلعات المدينة المسائية. تصلح لأول أمسية: تمشي، تأكل، والأطفال يلعبون.",
+    "en": "The closest destination of its kind to UNS, and one local creators keep coming back to for evenings out. A natural first evening: walk, eat, and let the children play."
+  },
+  "sources": [
+    {
+      "title": "Bayut blog — مزرعة المربد (15 Oct 2024, updated 12 Nov 2024)",
+      "url": "https://www.bayut.sa/blog/%D8%A7%D9%83%D8%AA%D8%B4%D9%81-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9/%D9%85%D8%B2%D8%B1%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D8%B1%D8%A8%D8%AF/",
+      "supports": [
+        "district",
+        "hours",
+        "inside"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Wanderlog — ROW café, Al-Hijrah Rd, Qurban (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/7455578",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Visit Saudi — Al Marbad Farm",
+      "url": "https://visitsaudi.com/en/madinah/attractions/al-marbad-farm",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-16"
+    },
+    {
+      "title": "Al-Madina — Madinah Winter 2026–27 launched with 109 events (1 Nov 2026)",
+      "url": "https://www.al-madina.com/article/1011552",
+      "supports": [
+        "season"
+      ],
+      "accessed": "2026-12-16"
+    }
+  ],
+  "lastVerified": "2026-12-16",
+  "bestTime": {
+    "ar": "المساء في الشتاء.",
+    "en": "Winter evenings."
+  },
+  "duration": {
+    "ar": "ساعتان تقريبًا",
+    "en": "About two hours"
+  },
+  "hours": {
+    "ar": "يوميًا من ٤ عصرًا حتى ١١ مساءً بحسب Bayut (أكتوبر ٢٠٢٤)؛ تأكد قبل الذهاب.",
+    "en": "Daily 4–11 pm according to Bayut (October 2024); check before you go."
+  },
+  "visitorAccess": {
+    "ar": "المداخل من طريق الهجرة وطريق علي بن أبي طالب وشارع قربان، قرب بئر غرس ومسجد قباء. الدخول للمكان نفسه لم نجد له رسومًا؛ الأنشطة والجلسات في المطاعم مدفوعة. العلامة على الخريطة عند مقهى «رو» داخل المزرعة.",
+    "en": "Entrances from Al-Hijrah Road, Ali bin Abi Talib Road and Qurban Street, near Ghars Well and Quba Mosque. We found no entry fee for the site itself; activities and restaurant seating are paid. The map pin is at Row café inside the farm."
+  },
+  "neighborhood": {
+    "ar": "العهن",
+    "en": "Al-Ihn"
+  },
+  "inside": [
+    {
+      "ar": "محمية طيور يمكن مشاهدتها وإطعامها",
+      "en": "A bird sanctuary where you can watch and feed the birds"
+    },
+    {
+      "ar": "مقهى «رو» ومقهى «تايغا»",
+      "en": "Row and Taiga cafés"
+    },
+    {
+      "ar": "مطعم «ريف أبو أسيد» بجلسات عادية وخيام عربية",
+      "en": "Reef Abu Usaid restaurant, with regular and Arabic-tent seating"
+    },
+    {
+      "ar": "منطقة ألعاب للأطفال وجسر معلّق بإطلالة",
+      "en": "A children's play area and a suspension bridge with a view"
+    },
+    {
+      "ar": "محلات صغيرة، ومرافق ودورات مياه وعيادة",
+      "en": "Small shops, restrooms and a first-aid clinic"
+    }
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@jed_map/video/7448967800783113490",
+      "platform": "tiktok",
+      "creator": "jed_map",
+      "date": "2024-12-16",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@soonmadinah/video/7580392284446051592",
+      "platform": "tiktok",
+      "creator": "soonmadinah",
+      "date": "2025-12-05",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@travellerwalaa/video/7455639124645612818",
+      "platform": "tiktok",
+      "creator": "travellerwalaa",
+      "date": "2025-01-03",
+      "paid": false
+    }
+  ],
+  "pinPrecision": "area",
+  "when": [
+    "evening",
+    "night"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "couples",
+    "groups",
+    "children"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

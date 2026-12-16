@@ -15,7 +15,9 @@ UNS Residence (سكن الأنس) Madinah visitor guide. Read `docs/PROJECT_STAT
 ## Data
 - One JSON file per place in `src/data/places/`, validated by `src/lib/schema.ts` + `validatePlaces()`.
 - `id === slug`, at least one source with an `accessed` date, `lastVerified`, `verificationStatus`.
-- Places were authored with `scripts/authoring/*.py`; `python scripts/authoring/run_all.py` regenerates all JSON. Edit the script, not only the JSON, or the next regeneration loses the change.
+- Places were authored with `scripts/authoring/*.py`; `python scripts/authoring/run_all.py` regenerates all JSON. Edit the script, not only the JSON, or the next regeneration loses the change. New destinations live in `destinations.py`; layers, `when` tags, social links and status overrides for existing places in `curation.py`; the 3 plans in `plans.py`.
+- Three sections only: Discover, Map, Your visit (`src/config/navigation.ts`). Place `layer`: discover (promoted), map (map + search), visit, internal (kept, not built). Services appear only on the map.
+- Hand-authored guide content: `src/data/{outings,tastes,collections,seasons}/*.json`, validated by `src/lib/guide-core.ts` (`npm run validate`). Old itineraries are archived in `src/data/_archive/`.
 - Walking routes: `python scripts/routing/walking_routes.py <overture-segments.parquet>`.
 - New images need a licence and credit; otherwise the brand placeholder is used.
 - Home terrain (v3): `python scripts/terrain/build_terrain.py` (needs pillow + numpy) fetches SRTM Terrarium tiles from AWS and writes `public/terrain/*` and `src/data/terrain/*`. Home scenes live in `src/components/immersive/`; scroll progress in `src/scripts/immersive/scroll.ts`. After changing roads or the DEM run `python scripts/terrain/build_roads_bin.py` (writes `public/terrain/roads.bin`).

@@ -1,14 +1,11 @@
 ---
 /**
- * Home (v3): one continuous journey in seven scenes.
- * 01–03 TerrainJourney · 04 Chapters · 05 Exploration · 06 Journeys · 07 Closing
+ * Home: the terrain journey (hero, v3.1), then four short blocks
+ * (today in Madinah, where to start, the map, your visit). See AfterHero.
  */
 import Base from '../../layouts/Base.astro';
 import TerrainJourney from '../../components/immersive/TerrainJourney.astro';
-import Chapters from '../../components/immersive/Chapters.astro';
-import Exploration from '../../components/immersive/Exploration.astro';
-import Journeys from '../../components/immersive/Journeys.astro';
-import Closing from '../../components/immersive/Closing.astro';
+import AfterHero from '../../components/home/AfterHero.astro';
 import { langPaths } from '../../i18n/paths';
 import { href, type Lang } from '../../i18n/ui';
 import { SITE } from '../../config/site';
@@ -28,14 +25,11 @@ const jsonLd = {
 ---
 <Base lang={lang} title={SITE.brand.name[lang]} description={c.metaDescription} active="home" jsonLd={jsonLd} overlay immersive>
   <TerrainJourney lang={lang} />
-  <Chapters lang={lang} />
-  <Exploration lang={lang} />
-  <Journeys lang={lang} />
-  <Closing lang={lang} />
+  <AfterHero lang={lang} />
 </Base>
 
 <script>
   import { initProgress } from '../../scripts/immersive/scroll';
-  // Pass-through scenes (exploration aperture, journeys, closing ridge) read --p.
+  // The terrain journey reads its scroll progress from here.
   initProgress();
 </script>

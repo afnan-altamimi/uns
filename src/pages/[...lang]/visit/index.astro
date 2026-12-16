@@ -1,0 +1,185 @@
+---
+/**
+ * Your visit: what is on this season, ready plans, my outing, saved places
+ * and practical information, on one page with jump links.
+ */
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import ItineraryCard from '../../../components/ItineraryCard.astro';
+import PersonalList from '../../../components/PersonalList.astro';
+import { langPaths } from '../../../i18n/paths';
+import { t, href, type Lang } from '../../../i18n/ui';
+import { g } from '../../../i18n/guide';
+import { ITINERARIES, SEASON, PLACE_BY_ID } from '../../../lib/data';
+import { ESSENTIALS, PHRASES, FAQ } from '../../../data/guides/essentials';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+const G = g(lang);
+const ar = lang === 'ar';
+const its = [...ITINERARIES].sort((a, b) => a.order - b.order);
+const fmt = (d: string) => new Intl.DateTimeFormat(ar ? 'ar-SA-u-ca-gregory' : 'en-GB', { dateStyle: 'medium' }).format(new Date(d));
+const L = ar
+  ? { phrases: 'عبارات عربية مفيدة', faq: 'أسئلة شائعة', src: 'المصادر', checked: 'آخر تحقق', say: 'العبارة', tr: 'النطق', plansNote: 'الأوقات تقديرية والمسافات بخط مستقيم. رتّب يومك حول أوقات الصلاة.', local: 'يُحفظ على هذا الجهاز فقط، دون حساب أو تسجيل.', practicalLead: 'الطوارئ، والمسجد النبوي والروضة، والتنقل، والطقس، والآداب. لكل قسم مصادره وتاريخ آخر تحقق، والمرجع النهائي دائمًا الجهات الرسمية.' }
+  : { phrases: 'Useful Arabic phrases', faq: 'FAQ', src: 'Sources', checked: 'Last checked', say: 'Arabic', tr: 'Say it', plansNote: 'Times are estimates and distances are straight-line. Plan your day around prayer times.', local: 'Kept on this device only, with no account or sign-up.', practicalLead: 'Emergencies, the Prophet\'s Mosque and the Rawdah, getting around, weather and etiquette. Each section lists its sources and the date we checked; official bodies are always the final reference.' };
+const jump = [
+  { id: 'season', label: G.seasonNow },
+  { id: 'plans', label: G.plans },
+  { id: 'my-outing', label: G.myOuting },
+  { id: 'saved', label: G.savedTitle },
+  { id: 'practical', label: G.practical },
+];
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: f.a[lang] } })) };
+---
+<Base lang={lang} title={s.nav.visit} description={G.visitLead} active="visit" jsonLd={faqLd}>
+  <header class="v-head">
+    <div class="container">
+      <p class="eyebrow">{s.nav.visit}</p>
+      <h1>{s.nav.visit}</h1>
+      <p class="lead">{G.visitLead}</p>
+      <nav class="v-jump" aria-label={G.jump}>
+        {jump.map((j) => <a class="chip" href={`#${j.id}`} data-jump={j.id}>{j.label}</a>)}
+      </nav>
+    </div>
+  </header>
+
+  {SEASON && (
+    <section id="season" class="section v-season section--dark" data-live-from={SEASON.from} data-live-to={SEASON.to}>
+      <div class="container">
+        <div class="v-season__head">
+          <p class="eyebrow">{G.seasonNow}</p>
+          <h2>{SEASON.title[lang]}</h2>
+          <p class="muted">{SEASON.summary[lang]}</p>
+        </div>
+        <ol class="v-hl">
+          {SEASON.highlights.map((h) => {
+            const p = h.place ? PLACE_BY_ID.get(h.place) : undefined;
+            return (
+              <li data-live-from={h.from} data-live-to={h.to}>
+                <span class="v-hl__when">{h.when[lang]}</span>
+                <strong>{h.title[lang]}</strong>
+                {(h.note?.[lang] || p) && <span class="v-hl__note">{h.note?.[lang]}{p && <> {h.note?.[lang] ? '· ' : ''}<a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a></>}</span>}
+              </li>
+            );
+          })}
+        </ol>
+        <p class="v-season__foot">
+          <a class="btn btn--outline-light" href={SEASON.link} target="_blank" rel="noopener">{G.seasonLink} <span class="arrow" aria-hidden="true">→</span></a>
+          <span class="small muted">{ar ? 'المواعيد تتغير؛ راجع التقويم الرسمي قبل الذهاب.' : 'Dates change; check the official calendar before you go.'}</span>
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section id="plans" class="section">
+    <div class="container">
+      <div class="section-head"><h2>{G.plans}</h2><p class="muted">{L.plansNote}</p></div>
+      <div class="v-plans">{its.map((it) => <ItineraryCard lang={lang} itinerary={it} />)}</div>
+    </div>
+  </section>
+
+  <section class="section section--paper v-mine">
+    <div class="container v-mine__grid">
+      <div id="my-outing">
+        <h2>{G.myOuting}</h2>
+        <p class="muted">{G.myOutingLead} {L.local}</p>
+        <PersonalList lang={lang} mode="plan" />
+      </div>
+      <div id="saved">
+        <h2>{G.savedTitle}</h2>
+        <p class="muted">{L.local}</p>
+        <PersonalList lang={lang} mode="saved" />
+        <p class="v-mine__more"><a class="link-arrow" href={href(lang, 'discover')}>{s.nav.discover} <span class="arrow" aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="practical" class="section">
+    <div class="container narrow">
+      <h2>{G.practical}</h2>
+      <p class="muted">{L.practicalLead}</p>
+      <div class="v-prac">
+        {ESSENTIALS.map((e) => {
+          const blocks: (string | string[])[] = [];
+          for (const line of e.body[lang]) {
+            if (line.startsWith('- ')) { const last = blocks[blocks.length - 1]; if (Array.isArray(last)) last.push(line.slice(2)); else blocks.push([line.slice(2)]); }
+            else blocks.push(line);
+          }
+          return (
+            <details id={e.id} class="v-prac__sec">
+              <summary><Icon name={e.icon} /> <span>{e.title[lang]}</span></summary>
+              <div class="v-prac__body">
+                {blocks.map((b) => Array.isArray(b) ? <ul>{b.map((x) => <li>{x}</li>)}</ul> : <p>{b}</p>)}
+                {e.links && <p class="v-prac__links">{e.links.map((l) => <a class="btn btn--ghost" href={l.url} target="_blank" rel="noopener">{l.label[lang]}</a>)}</p>}
+                <p class="v-prac__src small muted">{L.src} · {L.checked}: {fmt(e.checked)}</p>
+                <ul class="small">{e.sources.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.title}</a>{x.date && <span class="muted"> ({fmt(x.date)})</span>}</li>)}</ul>
+              </div>
+            </details>
+          );
+        })}
+        <details id="phrases" class="v-prac__sec">
+          <summary><Icon name="globe" /> <span>{L.phrases}</span></summary>
+          <div class="v-prac__body table-wrap"><table class="phr">
+            <thead><tr><th scope="col">{L.say}</th><th scope="col">{L.tr}</th><th scope="col">English</th></tr></thead>
+            <tbody>{PHRASES.map((p) => <tr><td lang="ar" dir="rtl">{p.ar}</td><td lang="ar-Latn" dir="ltr">{p.tr}</td><td lang="en" dir="ltr">{p.en}</td></tr>)}</tbody>
+          </table></div>
+        </details>
+        <details id="faq" class="v-prac__sec">
+          <summary><Icon name="info" /> <span>{L.faq}</span></summary>
+          <div class="v-prac__body">{FAQ.map((f) => <div class="faq"><h3>{f.q[lang]}</h3><p>{f.a[lang]}</p></div>)}</div>
+        </details>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { isLive, today } from '../../../lib/dates';
+  const day = today();
+  document.querySelectorAll<HTMLElement>('[data-live-from], [data-live-to]').forEach((el) => {
+    if (!isLive({ from: el.dataset.liveFrom || undefined, to: el.dataset.liveTo || undefined }, day)) el.hidden = true;
+  });
+  if (document.getElementById('season')?.hidden) document.querySelector<HTMLElement>('[data-jump="season"]')!.hidden = true;
+  // Open a practical section when linked directly (e.g. #rawdah).
+  const openHash = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el instanceof HTMLDetailsElement) { el.open = true; el.scrollIntoView(); }
+  };
+  addEventListener('hashchange', openHash);
+  openHash();
+</script>
+
+<style>
+  .v-head { padding-block: clamp(3rem, 1rem + 6vw, 7rem) var(--space-6); }
+  .v-head h1 { font-size: var(--t-xxl); margin-bottom: var(--space-4); }
+  .v-jump { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: var(--space-6); }
+  .v-season__head { max-width: 60ch; margin-bottom: var(--space-6); }
+  .v-season__head h2 { font-size: var(--t-xl); }
+  .v-hl { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-dark); }
+  @media (min-width: 900px) { .v-hl { grid-template-columns: repeat(2, 1fr); column-gap: var(--space-7); } }
+  .v-hl li { display: grid; gap: 0.2rem; padding-block: var(--space-4); border-bottom: 1px solid var(--line-dark); }
+  .v-hl__when { font-size: 0.8rem; color: var(--sand); font-weight: 600; }
+  .v-hl strong { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; }
+  .v-hl__note { font-size: 0.92rem; color: var(--on-dark-muted); }
+  .v-season__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin: var(--space-6) 0 0; }
+  .v-plans { border-bottom: 1px solid var(--line); }
+  .v-mine__grid { display: grid; gap: var(--space-8); }
+  @media (min-width: 980px) { .v-mine__grid { grid-template-columns: 1fr 1fr; gap: var(--space-7); } }
+  .v-mine h2 { font-size: var(--t-l); }
+  #my-outing, #saved { scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .v-mine__more { margin-top: var(--space-5); }
+  .v-prac { margin-top: var(--space-6); border-top: 1px solid var(--line); }
+  .v-prac__sec { border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .v-prac__sec summary { display: flex; align-items: center; gap: 0.75rem; cursor: pointer; padding-block: var(--space-4); font-family: var(--font-display); font-size: 1.2rem; color: var(--olive-900); list-style: none; }
+  .v-prac__sec summary::-webkit-details-marker { display: none; }
+  .v-prac__sec summary::after { content: '+'; margin-inline-start: auto; font-size: 1.4rem; color: var(--brown-700); transition: transform 0.3s var(--ease); }
+  .v-prac__sec[open] summary::after { transform: rotate(45deg); }
+  .v-prac__sec summary :global(.icon) { color: var(--brown-700); }
+  .v-prac__body { padding-bottom: var(--space-5); }
+  .v-prac__links { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .table-wrap { overflow-x: auto; }
+  .phr { border-collapse: collapse; width: 100%; }
+  .phr :is(th, td) { border-bottom: 1px solid var(--line); padding: 0.5rem; text-align: start; }
+  .phr td[lang='ar'] { font-size: 1.1rem; font-weight: 600; }
+  .faq h3 { font-size: 1.05rem; font-family: var(--font-body); font-weight: 600; margin: var(--space-4) 0 var(--space-2); }
+</style>

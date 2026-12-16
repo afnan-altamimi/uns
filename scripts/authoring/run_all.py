@@ -1,4 +1,5 @@
 """Regenerate src/data/places/*.json and src/data/itineraries/*.json from the authoring scripts.
+# The v1-v3 itineraries (itineraries.py) are archived, unbuilt, in src/data/_archive/itineraries/.
 Usage: python scripts/authoring/run_all.py   (deletes and rewrites the generated JSON)"""
 import glob, json, os, runpy, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -6,7 +7,7 @@ sys.path.insert(0, HERE)
 DATA = os.path.join(HERE, '..', '..', 'src', 'data')
 for f in glob.glob(os.path.join(DATA, 'places', '*.json')) + glob.glob(os.path.join(DATA, 'itineraries', '*.json')):
     os.remove(f)
-for name in ['heritage', 'experiences', 'food', 'essentials', 'extra', 'itineraries']:
+for name in ['heritage', 'experiences', 'food', 'essentials', 'extra', 'destinations', 'plans']:
     runpy.run_path(os.path.join(HERE, f'{name}.py'), run_name='__main__')
 # Places kept as drafts until their coordinates are confirmed by a second source.
 # 2026-12-16: the owner chose to hide every Overture-only point that no second
@@ -18,4 +19,6 @@ for pid in ['aliat-al-madinah-dates'] + UNCONFIRMED:
     d = json.load(open(p, encoding='utf-8')); d['reviewStatus'] = 'draft'
     with open(p, 'w', encoding='utf-8') as fh:
         json.dump(d, fh, ensure_ascii=False, indent=2); fh.write('\n')
+import curation
+curation.apply()
 print('regenerated', len(glob.glob(os.path.join(DATA, 'places', '*.json'))), 'places')

@@ -1,0 +1,34 @@
+{
+  "id": "with-children",
+  "order": 7,
+  "title": {
+    "ar": "مع الأطفال",
+    "en": "With children"
+  },
+  "promise": {
+    "ar": "أماكن يستمتع بها الصغار أيضًا.",
+    "en": "Places the little ones enjoy too."
+  },
+  "items": [
+    {
+      "kind": "place",
+      "id": "al-mirbad-farm"
+    },
+    {
+      "kind": "place",
+      "id": "as-safiyyah-museum"
+    },
+    {
+      "kind": "place",
+      "id": "reef-al-bustan"
+    },
+    {
+      "kind": "place",
+      "id": "king-fahd-park"
+    },
+    {
+      "kind": "place",
+      "id": "quba-walkway"
+    }
+  ]
+}

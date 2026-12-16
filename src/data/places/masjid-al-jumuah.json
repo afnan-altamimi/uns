@@ -55,5 +55,10 @@
   "editorialBasis": "verified-fact",
   "priceRange": "free",
   "setting": "indoor",
-  "operationalStatus": "operating"
+  "operationalStatus": "operating",
+  "layer": "discover",
+  "when": [
+    "morning",
+    "afternoon"
+  ]
 }

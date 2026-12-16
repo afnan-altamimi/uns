@@ -8,6 +8,8 @@ import '../../styles/explorer.css';
 import Icon from '../Icon.astro';
 import { t, href, type Lang } from '../../i18n/ui';
 import { GROUPS, CATEGORIES } from '../../config/categories';
+import { g } from '../../i18n/guide';
+import { TYPE_LABEL, discoverType } from '../../lib/guide-core';
 import { ICONS } from '../../config/icons';
 import { MAP, PRIMARY_PROPERTY } from '../../config/site';
 import { clientPayload } from '../../lib/data';
@@ -18,15 +20,17 @@ interface Props {
   lang: Lang;
   places: EnrichedPlace[];
   /** Initial filters (overridden by URL params). */
-  initial?: { group?: string; radius?: number | null; walkable?: boolean };
+  initial?: { type?: string; radius?: number | null; walkable?: boolean };
   /** 'full' = the dedicated map page; 'embed' = a section on another page. */
   mode?: 'full' | 'embed';
   heading?: string;
 }
 const { lang, places, initial = {}, mode = 'full', heading } = Astro.props;
 const s = t(lang);
-const groupsPresent = GROUPS.filter((g) => places.some((p) => p.group === g.id));
-const catsPresent = CATEGORIES.filter((c) => places.some((p) => p.category === c.id));
+const G = g(lang);
+const TYPES = ['food', 'landmark', 'nature', 'shopping', 'service'] as const;
+const typeColor: Record<string, string> = { food: '#B05A36', landmark: '#424C38', nature: '#4E7F55', shopping: '#8E4A5B', service: '#3E6474' };
+const typesPresent = TYPES.filter((ty) => places.some((p) => discoverType(p.category) === ty));
 
 const config = {
   lang,
@@ -34,7 +38,8 @@ const config = {
   styleUrl: MAP.styleUrl,
   attribution: MAP.attribution,
   distances: MAP.distanceFilters,
-  groups: GROUPS.map((g) => ({ id: g.id, color: g.color, label: g.label[lang] })),
+  groups: GROUPS.map((x) => ({ id: x.id, color: x.color, label: x.label[lang] })),
+  types: [...typesPresent],
   categories: CATEGORIES.map((c) => ({ id: c.id, group: c.group, icon: c.icon, label: c.label[lang] })),
   icons: ICONS,
   placeBase: href(lang, 'places'),
@@ -64,6 +69,10 @@ const config = {
     straightLineNote: s.straightLineNote,
     walkRouteNote: s.walkRouteNote,
     fromUns: s.fromUns,
+    fromYou: lang === 'ar' ? 'منك' : 'from you',
+    farAway: lang === 'ar' ? 'يبدو أنك خارج المدينة المنورة؛ نعرض المسافات من سكن الأنس.' : 'You seem to be outside Madinah; distances are shown from UNS.',
+    closedTemp: G.closedTemp,
+    pinArea: G.pinArea,
     you: lang === 'ar' ? 'أنت هنا' : 'You are here',
     basemapFallback: lang === 'ar' ? 'تعذّر تحميل خريطة الشوارع التفصيلية؛ نعرض خريطة مبسطة للطرق الرئيسية.' : 'Detailed street map unavailable; showing a simplified main-roads map.',
   },
@@ -78,15 +87,10 @@ const payload = clientPayload(places);
         <label class="visually-hidden" for={`q-${mode}`}>{s.search}</label>
         <input id={`q-${mode}`} type="search" placeholder={s.searchPlaceholder} autocomplete="off" enterkeyhint="search" data-q />
       </div>
-      <div class="chips" role="group" aria-label={s.filters} data-groups>
-        <button type="button" class="chip" aria-pressed="true" data-group="">{s.allCategories}</button>
-        {groupsPresent.map((g) => (
-          <button type="button" class="chip" aria-pressed="false" data-group={g.id} style={`--c:${g.color}`}><span class="dot"></span>{g.label[lang]}</button>
-        ))}
-      </div>
-      <div class="chips chips--sub" role="group" aria-label={lang === 'ar' ? 'التصنيف الفرعي' : 'Subcategory'} data-cats hidden>
-        {catsPresent.map((c) => (
-          <button type="button" class="chip" aria-pressed="false" data-cat={c.id} data-cat-group={c.group}>{c.label[lang]}</button>
+      <div class="chips" role="group" aria-label={s.filters} data-types>
+        <button type="button" class="chip" aria-pressed="true" data-type="">{G.all}</button>
+        {typesPresent.map((ty) => (
+          <button type="button" class="chip" aria-pressed="false" data-type={ty} style={`--c:${typeColor[ty]}`}><span class="dot"></span>{ty === 'service' ? G.mapServices : TYPE_LABEL[ty][lang]}</button>
         ))}
       </div>
       <div class="chips" role="group" aria-label={s.distance} data-radii>
@@ -95,19 +99,12 @@ const payload = clientPayload(places);
         ))}
         <button type="button" class="chip" aria-pressed="true" data-radius="">{s.allMadinah}</button>
       </div>
-      <details class="more-filters">
-        <summary><Icon name="filter" size={16} /> {s.filters}</summary>
-        <div class="chips">
-          <button type="button" class="chip" aria-pressed="false" data-toggle="featured">{s.featuredOnly}</button>
-          <button type="button" class="chip" aria-pressed="false" data-toggle="family">{s.familyFriendly}</button>
-          <button type="button" class="chip" aria-pressed="false" data-toggle="saved">{s.savedOnly}</button>
-          <button type="button" class="chip" aria-pressed="false" data-setting="indoor">{s.indoor}</button>
-          <button type="button" class="chip" aria-pressed="false" data-setting="outdoor">{s.outdoor}</button>
-          {(['$', '$$', '$$$'] as const).map((pr) => (
-            <button type="button" class="chip" aria-pressed="false" data-price={pr}>{s.priceValues[pr]}</button>
-          ))}
-        </div>
-      </details>
+      <div class="chips chips--sub" role="group" aria-label={s.filters}>
+        <button type="button" class="chip" aria-pressed="false" data-toggle="now"><Icon name="clock" size={14} /> {G.mapNow}</button>
+        <button type="button" class="chip" aria-pressed="false" data-toggle="family">{s.familyFriendly}</button>
+        <button type="button" class="chip" aria-pressed="false" data-toggle="saved">{s.savedOnly}</button>
+      </div>
+      <p class="now-note" data-now-note hidden>{G.mapNowNote}</p>
       <div class="explorer__status">
         <p class="count" aria-live="polite" data-count>{s.results(places.length)}</p>
         <button type="button" class="linkish" data-clear hidden>{s.clearFilters}</button>
@@ -168,6 +165,7 @@ const payload = clientPayload(places);
   .chips::-webkit-scrollbar { display: none; }
   .chips--sub .chip { min-height: 34px; font-size: 0.78rem; }
   [data-radii] .chip { min-height: 34px; font-size: 0.78rem; padding-inline: 0.8rem; }
+  .now-note { margin: 0; font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
   .more-filters summary { cursor: pointer; font-size: 0.8rem; font-weight: 600; color: var(--olive-700); display: inline-flex; align-items: center; gap: 0.4rem; list-style: none; min-height: 32px; letter-spacing: 0.02em; }
   .more-filters summary::-webkit-details-marker { display: none; }
   .more-filters .chips { margin-top: 0.4rem; flex-wrap: wrap; }
