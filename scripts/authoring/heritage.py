@@ -134,10 +134,10 @@ place('dar-al-madinah-museum', 'museum', 'متحف دار المدينة', 'Dar 
   hours=('حسب List Magazine (نوفمبر ٢٠٢٦): ١١ص–٦م يوميًا عدا الجمعة. تحقق قبل الزيارة.', 'Per List Magazine (Nov 2026): 11am–6pm daily except Friday. Confirm before visiting.'),
   neighborhood=('مدينة المعرفة الاقتصادية، قرب محطة قطار الحرمين', 'Knowledge Economic City, near the Haramain railway station'),
 )
-place('as-safiyyah-museum', 'museum', 'متحف وبستان الصافية', 'As-Safiyyah Museum & Park', 24.465084, 39.602292, 'overture',
+place('as-safiyyah-museum', 'museum', 'متحف وبستان الصافية', 'As-Safiyyah Museum & Park', 24.463561, 39.611043, 'google-maps-link',
   ('متحف حديث وحديقة جنوب المسجد النبوي، يقدم عرضًا سمعيًا بصريًا عن قصة الخلق والأنبياء حتى البعثة.', 'A modern museum and garden south of the Prophet’s Mosque, with an audio-visual journey from Creation through the prophets to the Prophet Muhammad ﷺ.'),
   ('تجربة متحفية معاصرة نادرة في المدينة، مع حديقة مظللة ومطاعم؛ مناسبة للعائلات في المساء.', 'A rare contemporary museum experience in Madinah, with a shaded garden and restaurants — a good family evening out.'),
-  [SRC['listmus'](), SRC['ov'](), SRC['url']('https://assafiyyah.com', 'As-Safiyyah (official website)', ('official',))],
+  [SRC['url']('https://wanderlog.com/place/details/8480215/as-safiyyah-museum--park', 'Wanderlog — As Safiyyah Museum & Park (Google Maps location)', ('coordinates',)), SRC['listmus'](), SRC['url']('https://assafiyyah.com', 'As-Safiyyah (official website)', ('official',))],
   aliases=['Safiyyah', 'Safiya museum', 'الصافية'], tags=['museum', 'garden', 'family'], website='https://assafiyyah.com',
   featured=True, verificationStatus='partially-verified', editorialBasis='verified-fact', setting='both', familyFriendly=True, priceRange='$$', reservation='recommended',
   audience=['families', 'children', 'couples'], duration=('٩٠ دقيقة', '90 minutes'),

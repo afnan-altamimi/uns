@@ -13,10 +13,10 @@ place('mama-ghanouj', 'restaurant', 'ماما غنوج', 'Mama Ghanouj', 24.4674
   [LF(), OV(), SRC['url']('http://www.mamaghanouj.com.sa', 'Mama Ghanouj (official website)', ('official',))],
   aliases=['Mama Ghannouj', 'شامي', 'levantine'], tags=['levantine', 'breakfast', 'family'], sub='Levantine', website='http://www.mamaghanouj.com.sa',
   familyFriendly=True, setting='indoor', audience=['families', 'groups'], verificationStatus='partially-verified', editorialBasis='editorial')
-place('bahrya-seafood', 'restaurant', 'المطاعم البحرية', 'Bahrya Seafood Restaurant', 24.471907, 39.554331, 'overture',
+place('bahrya-seafood', 'restaurant', 'المطاعم البحرية', 'Bahrya Seafood Restaurant', 24.474281, 39.658904, 'google-maps-link',
   ('مطعم مأكولات بحرية تختار فيه سمكك من المعروض ويُطهى كما تحب.', 'A seafood restaurant where you pick your catch from the display and choose how it is cooked.'),
   ('تجربة «اختر وجبتك» الحجازية المعروفة، بكميات سخية؛ مناسب للعائلات والمجموعات.', 'The classic Hijazi pick-your-fish experience with generous portions — good for families and groups.'),
-  [LF(), OV(), SRC['url']('http://www.bahrya.com', 'Bahrya (official website)', ('official',))],
+  [SRC['url']('https://magicpin.com/saudi-arabia/Medina/Al-Khalidiyah-Medina/Restaurant/Bahrya-Restaurants/store/2295c49', 'magicpin — Bahrya Restaurants, King Abdullah Rd (Google Maps location)', ('coordinates',)), LF(), SRC['url']('http://www.bahrya.com', 'Bahrya (official website)', ('official',))],
   aliases=['Bahriya', 'seafood', 'سمك'], tags=['seafood', 'family'], sub='Seafood', website='http://www.bahrya.com', priceRange='$$',
   familyFriendly=True, setting='indoor', audience=['families', 'groups'], verificationStatus='partially-verified', editorialBasis='editorial')
 place('shing-yang', 'restaurant', 'شينغ يانغ', 'Shing Yang', 24.476843, 39.658055, 'overture',
@@ -29,10 +29,10 @@ place('huda-turk', 'restaurant', 'مطعم هدى ترك', 'Huda Turk Restaurant
   ('وجبة سريعة ومشبعة بين الصلوات في المنطقة المركزية.', 'A quick, filling meal between prayers in the central area.'),
   [H(), OV()], aliases=['Turkish', 'تركي', 'pide'], tags=['turkish', 'near-haram'], sub='Turkish', setting='indoor', familyFriendly=True,
   audience=['pilgrims', 'families'], verificationStatus='partially-verified', editorialBasis='visitor-reported')
-place('swiss-butter', 'restaurant', 'سويس بتر', 'Swiss Butter', 24.522994, 39.585814, 'overture',
+place('swiss-butter', 'restaurant', 'سويس بتر', 'Swiss Butter', 24.493702, 39.595441, 'google-maps-link',
   ('مطعم ستيك بقائمة مركّزة: فيليه أو دجاج أو سلمون بصلصة الزبدة السويسرية مع السلطة والخبز.', 'A steakhouse with a focused menu: fillet, chicken or salmon in its signature butter sauce, with salad and bread.'),
   ('قائمة بسيطة يصعب الخطأ فيها، وحلوى الفوندان مشهورة.', 'A simple menu that is hard to get wrong; the molten chocolate fondant is a favourite.'),
-  [LF(), OV()], aliases=['steak', 'ستيك'], tags=['steak', 'international'], sub='Steakhouse', priceRange='$$', familyFriendly=True, setting='indoor',
+  [SRC['url']('https://wanderlog.com/place/details/12095794/swiss-butter-al-oroba', 'Wanderlog — Swiss Butter, Al Oroba Mall (Google Maps location)', ('coordinates',)), LF()], aliases=['steak', 'ستيك'], tags=['steak', 'international'], sub='Steakhouse', priceRange='$$', familyFriendly=True, setting='indoor',
   audience=['couples', 'families'], verificationStatus='partially-verified', editorialBasis='editorial')
 place('agate-al-qaswa', 'restaurant', 'أقاتي (القصواء)', 'Agate Café & Restaurant (Al Qaswa)', 24.426388, 39.595559, 'overture',
   ('مطعم ومقهى عصري بنوافذ ممتدة وقائمة عالمية: سوشي ومشويات ومعكرونة وبيتزا.', 'A contemporary café-restaurant with floor-to-ceiling windows and an international menu: sushi, grills, pasta and pizza.'),

@@ -16,9 +16,9 @@
     "seafood",
     "family"
   ],
-  "lat": 24.471907,
-  "lng": 39.554331,
-  "coordinateSource": "overture",
+  "lat": 24.474281,
+  "lng": 39.658904,
+  "coordinateSource": "google-maps-link",
   "summary": {
     "ar": "مطعم مأكولات بحرية تختار فيه سمكك من المعروض ويُطهى كما تحب.",
     "en": "A seafood restaurant where you pick your catch from the display and choose how it is cooked."
@@ -29,20 +29,19 @@
   },
   "sources": [
     {
+      "title": "magicpin — Bahrya Restaurants, King Abdullah Rd (Google Maps location)",
+      "url": "https://magicpin.com/saudi-arabia/Medina/Al-Khalidiyah-Medina/Restaurant/Bahrya-Restaurants/store/2295c49",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
       "title": "List Magazine — Best places to eat in Madinah (Nov 2026)",
       "url": "https://www.listmag.com/en/eat-and-drink/casual/best-places-to-eat-in-medina-madinah",
       "supports": [
         "editorial",
         "menu"
-      ],
-      "accessed": "2026-12-15"
-    },
-    {
-      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
-      "url": "https://docs.overturemaps.org/guides/places/",
-      "supports": [
-        "coordinates",
-        "contact"
       ],
       "accessed": "2026-12-15"
     },

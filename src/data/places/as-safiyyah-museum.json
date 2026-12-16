@@ -16,9 +16,9 @@
     "garden",
     "family"
   ],
-  "lat": 24.465084,
-  "lng": 39.602292,
-  "coordinateSource": "overture",
+  "lat": 24.463561,
+  "lng": 39.611043,
+  "coordinateSource": "google-maps-link",
   "summary": {
     "ar": "متحف حديث وحديقة جنوب المسجد النبوي، يقدم عرضًا سمعيًا بصريًا عن قصة الخلق والأنبياء حتى البعثة.",
     "en": "A modern museum and garden south of the Prophet’s Mosque, with an audio-visual journey from Creation through the prophets to the Prophet Muhammad ﷺ."
@@ -29,21 +29,20 @@
   },
   "sources": [
     {
+      "title": "Wanderlog — As Safiyyah Museum & Park (Google Maps location)",
+      "url": "https://wanderlog.com/place/details/8480215/as-safiyyah-museum--park",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
       "title": "List Magazine — Best museums in Madinah (Nov 2026)",
       "url": "https://www.listmag.com/en/see-do/art-culture/best-museums-in-medina-madinah",
       "supports": [
         "hours",
         "tickets",
         "editorial"
-      ],
-      "accessed": "2026-12-15"
-    },
-    {
-      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
-      "url": "https://docs.overturemaps.org/guides/places/",
-      "supports": [
-        "coordinates",
-        "contact"
       ],
       "accessed": "2026-12-15"
     },

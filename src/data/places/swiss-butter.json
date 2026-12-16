@@ -15,9 +15,9 @@
     "steak",
     "international"
   ],
-  "lat": 24.522994,
-  "lng": 39.585814,
-  "coordinateSource": "overture",
+  "lat": 24.493702,
+  "lng": 39.595441,
+  "coordinateSource": "google-maps-link",
   "summary": {
     "ar": "مطعم ستيك بقائمة مركّزة: فيليه أو دجاج أو سلمون بصلصة الزبدة السويسرية مع السلطة والخبز.",
     "en": "A steakhouse with a focused menu: fillet, chicken or salmon in its signature butter sauce, with salad and bread."
@@ -28,20 +28,19 @@
   },
   "sources": [
     {
+      "title": "Wanderlog — Swiss Butter, Al Oroba Mall (Google Maps location)",
+      "url": "https://wanderlog.com/place/details/12095794/swiss-butter-al-oroba",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-15"
+    },
+    {
       "title": "List Magazine — Best places to eat in Madinah (Nov 2026)",
       "url": "https://www.listmag.com/en/eat-and-drink/casual/best-places-to-eat-in-medina-madinah",
       "supports": [
         "editorial",
         "menu"
-      ],
-      "accessed": "2026-12-15"
-    },
-    {
-      "title": "Overture Maps Foundation — Places (release 2026-11-18)",
-      "url": "https://docs.overturemaps.org/guides/places/",
-      "supports": [
-        "coordinates",
-        "contact"
       ],
       "accessed": "2026-12-15"
     }
