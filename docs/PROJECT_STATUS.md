@@ -3,6 +3,7 @@
 _Last updated: 2026-12-16 · branch `develop` · Phase One_
 
 ## Done
+- **Hero performance pass v3.1** (2026-12-16): same look, rendering only on demand, LOD terrain, worker build, adaptive quality; measured before/after in [PERFORMANCE.md](PERFORMANCE.md). The sections below the hero are on hold: the owner will redefine the site structure and content.
 - **Immersive redesign v3** (owner brief 2026-12-16): scroll-driven home in seven scenes over real SRTM terrain (three.js, lazy), seven place chapters with data vignettes, aperture into the real map, itineraries, Uhud-skyline closing; Readex Pro type, text wordmark, location-mark icon. Still fallback for reduced motion, no WebGL or low-end devices. The v2 site is kept on branch `archive/v2-before-immersive`. See BRAND_GUIDELINES and DECISIONS #19–21.
 - **Visual redesign v2** (owner brief 2026-12-15): editorial system, overlay header + full-screen menu, floating mobile tab bar, narrative home (hero → guide → explore mode → around UNS → highlights → table/coffee/experiences → plans → closing), refined section/place templates, premium map controls, markers, bottom sheet and place panel.
 - Property coordinates verified from the owner's Google Maps link (24.429980, 39.642516, Al Ihn district).

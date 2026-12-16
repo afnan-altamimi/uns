@@ -21,12 +21,13 @@ test('arrival scene: one h1 with the tagline and a skip link straight to the map
 
 test('scroll drives scene progress natively (no scroll hijacking)', async ({ page }) => {
   await page.goto('/');
-  expect(await readP(page, '[data-journey]')).toBeLessThan(0.05);
+  // --p is written to the scene layers (not the whole section) and eased toward the scroll position.
+  expect(await readP(page, '.beat--1')).toBeLessThan(0.05);
   const h = await page.locator('[data-journey]').evaluate((el) => (el as HTMLElement).offsetHeight);
   await page.evaluate((y) => window.scrollTo(0, y), Math.round(h * 0.5));
   // The browser moved exactly where we asked: the page is not hijacked.
   await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(Math.round(h * 0.5));
-  await expect.poll(() => readP(page, '[data-journey]')).toBeGreaterThan(0.3);
+  await expect.poll(() => readP(page, '.beat--1')).toBeGreaterThan(0.45);
 });
 
 test('reduced motion keeps the still terrain and skips WebGL', async ({ browser }) => {
@@ -84,4 +85,35 @@ test('journeys and closing lead to plans, saved places, guide and map', async ({
   const closing = page.locator('.closing');
   await expect(closing.locator('a[href$="/en/discover/"]')).toHaveCount(1);
   await expect(closing.locator('a[href$="/en/map/"]')).toHaveCount(1);
+});
+
+test('terrain renders only on demand and stops off screen', async ({ page }) => {
+  // Count WebGL draw calls from inside the page.
+  await page.addInitScript(() => {
+    const w = window as unknown as { __draws: number };
+    w.__draws = 0;
+    const P = WebGL2RenderingContext.prototype;
+    const de = P.drawElements, da = P.drawArrays;
+    P.drawElements = function (...a: Parameters<typeof de>) { w.__draws++; return de.apply(this, a); };
+    P.drawArrays = function (...a: Parameters<typeof da>) { w.__draws++; return da.apply(this, a); };
+  });
+  await page.goto('/');
+  const state = await page.locator('[data-journey]').getAttribute('data-terrain', { timeout: 20_000 });
+  await expect(page.locator('[data-journey]')).toHaveAttribute('data-terrain', /ready|still|failed/, { timeout: 20_000 });
+  test.skip((await page.locator('[data-journey]').getAttribute('data-terrain')) !== 'ready', `no WebGL here (${state})`);
+  const draws = () => page.evaluate(() => (window as unknown as { __draws: number }).__draws);
+  // Idle on scene 03 (UNS, pulsing marker): the pulse is CSS, so no new frames.
+  await page.evaluate(() => scrollTo(0, (document.querySelector<HTMLElement>('[data-journey]')!.offsetHeight - innerHeight) * 0.9));
+  await page.waitForTimeout(1500);
+  const a = await draws();
+  await page.waitForTimeout(1500);
+  expect(await draws()).toBe(a);
+  await expect(page.locator('[data-terrain-pulse]')).toHaveAttribute('data-on', '');
+  // Past the hero: nothing is drawn while the page scrolls elsewhere.
+  await page.evaluate(() => scrollTo(0, document.querySelector<HTMLElement>('[data-journey]')!.offsetHeight + innerHeight * 2));
+  await page.waitForTimeout(600);
+  const b = await draws();
+  await page.evaluate(() => scrollBy(0, 400));
+  await page.waitForTimeout(600);
+  expect(await draws()).toBe(b);
 });

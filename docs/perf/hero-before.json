@@ -1,0 +1,210 @@
+{
+ "desktop-dpr2": [
+  {
+   "terrain": "ready",
+   "readyMs": 852,
+   "loadLongTasks": 4,
+   "loadLongestMs": 294,
+   "loadBlockingMs": 567,
+   "scrollFps": 4.8,
+   "fps3d": 4.6,
+   "frameP50": 216.7,
+   "frameP95": 250.1,
+   "frameMax": 266.7,
+   "jankPct": 94.9,
+   "scrollFrames": 39,
+   "glDrawsScroll": 228,
+   "vertsPerDraw": 60250,
+   "scrollCpu": {
+    "task": 8410,
+    "script": 115.1,
+    "layout": 0.3,
+    "style": 49,
+    "layouts": 1,
+    "styles": 119
+   },
+   "idleOnScene3": {
+    "glDrawsPerSec": 82.5,
+    "cpuMsPerSec": 1025.5
+   },
+   "pastHero": {
+    "glDrawsPerSec": 0,
+    "cpuMsPerSec": 12.3
+   },
+   "heapMB": 8.2,
+   "gpuUploadMB": 3.07
+  },
+  {
+   "terrain": "ready",
+   "readyMs": 991,
+   "loadLongTasks": 4,
+   "loadLongestMs": 281,
+   "loadBlockingMs": 500,
+   "scrollFps": 4.5,
+   "fps3d": 4.5,
+   "frameP50": 233.3,
+   "frameP95": 250,
+   "frameMax": 250.1,
+   "jankPct": 97.2,
+   "scrollFrames": 36,
+   "glDrawsScroll": 216,
+   "vertsPerDraw": 60250,
+   "scrollCpu": {
+    "task": 8279.2,
+    "script": 33.4,
+    "layout": 0,
+    "style": 53.8,
+    "layouts": 0,
+    "styles": 111
+   },
+   "idleOnScene3": {
+    "glDrawsPerSec": 75,
+    "cpuMsPerSec": 1022.8
+   },
+   "pastHero": {
+    "glDrawsPerSec": 0,
+    "cpuMsPerSec": 15.5
+   },
+   "heapMB": 7.9,
+   "gpuUploadMB": 3.07
+  },
+  {
+   "terrain": "ready",
+   "readyMs": 1253,
+   "loadLongTasks": 5,
+   "loadLongestMs": 300,
+   "loadBlockingMs": 718,
+   "scrollFps": 4.6,
+   "fps3d": 4.6,
+   "frameP50": 216.7,
+   "frameP95": 250.1,
+   "frameMax": 266.6,
+   "jankPct": 97.3,
+   "scrollFrames": 37,
+   "glDrawsScroll": 222,
+   "vertsPerDraw": 60250,
+   "scrollCpu": {
+    "task": 8218.4,
+    "script": 100.5,
+    "layout": 0.1,
+    "style": 49.1,
+    "layouts": 1,
+    "styles": 115
+   },
+   "idleOnScene3": {
+    "glDrawsPerSec": 78,
+    "cpuMsPerSec": 1033.3
+   },
+   "pastHero": {
+    "glDrawsPerSec": 0,
+    "cpuMsPerSec": 21.9
+   },
+   "heapMB": 7.3,
+   "gpuUploadMB": 3.07
+  }
+ ],
+ "iphone-dpr3-cpu4x": [
+  {
+   "terrain": "ready",
+   "readyMs": 1825,
+   "loadLongTasks": 7,
+   "loadLongestMs": 401,
+   "loadBlockingMs": 688,
+   "scrollFps": 28.6,
+   "fps3d": 28.5,
+   "frameP50": 33.3,
+   "frameP95": 50,
+   "frameMax": 83.4,
+   "jankPct": 85.6,
+   "scrollFrames": 229,
+   "glDrawsScroll": 956,
+   "vertsPerDraw": 29305,
+   "scrollCpu": {
+    "task": 7997,
+    "script": 656.6,
+    "layout": 0.6,
+    "style": 1304,
+    "layouts": 1,
+    "styles": 691
+   },
+   "idleOnScene3": {
+    "glDrawsPerSec": 357,
+    "cpuMsPerSec": 979.5
+   },
+   "pastHero": {
+    "glDrawsPerSec": 0,
+    "cpuMsPerSec": 111.1
+   },
+   "heapMB": 6.5,
+   "gpuUploadMB": 1.04
+  },
+  {
+   "terrain": "ready",
+   "readyMs": 1674,
+   "loadLongTasks": 7,
+   "loadLongestMs": 284,
+   "loadBlockingMs": 511,
+   "scrollFps": 27.3,
+   "fps3d": 27.1,
+   "frameP50": 33.4,
+   "frameP95": 50.1,
+   "frameMax": 66.7,
+   "jankPct": 90.4,
+   "scrollFrames": 218,
+   "glDrawsScroll": 931,
+   "vertsPerDraw": 28651,
+   "scrollCpu": {
+    "task": 7976.5,
+    "script": 683.9,
+    "layout": 0.1,
+    "style": 1346.2,
+    "layouts": 1,
+    "styles": 658
+   },
+   "idleOnScene3": {
+    "glDrawsPerSec": 354,
+    "cpuMsPerSec": 917.4
+   },
+   "pastHero": {
+    "glDrawsPerSec": 0,
+    "cpuMsPerSec": 77
+   },
+   "heapMB": 8.5,
+   "gpuUploadMB": 1.04
+  },
+  {
+   "terrain": "ready",
+   "readyMs": 1722,
+   "loadLongTasks": 7,
+   "loadLongestMs": 282,
+   "loadBlockingMs": 617,
+   "scrollFps": 29.1,
+   "fps3d": 28.9,
+   "frameP50": 33.3,
+   "frameP95": 50.1,
+   "frameMax": 83.3,
+   "jankPct": 83.3,
+   "scrollFrames": 233,
+   "glDrawsScroll": 980,
+   "vertsPerDraw": 28964,
+   "scrollCpu": {
+    "task": 7966.8,
+    "script": 646.6,
+    "layout": 0.2,
+    "style": 1336.9,
+    "layouts": 1,
+    "styles": 701
+   },
+   "idleOnScene3": {
+    "glDrawsPerSec": 360,
+    "cpuMsPerSec": 949.7
+   },
+   "pastHero": {
+    "glDrawsPerSec": 0,
+    "cpuMsPerSec": 64
+   },
+   "heapMB": 6.5,
+   "gpuUploadMB": 1.04
+  }
+ ]
+}

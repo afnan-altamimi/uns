@@ -1,57 +1,56 @@
 /**
  * Scenes 01–03: a real-terrain model of the Madinah basin rendered with
  * three.js. Elevation comes from public/terrain/dem.png (SRTM via AWS Terrain
- * Tiles), roads from the bundled Overture road network, and every marker from
- * verified place coordinates. The look (colour, contours, light) is artistic;
- * the geometry is real. This module is lazy-loaded only when WebGL is usable.
+ * Tiles), roads from the Overture network (pre-draped in public/terrain/roads.bin),
+ * and every marker from verified place coordinates. The look (colour,
+ * contours, light) is artistic; the geometry is real. Lazy-loaded only when
+ * WebGL2 is usable.
+ *
+ * Performance model (v3.1):
+ * - Geometry is built in a Web Worker (main-thread fallback), as LOD tiles that
+ *   share one vertex buffer; far tiles use coarser levels, off-screen tiles are culled.
+ * - Nothing renders unless the caller asks (`render(p)` on scroll); the UNS pulse
+ *   is a CSS animation positioned from the 3D projection, so an idle scene costs no GPU.
+ * - Resolution adapts to the measured frame time; very slow devices drop to
+ *   30 fps and, as a last resort, hand back to the still image.
+ * - CPU copies of GPU buffers are released after upload; everything is freed on dispose.
  */
 import {
   BufferAttribute, BufferGeometry, CatmullRomCurve3, Color, LineBasicMaterial, LineSegments, Mesh,
-  PerspectiveCamera, RingGeometry, Scene, ShaderMaterial, Vector2, Vector3, WebGLRenderer,
-  AdditiveBlending, MeshBasicMaterial, DoubleSide, CylinderGeometry,
+  PerspectiveCamera, Scene, ShaderMaterial, Sphere, Vector2, Vector3, WebGLRenderer,
+  AdditiveBlending, MeshBasicMaterial, CylinderGeometry, Group,
 } from 'three';
 import { WIDTH_KM, DEPTH_KM, RELIEF_KM, DEM, toXZ, toUV } from '../../lib/terrain';
 import { withBase } from '../../lib/base';
+import { buildTerrain, type TerrainBuildOutput } from './terrain-build';
+import TerrainWorker from './terrain-worker?worker';
 
 export interface TerrainPoint { id: string; lat: number; lng: number; kind: 'uns' | 'landmark' | 'near' }
 export interface TerrainOptions {
   canvas: HTMLCanvasElement;
   labels: HTMLElement;
+  pulse: HTMLElement | null;
   points: TerrainPoint[];
   mobile: boolean;
+  /** Called if the device cannot keep up even at the lowest quality. */
+  onTooSlow?: () => void;
 }
-export interface TerrainHandle { setProgress(p: number): void; resize(): void; setActive(on: boolean): void; dispose(): void }
+export interface TerrainStats { frames: number; pixelRatio: number; halfRate: boolean; frameMs: number; drawCalls: number; triangles: number; tilesDrawn: number; geometries: number }
+export interface TerrainHandle {
+  /** Render the scene for scroll progress p (call from requestAnimationFrame). */
+  render(p: number): void;
+  resize(): void;
+  setActive(on: boolean): void;
+  stats(): TerrainStats;
+  readonly halfRate: boolean;
+  dispose(): void;
+}
 
 const C = {
   ink: new Color('#161913'), night: new Color('#20251b'), olive: new Color('#424c38'),
   brown: new Color('#947455'), sand: new Color('#cbb99f'), ivory: new Color('#f5f0e6'),
   haze: new Color('#5b5243'),
 };
-
-async function loadHeights(): Promise<{ w: number; h: number; data: Float32Array }> {
-  const img = new Image();
-  img.decoding = 'async';
-  img.src = withBase('terrain/dem.png');
-  await img.decode();
-  const cv = document.createElement('canvas');
-  cv.width = img.naturalWidth; cv.height = img.naturalHeight;
-  const ctx = cv.getContext('2d', { willReadFrequently: true })!;
-  ctx.drawImage(img, 0, 0);
-  const px = ctx.getImageData(0, 0, cv.width, cv.height).data;
-  const data = new Float32Array(cv.width * cv.height);
-  for (let i = 0; i < data.length; i++) data[i] = px[i * 4] / 255;
-  return { w: cv.width, h: cv.height, data };
-}
-
-function sampler(hm: { w: number; h: number; data: Float32Array }) {
-  return (u: number, v: number) => {
-    const x = Math.min(hm.w - 1.001, Math.max(0, u * (hm.w - 1)));
-    const y = Math.min(hm.h - 1.001, Math.max(0, v * (hm.h - 1)));
-    const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, i = y0 * hm.w + x0;
-    const d = hm.data;
-    return (d[i] * (1 - fx) + d[i + 1] * fx) * (1 - fy) + (d[i + hm.w] * (1 - fx) + d[i + hm.w + 1] * fx) * fy;
-  };
-}
 
 const VERT = /* glsl */ `
   attribute float aH;
@@ -61,7 +60,7 @@ const VERT = /* glsl */ `
   varying float vDepth;
   void main() {
     vH = aH;
-    vN = normalize(normal);
+    vN = normal;
     vec4 w = modelMatrix * vec4(position, 1.0);
     vW = w.xyz;
     vec4 mv = viewMatrix * w;
@@ -70,6 +69,8 @@ const VERT = /* glsl */ `
   }
 `;
 
+// Same look as v3.0; the anti-aliased lines now share one derivative each
+// (fwidth(x / k) * k == fwidth(x)), and the rings are skipped until revealed.
 const FRAG = /* glsl */ `
   precision highp float;
   uniform vec3 uLight;
@@ -82,35 +83,35 @@ const FRAG = /* glsl */ `
   uniform float uWarm;      // dawn warmth 0..1
   varying float vH; varying vec3 vN; varying vec3 vW; varying float vDepth;
 
-  float line(float v, float w) {
+  float line(float v, float fw) {
     float f = abs(fract(v - 0.5) - 0.5);
-    float fw = fwidth(v) * w;
     return 1.0 - smoothstep(0.0, fw, f);
   }
   void main() {
     vec3 n = normalize(vN);
     float lam = max(dot(n, normalize(uLight)), 0.0);
-    float rim = pow(1.0 - max(n.y, 0.0), 2.0);
+    float rim = 1.0 - max(n.y, 0.0); rim *= rim;
     vec3 base = mix(uInk, uNight, smoothstep(0.0, 0.06, vH));
     base = mix(base, uOlive * 0.85, smoothstep(0.05, 0.28, vH));
     base = mix(base, uBrown, smoothstep(0.25, 0.65, vH));
     base = mix(base, uSand, smoothstep(0.6, 1.0, vH) * 0.75);
+    float l2 = lam * lam; float l6 = l2 * l2 * l2;
     vec3 col = base * (0.42 + 0.95 * lam) + uSand * rim * 0.12 * uWarm;
-    col += uBrown * pow(lam, 6.0) * 0.35 * uWarm;
+    col += uBrown * l6 * 0.35 * uWarm;
     // Contours every 20 m of real elevation, every 100 m stronger.
     float elev = vH * uRange;
-    float c1 = line(elev / 20.0, 1.0) * 0.18;
-    float c5 = line(elev / 100.0, 1.4) * 0.35;
+    float fe = fwidth(elev);
+    float c1 = line(elev / 20.0, fe / 20.0) * 0.18;
+    float c5 = line(elev / 100.0, fe * 1.4 / 100.0) * 0.35;
     col = mix(col, uSand, max(c1, c5) * uContour);
     // Distance rings around UNS (1, 3, 5, 10 km), revealed outward.
-    float d = distance(vW.xz, uUns);
-    float reveal = smoothstep(uRings * 10.6 + 0.4, uRings * 10.6 - 0.2, d);
-    float rings = 0.0;
-    for (int i = 0; i < 4; i++) {
-      float r = i == 0 ? 1.0 : i == 1 ? 3.0 : i == 2 ? 5.0 : 10.0;
-      rings = max(rings, line(d / r, 1.2 * r));
+    if (uRings > 0.0005) {
+      float d = distance(vW.xz, uUns);
+      float fd = fwidth(d) * 1.2;
+      float reveal = smoothstep(uRings * 10.6 + 0.4, uRings * 10.6 - 0.2, d);
+      float rings = max(max(line(d, fd), line(d / 3.0, fd)), max(line(d / 5.0, fd), line(d / 10.0, fd)));
+      col = mix(col, vec3(0.96, 0.94, 0.9), rings * reveal * 0.55);
     }
-    col = mix(col, vec3(0.96, 0.94, 0.9), rings * reveal * 0.55);
     // Atmosphere
     float fog = smoothstep(uFogNear, uFogFar, vDepth);
     col = mix(col, uHaze, fog);
@@ -120,51 +121,85 @@ const FRAG = /* glsl */ `
 
 interface Key { t: number; pos: [number, number, number]; look: [number, number, number]; fov: number }
 
+/** Run the geometry build in a worker when the browser can decode images there. */
+async function buildGeometry(input: Omit<Parameters<typeof buildTerrain>[0], 'pixels' | 'w' | 'h'>): Promise<TerrainBuildOutput> {
+  const demUrl = new URL(withBase('terrain/dem.png'), location.href).href;
+  if (typeof OffscreenCanvas !== 'undefined' && 'createImageBitmap' in window) {
+    try {
+      return await new Promise<TerrainBuildOutput>((resolve, reject) => {
+        const wk = new TerrainWorker();
+        wk.onmessage = (e: MessageEvent<{ ok: boolean; out?: TerrainBuildOutput; error?: string }>) => {
+          wk.terminate();
+          if (e.data.ok && e.data.out) resolve(e.data.out); else reject(new Error(e.data.error));
+        };
+        wk.onerror = (e) => { wk.terminate(); reject(e); };
+        wk.postMessage({ ...input, demUrl });
+      });
+    } catch { /* fall through to the main thread */ }
+  }
+  const img = new Image();
+  img.src = demUrl;
+  await img.decode();
+  const cv = document.createElement('canvas');
+  cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+  const ctx = cv.getContext('2d', { willReadFrequently: true })!;
+  ctx.drawImage(img, 0, 0);
+  const pixels = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  cv.width = cv.height = 0;
+  return buildTerrain({ ...input, pixels, w: img.naturalWidth, h: img.naturalHeight });
+}
+
+/** Release the CPU copy once the GPU has it. */
+function freeAfterUpload<T extends BufferAttribute>(a: T): T {
+  a.onUpload(function (this: BufferAttribute) { (this as unknown as { array: unknown }).array = null; });
+  return a;
+}
+
+/** A rough device tier from what the browser exposes; only used for the starting resolution. */
+function weakGpu(gl: WebGL2RenderingContext): boolean {
+  try {
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = String(ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER));
+    return /Mali-[4T]|Mali-G(31|51|52|57)|Adreno \(TM\) [3-5]\d\d|PowerVR|Intel.*HD Graphics [2-5]\d{2,3}|SwiftShader|llvmpipe/i.test(name);
+  } catch { return false; }
+}
+
 export async function initTerrain(o: TerrainOptions): Promise<TerrainHandle> {
-  const hm = await loadHeights();
-  const H = sampler(hm);
-  const heightAt = (lat: number, lng: number) => {
-    const [u, v] = toUV(lat, lng);
-    return H(u, v) * RELIEF_KM;
-  };
+  const UNS = { lat: 24.42998, lng: 39.642516 };
+  const anchorsIn = [UNS, ...o.points];
+  // Mobile uses fewer, larger tiles: draw calls cost more than vertices there.
+  const grid = o.mobile ? { cellsX: 160, cellsZ: 160, tile: 40, steps: [1, 2, 4] } : { cellsX: 256, cellsZ: 224, tile: 32, steps: [1, 2, 4] };
+  const LOD_PX = 0.6; // a coarser level is used only if its worst error projects below this many CSS pixels
+
+  const [built, roadsBuf] = await Promise.all([
+    buildGeometry({
+      widthKm: WIDTH_KM, depthKm: DEPTH_KM, reliefKm: RELIEF_KM, ...grid,
+      samples: anchorsIn.map((p) => { const [u, v] = toUV(p.lat, p.lng); return { u, v }; }),
+    }),
+    fetch(withBase('terrain/roads.bin')).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null),
+  ]);
+  const heightOf = (i: number) => built.sampleHeights[i];
 
   const renderer = new WebGLRenderer({ canvas: o.canvas, antialias: !o.mobile, alpha: true, powerPreference: o.mobile ? 'low-power' : 'high-performance' });
-  let dpr = Math.min(window.devicePixelRatio || 1, o.mobile ? 1.5 : 2);
-  renderer.setPixelRatio(dpr);
   renderer.setClearColor(0x000000, 0);
+  const gl = renderer.getContext() as WebGL2RenderingContext;
+
+  // Resolution: the v3.0 caps are the ceiling; the floor keeps the scene readable.
+  const maxRatio = Math.min(window.devicePixelRatio || 1, o.mobile ? 1.5 : 2);
+  const minRatio = Math.min(maxRatio, 0.75);
+  // `?terrain=max` pins the v3.0 resolution and turns adaptation off (for measurements).
+  const adaptive = new URLSearchParams(location.search).get('terrain') !== 'max';
+  let ratio = adaptive && weakGpu(gl) ? Math.min(maxRatio, 1) : maxRatio;
+  renderer.setPixelRatio(ratio);
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(38, 1, 0.05, 120);
 
-  // Terrain mesh
-  const nx = o.mobile ? 150 : 256;
-  const ny = Math.round(nx * (DEPTH_KM / WIDTH_KM));
-  const pos = new Float32Array(nx * ny * 3);
-  const hAttr = new Float32Array(nx * ny);
-  for (let j = 0; j < ny; j++) {
-    for (let i = 0; i < nx; i++) {
-      const u = i / (nx - 1), v = j / (ny - 1), h = H(u, v), k = j * nx + i;
-      pos[k * 3] = (u - 0.5) * WIDTH_KM;
-      pos[k * 3 + 1] = h * RELIEF_KM;
-      pos[k * 3 + 2] = (v - 0.5) * DEPTH_KM;
-      hAttr[k] = h;
-    }
-  }
-  const idx = new Uint32Array((nx - 1) * (ny - 1) * 6);
-  let q = 0;
-  for (let j = 0; j < ny - 1; j++) {
-    for (let i = 0; i < nx - 1; i++) {
-      const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1;
-      idx[q++] = a; idx[q++] = c; idx[q++] = b; idx[q++] = b; idx[q++] = c; idx[q++] = d;
-    }
-  }
-  const geo = new BufferGeometry();
-  geo.setAttribute('position', new BufferAttribute(pos, 3));
-  geo.setAttribute('aH', new BufferAttribute(hAttr, 1));
-  geo.setIndex(new BufferAttribute(idx, 1));
-  geo.computeVertexNormals();
-
-  const [ux, uz] = toXZ(24.42998, 39.642516);
+  // Terrain: tiles x levels, all sharing one vertex buffer.
+  const pos = freeAfterUpload(new BufferAttribute(built.position, 3));
+  const nrm = freeAfterUpload(new BufferAttribute(built.normal, 3, true));
+  const hgt = freeAfterUpload(new BufferAttribute(built.height, 1));
+  const [ux, uz] = toXZ(UNS.lat, UNS.lng);
   const uniforms = {
     uLight: { value: new Vector3(0.75, 0.38, 0.2) },
     uInk: { value: C.ink }, uNight: { value: C.night }, uOlive: { value: C.olive }, uBrown: { value: C.brown }, uSand: { value: C.sand }, uHaze: { value: C.haze.clone() },
@@ -173,49 +208,61 @@ export async function initTerrain(o: TerrainOptions): Promise<TerrainHandle> {
     uFogNear: { value: 8 }, uFogFar: { value: 34 }, uWarm: { value: 0.4 },
   };
   const mat = new ShaderMaterial({ vertexShader: VERT, fragmentShader: FRAG, uniforms });
-  scene.add(new Mesh(geo, mat));
+  const terrain = new Group();
+  const tiles = built.tiles.map((t) => {
+    const center = new Vector3(...t.center);
+    const meshes = t.levels.map((idx) => {
+      const g = new BufferGeometry();
+      g.setAttribute('position', pos);
+      g.setAttribute('normal', nrm);
+      g.setAttribute('aH', hgt);
+      g.setIndex(freeAfterUpload(new BufferAttribute(idx, 1)));
+      g.boundingSphere = new Sphere(center.clone(), t.radius);
+      const m = new Mesh(g, mat);
+      m.visible = false;
+      m.matrixAutoUpdate = false;
+      terrain.add(m);
+      return m;
+    });
+    return { center, radius: t.radius, errors: t.errors, meshes };
+  });
+  terrain.matrixAutoUpdate = false;
+  scene.add(terrain);
 
-  // Roads (real geometry), draped on the terrain.
+  // Roads (real geometry, pre-draped in metres), drawn additively.
   const roadMat = new LineBasicMaterial({ color: C.sand, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false });
   const majorMat = new LineBasicMaterial({ color: C.ivory, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false });
-  fetch(withBase('map/roads.geojson'))
-    .then((r) => r.json())
-    .then((gj: { features: { properties: { r: number }; geometry: { type: string; coordinates: number[][] | number[][][] } }[] }) => {
-      const minor: number[] = [], major: number[] = [];
-      for (const f of gj.features) {
-        const lines = (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates) as number[][][];
-        const out = f.properties.r === 1 ? major : minor;
-        if (o.mobile && f.properties.r === 3) continue;
-        for (const ln of lines) {
-          for (let k = 0; k < ln.length - 1; k++) {
-            for (const [lng, lat] of [ln[k], ln[k + 1]]) {
-              const [x, z] = toXZ(lat, lng);
-              out.push(x, heightAt(lat, lng) + 0.012, z);
-            }
-          }
-        }
-      }
-      for (const [arr, m] of [[minor, roadMat], [major, majorMat]] as const) {
-        const g = new BufferGeometry();
-        g.setAttribute('position', new BufferAttribute(new Float32Array(arr), 3));
-        const seg = new LineSegments(g, m);
-        seg.renderOrder = 2;
-        scene.add(seg);
-      }
-      dirty = true;
-    })
-    .catch(() => { /* roads are an enhancement */ });
+  if (roadsBuf && new Uint32Array(roadsBuf, 0, 1)[0] === 0x524e5331) {
+    const [n1, n2, n3] = new Uint32Array(roadsBuf, 4, 3);
+    const all = new Int16Array(roadsBuf, 16);
+    const parts: [Int16Array, LineBasicMaterial][] = [
+      [all.subarray(0, n1 * 3), majorMat],
+      [all.subarray(n1 * 3, (n1 + n2 + (o.mobile ? 0 : n3)) * 3), roadMat],
+    ];
+    for (const [arr, m] of parts) {
+      const g = new BufferGeometry();
+      g.setAttribute('position', freeAfterUpload(new BufferAttribute(arr, 3)));
+      g.computeBoundingSphere(); // three.js needs it for sorting; compute before the CPU copy is released
+      const seg = new LineSegments(g, m);
+      seg.scale.setScalar(0.001);
+      seg.updateMatrix();
+      seg.matrixAutoUpdate = false;
+      seg.frustumCulled = false;
+      seg.renderOrder = 2;
+      scene.add(seg);
+    }
+  }
 
-  // UNS marker: a light column and a pulsing ring on the ground.
-  const uy = heightAt(24.42998, 39.642516);
+  // UNS marker: a light column (the pulse on the ground is a CSS layer).
+  const uy = heightOf(0);
   const beam = new Mesh(new CylinderGeometry(0.008, 0.008, 0.7, 8, 1, true), new MeshBasicMaterial({ color: C.ivory, transparent: true, opacity: 0, blending: AdditiveBlending, depthWrite: false }));
   beam.position.set(ux, uy + 0.35, uz);
+  beam.updateMatrix();
+  beam.matrixAutoUpdate = false;
   scene.add(beam);
-  const ringMat = new MeshBasicMaterial({ color: C.sand, transparent: true, opacity: 0, side: DoubleSide, depthWrite: false });
-  const ring = new Mesh(new RingGeometry(0.16, 0.19, 48), ringMat);
-  ring.rotation.x = -Math.PI / 2;
-  ring.position.set(ux, uy + 0.02, uz);
-  scene.add(ring);
+  const ringC = new Vector3(ux, uy + 0.02, uz);
+  const ringX = new Vector3(ux + 0.19, uy + 0.02, uz);
+  const ringZ = new Vector3(ux, uy + 0.02, uz + 0.19);
 
   // Camera path (scroll-driven, never time-driven).
   const [hx, hz] = toXZ(24.4672, 39.6112); // the Prophet's Mosque, for framing
@@ -232,14 +279,14 @@ export async function initTerrain(o: TerrainOptions): Promise<TerrainHandle> {
   // HTML labels anchored to world positions.
   const labelEls = new Map<string, HTMLElement>();
   o.labels.querySelectorAll<HTMLElement>('[data-label]').forEach((el) => labelEls.set(el.dataset.label!, el));
-  const anchors = o.points.map((p) => {
+  const anchors = o.points.map((p, i) => {
     const [x, z] = toXZ(p.lat, p.lng);
-    return { ...p, v: new Vector3(x, heightAt(p.lat, p.lng) + (p.kind === 'uns' ? 0.3 : 0.06), z) };
+    const el = labelEls.get(p.id);
+    return { el, from: Number(el?.dataset.from ?? 0), to: Number(el?.dataset.to ?? 1), last: '', v: new Vector3(x, heightOf(i + 1) + (p.kind === 'uns' ? 0.3 : 0.06), z) };
   });
-  const proj = new Vector3();
+  const proj = new Vector3(), pa = new Vector3(), pb = new Vector3();
 
-  let progress = 0, dirty = true, active = true, raf = 0, w = 1, h = 1;
-  const t0 = performance.now();
+  let active = true, w = 1, h = 1, lastP = -1, dead = false;
   const ss = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
   function resize() {
@@ -248,19 +295,45 @@ export async function initTerrain(o: TerrainOptions): Promise<TerrainHandle> {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    dirty = true;
+    lastP = -1;
   }
 
-  // Adaptive quality: if the first frames are slow, drop resolution once.
-  let frames = 0, slow = 0, lastT = performance.now();
+  // Adaptive quality from the interval between consecutive rendered frames.
+  let ema = 16.7, samples = 0, lastFrame = 0, lastChange = performance.now(), halfRate = false, goodSince = 0, ceiling = maxRatio;
+  function adapt(now: number) {
+    const dt = now - lastFrame;
+    lastFrame = now;
+    if (dt <= 0 || dt > 120) return; // not consecutive frames (idle in between)
+    const per = halfRate ? dt / 2 : dt;
+    ema += (per - ema) * 0.12;
+    samples++;
+    if (samples < 12 || now - lastChange < 900) return;
+    if (ema > 21) {
+      if (ratio > minRatio + 0.01) {
+        ceiling = ratio; // never climb back above a level that was too slow
+        setRatio(Math.max(minRatio, ratio * 0.8), now);
+      } else if (!halfRate) {
+        halfRate = true; samples = 0; lastChange = now;
+      } else if (ema > 45 && samples > 40) {
+        dead = true; o.onTooSlow?.();
+      }
+      goodSince = 0;
+    } else if (ema < 17.5) {
+      if (!goodSince) goodSince = now;
+      if (now - goodSince > 6000 && ratio < Math.min(maxRatio, ceiling) - 0.01 && !halfRate) setRatio(Math.min(ceiling, ratio * 1.15), now);
+    } else goodSince = 0;
+  }
+  function setRatio(r: number, now: number) {
+    ratio = r; renderer.setPixelRatio(r); resize(); samples = 0; lastChange = now; goodSince = 0;
+  }
 
-  function frame(now: number) {
-    raf = requestAnimationFrame(frame);
-    if (!active) return;
-    const pulse = progress > 0.6;
-    if (!dirty && !pulse) return;
-    dirty = false;
-    const p = progress;
+  let frameNo = 0, pulseOn = false, rendered = 0;
+  function render(p: number) {
+    if (!active || dead) return;
+    if (Math.abs(p - lastP) < 1e-5) { lastFrame = 0; return; }
+    if (halfRate && (frameNo++ & 1)) return;
+    if (adaptive) adapt(performance.now());
+    lastP = p;
     const tt = Math.min(0.9999, Math.max(0.0001, p));
     posCurve.getPoint(tt, camera.position);
     lookCurve.getPoint(tt, tmpLook);
@@ -269,6 +342,17 @@ export async function initTerrain(o: TerrainOptions): Promise<TerrainHandle> {
     camera.fov = 36 + 6 * tt + (w / h < 0.8 ? 10 : 0);
     camera.updateProjectionMatrix();
     camera.lookAt(tmpLook);
+    camera.updateMatrixWorld();
+
+    // Level of detail per tile from screen-space error: flat or distant tiles
+    // get coarse levels, ridgelines keep full detail (culling happens in three.js).
+    const pxPerKmAt1 = h / (2 * Math.tan((camera.fov * Math.PI) / 360));
+    for (const t of tiles) {
+      const d = Math.max(0.5, camera.position.distanceTo(t.center) - t.radius);
+      let lvl = 0;
+      for (let k = 1; k < t.meshes.length; k++) if ((t.errors[k] * pxPerKmAt1) / d < LOD_PX) lvl = k;
+      for (let k = 0; k < t.meshes.length; k++) t.meshes[k].visible = k === lvl;
+    }
 
     uniforms.uContour.value = 0.25 + 0.75 * ss(0.18, 0.5, p);
     uniforms.uRings.value = ss(0.62, 0.95, p);
@@ -280,46 +364,65 @@ export async function initTerrain(o: TerrainOptions): Promise<TerrainHandle> {
     majorMat.opacity = 0.12 + 0.5 * ss(0.15, 0.5, p);
     const m = ss(0.58, 0.8, p);
     (beam.material as MeshBasicMaterial).opacity = 0.65 * m;
-    const k = ((now - t0) / 2400) % 1;
-    ring.scale.setScalar(1 + k * 2.2);
-    ringMat.opacity = m * (1 - k) * 0.8;
+    beam.visible = m > 0.001;
 
     renderer.render(scene, camera);
+    rendered++;
 
     for (const a of anchors) {
-      const el = labelEls.get(a.id);
-      if (!el) continue;
-      proj.copy(a.v).project(camera);
-      const vis = proj.z < 1 && Math.abs(proj.x) < 1.1 && Math.abs(proj.y) < 1.1;
-      const from = Number(el.dataset.from ?? 0), to = Number(el.dataset.to ?? 1);
-      const o2 = vis ? ss(from, from + 0.06, p) * (1 - ss(to - 0.06, to, p)) : 0;
-      el.style.opacity = o2.toFixed(3);
-      el.style.transform = `translate3d(${((proj.x + 1) / 2) * w}px, ${((1 - proj.y) / 2) * h}px, 0)`;
+      if (!a.el) continue;
+      const o2 = ss(a.from, a.from + 0.06, p) * (1 - ss(a.to - 0.06, a.to, p));
+      let style = 'opacity:0';
+      if (o2 > 0.001) {
+        proj.copy(a.v).project(camera);
+        const vis = proj.z < 1 && Math.abs(proj.x) < 1.1 && Math.abs(proj.y) < 1.1;
+        if (vis) style = `opacity:${o2.toFixed(3)};transform:translate3d(${(((proj.x + 1) / 2) * w).toFixed(1)}px,${(((1 - proj.y) / 2) * h).toFixed(1)}px,0)`;
+      }
+      if (style !== a.last) { a.el.style.cssText = style; a.last = style; }
     }
 
-    if (frames < 40) {
-      const dt = now - lastT; lastT = now; frames++;
-      if (frames > 5 && dt > 34) slow++;
-      if (frames === 40 && slow > 18 && dpr > 1) { dpr = 1; renderer.setPixelRatio(1); resize(); }
+    // Ground pulse: an ellipse fitted to the projected ring, animated by CSS.
+    if (o.pulse) {
+      if (m > 0.001) {
+        proj.copy(ringC).project(camera); pa.copy(ringX).project(camera); pb.copy(ringZ).project(camera);
+        const cx = ((proj.x + 1) / 2) * w, cy = ((1 - proj.y) / 2) * h;
+        const ax = ((pa.x + 1) / 2) * w - cx, ay = ((1 - pa.y) / 2) * h - cy;
+        const bx = ((pb.x + 1) / 2) * w - cx, by = ((1 - pb.y) / 2) * h - cy;
+        o.pulse.style.cssText = `opacity:${m.toFixed(3)};transform:matrix(${(ax / 50).toFixed(4)},${(ay / 50).toFixed(4)},${(bx / 50).toFixed(4)},${(by / 50).toFixed(4)},${cx.toFixed(1)},${cy.toFixed(1)})`;
+      } else o.pulse.style.cssText = 'opacity:0';
+      if ((m > 0.001) !== pulseOn) { pulseOn = !pulseOn; o.pulse.toggleAttribute('data-on', pulseOn); }
     }
   }
 
+  // Compile shaders before the first frame where the browser can do it in parallel.
+  if (renderer.extensions.has('KHR_parallel_shader_compile')) {
+    try { await renderer.compileAsync(scene, camera); } catch { /* compile on first render */ }
+  }
   resize();
-  raf = requestAnimationFrame(frame);
+
+  const onLost = (e: Event) => { e.preventDefault(); dead = true; o.onTooSlow?.(); };
+  o.canvas.addEventListener('webglcontextlost', onLost);
 
   return {
-    setProgress(p) { if (Math.abs(p - progress) > 1e-4) { progress = p; dirty = true; } },
+    render,
     resize,
-    setActive(on) { active = on; if (on) dirty = true; },
+    setActive(on) { active = on; lastFrame = 0; if (on) lastP = -1; },
+    get halfRate() { return halfRate; },
+    stats() {
+      let tilesDrawn = 0;
+      for (const t of tiles) for (const m of t.meshes) if (m.visible) tilesDrawn++;
+      return { frames: rendered, pixelRatio: ratio, halfRate, frameMs: +ema.toFixed(1), drawCalls: renderer.info.render.calls, triangles: renderer.info.render.triangles, tilesDrawn, geometries: renderer.info.memory.geometries };
+    },
     dispose() {
-      cancelAnimationFrame(raf);
+      dead = true;
+      o.canvas.removeEventListener('webglcontextlost', onLost);
       scene.traverse((obj) => {
-        const m = obj as Mesh;
-        m.geometry?.dispose();
-        const mm = m.material as { dispose?: () => void } | undefined;
-        mm?.dispose?.();
+        const mm = obj as Mesh;
+        mm.geometry?.dispose();
+        (mm.material as { dispose?: () => void } | undefined)?.dispose?.();
       });
       renderer.dispose();
+      renderer.forceContextLoss();
     },
   };
 }

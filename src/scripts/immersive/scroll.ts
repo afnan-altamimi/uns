@@ -8,9 +8,11 @@
  *                          reaches the viewport bottom.
  *   data-progress="pass" — 0 when it enters at the bottom, 1 when it leaves
  *                          at the top.
+ *   data-progress-write="none" — only notify listeners; the element writes --p
+ *                          itself (e.g. to a few layers instead of its subtree).
  */
 type Listener = (p: number) => void;
-interface Tracked { el: HTMLElement; mode: 'pin' | 'pass'; last: number; listeners: Listener[] }
+interface Tracked { el: HTMLElement; mode: 'pin' | 'pass'; write: boolean; last: number; listeners: Listener[] }
 
 const tracked: Tracked[] = [];
 let ticking = false;
@@ -26,14 +28,18 @@ function measure(t: Tracked, vh: number): number {
   return clamp((vh - r.top) / (vh + r.height));
 }
 
+const next: number[] = [];
 function update() {
   ticking = false;
   const vh = window.innerHeight;
-  for (const t of tracked) {
-    const p = measure(t, vh);
+  // Read every position first, then write: interleaving reads with --p writes
+  // would force a style recalculation per tracked element per frame.
+  for (let i = 0; i < tracked.length; i++) next[i] = measure(tracked[i], vh);
+  for (let i = 0; i < tracked.length; i++) {
+    const t = tracked[i], p = next[i];
     if (Math.abs(p - t.last) < 0.0005) continue;
     t.last = p;
-    t.el.style.setProperty('--p', p.toFixed(4));
+    if (t.write) t.el.style.setProperty('--p', p.toFixed(4));
     for (const fn of t.listeners) fn(p);
   }
 }
@@ -57,7 +63,7 @@ export function track(el: HTMLElement, listener?: Listener): () => number {
   const mode = el.dataset.progress === 'pass' ? 'pass' : 'pin';
   let t = tracked.find((x) => x.el === el);
   if (!t) {
-    t = { el, mode, last: -1, listeners: [] };
+    t = { el, mode, write: el.dataset.progressWrite !== 'none', last: -1, listeners: [] };
     tracked.push(t);
   }
   if (listener) t.listeners.push(listener);

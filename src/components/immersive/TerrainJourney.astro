@@ -59,10 +59,11 @@ const points = labels.map(({ id, lat, lng, kind }) => ({ id, lat, lng, kind }));
 const words = SITE.brand.tagline[lang].split(' ');
 const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng)}° ${ar ? 'ق' : 'E'}`;
 ---
-<section class="journey" data-progress="pin" data-journey aria-labelledby="journey-title">
+<section class="journey" data-progress="pin" data-progress-write="none" data-journey aria-labelledby="journey-title">
   <div class="journey__stage">
     <div class="journey__sky" aria-hidden="true"></div>
-    <div class="journey__still" aria-hidden="true">
+    <div class="journey__glow" aria-hidden="true" data-p></div>
+    <div class="journey__still" aria-hidden="true" data-p>
       <img src={`${import.meta.env.BASE_URL}terrain/relief.jpg`} alt="" width="1024" height={VH * 1.024} decoding="async" fetchpriority="high" />
       <svg viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMid slice">
         <path d={minor} class="still__minor" />
@@ -71,6 +72,7 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
       </svg>
     </div>
     <canvas class="journey__canvas" data-terrain-canvas aria-hidden="true"></canvas>
+    <div class="journey__pulse" aria-hidden="true"><div class="tpulse" data-terrain-pulse><span class="tpulse__ring"></span></div></div>
     <div class="journey__labels" data-terrain-labels aria-hidden="true">
       {labels.map((l) => (
         <span class={`tlabel tlabel--${l.kind}`} data-label={l.id} data-from={l.from} data-to={l.to}>
@@ -83,7 +85,7 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
     <div class="journey__veil" aria-hidden="true"></div>
 
     <!-- Scene 01 · Arrival -->
-    <div class="beat beat--1">
+    <div class="beat beat--1" data-p>
       <p class="beat__kicker mono">{c.arrivalKicker} · {coord}</p>
       <h1 class="arrival" id="journey-title">
         {words.map((w, i) => <Fragment>{i > 0 && ' '}<span class="arrival__w" style={`--i:${i}`}>{w}</span></Fragment>)}
@@ -96,22 +98,22 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
     </div>
 
     <!-- Scene 02 · Approaching the city -->
-    <div class="beat beat--2">
+    <div class="beat beat--2" data-p>
       <p class="beat__kicker mono"><span>02</span> {c.approachKicker}</p>
       <h2 class="beat__title">{c.approachTitle}</h2>
       <p class="beat__text">{c.approachText}</p>
     </div>
 
     <!-- Scene 03 · Discover UNS -->
-    <div class="beat beat--3">
+    <div class="beat beat--3" data-p>
       <p class="beat__kicker mono"><span>03</span> {c.unsKicker}</p>
       <h2 class="beat__title beat__title--uns">{c.unsTitle}</h2>
       <p class="beat__text">{c.unsText}</p>
       <p class="beat__meta mono">{coord}<br />{c.rings}</p>
     </div>
 
-    <p class="journey__note">{c.artNote}</p>
-    <div class="journey__meter" aria-hidden="true"><span></span></div>
+    <p class="journey__note" data-p>{c.artNote}</p>
+    <div class="journey__meter" aria-hidden="true" data-p><span></span></div>
   </div>
   <script type="application/json" data-terrain-points set:html={JSON.stringify(points)} />
 </section>
@@ -122,8 +124,14 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
   .journey__sky {
     position: absolute; inset: 0; z-index: -3;
     background:
-      radial-gradient(90% 45% at 62% 38%, rgba(203, 185, 159, calc(0.18 + var(--p) * 0.2)) 0%, transparent 65%),
       linear-gradient(180deg, #14170f 0%, #2a2a20 42%, #5b5243 62%, #2b2b22 100%);
+  }
+  /* Same glow as v3.0 (alpha 0.18 → 0.38 with --p), as a layer whose opacity
+     animates on the compositor instead of repainting the full-screen gradient. */
+  .journey__glow {
+    position: absolute; inset: 0; z-index: -3; pointer-events: none;
+    background: radial-gradient(90% 45% at 62% 38%, rgba(203, 185, 159, 0.38) 0%, rgba(203, 185, 159, 0) 65%);
+    opacity: calc((0.18 + var(--p) * 0.2) / 0.38); will-change: opacity;
   }
   .journey__still { position: absolute; inset: 0; z-index: -2; transform: scale(calc(1.08 + var(--p) * 0.5)); transform-origin: 64% 58%; transition: opacity 1.2s var(--ease); }
   .journey__still img, .journey__still svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -135,6 +143,18 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
   .journey__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: 0; transition: opacity 1.4s var(--ease); }
   .journey.is-3d .journey__canvas { opacity: 1; }
   .journey.is-3d .journey__still { opacity: 0; }
+  .journey.still-off .journey__still { display: none; }
+  /* Ground pulse around UNS: positioned by the 3D projection, animated by CSS
+     (no WebGL frames while the scene is idle). 100 px = the ring's 190 m radius. */
+  .journey__pulse { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .tpulse { position: absolute; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; opacity: 0; transform-origin: 50% 50%; }
+  .tpulse__ring {
+    position: absolute; inset: 0; border-radius: 50%; border: 7.9px solid rgba(203, 185, 159, 1); box-sizing: border-box;
+    animation: tpulse 2.4s linear infinite; animation-play-state: paused; will-change: transform, opacity;
+  }
+  .tpulse[data-on] .tpulse__ring { animation-play-state: running; }
+  @keyframes tpulse { from { transform: scale(1); opacity: 0.8; } to { transform: scale(3.2); opacity: 0; } }
+  .journey.is-past .cue__line { animation-play-state: paused; }
   .journey__veil {
     position: absolute; inset: 0; z-index: 0; pointer-events: none;
     background: linear-gradient(180deg, rgba(22, 25, 19, 0.55) 0%, transparent 28%, transparent 62%, rgba(22, 25, 19, 0.8) 100%);
@@ -226,11 +246,14 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
 
 <script>
   import { track, prefersReducedMotion } from '../../scripts/immersive/scroll';
+  import type { TerrainHandle } from '../../scripts/immersive/terrain';
 
   function webglOK(): boolean {
     try {
       const c = document.createElement('canvas');
-      return !!c.getContext('webgl2');
+      const gl = c.getContext('webgl2');
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      return !!gl;
     } catch {
       return false;
     }
@@ -241,24 +264,90 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
     const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
     const lowEnd = (nav.deviceMemory ?? 8) <= 2 || nav.connection?.saveData === true;
     const mobile = window.matchMedia('(max-width: 720px), (pointer: coarse)').matches;
-    const getP = track(root);
-    if (!prefersReducedMotion() && !lowEnd && webglOK()) {
+    const reduced = prefersReducedMotion();
+    // --p is written only to the layers that use it (not the whole subtree),
+    // eased toward the scroll position so wheel steps become a continuous glide.
+    const targets = [...root.querySelectorAll<HTMLElement>('[data-p]')];
+    let terrain: TerrainHandle | null = null;
+    let target = 0, shown = -1, raf = 0, last = 0, past = false;
+    const TAU = reduced ? 0 : 0.09; // seconds
+    const apply = (p: number) => {
+      const v = p.toFixed(4);
+      for (const el of targets) el.style.setProperty('--p', v);
+      const isPast = p > 0.2;
+      if (isPast !== past) { past = isPast; root.classList.toggle('is-past', past); }
+    };
+    const tick = (now: number) => {
+      raf = 0;
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
+      last = now;
+      if (shown < 0 || !TAU) shown = target;
+      else shown += (target - shown) * (1 - Math.exp(-dt / TAU));
+      if (Math.abs(target - shown) < 0.0002) shown = target;
+      apply(shown);
+      terrain?.render(shown);
+      if (shown !== target) raf = requestAnimationFrame(tick);
+      else last = 0;
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const getP = track(root, (p) => { target = p; kick(); });
+    target = getP();
+    kick();
+
+    if (!reduced && !lowEnd && webglOK()) {
       const canvas = root.querySelector<HTMLCanvasElement>('[data-terrain-canvas]')!;
       const labels = root.querySelector<HTMLElement>('[data-terrain-labels]')!;
+      const pulse = root.querySelector<HTMLElement>('[data-terrain-pulse]');
       const points = JSON.parse(root.querySelector('[data-terrain-points]')!.textContent!);
       let started = false;
+      const toStill = () => {
+        root.classList.remove('is-3d', 'still-off');
+        root.dataset.terrain = 'still';
+        if (pulse) pulse.style.cssText = 'opacity:0';
+        const t = terrain; terrain = null;
+        setTimeout(() => t?.dispose(), 1500);
+      };
       const start = () => {
         if (started) return;
         started = true;
         import('../../scripts/immersive/terrain')
-          .then(({ initTerrain }) => initTerrain({ canvas, labels, points, mobile }))
+          .then(({ initTerrain }) => initTerrain({ canvas, labels, pulse, points, mobile, onTooSlow: toStill }))
           .then((t) => {
+            terrain = t;
             root.classList.add('is-3d');
             root.dataset.terrain = 'ready';
-            t.setProgress(getP());
-            track(root, (p) => t.setProgress(p));
-            window.addEventListener('resize', () => t.resize());
-            new IntersectionObserver(([e]) => t.setActive(e.isIntersecting)).observe(root);
+            setTimeout(() => { if (terrain) root.classList.add('still-off'); }, 1500);
+            t.render(shown < 0 ? target : shown);
+            let resizeRaf = 0;
+            window.addEventListener('resize', () => {
+              cancelAnimationFrame(resizeRaf);
+              resizeRaf = requestAnimationFrame(() => { terrain?.resize(); terrain?.render(shown); });
+            });
+            // Stop drawing entirely when the hero is off screen or the tab is hidden.
+            let onScreen = true;
+            const sync = () => { terrain?.setActive(onScreen && !document.hidden); if (onScreen && !document.hidden) terrain?.render(shown); };
+            new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(root);
+            document.addEventListener('visibilitychange', sync);
+            window.addEventListener('pagehide', (e) => { if (!(e as PageTransitionEvent).persisted) terrain?.dispose(); });
+            if (new URLSearchParams(location.search).get('terrain') === 'debug') {
+              // Measurement aid (?terrain=debug): live stats in a corner, for checks on real phones.
+              (window as unknown as { __unsTerrain: TerrainHandle }).__unsTerrain = t;
+              const box = document.createElement('div');
+              box.style.cssText = 'position:fixed;left:8px;top:72px;z-index:99;font:11px/1.4 monospace;color:#f5f0e6;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
+              document.body.append(box);
+              let rafs = 0, mark = performance.now(), lastFrames = 0;
+              const loop = (now: number) => {
+                rafs++;
+                if (now - mark >= 1000) {
+                  const st = t.stats();
+                  const frames = st.frames - lastFrames; lastFrames = st.frames;
+                  box.textContent = `page ${Math.round((rafs * 1000) / (now - mark))} fps\n3D ${Math.round((frames * 1000) / (now - mark))} fps\nratio ${st.pixelRatio.toFixed(2)}${st.halfRate ? ' (30 fps mode)' : ''}\ndraws ${st.drawCalls} tris ${st.triangles}`;
+                  rafs = 0; mark = now;
+                }
+                requestAnimationFrame(loop);
+              };
+              requestAnimationFrame(loop);
+            }
           })
           .catch((err) => { root.dataset.terrain = 'failed'; console.warn('[terrain]', err); });
       };

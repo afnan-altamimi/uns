@@ -1,0 +1,81 @@
+# Home hero performance (scenes 01–03)
+
+Owner request 2026-12-16: keep the v3 hero exactly as it looks, make it fast and smooth (60 fps where the
+device can), with fallbacks for weaker devices. Only the hero was changed; the sections below it were not.
+
+## What was slow (measured on v3.0, commit d20ee45)
+1. **It never stopped drawing on scene 03.** The UNS ground pulse was animated in WebGL, so once the camera
+   reached UNS the whole terrain was redrawn every frame while the visitor read: ~1 s of CPU per second in the
+   test browser, and constant GPU/battery use on phones.
+2. **Pixel cost.** Full-screen shader at up to 2× (desktop) / 1.5× (phone) resolution with no adaptation; the
+   fragment shader computed six screen-space derivatives per pixel.
+3. **Main-thread start-up work.** 1.2 MB of road GeoJSON fetched and parsed, 23k heights sampled, the mesh and
+   normals built on the main thread: 4–8 long tasks (up to ~320 ms) right while the tagline animates.
+4. **Style work while scrolling.** `--p` was written on the whole section (every descendant restyled each
+   frame), position reads and writes were interleaved across 11 tracked sections, and the sky glow was a
+   full-screen gradient repainted on every scroll frame.
+5. **Stepped camera.** The camera jumped with each mouse-wheel notch: ~74 % of frames during wheel scrolling
+   showed no movement, followed by a jump.
+
+## What changed (v3.1)
+- **Render on demand only.** One `requestAnimationFrame` loop eases scroll progress; the 3D scene renders only
+  when that value changes. The ground pulse is now a CSS animation positioned from the 3D projection, so an idle
+  scene costs no WebGL frames. Rendering stops when the hero is off screen or the tab is hidden.
+- **Terrain LOD.** The grid is split into tiles that share one vertex buffer; each tile has 3 levels (full, ½, ¼)
+  chosen by **screen-space error** (a coarser level is used only when its worst height error projects below
+  0.6 px), so ridgelines such as Uhud keep full detail. Tiles outside the view are frustum-culled and drawn
+  front-to-back. Edge skirts prevent cracks between levels. Phones use 16 larger tiles (fewer draw calls).
+- **Off-main-thread build.** A Web Worker decodes the DEM (OffscreenCanvas) and builds positions, normals (same
+  area-weighted method as three.js) and indices; the main thread only uploads. Roads are pre-draped into
+  `public/terrain/roads.bin` (136 KB, int16 metres) by `scripts/terrain/build_roads_bin.py` instead of parsing
+  GeoJSON in the browser. Shaders compile in parallel where `KHR_parallel_shader_compile` exists.
+- **Adaptive quality.** The v3.0 resolution is the ceiling. Frame time is measured on consecutive rendered
+  frames; if it stays above ~21 ms the resolution steps down (to 0.75× at least), then the 3D layer switches to
+  a steady 30 fps; only if even that fails does the page fade to the still relief. Known weak GPUs start at 1×.
+- **Cheaper shader, same output.** One derivative for the contours and one for the rings (same line widths);
+  ring maths skipped until the rings are revealed.
+- **Scroll path.** `--p` goes only to the layers that use it; scroll reads are batched before writes; the sky
+  glow is a separate layer whose opacity changes on the compositor; the hidden still image is removed from
+  rendering once the 3D view is in; the scroll cue animation pauses once it has faded.
+- **Memory.** CPU copies of GPU buffers are released after upload; the DEM canvas and worker are dropped; all
+  GPU resources are disposed on page hide and on fallback; WebGL context loss falls back to the still image.
+
+## Before / after (same machine, same browser, same scripts)
+Headless Chromium with **SwiftShader** (software WebGL: no GPU in the sandbox), median of 3 runs.
+`docs/perf/bench.cjs` scrolls the whole hero in 8 s (one step per frame), then sits on scene 03 for 4 s,
+then sits below the hero for 4 s. Raw data: `docs/perf/hero-*.json`.
+
+| Metric | Desktop 1440×900 @2× before | after | Phone 390×844 @3×, CPU 4× slower, before | after |
+| --- | --- | --- | --- | --- |
+| Page frame rate while scrolling | 4.6 fps | 28 fps | 28.6 fps | **55.2 fps** |
+| 3D frames rendered per second while scrolling | 4.6 | 17 | 28.5 | 41.2 |
+| Frames slower than 25 ms | 97 % | 63 % | 86 % | **8 %** |
+| Median / p95 frame time | 217 / 250 ms | 33 / 67 ms | 33 / 50 ms | 17 / 33 ms |
+| WebGL draws per second, idle on scene 03 | 78 | **0** | 357 | **0** |
+| CPU per second, idle on scene 03 | 1026 ms | **0.9 ms** | 950 ms | **1.4 ms** |
+| CPU per second, below the hero | 15.5 ms | 0.1 ms | 77 ms | 0.5 ms |
+| Main-thread blocking during load (long tasks > 50 ms) | 567 ms | **89 ms** | 617 ms | 501 ms |
+| Longest task during load | 294 ms | 95 ms | 284 ms | 382 ms* |
+| Time until the 3D scene is ready | 0.99 s | 0.79 s | 1.72 s | 1.66 s |
+| JS heap after load | 7.9 MB | 3.9 MB | 6.5 MB | 4.3 MB |
+| Data uploaded to the GPU | 3.07 MB | 1.98 MB | 1.04 MB | 0.80 MB |
+
+\* parsing the three.js chunk on a 4×-slowed CPU; unchanged by this work.
+
+**Same resolution, adaptation off** (`?terrain=max`): desktop 5.1 fps (was 4.6), phone 28.6 fps (was 28.5).
+In a software renderer the cost is almost entirely pixels, so at the identical pixel count the frame rate is
+about the same; the gains in the table come from rendering less often, from resolution adaptation and from
+the main-thread work removed. On real GPUs the pixel cost is far lower, so most capable devices are expected to
+stay at full resolution; this could not be measured here.
+
+**Mouse-wheel continuity** (`docs/perf/wheel.cjs`, 25 wheel notches at 1280×720 @1×): frames with no camera
+movement inside the motion went from **74 % to 0.9 %**; the largest single jump fell from 0.0435 to 0.025–0.031 of
+the hero (p95 0.0434 → 0.0225).
+
+**Visual identity**: screenshots at five scroll positions, v3.0 vs v3.1 at the same resolution: mean pixel
+difference 0.4–2.1 out of 255 (renders are deterministic: v3.0 vs itself differs by < 0.1). The one visible
+difference is the UNS ground pulse, which is no longer partly hidden by the terrain.
+
+## Measuring on a real phone
+Open `https://afnan-altamimi.github.io/uns/?terrain=debug`: a small panel shows page fps, 3D fps, the current
+resolution and draw calls.
