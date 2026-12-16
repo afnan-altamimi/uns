@@ -104,8 +104,9 @@ test('terrain renders only on demand and stops off screen', async ({ page }) => 
   const draws = () => page.evaluate(() => (window as unknown as { __draws: number }).__draws);
   // Idle on scene 03 (UNS, pulsing marker): the pulse is CSS, so no new frames.
   await page.evaluate(() => scrollTo(0, (document.querySelector<HTMLElement>('[data-journey]')!.offsetHeight - innerHeight) * 0.9));
-  await page.waitForTimeout(1500);
-  const a = await draws();
+  // Wait for the eased camera to arrive (slow software GL in CI needs longer), then expect no new frames.
+  let a = -1;
+  await expect.poll(async () => { const prev = a; a = await draws(); return a === prev; }, { intervals: [700], timeout: 15_000 }).toBe(true);
   await page.waitForTimeout(1500);
   expect(await draws()).toBe(a);
   await expect(page.locator('[data-terrain-pulse]')).toHaveAttribute('data-on', '');

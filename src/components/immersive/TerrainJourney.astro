@@ -279,14 +279,14 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
     };
     const tick = (now: number) => {
       raf = 0;
-      const dt = last ? Math.min(0.1, (now - last) / 1000) : 1 / 60;
+      const dt = last ? Math.min(0.25, (now - last) / 1000) : 1 / 60;
       last = now;
       if (shown < 0 || !TAU) shown = target;
       else shown += (target - shown) * (1 - Math.exp(-dt / TAU));
       if (Math.abs(target - shown) < 0.0002) shown = target;
       apply(shown);
-      terrain?.render(shown);
-      if (shown !== target) raf = requestAnimationFrame(tick);
+      const done = terrain ? terrain.render(shown) : true;
+      if (shown !== target || !done) raf = requestAnimationFrame(tick);
       else last = 0;
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
@@ -321,11 +321,11 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
             let resizeRaf = 0;
             window.addEventListener('resize', () => {
               cancelAnimationFrame(resizeRaf);
-              resizeRaf = requestAnimationFrame(() => { terrain?.resize(); terrain?.render(shown); });
+              resizeRaf = requestAnimationFrame(() => { terrain?.resize(); if (terrain && !terrain.render(shown)) kick(); });
             });
             // Stop drawing entirely when the hero is off screen or the tab is hidden.
             let onScreen = true;
-            const sync = () => { terrain?.setActive(onScreen && !document.hidden); if (onScreen && !document.hidden) terrain?.render(shown); };
+            const sync = () => { terrain?.setActive(onScreen && !document.hidden); if (onScreen && !document.hidden && terrain && !terrain.render(shown)) kick(); };
             new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(root);
             document.addEventListener('visibilitychange', sync);
             window.addEventListener('pagehide', (e) => { if (!(e as PageTransitionEvent).persisted) terrain?.dispose(); });

@@ -37,8 +37,9 @@ export interface TerrainOptions {
 }
 export interface TerrainStats { frames: number; pixelRatio: number; halfRate: boolean; frameMs: number; drawCalls: number; triangles: number; tilesDrawn: number; geometries: number }
 export interface TerrainHandle {
-  /** Render the scene for scroll progress p (call from requestAnimationFrame). */
-  render(p: number): void;
+  /** Render the scene for scroll progress p (call from requestAnimationFrame).
+   *  Returns false when the frame was deferred (30 fps mode): call again next frame. */
+  render(p: number): boolean;
   resize(): void;
   setActive(on: boolean): void;
   stats(): TerrainStats;
@@ -329,9 +330,9 @@ export async function initTerrain(o: TerrainOptions): Promise<TerrainHandle> {
 
   let frameNo = 0, pulseOn = false, rendered = 0;
   function render(p: number) {
-    if (!active || dead) return;
-    if (Math.abs(p - lastP) < 1e-5) { lastFrame = 0; return; }
-    if (halfRate && (frameNo++ & 1)) return;
+    if (!active || dead) return true;
+    if (Math.abs(p - lastP) < 1e-5) { lastFrame = 0; return true; }
+    if (halfRate && (frameNo++ & 1)) return false;
     if (adaptive) adapt(performance.now());
     lastP = p;
     const tt = Math.min(0.9999, Math.max(0.0001, p));
@@ -392,6 +393,7 @@ export async function initTerrain(o: TerrainOptions): Promise<TerrainHandle> {
       } else o.pulse.style.cssText = 'opacity:0';
       if ((m > 0.001) !== pulseOn) { pulseOn = !pulseOn; o.pulse.toggleAttribute('data-on', pulseOn); }
     }
+    return true;
   }
 
   // Compile shaders before the first frame where the browser can do it in parallel.
