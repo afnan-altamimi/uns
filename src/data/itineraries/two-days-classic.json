@@ -59,9 +59,8 @@
           "period": "midday",
           "stops": [
             {
-              "place": "huda-turk",
-              "minutes": 60,
-              "meal": "lunch"
+              "place": "prophets-mosque-architecture-exhibition",
+              "minutes": 45
             }
           ],
           "rest": {

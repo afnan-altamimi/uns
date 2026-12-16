@@ -33,16 +33,6 @@
             "ar": "بالسيارة أو تطبيق نقل؛ المسافة من سكن الأنس نحو ٥ كم بخط مستقيم، والوقت الفعلي يتبع الزحام وأوقات الصلاة.",
             "en": "By car or ride-hailing app; about 5 km from UNS in a straight line. Actual time depends on traffic and prayer times."
           }
-        },
-        {
-          "period": "evening",
-          "stops": [
-            {
-              "place": "huda-turk",
-              "minutes": 60,
-              "meal": "dinner"
-            }
-          ]
         }
       ],
       "intro": {
@@ -62,10 +52,6 @@
             {
               "place": "quba-mosque",
               "minutes": 60
-            },
-            {
-              "place": "quba-market",
-              "minutes": 45
             }
           ],
           "transport": {
@@ -81,7 +67,7 @@
               "minutes": 30
             },
             {
-              "place": "lagom-cafe",
+              "place": "soul-specialty-coffee",
               "minutes": 45,
               "meal": "coffee"
             }
@@ -95,7 +81,7 @@
               "minutes": 60
             },
             {
-              "place": "mohammadiyah-boulevard",
+              "place": "agate-al-qaswa",
               "minutes": 90,
               "meal": "dinner"
             }
@@ -130,7 +116,7 @@
           "period": "midday",
           "stops": [
             {
-              "place": "mama-ghanouj",
+              "place": "agate-al-qaswa",
               "minutes": 75,
               "meal": "lunch"
             }
@@ -177,16 +163,6 @@
             "ar": "بالسيارة؛ نحو ٤٠ كم بخط مستقيم شمال غرب السكن.",
             "en": "By car; about 40 km in a straight line north-west of UNS."
           }
-        },
-        {
-          "period": "evening",
-          "stops": [
-            {
-              "place": "albaik-near-uns",
-              "minutes": 45,
-              "meal": "dinner"
-            }
-          ]
         }
       ]
     },
@@ -215,10 +191,6 @@
             {
               "place": "central-dates-market",
               "minutes": 60
-            },
-            {
-              "place": "arabian-oud-hezam",
-              "minutes": 30
             }
           ]
         },

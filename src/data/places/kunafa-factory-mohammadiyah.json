@@ -51,5 +51,6 @@
   "familyFriendly": true,
   "verificationStatus": "needs-verification",
   "editorialBasis": "editorial",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "reviewStatus": "draft"
 }

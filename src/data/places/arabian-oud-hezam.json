@@ -53,5 +53,6 @@
   "verificationStatus": "partially-verified",
   "setting": "indoor",
   "operationalStatus": "unknown",
-  "editorialBasis": "editorial"
+  "editorialBasis": "editorial",
+  "reviewStatus": "draft"
 }

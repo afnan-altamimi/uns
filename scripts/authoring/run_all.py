@@ -8,8 +8,12 @@ for f in glob.glob(os.path.join(DATA, 'places', '*.json')) + glob.glob(os.path.j
     os.remove(f)
 for name in ['heritage', 'experiences', 'food', 'essentials', 'extra', 'itineraries']:
     runpy.run_path(os.path.join(HERE, f'{name}.py'), run_name='__main__')
-# Places kept as drafts until their coordinates are verified on the ground.
-for pid in ['aliat-al-madinah-dates']:
+# Places kept as drafts until their coordinates are confirmed by a second source.
+# 2026-12-16: the owner chose to hide every Overture-only point that no second
+# source (Google-derived listing, OSM, Wikidata) confirmed. Re-publish one by
+# removing it here once its location is confirmed.
+UNCONFIRMED = ['adam-pharmacy-rawabi', 'al-dar-hospital', 'al-hatab-bakery-qaswa', 'al-romansiah-salam', 'albaik-near-uns', 'alraya-mahzur', 'anast-mohammadiyah', 'arabian-oud-hezam', 'barns-hijra-road', 'coffee-address-king-abdullah', 'darb-station-hijra-road', 'emirates-nbd-atm-boulevard', 'huda-turk', 'kunafa-factory-mohammadiyah', 'lagom-cafe', 'madinah-general-hospital', 'mama-ghanouj', 'maternity-children-hospital', 'mohammadiyah-boulevard', 'nahdi-pharmacy-as-sad', 'namq-cafe', 'othaim-south', 'quba-market', 'raslania', 'rate-cafe', 'rose-sweets', 'saadeddin-pastry', 'shing-yang']
+for pid in ['aliat-al-madinah-dates'] + UNCONFIRMED:
     p = os.path.join(DATA, 'places', f'{pid}.json')
     d = json.load(open(p, encoding='utf-8')); d['reviewStatus'] = 'draft'
     with open(p, 'w', encoding='utf-8') as fh:

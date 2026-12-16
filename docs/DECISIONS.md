@@ -19,3 +19,4 @@
 | 15 | 2026-12-15 | Visual redesign v2: editorial/cinematic direction, Alexandria display type, new tagline للمدينة أُنسٌ آخر | Owner's new creative direction; scope, data and features unchanged |
 | 16 | 2026-12-15 | Generative place artwork instead of flat placeholders | Elevated look without unlicensed photos |
 | 17 | 2026-12-15 | Production on GitHub Pages at /uns/, repo made public by the owner, deploy from `gh-pages` via CI | Owner wanted the same setup as the personal site; free plan has no Pages for private repos |
+| 18 | 2026-12-16 | Hide 28 Overture-only places whose location no second source confirmed; fix Swiss Butter, Bahrya, As-Safiyyah from Google-derived listings | Owner reported wrong map positions; owner chose hide-until-confirmed. List in `scripts/authoring/run_all.py` (UNCONFIRMED) |

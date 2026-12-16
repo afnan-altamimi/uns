@@ -66,5 +66,6 @@
   ],
   "verificationStatus": "partially-verified",
   "editorialBasis": "editorial",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "reviewStatus": "draft"
 }

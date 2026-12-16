@@ -23,11 +23,6 @@
           "period": "morning",
           "stops": [
             {
-              "place": "al-hatab-bakery-qaswa",
-              "minutes": 30,
-              "meal": "breakfast"
-            },
-            {
               "place": "soul-specialty-coffee",
               "minutes": 45,
               "meal": "coffee"
@@ -38,7 +33,7 @@
           "period": "midday",
           "stops": [
             {
-              "place": "al-romansiah-salam",
+              "place": "bahrya-seafood",
               "minutes": 75,
               "meal": "lunch"
             }
@@ -52,28 +47,8 @@
           "period": "afternoon",
           "stops": [
             {
-              "place": "raslania",
-              "minutes": 60,
-              "meal": "coffee"
-            },
-            {
               "place": "central-dates-market",
               "minutes": 45
-            }
-          ]
-        },
-        {
-          "period": "evening",
-          "stops": [
-            {
-              "place": "kunafa-factory-mohammadiyah",
-              "minutes": 30,
-              "meal": "snack"
-            },
-            {
-              "place": "albaik-near-uns",
-              "minutes": 45,
-              "meal": "dinner"
             }
           ]
         }

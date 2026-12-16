@@ -40,5 +40,6 @@
   "verificationStatus": "needs-verification",
   "editorialBasis": "unverified",
   "curated": false,
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "reviewStatus": "draft"
 }

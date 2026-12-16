@@ -59,5 +59,6 @@
   "verificationStatus": "verified",
   "curated": true,
   "editorialBasis": "verified-fact",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "reviewStatus": "draft"
 }

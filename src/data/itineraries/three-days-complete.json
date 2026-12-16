@@ -55,9 +55,8 @@
           "period": "midday",
           "stops": [
             {
-              "place": "huda-turk",
-              "minutes": 60,
-              "meal": "lunch"
+              "place": "masjid-al-ghamama",
+              "minutes": 20
             }
           ],
           "rest": {
@@ -71,11 +70,6 @@
             {
               "place": "masjid-an-nabawi",
               "minutes": 60
-            },
-            {
-              "place": "saadeddin-pastry",
-              "minutes": 30,
-              "meal": "snack"
             }
           ]
         }
@@ -116,7 +110,7 @@
               "minutes": 30
             },
             {
-              "place": "mama-ghanouj",
+              "place": "swiss-butter",
               "minutes": 75,
               "meal": "lunch"
             }
@@ -139,7 +133,7 @@
           "period": "evening",
           "stops": [
             {
-              "place": "mohammadiyah-boulevard",
+              "place": "agate-al-qaswa",
               "minutes": 90,
               "meal": "dinner"
             }
@@ -174,7 +168,7 @@
           "period": "midday",
           "stops": [
             {
-              "place": "al-romansiah-salam",
+              "place": "bahrya-seafood",
               "minutes": 75,
               "meal": "lunch"
             }
@@ -194,16 +188,6 @@
             {
               "place": "central-dates-market",
               "minutes": 60
-            }
-          ]
-        },
-        {
-          "period": "evening",
-          "stops": [
-            {
-              "place": "raslania",
-              "minutes": 60,
-              "meal": "coffee"
             }
           ]
         }

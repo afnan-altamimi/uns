@@ -70,5 +70,6 @@
   ],
   "verificationStatus": "verified",
   "editorialBasis": "editorial",
-  "operationalStatus": "operating"
+  "operationalStatus": "operating",
+  "reviewStatus": "draft"
 }

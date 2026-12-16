@@ -66,5 +66,6 @@
     "couples",
     "groups"
   ],
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "reviewStatus": "draft"
 }

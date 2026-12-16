@@ -69,5 +69,6 @@
   "verificationStatus": "needs-verification",
   "editorialBasis": "editorial",
   "notes": "Overture confidence 0.53 for this branch location; verify.",
-  "operationalStatus": "unknown"
+  "operationalStatus": "unknown",
+  "reviewStatus": "draft"
 }

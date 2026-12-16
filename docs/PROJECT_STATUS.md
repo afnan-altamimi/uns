@@ -21,6 +21,8 @@ _Last updated: 2026-12-15 · branch `develop` · Phase One_
 See [ROADMAP.md](ROADMAP.md). Main items: licensed photos, field verification of 14 places, opening hours from
 official sources, more places near UNS, contact channel.
 
+28 places are hidden as drafts until a second source confirms their location (see `UNCONFIRMED` in `scripts/authoring/run_all.py`, decision #18). Overture business points proved unreliable; confirm new places against a Google-derived listing or OSM before publishing.
+
 Production: https://afnan-altamimi.github.io/uns/ (GitHub Pages, auto-deploy from `main`, noindex). See DEPLOYMENT.md.
 
 ## Needs the owner

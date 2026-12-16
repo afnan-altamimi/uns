@@ -27,7 +27,7 @@
               "minutes": 60
             },
             {
-              "place": "rate-cafe",
+              "place": "soul-specialty-coffee",
               "minutes": 45,
               "meal": "coffee"
             }
@@ -41,7 +41,7 @@
           "period": "midday",
           "stops": [
             {
-              "place": "lagom-cafe",
+              "place": "agate-al-qaswa",
               "minutes": 60,
               "meal": "lunch"
             }
@@ -68,7 +68,7 @@
           "period": "evening",
           "stops": [
             {
-              "place": "mohammadiyah-boulevard",
+              "place": "bahrya-seafood",
               "minutes": 90,
               "meal": "dinner"
             }

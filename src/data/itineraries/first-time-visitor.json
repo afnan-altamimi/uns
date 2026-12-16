@@ -40,9 +40,8 @@
           "period": "midday",
           "stops": [
             {
-              "place": "huda-turk",
-              "minutes": 60,
-              "meal": "lunch"
+              "place": "as-safiyyah-museum",
+              "minutes": 60
             }
           ],
           "rest": {
@@ -67,7 +66,7 @@
           "period": "evening",
           "stops": [
             {
-              "place": "mohammadiyah-boulevard",
+              "place": "swiss-butter",
               "minutes": 90,
               "meal": "dinner"
             }

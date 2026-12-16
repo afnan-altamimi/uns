@@ -62,9 +62,12 @@
           "period": "midday",
           "stops": [
             {
-              "place": "huda-turk",
+              "place": "as-safiyyah-museum",
               "minutes": 60,
-              "meal": "lunch"
+              "note": {
+                "ar": "متحف وحديقة بجوار المسجد النبوي، ثم عد إلى السكن للراحة.",
+                "en": "A museum and garden beside the Prophet's Mosque; then head back to rest."
+              }
             }
           ],
           "rest": {
@@ -93,7 +96,7 @@
           "period": "evening",
           "stops": [
             {
-              "place": "mohammadiyah-boulevard",
+              "place": "bahrya-seafood",
               "minutes": 90,
               "meal": "dinner"
             }

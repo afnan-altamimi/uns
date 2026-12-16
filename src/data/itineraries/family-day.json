@@ -40,7 +40,7 @@
           "period": "midday",
           "stops": [
             {
-              "place": "mama-ghanouj",
+              "place": "swiss-butter",
               "minutes": 75,
               "meal": "lunch"
             }
@@ -67,12 +67,7 @@
           "period": "evening",
           "stops": [
             {
-              "place": "anast-mohammadiyah",
-              "minutes": 30,
-              "meal": "snack"
-            },
-            {
-              "place": "mohammadiyah-boulevard",
+              "place": "bahrya-seafood",
               "minutes": 75,
               "meal": "dinner"
             }
