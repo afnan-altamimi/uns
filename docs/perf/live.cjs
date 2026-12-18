@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
 /**
  * Visitor-side measurements of the deployed site (runs in GitHub Actions; the sandbox cannot
  * reach github.io). Chromium as a mid-range Android phone (4x CPU slowdown, fast 4G) and WebKit
@@ -120,10 +121,15 @@ async function navTimes(page) {
     await page.goto(base + 'discover/', { waitUntil: 'load' });
     await page.waitForTimeout(1500);
     r.scrollDiscover = await scrollJank(page);
+    // Calibration: a plain text page shows what this runner's compositor manages at all.
+    await page.goto(base + 'visit/', { waitUntil: 'load' });
+    await page.waitForTimeout(1000);
+    r.scrollPlain = await scrollJank(page);
     await page.goto(base, { waitUntil: 'load' });
     await page.waitForTimeout(2000);
     r.heroHeightScreens = await page.evaluate(() => { const j = document.querySelector('[data-journey]'); return j ? +(j.offsetHeight / innerHeight).toFixed(2) : null; });
     r.scrollHome = await scrollJank(page, 5000);
+    r.heroMode = await page.evaluate(() => document.querySelector('[data-journey]')?.getAttribute('data-terrain') ?? null);
     r.heapAfterHomeScroll = await heap();
     await page.goto(base + 'discover/', { waitUntil: 'load' });
     await page.waitForTimeout(1500);
