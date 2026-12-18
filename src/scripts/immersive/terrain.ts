@@ -310,6 +310,9 @@ export async function initTerrain(o: TerrainOptions): Promise<TerrainHandle> {
     const per = halfRate ? dt / 2 : dt;
     ema += (per - ema) * 0.12;
     samples++;
+    // Hopeless (under ~12 fps even after the first samples): go straight to the still image rather than
+    // stepping down for several seconds while the visitor waits.
+    if (samples >= 12 && ema > 80) { dead = true; o.onTooSlow?.(); return; }
     if (samples < 12 || now - lastChange < 900) return;
     if (ema > 21) {
       if (ratio > minRatio + 0.01) {

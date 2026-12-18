@@ -122,7 +122,9 @@ is much smaller, and the map is the only page that loads it.
 image, because the adaptive loop ignored any frame interval over 120 ms as "idle". The limit is now 400 ms
 (idle gaps are still excluded by the reset when nothing changes). `bench.cjs`, same machine, one run each,
 before → after: desktop scroll 26.4 → 25.6 fps, phone 53.9 → 52.7 fps, idle and past-hero draws 0 → 0 (noise);
-devices drawing faster than 8 fps are unaffected.
+devices drawing faster than 8 fps are unaffected. A second rule sends a device still under ~12 fps after its first
+12 frames straight to the still image instead of stepping down for several seconds (bench after: desktop 24.2 fps,
+phone 53.7 fps, both still 3D, so the rule does not touch them).
 
 Changes from these numbers: the first two Discover rows load their first three photos eagerly (WebKit left them
 lazy); per-card `backdrop-filter` blur removed (dozens of blur layers per page cost WebKit scrolling); a 720 px
