@@ -19,12 +19,12 @@ const G = g(lang);
 const ar = lang === 'ar';
 const must = themePicks('must-see');
 // One tile per theme, each with a different photo where possible.
-const used = new Set<string>(must.slice(0, 6).map((x) => x.id));
+const used = new Set<string>(must.slice(0, 6).map((x) => pickPhoto(x)?.base ?? x.id));
 const tiles = THEMES.filter((th) => th.id !== 'must-see').map((th) => {
   const picks = themePicks(th.id);
   const withPh = picks.filter((x) => pickPhoto(x));
-  const pick = withPh.find((x) => !used.has(x.id)) ?? withPh[0];
-  if (pick) used.add(pick.id);
+  const pick = withPh.find((x) => !used.has(pickPhoto(x)!.base));
+  if (pick) used.add(pickPhoto(pick)!.base);
   return { th, n: picks.length, photo: pick ? pickPhoto(pick) : undefined };
 }).filter((x) => x.n > 0);
 const mapPhoto = photoOf('city-skyline') ?? photoOf('city-haram');

@@ -24,3 +24,14 @@
   `scripts/authoring/destinations.py` (new places) or `curation.py` (existing places), then run `run_all.py`.
 - Verify a new place's pin against a Google-derived listing (e.g. Wanderlog place pages) or OSM, and check it is not
   closed before publishing.
+
+## Photos
+- Only real photos of the same place, with a free licence (CC0, public domain, CC BY, CC BY-SA). No AI images, no
+  stock, no photo of a different restaurant or café, no copies of social-media posts.
+- Pipeline: `scripts/images/candidates.py` (Actions, `image-jobs` branch, manual run) searches Commons and Openverse
+  and publishes contact sheets to `image-candidates`. A person (or Claude) looks at every candidate and writes the
+  chosen file into `src/data/images/selection.json` with Arabic and English alt text. `scripts/images/build.py`
+  (Actions, on push of the selection to `image-jobs`) refuses non-free licences, makes AVIF/WebP at 480/960/1600 and
+  a blurred preview, and publishes `images/` + `images.json` to `image-assets`; copy them into `public/images/` and
+  `src/data/generated/images.json` and look at each result before committing.
+- Credit (author, licence, source page) is shown on the place page under "Details and sources" and in `images.json`.

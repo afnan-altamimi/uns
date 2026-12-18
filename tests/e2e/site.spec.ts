@@ -219,3 +219,15 @@ test('place page: distance label, one-tap actions, sources kept in a details pan
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.join('')).not.toMatch(/aggregateRating|review/i);
 });
+
+test('main landmarks show a licensed photo with its credit', async ({ page }) => {
+  await page.goto('/en/places/quba-mosque/');
+  const img = page.locator('.place__hero picture img');
+  await expect(img).toBeVisible();
+  expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  await expect(page.locator('.place__hero source[type="image/avif"]')).toHaveCount(1);
+  await page.locator('details#sources summary').click();
+  await expect(page.locator('details#sources')).toContainText(/CC BY/);
+  await expect(page.locator('details#sources a[href*="commons.wikimedia.org"]').first()).toBeVisible();
+});
+

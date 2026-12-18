@@ -20,13 +20,13 @@ export interface Theme {
 
 export const THEMES: Theme[] = [
   { id: 'must-see', title: { ar: 'أماكن لا تفوتك', en: 'Not to miss' }, line: { ar: 'ما يأتي الزائر من أجله، والأقرب إلى قلب المدينة.', en: 'What visitors come for, and what sits closest to the city\'s heart.' } },
+  { id: 'landmarks', title: { ar: 'معالم تاريخية ودينية', en: 'Historic and sacred sites' }, line: { ar: 'مساجد ومعالم السيرة ومتاحف المدينة.', en: 'Mosques, sites of the Seerah and the city\'s museums.' } },
   { id: 'experiences', title: { ar: 'أفضل تجارب المدينة', en: 'The best of Madinah' }, line: { ar: 'أماكن تقضي فيها ساعة أو أمسية كاملة.', en: 'Places for an hour or a whole evening.' } },
+  { id: 'nature', title: { ar: 'طبيعة وإطلالات', en: 'Nature and views' }, line: { ar: 'جبال ونخيل وممشى بأفق مفتوح.', en: 'Mountains, palms and walks with open views.' } },
+  { id: 'family', title: { ar: 'أماكن للعائلة', en: 'For families' }, line: { ar: 'مساحات مفتوحة وأنشطة يستمتع بها الصغار.', en: 'Open spaces and things children enjoy.' } },
   { id: 'restaurants', title: { ar: 'مطاعم تستحق الزيارة', en: 'Restaurants worth the trip' }, line: { ar: 'موائد يقصدها أهل المدينة وزوارها.', en: 'Tables locals and visitors go out of their way for.' } },
   { id: 'coffee', title: { ar: 'قهوة وفطور', en: 'Coffee and breakfast' }, line: { ar: 'فطور مديني ومقاهٍ مختصة.', en: 'Madani breakfast and specialty coffee.' } },
-  { id: 'family', title: { ar: 'أماكن للعائلة', en: 'For families' }, line: { ar: 'مساحات مفتوحة وأنشطة يستمتع بها الصغار.', en: 'Open spaces and things children enjoy.' } },
-  { id: 'nature', title: { ar: 'طبيعة وإطلالات', en: 'Nature and views' }, line: { ar: 'جبال ونخيل وممشى بأفق مفتوح.', en: 'Mountains, palms and walks with open views.' } },
   { id: 'shopping', title: { ar: 'تسوق ومنتجات محلية', en: 'Shopping and local products' }, line: { ar: 'تمور المدينة وهداياها، ومراكز حديثة.', en: 'Madinah dates and gifts, and modern malls.' } },
-  { id: 'landmarks', title: { ar: 'معالم تاريخية ودينية', en: 'Historic and sacred sites' }, line: { ar: 'مساجد ومعالم السيرة ومتاحف المدينة.', en: 'Mosques, sites of the Seerah and the city\'s museums.' } },
 ];
 export const THEME_BY_ID = Object.fromEntries(THEMES.map((t) => [t.id, t])) as Record<ThemeId, Theme>;
 

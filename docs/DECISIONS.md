@@ -28,3 +28,8 @@
 | 24 | 2026-12-16 | Place `layer` (discover / map / visit / internal) instead of deleting records; `internal` is kept but not built | Owner asked to keep old data internally; the DB evaluation decides each layer (`scripts/authoring/curation.py`) |
 | 25 | 2026-12-16 | "Suits now" uses editorial `when` tags, labelled as such, never opening hours | Hours are not verified for most places; never fabricate |
 | 26 | 2026-12-16 | Static SVG route sketches (major Overture roads) instead of a map on home and outing pages | Keeps the hero fast (no MapLibre on home) while still showing where things are |
+| 27 | 2026-12-18 | Real photos from Wikimedia Commons only, self-hosted as AVIF/WebP; each one checked to show the same place; no social-media or stock substitutes | Owner wants real photos of each place; Commons gives a clear reuse licence and attribution, social posts do not. Places without a verified photo show a typographic tile |
+| 28 | 2026-12-18 | Image search and download run in GitHub Actions (`image-jobs` branch → `image-candidates` / `image-assets`) | The sandbox cannot reach Wikimedia; owner approved running the job |
+| 29 | 2026-12-18 | Discover as photo rows by theme, a page per theme, search draws results on the client | Brief: visual, simple, no jargon; keeps the page light (~20 KB gzip) |
+| 30 | 2026-12-18 | Year-round guide: seasons and events only as a dated, auto-hidden block on Your visit | Brief: the guide must stay true all year |
+| 31 | 2026-12-18 | Hero 420→300svh (phones 250svh); phones dispose WebGL after 20 s off screen; prefetch on hover | Brief: the opening must not delay the content; iPhone memory |

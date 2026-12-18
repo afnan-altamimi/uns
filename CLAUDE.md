@@ -19,7 +19,7 @@ UNS Residence (سكن الأنس) Madinah visitor guide. Read `docs/PROJECT_STAT
 - Three sections only: Discover, Map, Your visit (`src/config/navigation.ts`). Place `layer`: discover (promoted), map (map + search), visit, internal (kept, not built). Services appear only on the map.
 - Hand-authored guide content: `src/data/{outings,tastes,collections,seasons}/*.json`, validated by `src/lib/guide-core.ts` (`npm run validate`). Old itineraries are archived in `src/data/_archive/`.
 - Walking routes: `python scripts/routing/walking_routes.py <overture-segments.parquet>`.
-- New images need a licence and credit; otherwise the brand placeholder is used.
+- Photos: real, freely licensed photos of the same place only (see CONTENT_GUIDELINES "Photos"). Chosen in `src/data/images/selection.json`, built by `scripts/images/build.py` in Actions on the `image-jobs` branch (the sandbox cannot reach Wikimedia), served from `public/images/places/`, manifest `src/data/generated/images.json`. Places without a photo show a typographic tile.
 - Home terrain (v3): `python scripts/terrain/build_terrain.py` (needs pillow + numpy) fetches SRTM Terrarium tiles from AWS and writes `public/terrain/*` and `src/data/terrain/*`. Home scenes live in `src/components/immersive/`; scroll progress in `src/scripts/immersive/scroll.ts`. After changing roads or the DEM run `python scripts/terrain/build_roads_bin.py` (writes `public/terrain/roads.bin`).
 - Hero performance: read `docs/PERFORMANCE.md` before touching `terrain*.ts`; re-run `docs/perf/bench.cjs` against before/after builds and compare.
 

@@ -1,5 +1,15 @@
 # Test report
 
+## Visual and CX overhaul — 2026-12-18 (development sandbox, Node 22, Chrome via Playwright)
+- `npm run validate` OK (20 built places with a licensed photo, 35 with the typographic tile; every photo has
+  credit, licence, source page and ar/en alt). `astro check` 0 errors, ESLint clean, 32 unit tests pass.
+- Playwright: 171 tests pass on desktop, iPhone and Android profiles (new: theme rows and pages, search with
+  in-place save, card map/save buttons, year-round home, place page actions and folded sources, licensed photo
+  with credit). axe: no serious violations on the audited pages.
+- Every published photo was looked at to confirm it shows the named place (contact sheets from the image job).
+- Not measured on real iPhone hardware; hero changes are length, a skip link and freeing WebGL on phones
+  (the rendering code in `terrain*.ts` is unchanged, so the v3.1 numbers in PERFORMANCE.md still apply).
+
 ## Guide rebuild — 2026-12-16 (development sandbox, Node 22, Chrome via Playwright)
 | Check | Result |
 | --- | --- |

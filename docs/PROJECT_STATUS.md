@@ -1,8 +1,19 @@
 # Project status
 
-_Last updated: 2026-12-16 · branch `develop` · Phase One_
+_Last updated: 2026-12-18 · branch `develop` · Phase One_
 
 ## Done
+- **Visual content and customer-experience overhaul** (owner brief 2026-12-18, full authority): real licensed
+  photos (Wikimedia Commons, each checked by eye to show the right place; source, author and licence in
+  `src/data/generated/images.json` and on each place page) for the main landmarks; Discover reorganised as photo
+  rows by theme (not to miss, experiences, restaurants, coffee and breakfast, families, nature and views, shopping,
+  historic and sacred) with a page per theme (`/discover/<theme>/`) and one search; photo-first cards with save and
+  "on the map" in place; place pages lead with the photo, sources folded into "Details and sources"; outings are
+  called experiences and show stop photos; "my outing" is "my plan"; map list and card show photos and one
+  Directions button; home after the hero is three photo blocks with no dates; year-round content (winter wording and
+  the winter collection removed; the season block on Your visit is last and date-gated). Hero shortened (300svh,
+  phones 250svh), "Start with the places" link, phones release WebGL after 20 s off screen, hover prefetch.
+  Restore point: branch `archive/v4.0-before-visual`. Image pipeline: see CONTENT_GUIDELINES "Photos".
 - **Guide rebuild after the hero** (owner approval 2026-12-16, study in `docs/research/`): three sections only,
   **Discover** (`/discover/`: one search over outings, tastes and places; type chips; family / near UNS / near the
   Haram / free; time of day; collections), **Map** (`/map/`: Discover types + a separate services layer, near UNS
@@ -28,7 +39,7 @@ _Last updated: 2026-12-16 · branch `develop` · Phase One_
 - Docs: this folder, README, CLAUDE.md.
 
 ## Planned / open (Phase One backlog)
-See [ROADMAP.md](ROADMAP.md). Main items: licensed photos, field verification of 14 places, opening hours from
+See [ROADMAP.md](ROADMAP.md). Main items: photos for places Commons does not cover (restaurants, cafés, As-Safiyyah, markets), field verification of 14 places, opening hours from
 official sources, more places near UNS, contact channel.
 
 28 places are hidden as drafts until a second source confirms their location (see `UNCONFIRMED` in `scripts/authoring/run_all.py`, decision #18). Overture business points proved unreliable; confirm new places against a Google-derived listing or OSM before publishing.
@@ -38,7 +49,7 @@ Production: https://afnan-altamimi.github.io/uns/ (GitHub Pages, auto-deploy fro
 ## Needs the owner
 - Approval before a domain, indexing, or a paid map provider. Pushing to `main` deploys to production.
 - Decision on a corrections/contact channel.
-- Photos of Madinah the owner holds rights to (optional, would replace placeholders).
+- Photos the owner holds rights to, or permission from venues, for restaurants and cafés (no licensed photo exists for them).
 
 ## How to continue
 Read `CLAUDE.md`, run the checks listed there, and keep `TEST_REPORT.md` honest after each change.

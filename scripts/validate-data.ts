@@ -42,8 +42,14 @@ const byStatus = pub.reduce<Record<string, number>>((a, p) => ((a[p.verification
 console.log(`places: ${places.length} (${pub.length} built, ${places.length - pub.length} draft or internal) · itineraries: ${itins.itineraries.length}`);
 console.log(`guide: ${guide.outings.length} outings · ${guide.tastes.length} tastes · ${guide.collections.length} collections · ${guide.seasons.length} season(s)`);
 console.log(`verification: ${JSON.stringify(byStatus)}`);
-const noImg = pub.filter((p) => !p.image).length;
-console.log(`images: ${pub.length - noImg} with licensed image, ${noImg} without (brand placeholder used)`);
+// Licensed photos (scripts/images/build.py): each must have a credit, licence and source page.
+const photos = JSON.parse(readFileSync(join(root, 'src/data/generated/images.json'), 'utf8')) as Record<string, { credit?: string; license?: string; sourcePage?: string; alt?: { ar?: string; en?: string } }>;
+for (const [id, ph] of Object.entries(photos)) {
+  if (!ph.credit || !ph.license || !ph.sourcePage || !ph.alt?.ar || !ph.alt?.en) { console.error(`error ${id}: photo lacks credit, licence, source or alt`); process.exitCode = 1; }
+  if (!id.startsWith('city-') && !places.some((p) => p.id === id)) { console.error(`error ${id}: photo for an unknown place`); process.exitCode = 1; }
+}
+const noImg = pub.filter((p) => !photos[p.id]).length;
+console.log(`photos: ${pub.length - noImg} places with a licensed photo, ${noImg} without (typographic tile used)`);
 for (const w of warns) console.warn(`warn  ${w.id}: ${w.message}`);
 if (errs.length) {
   for (const e of errs) console.error(`error ${e}`);
