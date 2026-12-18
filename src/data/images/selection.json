@@ -287,5 +287,31 @@
       "ar": "نخيل التمر",
       "en": "Date palms"
     }
+  },
+  "dish-seafood": {
+    "provider": "commons",
+    "title": "File:Platter of grilled seafood, Charco Azul, La Palma.jpg",
+    "alt": {
+      "ar": "طبق مأكولات بحرية مشوية",
+      "en": "A platter of grilled seafood"
+    },
+    "illustrative": true,
+    "caption": {
+      "ar": "مأكولات بحرية مشوية",
+      "en": "Grilled seafood"
+    }
+  },
+  "dish-saudi-coffee": {
+    "provider": "commons",
+    "title": "File:Arabic coffee with dates.jpg",
+    "alt": {
+      "ar": "قهوة عربية مع تمر",
+      "en": "Arabic coffee with dates"
+    },
+    "illustrative": true,
+    "caption": {
+      "ar": "قهوة عربية وتمر",
+      "en": "Arabic coffee and dates"
+    }
   }
 }
