@@ -59,7 +59,7 @@ plans.append(dict(id='three-days', order=2, audience=['first-time', 'history', '
       seg('evening', [S('reef-al-bustan', 90)]),
     ]),
     day(('الحي التراثي والتمور والإطلالة', 'Heritage, dates and a view'), [
-      seg('morning', [S('al-hayy-mughaisilah', 120, meal='breakfast', ar='فطور مديني، وسوق الجمعة إن كان اليوم جمعة في موسم الشتاء.', en='A Madani breakfast, and the Friday Market if it is a winter Friday.'), S('central-dates-market', 45, ar='لشراء العجوة والتمور هدايا.', en='For Ajwa and other dates to take home.')]),
+      seg('morning', [S('al-hayy-mughaisilah', 120, meal='breakfast', ar='فطور مديني في بيت قديم، ثم مشي في شارع الحي.', en='A Madani breakfast in an old house, then a walk along Al-Hayy Street.'), S('central-dates-market', 45, ar='لشراء العجوة والتمور هدايا.', en='For Ajwa and other dates to take home.')]),
       seg('midday', [S('museum-prophets-biography', 60)], rest=REST),
       seg('afternoon', [S('jabal-ayr', 120, ar='قبيل المغرب للإطلالة؛ الطريق يحتاج دفعًا رباعيًا أو صعودًا مشيًا.', en='Before Maghrib for the view; the road needs a 4×4, or hike up.')]),
       seg('evening', [S('social-farm', 120, meal='dinner')], tr=NEAR),

@@ -1,120 +1,76 @@
 /**
- * Discover filters: search, type, refinements, time of day and collections.
- * State lives in the URL (?q, type, f, when, c) so a filtered view can be shared.
+ * Discover search: typing hides the theme rows and shows one grid of matching
+ * cards. The query lives in ?q so a search can be shared. Old ?type= links
+ * jump to the matching row.
  */
 import { matches } from '../lib/search';
-import { isLive, today } from '../lib/dates';
+import { iconSvg } from '../config/icons';
+import { isSaved } from '../lib/storage';
 
-const NEAR_UNS_M = 5000;
-const NEAR_HARAM_M = 1500;
-const TYPES = new Set(['outing', 'food', 'landmark', 'nature', 'shopping']);
-const FLAGS = new Set(['family', 'near-uns', 'near-haram', 'free']);
-const WHENS = new Set(['morning', 'afternoon', 'evening', 'night']);
+interface Hit { q: string; id: string; u: string; t: string; k: string; m: string; i: string; map: string }
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
-
-interface State { q: string; type: string; f: Set<string>; when: string; c: string }
+const TYPE_TO_ROW: Record<string, string> = { food: 'restaurants', landmark: 'landmarks', nature: 'nature', shopping: 'shopping', outing: 'experiences' };
 
 export function initDiscover(root: HTMLElement) {
-  const str = JSON.parse(root.querySelector('[data-strings]')!.textContent!) as { results: string[]; lang: string };
+  const str = JSON.parse(root.querySelector('[data-strings]')!.textContent!) as { results: string[]; lang: string; save: string; saved: string; onMap: string };
+  const all = JSON.parse(root.querySelector('[data-hits]')!.textContent!) as Hit[];
+  const grid = root.querySelector<HTMLElement>('[data-grid]')!;
   const input = root.querySelector<HTMLInputElement>('[data-search]')!;
-  const whenSel = root.querySelector<HTMLSelectElement>('[data-when-sel]')!;
-  const items = [...root.querySelectorAll<HTMLElement>('[data-entry]')];
-  const groups = [...root.querySelectorAll<HTMLElement>('[data-group]')];
+  const form = root.querySelector<HTMLFormElement>('[data-form]')!;
+  const rows = root.querySelector<HTMLElement>('[data-rows]')!;
+  const results = root.querySelector<HTMLElement>('[data-results]')!;
   const count = root.querySelector<HTMLElement>('[data-count]')!;
   const none = root.querySelector<HTMLElement>('[data-none]')!;
   const clear = root.querySelector<HTMLButtonElement>('[data-clear]')!;
-  const cols = [...root.querySelectorAll<HTMLButtonElement>('[data-col]')];
   const nf = new Intl.NumberFormat(str.lang === 'ar' ? 'ar-SA' : 'en');
-
-  // Date-limited collections (e.g. this winter) appear only in their window.
-  const day = today();
-  for (const b of cols) b.hidden = !isLive({ from: b.dataset.from || undefined, to: b.dataset.to || undefined }, day);
-  const liveCols = new Set(cols.filter((b) => !b.hidden).map((b) => b.dataset.col!));
-
-  const p = new URLSearchParams(location.search);
-  const st: State = {
-    q: (p.get('q') ?? '').slice(0, 80),
-    type: TYPES.has(p.get('type') ?? '') ? p.get('type')! : '',
-    f: new Set((p.get('f') ?? '').split(',').filter((x) => FLAGS.has(x))),
-    when: WHENS.has(p.get('when') ?? '') ? p.get('when')! : '',
-    c: liveCols.has(p.get('c') ?? '') ? p.get('c')! : '',
-  };
-  input.value = st.q;
-  whenSel.value = st.when;
-
   const label = (n: number) => str.results[n === 0 ? 0 : n === 1 ? 1 : n === 2 ? 2 : n <= 10 ? 3 : 4].replace(/[\d٠-٩]+/, nf.format(n));
 
-  function visible(el: HTMLElement): boolean {
-    const d = el.dataset;
-    if (d.searchOnly && !st.q) return false;
-    if (st.q && !matches(d.q ?? '', st.q)) return false;
-    if (st.type && d.type !== st.type) return false;
-    if (st.c && !(d.cols ?? '').split(' ').includes(st.c)) return false;
-    if (st.when && !(d.when ?? '').split(' ').includes(st.when)) return false;
-    if (st.f.has('family') && d.fam !== '1') return false;
-    if (st.f.has('free') && d.free !== '1') return false;
-    if (st.f.has('near-uns') && Number(d.dist) > NEAR_UNS_M) return false;
-    if (st.f.has('near-haram') && Number(d.haram) > NEAR_HARAM_M) return false;
-    return true;
+  // In-page jumps to a row when JS runs; the links still work as theme pages without it.
+  root.querySelectorAll<HTMLAnchorElement>('[data-jump-to]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const row = document.getElementById(a.dataset.jumpTo!);
+      if (!row || input.value.trim()) return;
+      e.preventDefault();
+      row.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  function card(h: Hit): string {
+    const on = h.id ? isSaved(h.id) : false;
+    return `<li class="hit"><a class="hit__link" href="${h.u}">${h.i ? `<img class="hit__img" src="${h.i}" alt="" loading="lazy" decoding="async" width="480" height="600">` : `<span class="hit__blank" aria-hidden="true">${esc(h.t)}</span>`}
+      <span class="hit__k">${esc(h.k)}</span><span class="hit__t">${esc(h.t)}</span><span class="hit__m">${esc(h.m)}</span></a>
+      <span class="hit__tools">${h.id ? `<button type="button" class="hit__btn" data-save="${h.id}" aria-pressed="${on}" aria-label="${esc(`${on ? str.saved : str.save}: ${h.t}`)}" data-label-on="${esc(`${str.saved}: ${h.t}`)}" data-label-off="${esc(`${str.save}: ${h.t}`)}">${iconSvg('heart', 18)}</button>` : ''}<a class="hit__btn" href="${h.map}" aria-label="${esc(`${str.onMap}: ${h.t}`)}">${iconSvg('pin', 18)}</a></span></li>`;
   }
 
-  function apply(push = false) {
-    let total = 0;
-    for (const el of items) {
-      const v = visible(el);
-      el.hidden = !v;
-      if (v) total++;
+  function apply(push = true) {
+    const q = input.value.trim().slice(0, 80);
+    const on = q.length > 0;
+    rows.hidden = on;
+    results.hidden = !on;
+    clear.hidden = !on;
+    if (on) {
+      const found = all.filter((h) => matches(h.q, q));
+      const n = found.length;
+      grid.innerHTML = found.slice(0, 60).map(card).join('');
+      count.textContent = label(n);
+      none.hidden = n > 0;
     }
-    for (const g of groups) {
-      const n = g.querySelectorAll('[data-entry]:not([hidden])').length;
-      g.hidden = n === 0;
-      g.querySelector<HTMLElement>('[data-group-n]')!.textContent = nf.format(n);
+    if (push) {
+      const u = new URL(location.href);
+      if (on) u.searchParams.set('q', q); else u.searchParams.delete('q');
+      u.searchParams.delete('type');
+      history.replaceState(null, '', u);
     }
-    count.textContent = label(total);
-    none.hidden = total > 0;
-    const active = !!(st.q || st.type || st.f.size || st.when || st.c);
-    clear.hidden = !active;
-    root.querySelectorAll<HTMLButtonElement>('[data-type-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.typeBtn === st.type)));
-    root.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.setAttribute('aria-pressed', String(st.f.has(b.dataset.f!))));
-    cols.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.col === st.c)));
-    const u = new URL(location.href);
-    u.search = '';
-    if (st.q) u.searchParams.set('q', st.q);
-    if (st.type) u.searchParams.set('type', st.type);
-    if (st.f.size) u.searchParams.set('f', [...st.f].join(','));
-    if (st.when) u.searchParams.set('when', st.when);
-    if (st.c) u.searchParams.set('c', st.c);
-    history[push ? 'pushState' : 'replaceState'](null, '', u);
   }
 
+  const p = new URLSearchParams(location.search);
+  input.value = (p.get('q') ?? '').slice(0, 80);
   let timer = 0;
-  input.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = window.setTimeout(() => { st.q = input.value.trim().slice(0, 80); apply(); }, 120);
-  });
-  root.querySelector('[data-form]')!.addEventListener('submit', (e) => {
-    e.preventDefault();
-    st.q = input.value.trim().slice(0, 80);
-    apply();
-    input.blur();
-  });
-  whenSel.addEventListener('change', () => { st.when = whenSel.value; apply(); });
-  root.addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button');
-    if (!b || !root.contains(b)) return;
-    if (b.dataset.typeBtn !== undefined) { st.type = b.dataset.typeBtn; apply(); }
-    else if (b.dataset.f) { if (st.f.has(b.dataset.f)) st.f.delete(b.dataset.f); else st.f.add(b.dataset.f); apply(); }
-    else if (b.dataset.col) {
-      st.c = st.c === b.dataset.col ? '' : b.dataset.col;
-      apply();
-      root.querySelector('[data-count]')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    } else if (b.hasAttribute('data-clear')) {
-      Object.assign(st, { q: '', type: '', when: '', c: '' });
-      st.f.clear();
-      input.value = '';
-      whenSel.value = '';
-      apply();
-    }
-  });
-  apply();
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(apply, 120); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); apply(); input.blur(); });
+  clear.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });
+  apply(false);
+  const row = TYPE_TO_ROW[p.get('type') ?? ''];
+  if (row && !input.value) document.getElementById(row)?.scrollIntoView({ block: 'start' });
 }

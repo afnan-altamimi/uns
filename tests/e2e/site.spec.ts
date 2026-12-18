@@ -49,8 +49,9 @@ for (const p of pages) {
 
 // Pages from before the 2026-12 rebuild forward to their new home.
 const moved: [string, RegExp][] = [
-  ['restaurants/', /\/discover\/\?type=food$/],
-  ['en/heritage/', /\/en\/discover\/\?type=landmark$/],
+  ['restaurants/', /\/discover\/restaurants\/$/],
+  ['en/heritage/', /\/en\/discover\/landmarks\/$/],
+  ['cafes/', /\/discover\/coffee\/$/],
   ['around/', /\/map\/\?(near=uns|r=5)$/],
   ['essentials/', /\/visit\/#practical$/],
   ['en/saved/', /\/en\/visit\/#saved$/],
@@ -66,32 +67,42 @@ for (const [from, to] of moved) {
 }
 
 test.describe('discover', () => {
-  test('one search finds outings, tastes and places', async ({ page }) => {
+  test('opens with photo rows by theme, each with its own page', async ({ page }) => {
     await page.goto('/en/discover/');
-    const shown = page.locator('[data-entry]:not([hidden])');
-    const all = await shown.count();
-    await page.locator('[data-search]').fill('ajwa');
-    await expect(page.locator('[data-entry="taste"]:not([hidden])').first()).toContainText('Ajwa and Madinah dates');
-    await expect(page).toHaveURL(/q=ajwa/);
-    expect(await shown.count()).toBeLessThan(all);
-    // Services live on the map, not in Discover.
-    await page.locator('[data-search]').fill('pharmacy');
-    await expect.poll(() => page.locator('[data-entry="place"]:not([hidden])').count()).toBe(0);
-    await page.locator('[data-clear]').click();
-    await expect.poll(() => shown.count()).toBe(all);
+    const rows = page.locator('[data-rows] .rail');
+    expect(await rows.count()).toBeGreaterThanOrEqual(6);
+    await expect(rows.first().locator('h2')).toHaveText('Not to miss');
+    // No dated or seasonal collection is part of the permanent guide.
+    await expect(page.locator('main')).not.toContainText(/winter/i);
+    await page.locator('[data-rows] .rail a.rail__all').first().click();
+    await expect(page).toHaveURL(/\/en\/discover\/must-see\/$/);
+    expect(await page.locator('.theme__grid .card').count()).toBeGreaterThan(3);
   });
 
-  test('type chips, refinements and collections filter the entries', async ({ page }) => {
-    await page.goto('/en/discover/?type=outing');
-    await expect(page.locator('[data-type-btn="outing"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-group="place"]')).toBeHidden();
-    const outings = await page.locator('[data-entry="outing"]:not([hidden])').count();
-    expect(outings).toBeGreaterThanOrEqual(5);
-    await page.locator('[data-f="family"]').click();
-    await expect.poll(() => page.locator('[data-entry="outing"]:not([hidden])').count()).toBeLessThan(outings);
-    await page.goto('/en/discover/?c=first-evening');
-    await expect(page.locator('[data-col="first-evening"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('[data-entry]:not([hidden])')).toHaveCount(3);
+  test('one search finds experiences and places, and clears back to the rows', async ({ page }) => {
+    await page.goto('/en/discover/');
+    await page.locator('[data-search]').fill('quba');
+    await expect(page.locator('[data-rows]')).toBeHidden();
+    await expect(page.locator('[data-grid] .hit').first()).toBeVisible();
+    await expect(page.locator('[data-grid]')).toContainText('Quba Mosque');
+    await expect(page.locator('[data-grid]')).toContainText(/Experience/);
+    await expect(page).toHaveURL(/q=quba/);
+    // Saving from a result works in place.
+    const save = page.locator('[data-grid] [data-save="quba-mosque"]');
+    await save.click();
+    await expect(save).toHaveAttribute('aria-pressed', 'true');
+    // Services live on the map, not in Discover.
+    await page.locator('[data-search]').fill('pharmacy');
+    await expect(page.locator('[data-none]')).toBeVisible();
+    await page.locator('[data-clear]').click();
+    await expect(page.locator('[data-rows]')).toBeVisible();
+  });
+
+  test('every card has save and show-on-map in place', async ({ page }) => {
+    await page.goto('/en/discover/coffee/');
+    const card = page.locator('.theme__grid .card').first();
+    await expect(card.locator('a[href*="/en/map/?place="]')).toHaveCount(1);
+    await expect(card.locator('[data-save]')).toHaveCount(1);
   });
 });
 
@@ -196,10 +207,15 @@ test('a ready plan copies into my outing, which can be reordered and shared', as
   await expect(items).toHaveCount(2);
 });
 
-test('place page shows straight-line distance label and sources', async ({ page }) => {
+test('place page: distance label, one-tap actions, sources kept in a details panel', async ({ page }) => {
   await page.goto('/en/places/masjid-an-nabawi/');
   await expect(page.locator('main')).toContainText(/straight line/i);
-  await expect(page.locator('main')).toContainText(/Sources/i);
+  await expect(page.locator('main a[href*="google.com/maps/dir"]').first()).toBeVisible();
+  await expect(page.locator('main a[href$="/en/map/?place=masjid-an-nabawi"]')).toHaveCount(1);
+  const src = page.locator('details#sources');
+  await expect(src).not.toHaveAttribute('open', '');
+  await src.locator('summary').click();
+  await expect(src).toContainText(/Last verified/i);
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.join('')).not.toMatch(/aggregateRating|review/i);
 });

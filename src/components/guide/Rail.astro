@@ -1,0 +1,45 @@
+---
+/** A horizontal row of photo cards with a heading and "See all". */
+import Card from './Card.astro';
+import { href, type Lang } from '../../i18n/ui';
+import type { Pick } from '../../lib/themes';
+interface Props { lang: Lang; id: string; title: string; line?: string; picks: Pick[]; all?: string; limit?: number; eagerFirst?: boolean; tone?: 'light' | 'dark' }
+const { lang, id, title, line, picks, all, limit = 10, eagerFirst = false, tone = 'light' } = Astro.props;
+const shown = picks.slice(0, limit);
+---
+{shown.length > 0 && (
+  <section class:list={['rail', `rail--${tone}`]} id={id} aria-labelledby={`${id}-h`}>
+    <div class="container rail__head">
+      <div>
+        <h2 id={`${id}-h`}>{title}</h2>
+        {line && <p>{line}</p>}
+      </div>
+      {all && picks.length > 3 && <a class="rail__all" href={href(lang, all)}>{lang === 'ar' ? 'عرض الكل' : 'See all'} <span class="arrow" aria-hidden="true">→</span></a>}
+    </div>
+    <div class="rail__scroller">
+      <ul class="rail__list">
+        {shown.map((p, i) => <li><Card lang={lang} pick={p} eager={eagerFirst && i < 2} /></li>)}
+      </ul>
+    </div>
+  </section>
+)}
+<style>
+  .rail { padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }
+  .rail__head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+  .rail__head h2 { font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2rem); margin: 0; font-weight: 500; }
+  .rail__head p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.92rem; }
+  .rail--dark { background: var(--night); color: var(--on-dark); }
+  .rail--dark h2 { color: var(--ivory); }
+  .rail--dark .rail__head p { color: var(--on-dark-muted); }
+  .rail__all { white-space: nowrap; font-size: 0.88rem; font-weight: 600; text-decoration: none; display: inline-flex; gap: 0.4rem; align-items: center; color: var(--olive-700); }
+  .rail--dark .rail__all { color: var(--sand); }
+  .rail__scroller { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-padding-inline: var(--gutter); }
+  .rail__scroller::-webkit-scrollbar { display: none; }
+  .rail__list { list-style: none; margin: 0; padding: 0 var(--gutter) 0.25rem; display: grid; grid-auto-flow: column; grid-auto-columns: min(72vw, 17.5rem); gap: 1rem; width: max-content; }
+  @media (min-width: 1000px) { .rail__list { grid-auto-columns: 16.5rem; padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2)); } .rail__scroller { scroll-padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2)); } }
+  .rail__list > li { scroll-snap-align: start; }
+  .rail--dark :global(.card__title) { color: var(--ivory); }
+  .rail--dark :global(.card__line), .rail--dark :global(.card__meta) { color: var(--on-dark-muted); }
+  .rail--dark :global(.card__kicker) { color: var(--sand); }
+  .rail--dark :global(.card__link) { color: var(--on-dark); }
+</style>

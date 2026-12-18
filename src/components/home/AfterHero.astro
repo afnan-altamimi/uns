@@ -1,224 +1,87 @@
 ---
 /**
- * Home after the hero (2026-12 rebuild): four short blocks, no repeated cards.
- * 1 Today in Madinah (3 picks for the time of day, chosen on the client)
- * 2 Where to start (collections) · 3 The map starts at UNS · 4 Your visit.
+ * Home after the hero (2026-12 visual overhaul): photos first, three short blocks.
+ * 1 Not to miss (photo row) · 2 Find what you like (theme photo tiles)
+ * 3 The map starts at UNS (photo banner) + a one-line "Your visit" link.
+ * No dates or seasons here: the home page stays true all year.
  */
-import RouteSketch from '../guide/RouteSketch.astro';
+import Rail from '../guide/Rail.astro';
+import Photo from '../Photo.astro';
 import Icon from '../Icon.astro';
 import { href, t, type Lang } from '../../i18n/ui';
 import { g } from '../../i18n/guide';
-import { OUTINGS, TASTES, COLLECTIONS, SEASON, DISCOVER_PLACES, ITINERARIES } from '../../lib/data';
-import { formatDistance } from '../../lib/geo';
-import { CATEGORY_BY_ID } from '../../config/categories';
+import { THEMES, themePicks, pickPhoto } from '../../lib/themes';
+import { photoOf } from '../../lib/photos';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const G = g(lang);
 const ar = lang === 'ar';
-const nf = new Intl.NumberFormat(ar ? 'ar-SA' : 'en');
-const PERIODS = ['morning', 'afternoon', 'evening', 'night'] as const;
-type Period = (typeof PERIODS)[number];
-
-interface Pick { url: string; kicker: string; title: string; text: string; meta: string }
-function picks(period: Period): Pick[] {
-  const out: Pick[] = [];
-  const used = new Set<string>();
-  for (const o of OUTINGS.filter((x) => x.when.includes(period)).slice(0, 2)) {
-    o.stops.forEach((st) => used.add(st.place));
-    out.push({ url: href(lang, `outings/${o.id}`), kicker: `${G.outing} · ${o.area[lang]}`, title: o.title[lang], text: o.promise[lang], meta: o.duration[lang] });
-  }
-  if (period === 'morning' && out.length < 3) {
-    const tt = TASTES.find((x) => x.id === 'madani-breakfast') ?? TASTES[0];
-    if (tt) out.push({ url: `${href(lang, 'discover')}?type=food`, kicker: G.taste, title: tt.title[lang], text: tt.what[lang], meta: tt.when?.[lang] ?? '' });
-  }
-  const places = DISCOVER_PLACES.filter((p) => p.when.includes(period) && !used.has(p.id)).sort((a, b) => Number(b.featured) - Number(a.featured) || a.distanceM - b.distanceM);
-  for (const p of places) {
-    if (out.length >= 3) break;
-    out.push({ url: href(lang, `places/${p.slug}`), kicker: CATEGORY_BY_ID[p.category].label[lang], title: p.name[lang], text: p.summary[lang], meta: `${formatDistance(p.distanceM, lang)} ${G.fromUns} (${G.straight})` });
-  }
-  return out;
-}
-const sets = PERIODS.map((p) => ({ period: p, items: picks(p) }));
-const highlights = SEASON?.highlights ?? [];
-// Far day trips (e.g. Wadi Al-Baida) would shrink the city to a dot; the full map shows them.
-const mapPoints = DISCOVER_PLACES.filter((p) => p.distanceM < 15000).map((p) => ({ lat: p.lat, lng: p.lng, label: p.name[lang] }));
-const visitLinks = [
-  { hash: 'plans', icon: 'list', title: G.plans, text: ITINERARIES.map((i) => i.title[lang]).join(ar ? '، ' : ', ') },
-  { hash: 'my-outing', icon: 'directions', title: G.myOuting, text: G.myOutingLead },
-  { hash: 'practical', icon: 'info', title: G.practical, text: ar ? 'الروضة ونسك، والتنقل، والطوارئ، والطقس، والآداب.' : 'The Rawdah and Nusuk, getting around, emergencies, weather and etiquette.' },
-];
+const must = themePicks('must-see');
+// One tile per theme, each with a different photo where possible.
+const used = new Set<string>(must.slice(0, 6).map((x) => x.id));
+const tiles = THEMES.filter((th) => th.id !== 'must-see').map((th) => {
+  const picks = themePicks(th.id);
+  const withPh = picks.filter((x) => pickPhoto(x));
+  const pick = withPh.find((x) => !used.has(x.id)) ?? withPh[0];
+  if (pick) used.add(pick.id);
+  return { th, n: picks.length, photo: pick ? pickPhoto(pick) : undefined };
+}).filter((x) => x.n > 0);
+const mapPhoto = photoOf('city-skyline') ?? photoOf('city-haram');
 ---
-<section class="today" aria-labelledby="today-title" data-today>
-  <div class="container">
-    <p class="today__kicker">{G.todayKicker}</p>
-    {sets.map((set) => (
-      <div class="today__set" data-period={set.period} hidden={set.period !== 'evening'}>
-        <h2 class="today__title" id={set.period === 'evening' ? 'today-title' : undefined}>{G.todayTitle[set.period]}</h2>
-        <ol class="today__list">
-          {set.items.map((it, i) => (
-            <li>
-              <a class="pick" href={it.url}>
-                <span class="pick__n" aria-hidden="true">{nf.format(i + 1)}</span>
-                <span class="pick__kicker">{it.kicker}</span>
-                <strong class="pick__title">{it.title}</strong>
-                <span class="pick__text">{it.text}</span>
-                {it.meta && <span class="pick__meta">{it.meta}</span>}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-    ))}
-    {SEASON && (
-      <div class="season-line" data-season data-live-from={SEASON.from} data-live-to={SEASON.to}>
-        <span class="season-line__tag">{G.seasonNow}</span>
-        <span class="season-line__name">{SEASON.title[lang]}</span>
-        {highlights.map((h) => (
-          <span class="season-line__hl" data-hl data-live-from={h.from} data-live-to={h.to} hidden>· {h.title[lang]} <span class="season-line__when">({h.when[lang]})</span></span>
+<div class="after">
+  <Rail lang={lang} id="must-see" title={ar ? 'أماكن لا تفوتك' : 'Not to miss'} line={ar ? 'ابدأ من هنا: ما يأتي الزائر من أجله.' : 'Start here: what visitors come for.'} picks={must} all="discover/must-see" tone="dark" />
+
+  <section class="themes" aria-labelledby="themes-h">
+    <div class="container">
+      <h2 id="themes-h">{ar ? 'ماذا تحب أن تفعل؟' : 'What are you in the mood for?'}</h2>
+      <ul class="themes__grid">
+        {tiles.map(({ th, photo }) => (
+          <li>
+            <a class="tile" href={href(lang, `discover/${th.id}`)}>
+              {photo ? <Photo photo={photo} lang={lang} ratio="4 / 3" sizes="(min-width: 1000px) 25vw, 50vw" class="tile__ph" /> : <span class="tile__blank" aria-hidden="true"></span>}
+              <span class="tile__t">{th.title[lang]}</span>
+            </a>
+          </li>
         ))}
-        <a href={`${href(lang, 'visit')}#season`}>{ar ? 'ما يحدث الآن' : 'What is on'} <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-    )}
-    <p class="today__all"><a class="link-arrow" href={href(lang, 'discover')}>{G.todayAll} <span class="arrow" aria-hidden="true">→</span></a></p>
-  </div>
-</section>
-
-<section class="starts" aria-labelledby="starts-title">
-  <div class="container">
-    <p class="eyebrow">{G.collectionsKicker}</p>
-    <h2 id="starts-title" class="visually-hidden">{G.collections}</h2>
-    <ul class="starts__list">
-      {COLLECTIONS.map((c) => (
-        <li data-live-from={c.from} data-live-to={c.to}>
-          <a href={`${href(lang, 'discover')}?c=${c.id}`}>
-            <strong>{c.title[lang]}</strong>
-            <span>{c.promise[lang]}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<section class="around" aria-labelledby="around-title">
-  <div class="container around__grid">
-    <div class="around__text">
-      <p class="eyebrow">{G.aroundKicker}</p>
-      <h2 id="around-title">{G.aroundTitle}</h2>
-      <p class="muted">{G.aroundText}</p>
-      <div class="around__ctas">
-        <a class="btn btn--light" href={`${href(lang, 'map')}?near=uns`}><Icon name="home" /> {G.nearUns}</a>
-        <a class="btn btn--outline-light" href={`${href(lang, 'map')}?near=me`}><Icon name="locate" /> {G.nearMe}</a>
-      </div>
-      <p class="around__note">{ar ? 'نطلب موقعك فقط عند الضغط على «قربي الآن»، ولا نحفظه.' : 'Your location is requested only when you tap “Near me now”, and is never stored.'}</p>
+      </ul>
+      <p class="themes__all"><a class="link-arrow" href={href(lang, 'discover')}>{ar ? 'كل ما في «اكتشف»' : 'Everything in Discover'} <span class="arrow" aria-hidden="true">→</span></a></p>
     </div>
-    <a class="around__map" href={`${href(lang, 'map')}?near=uns`} aria-label={s.exploreMap}>
-      <RouteSketch lang={lang} points={mapPoints} labels={false} w={640} h={520} pad={24} label={G.aroundTitle} />
-    </a>
-  </div>
-</section>
+  </section>
 
-<section class="visitrow" aria-labelledby="visit-title">
-  <div class="container">
-    <p class="eyebrow">{G.visitKicker}</p>
-    <h2 id="visit-title">{G.visitTitle}</h2>
-    <ul class="visitrow__list">
-      {visitLinks.map((v) => (
-        <li>
-          <a href={`${href(lang, 'visit')}#${v.hash}`}>
-            <Icon name={v.icon} size={22} />
-            <strong>{v.title}</strong>
-            <span>{v.text}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-    <p class="visitrow__note small muted">{s.notBooking}</p>
-  </div>
-</section>
-
-<script>
-  import { isLive, today } from '../../lib/dates';
-  const h = new Date().getHours();
-  const period = h >= 4 && h < 12 ? 'morning' : h < 16 ? 'afternoon' : h < 21 ? 'evening' : 'night';
-  const sets = document.querySelectorAll<HTMLElement>('[data-today] [data-period]');
-  sets.forEach((el) => {
-    const on = el.dataset.period === period;
-    el.hidden = !on;
-    const t = el.querySelector('h2');
-    if (t) t.id = on ? 'today-title' : '';
-  });
-  const day = today();
-  document.querySelectorAll<HTMLElement>('[data-live-from], [data-live-to]').forEach((el) => {
-    if (!isLive({ from: el.dataset.liveFrom || undefined, to: el.dataset.liveTo || undefined }, day)) el.hidden = true;
-  });
-  // The season line shows the first live dated highlight, if any.
-  const hl = [...document.querySelectorAll<HTMLElement>('[data-season] [data-hl]')].filter((el) => {
-    const d = el.dataset;
-    return (d.liveFrom || d.liveTo) && isLive({ from: d.liveFrom || undefined, to: d.liveTo || undefined }, day);
-  });
-  if (hl[0]) hl[0].hidden = false;
-</script>
+  <section class="mapband" aria-labelledby="mapband-h">
+    {mapPhoto && <Photo photo={mapPhoto} lang={lang} ratio="auto" sizes="100vw" class="mapband__ph" />}
+    <div class="container mapband__in">
+      <h2 id="mapband-h">{G.aroundTitle}</h2>
+      <p>{ar ? 'كل الأماكن على خريطة واحدة، تبدأ من سكن الأنس. اختر مكانًا لترى صورته واتجاهاته.' : 'Every place on one map, starting from UNS Residence. Pick one to see its photo and directions.'}</p>
+      <div class="mapband__ctas">
+        <a class="btn btn--light" href={`${href(lang, 'map')}?near=uns`}><Icon name="map" /> {s.exploreMap}</a>
+        <a class="btn btn--outline-light" href={href(lang, 'visit')}><Icon name="heart" /> {s.nav.visit}</a>
+      </div>
+    </div>
+  </section>
+</div>
 
 <style>
-  /* 1 · Today: continues the hero's darkness */
-  .today { background: var(--ink); color: var(--on-dark); padding-block: clamp(5rem, 3rem + 7vw, 10rem) clamp(4rem, 2rem + 5vw, 7rem); }
-  .today__kicker { color: var(--sand); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; margin: 0 0 var(--space-4); }
-  html[lang='en'] .today__kicker { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.72rem; }
-  .today__title { font-size: var(--t-xl); color: var(--ivory); font-weight: 300; max-width: 16ch; margin-bottom: var(--space-7); }
-  .today__list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-dark); }
-  @media (min-width: 900px) { .today__list { grid-template-columns: repeat(3, 1fr); border-top: 0; gap: var(--space-5); } }
-  .pick { display: grid; gap: 0.4rem; align-content: start; padding-block: var(--space-5); border-bottom: 1px solid var(--line-dark); color: var(--on-dark); text-decoration: none; height: 100%; }
-  @media (min-width: 900px) { .pick { border-bottom: 0; border-top: 1px solid var(--line-dark); padding-top: var(--space-5); } }
-  .pick:hover { color: var(--on-dark); }
-  .pick__n { font-family: var(--font-display); font-weight: 200; font-size: 2.6rem; line-height: 1; color: var(--sand); opacity: 0.8; margin-bottom: var(--space-2); }
-  .pick__kicker { font-size: 0.78rem; color: var(--sand); font-weight: 600; }
-  .pick__title { font-family: var(--font-display); font-weight: 400; font-size: var(--t-m); color: var(--ivory); line-height: 1.3; transition: color 0.3s; }
-  .pick:hover .pick__title { color: var(--sand); }
-  .pick__text { color: var(--on-dark-muted); font-size: 0.95rem; line-height: 1.7; }
-  .pick__meta { font-size: 0.8rem; color: var(--on-dark-muted); opacity: 0.85; }
-  .season-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.6rem; margin-top: var(--space-7); padding: var(--space-4) var(--space-5); border: 1px solid var(--line-dark); border-radius: 999px; font-size: 0.92rem; }
-  .season-line__tag { background: var(--sand); color: var(--night); font-weight: 600; font-size: 0.75rem; border-radius: 999px; padding: 0.05rem 0.6rem; }
-  .season-line__name { font-weight: 600; }
-  .season-line__when { color: var(--on-dark-muted); }
-  .season-line a { color: var(--sand); margin-inline-start: auto; text-decoration: none; font-weight: 600; }
-  .today__all { margin: var(--space-6) 0 0; }
-  .today__all a { color: var(--ivory); }
-
-  /* 2 · Where to start */
-  .starts, .visitrow { background: var(--ivory); color: var(--charcoal); }
-  .starts { padding-block: clamp(4rem, 2rem + 6vw, 8rem); }
-  .starts__list { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
-  @media (min-width: 760px) { .starts__list { grid-template-columns: repeat(2, 1fr); column-gap: var(--space-7); } }
-  @media (min-width: 1100px) { .starts__list { grid-template-columns: repeat(3, 1fr); } }
-  .starts__list a { display: grid; gap: 0.2rem; padding-block: var(--space-5); border-bottom: 1px solid var(--line); text-decoration: none; color: var(--charcoal); }
-  .starts__list strong { font-family: var(--font-display); font-weight: 400; font-size: var(--t-m); color: var(--olive-900); transition: color 0.3s, transform 0.4s var(--ease); }
-  .starts__list a:hover strong { color: var(--brown-700); transform: translateX(6px); }
-  :global(html[dir='rtl']) .starts__list a:hover strong { transform: translateX(-6px); }
-  .starts__list span { color: var(--muted); font-size: 0.95rem; }
-
-  /* 3 · Around */
-  .around { background: var(--night); color: var(--on-dark); padding-block: clamp(4rem, 2rem + 6vw, 8rem); }
-  .around__grid { display: grid; gap: var(--space-7); align-items: center; }
-  @media (min-width: 980px) { .around__grid { grid-template-columns: 1fr 1.1fr; } }
-  .around h2 { color: var(--ivory); font-size: var(--t-xl); font-weight: 300; }
-  .around .eyebrow { color: var(--sand); }
-  .around .muted { color: var(--on-dark-muted); max-width: 42ch; }
-  .around__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
-  .around__note { font-size: 0.8rem; color: var(--on-dark-muted); margin-top: var(--space-4); }
-  .around__map { display: block; border-radius: var(--radius-l); overflow: hidden; transition: transform 0.6s var(--ease); }
-  .around__map:hover { transform: scale(1.01); }
-
-  /* 4 · Your visit */
-  .visitrow { padding-block: clamp(4rem, 2rem + 6vw, 8rem); }
-  .visitrow h2 { max-width: 20ch; }
-  .visitrow__list { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-4); }
-  @media (min-width: 900px) { .visitrow__list { grid-template-columns: repeat(3, 1fr); } }
-  .visitrow__list a { display: grid; gap: 0.35rem; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-l); text-decoration: none; color: var(--charcoal); height: 100%; transition: border-color 0.3s, background 0.3s; }
-  .visitrow__list a:hover { border-color: var(--olive-700); background: var(--paper); color: var(--charcoal); }
-  .visitrow__list :global(.icon) { color: var(--brown-700); margin-bottom: var(--space-2); }
-  .visitrow__list strong { font-family: var(--font-display); font-weight: 500; font-size: 1.2rem; color: var(--olive-900); }
-  .visitrow__list span { color: var(--muted); font-size: 0.93rem; }
-  .visitrow__note { margin-top: var(--space-6); }
+  .after { background: var(--ivory); color: var(--charcoal); }
+  .after > :global(.rail) { padding-top: clamp(3rem, 2rem + 4vw, 6rem); }
+  .themes { padding-block: clamp(3rem, 2rem + 4vw, 6rem); }
+  .themes h2 { font-size: var(--t-l); font-weight: 400; margin: 0 0 var(--space-5); }
+  .themes__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 900px) { .themes__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
+  .tile { position: relative; display: block; border-radius: var(--radius-l); overflow: hidden; color: #fff; text-decoration: none; isolation: isolate; }
+  .tile :global(.tile__ph img) { transition: transform 0.9s var(--ease); }
+  .tile:hover :global(.tile__ph img) { transform: scale(1.05); }
+  .tile__blank { display: block; aspect-ratio: 4 / 3; background: linear-gradient(160deg, var(--olive-700), var(--night)); }
+  .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22, 25, 19, 0.78), rgba(22, 25, 19, 0) 60%); z-index: 1; }
+  .tile__t { position: absolute; inset-inline: 0.9rem; bottom: 0.8rem; z-index: 2; font-family: var(--font-display); font-weight: 500; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem); line-height: 1.25; }
+  .themes__all { margin: var(--space-5) 0 0; }
+  .mapband { position: relative; background: var(--night); color: var(--on-dark); overflow: hidden; isolation: isolate; }
+  .mapband :global(.mapband__ph) { position: absolute; inset: 0; aspect-ratio: auto; z-index: -1; }
+  .mapband::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, rgba(22, 25, 19, 0.85), rgba(22, 25, 19, 0.35)); }
+  :global(html[dir='rtl']) .mapband::before { background: linear-gradient(270deg, rgba(22, 25, 19, 0.85), rgba(22, 25, 19, 0.35)); }
+  .mapband__in { position: relative; z-index: 1; padding-block: clamp(5rem, 3rem + 8vw, 10rem); }
+  .mapband h2 { color: var(--ivory); font-size: var(--t-xl); font-weight: 300; max-width: 16ch; }
+  .mapband p { color: var(--on-dark); max-width: 40ch; font-size: 1.05rem; }
+  .mapband__ctas { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
 </style>

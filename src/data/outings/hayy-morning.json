@@ -22,8 +22,8 @@
       "place": "al-hayy-mughaisilah",
       "minutes": 120,
       "note": {
-        "ar": "في الجمعة من موسم الشتاء: سوق الجمعة.",
-        "en": "On winter Fridays: the Friday Market."
+        "ar": "فطور مديني، ثم مشي بين البيوت القديمة.",
+        "en": "A Madani breakfast, then a walk among the old houses."
       }
     },
     {
@@ -36,8 +36,8 @@
     "en": "About 3 hours"
   },
   "bestTime": {
-    "ar": "صباح الجمعة في الشتاء، أو أي صباح.",
-    "en": "A winter Friday morning, or any morning."
+    "ar": "الصباح للفطور.",
+    "en": "Morning, for breakfast."
   },
   "when": [
     "morning"

@@ -3,7 +3,9 @@
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import SaveButton from '../../../components/SaveButton.astro';
-import RouteSketch from '../../../components/guide/RouteSketch.astro';
+import Photo from '../../../components/Photo.astro';
+import Card from '../../../components/guide/Card.astro';
+import { photoOf } from '../../../lib/photos';
 import { t, href, type Lang } from '../../../i18n/ui';
 import { g } from '../../../i18n/guide';
 import { OUTINGS, PLACE_BY_ID } from '../../../lib/data';
@@ -26,7 +28,8 @@ const nf = new Intl.NumberFormat(ar ? 'ar-SA' : 'en');
 const stops = o.stops.map((st) => ({ ...st, p: PLACE_BY_ID.get(st.place)! }));
 const ids = stops.map((x) => x.p.id);
 const others = OUTINGS.filter((x) => x.id !== o.id).slice(0, 6);
-const nextTwo = [...others.filter((x) => x.when.some((w) => o.when.includes(w))), ...others].filter((x, i, a) => a.indexOf(x) === i).slice(0, 2);
+const nextTwo = [...others.filter((x) => x.when.some((w) => o.when.includes(w))), ...others].filter((x, i, a) => a.indexOf(x) === i).slice(0, 3);
+const shots = stops.map((x) => ({ x, ph: photoOf(x.p.id) })).filter((y) => y.ph).slice(0, 3);
 const fromUns = stops[0].p.distanceM;
 const fmtDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(ar ? 'ar-SA-u-ca-gregory' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const jsonLd = {
@@ -39,7 +42,7 @@ const jsonLd = {
     <header class="o-hero section--dark">
       <div class="container o-hero__grid">
         <div class="o-hero__text">
-          <p class="eyebrow"><a href={href(lang, 'discover') + '?type=outing'}>{G.outing}</a> · {o.area[lang]}</p>
+          <p class="eyebrow"><a href={href(lang, 'discover/experiences')}>{G.outing}</a> · {o.area[lang]}</p>
           <h1>{o.title[lang]}</h1>
           <p class="o-promise">{o.promise[lang]}</p>
           <dl class="o-facts">
@@ -56,14 +59,17 @@ const jsonLd = {
           </div>
           <p class="o-note">{G.routeNote}</p>
         </div>
-        <RouteSketch lang={lang} route label={`${o.title[lang]}: ${stops.map((x) => x.p.name[lang]).join('، ')}`}
-          points={stops.map((x, i) => ({ lat: x.p.lat, lng: x.p.lng, label: x.p.name[lang], n: i + 1 }))} w={560} h={520} />
+        <div class:list={['o-shots', `o-shots--${shots.length}`]}>
+          {shots.length > 0
+            ? shots.map((y, i) => <Photo photo={y.ph} lang={lang} eager={i === 0} ratio={i === 0 ? '4 / 5' : '1 / 1'} sizes={i === 0 ? '(min-width: 980px) 30vw, 70vw' : '(min-width: 980px) 15vw, 30vw'} class="o-shot" />)
+            : <ol class="o-names">{stops.map((x) => <li>{x.p.name[lang]}</li>)}</ol>}
+        </div>
       </div>
     </header>
 
     <section class="section o-why">
       <div class="container narrow">
-        <p class="eyebrow">{ar ? 'لماذا هذا المشوار' : 'Why this outing'}</p>
+        <p class="eyebrow">{ar ? 'لماذا هذه التجربة' : 'Why this experience'}</p>
         <p class="statement">{o.why[lang]}</p>
       </div>
     </section>
@@ -78,6 +84,7 @@ const jsonLd = {
               <li class="stop" style={`--c:${categoryColor(x.p.category)}`}>
                 <span class="stop__n" aria-hidden="true">{nf.format(i + 1)}</span>
                 <div class="stop__body">
+                  {photoOf(x.p.id) && <a href={href(lang, `places/${x.p.slug}`)} class="stop__ph" tabindex="-1" aria-hidden="true"><Photo id={x.p.id} lang={lang} ratio="16 / 9" sizes="(min-width: 800px) 640px, 85vw" /></a>}
                   <p class="stop__meta">{CATEGORY_BY_ID[x.p.category].label[lang]} · ~{nf.format(x.minutes)} {s.minutes} · {formatDistance(d, lang)} {i === 0 ? G.fromUns : (ar ? 'من المحطة السابقة' : 'from the previous stop')} <span class="muted">({G.straight})</span>
                     {x.p.operationalStatus === 'temporarily-closed' && <span class="badge">{G.closedTemp}</span>}</p>
                   <h2 class="stop__name"><a href={href(lang, `places/${x.p.slug}`)}>{x.p.name[lang]}</a></h2>
@@ -119,17 +126,11 @@ const jsonLd = {
 
     <section class="section o-more section--paper">
       <div class="container">
-        <p class="eyebrow">{ar ? 'مشاوير أخرى' : 'More outings'}</p>
-        <div class="o-more__list">
-          {nextTwo.map((x) => (
-            <a class="o-more__item" href={href(lang, `outings/${x.id}`)}>
-              <span class="o-more__area">{x.area[lang]} · {x.duration[lang]}</span>
-              <strong>{x.title[lang]}</strong>
-              <span>{x.promise[lang]}</span>
-            </a>
-          ))}
-        </div>
-        <a class="link-arrow" href={href(lang, 'discover') + '?type=outing'}>{ar ? 'كل المشاوير' : 'All outings'} <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="eyebrow">{ar ? 'تجارب أخرى' : 'More experiences'}</p>
+        <ul class="o-more__list">
+          {nextTwo.map((x) => <li><Card lang={lang} pick={{ kind: 'outing', id: x.id, outing: x }} size="wide" /></li>)}
+        </ul>
+        <a class="link-arrow" href={href(lang, 'discover/experiences')}>{ar ? 'كل التجارب' : 'All experiences'} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
   </article>
@@ -163,11 +164,16 @@ const jsonLd = {
   .o-tips { padding-inline-start: 1.2rem; }
   .o-tips li { margin-bottom: 0.4rem; }
   .o-sources details { margin-top: var(--space-3); }
-  .o-more__list { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
-  @media (min-width: 900px) { .o-more__list { grid-template-columns: 1fr 1fr; } }
-  .o-more__item { display: grid; gap: 0.35rem; padding: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-l); text-decoration: none; color: var(--charcoal); transition: border-color 0.3s; }
-  .o-more__item:hover { border-color: var(--olive-700); color: var(--charcoal); }
-  .o-more__item strong { font-family: var(--font-display); font-weight: 500; font-size: var(--t-m); color: var(--olive-900); }
-  .o-more__area { font-size: 0.8rem; color: var(--brown-700); font-weight: 600; }
-  .o-more__item span:last-child { color: var(--muted); font-size: 0.95rem; }
+  .o-more__list { list-style: none; padding: 0; display: grid; gap: var(--space-5); margin: 0 0 var(--space-6); }
+  @media (min-width: 900px) { .o-more__list { grid-template-columns: repeat(3, 1fr); } }
+  .o-shots { display: grid; gap: 0.6rem; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; }
+  .o-shots :global(.o-shot) { border-radius: var(--radius-l); }
+  .o-shots :global(.o-shot:first-child) { grid-row: span 2; height: 100%; aspect-ratio: auto; min-height: 18rem; }
+  .o-shots--1 { grid-template-columns: 1fr; }
+  .o-shots--2 :global(.o-shot:last-child) { height: 100%; aspect-ratio: auto; grid-row: span 2; }
+  .o-names { margin: 0; padding: var(--space-5); list-style: none; display: grid; gap: 0.6rem; border: 1px solid var(--line-dark); border-radius: var(--radius-l); counter-reset: n; }
+  .o-names li { counter-increment: n; font-family: var(--font-display); font-size: var(--t-m); color: var(--sand); }
+  .o-names li::before { content: counter(n) ' · '; color: var(--on-dark-muted); }
+  .stop__ph { display: block; margin-bottom: var(--space-3); }
+  .stop__ph :global(.photo) { border-radius: var(--radius-l); }
 </style>

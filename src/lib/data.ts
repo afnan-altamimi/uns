@@ -5,6 +5,8 @@
 import { parsePlaces, parseItineraries, enrich, type EnrichedPlace, type WalkInfo } from './places-core';
 import { parseGuide, validateGuide, discoverType } from './guide-core';
 import { PRIMARY_PROPERTY } from '../config/site';
+import { photoOf } from './photos';
+import { withBase } from './base';
 import walking from '../data/generated/walking.json';
 
 const placeFiles = import.meta.glob('../data/places/*.json', { eager: true, import: 'default' });
@@ -63,7 +65,10 @@ export function clientPayload(places: EnrichedPlace[] = PLACES) {
     fam: p.familyFriendly ?? null,
     pr: p.priceRange ?? null,
     set: p.setting ?? null,
-    img: p.image ? p.image.src : null,
+    img: (() => {
+      const ph = photoOf(p.id);
+      return ph ? [withBase(`${ph.base}-480.webp`), withBase(`${ph.base}-960.webp`)] as [string, string] : null;
+    })(),
     t: discoverType(p.category),
     wh: p.when,
     cl: p.operationalStatus === 'temporarily-closed' ? 1 : 0,

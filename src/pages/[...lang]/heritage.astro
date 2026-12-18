@@ -5,4 +5,4 @@ import { href, type Lang } from '../../i18n/ui';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
 ---
-<Redirect to={href(lang, 'discover') + '?type=landmark'} hash="" />
+<Redirect to={href(lang, 'discover/landmarks')} hash="" />

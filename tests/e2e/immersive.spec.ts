@@ -13,8 +13,8 @@ test('arrival scene: one h1 with the tagline and a skip link straight to the map
   await page.goto('/');
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toContainText('للمدينة');
-  const skip = page.locator('[data-journey] a.skip');
-  await expect(skip).toHaveAttribute('href', /\/map\/$/);
+  await expect(page.locator('[data-journey] a.skip[href$="/map/"]')).toHaveCount(1);
+  await expect(page.locator('[data-journey] a.skip[href="#must-see"]')).toHaveCount(1);
   await page.goto('/en/');
   await expect(page.locator('h1')).toContainText('Madinah, with a warmth of its own');
 });
@@ -53,21 +53,18 @@ test('without WebGL the journey falls back to the still relief', async ({ page }
   await expect(page.locator('[data-journey] img, [data-journey] svg').first()).toBeAttached();
 });
 
-test('after the hero: today\'s picks, collections, map preview and your visit', async ({ page }) => {
+test('after the hero: photo row of must-sees, theme tiles, the map — and no dates', async ({ page }) => {
   await page.goto('/en/');
-  // Exactly one set of picks is shown, for the visitor's time of day.
-  await expect(page.locator('[data-today] [data-period]:not([hidden])')).toHaveCount(1);
-  const picks = page.locator('[data-today] [data-period]:not([hidden]) a.pick');
-  await expect(picks).toHaveCount(3);
-  for (const href of await picks.evaluateAll((a) => a.map((x) => x.getAttribute('href')!))) {
+  const must = page.locator('#must-see .card');
+  expect(await must.count()).toBeGreaterThanOrEqual(5);
+  for (const href of (await must.locator('a.card__link').evaluateAll((a) => a.map((x) => x.getAttribute('href')!))).slice(0, 4)) {
     expect((await page.request.get(href)).status()).toBe(200);
   }
-  expect(await page.locator('.starts a[href*="/en/discover/?c="]').count()).toBeGreaterThanOrEqual(5);
-  await expect(page.locator('.around a[href$="/en/map/?near=uns"]').first()).toBeVisible();
-  await expect(page.locator('.around a[href$="/en/map/?near=me"]')).toHaveCount(1);
-  await expect(page.locator('.visitrow a[href*="/en/visit/#"]')).toHaveCount(3);
-  // The old scenes are gone: the home stays short.
-  await expect(page.locator('[data-chapter], .explore, .journeys, .closing')).toHaveCount(0);
+  expect(await page.locator('.themes a.tile[href*="/en/discover/"]').count()).toBeGreaterThanOrEqual(5);
+  await expect(page.locator('.mapband a[href$="/en/map/?near=uns"]')).toHaveCount(1);
+  // Year-round: nothing seasonal on the home page.
+  await expect(page.locator('main')).not.toContainText(/winter|this season/i);
+  await expect(page.locator('[data-today], .starts, .season-line')).toHaveCount(0);
 });
 
 test('terrain renders only on demand and stops off screen', async ({ page }) => {

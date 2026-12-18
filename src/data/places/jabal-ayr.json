@@ -19,15 +19,14 @@
     "view",
     "sunrise",
     "nature",
-    "winter",
     "mountain"
   ],
   "lat": 24.389214,
   "lng": 39.574352,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "جبل جنوب المدينة يُطل على المدينة كلها، وفي قمته مقهى، وتُقام عليه في الشتاء رحلات للشروق وليالي اكتمال القمر.",
-    "en": "A mountain south of the city with a view over all of Madinah, a café at the top, and winter sunrise trips and full-moon nights."
+    "ar": "جبل جنوب المدينة يُطل على المدينة كلها، وفي قمته مقهى.",
+    "en": "A mountain south of the city with a view over all of Madinah, and a café at the top."
   },
   "why": {
     "ar": "أقوى تجربة إطلالة في المدينة، وجديدة نسبيًا على الزوار. وفي الحديث أن حرم المدينة ما بين عير إلى ثور، فالجبل حدّ الحرم من الجنوب.",
@@ -72,8 +71,8 @@
   ],
   "lastVerified": "2026-12-16",
   "bestTime": {
-    "ar": "الشروق أو قبيل المغرب في الشتاء.",
-    "en": "Sunrise, or just before Maghrib, in winter."
+    "ar": "الشروق أو قبيل المغرب، وتجنّب حرّ الظهيرة صيفًا.",
+    "en": "Sunrise or just before Maghrib; avoid the midday heat in summer."
   },
   "duration": {
     "ar": "ساعتان إلى ثلاث مع الطريق",
@@ -87,10 +86,6 @@
     {
       "ar": "مقهى في القمة (فرع «رسلانية»، افتُتح مطلع ٢٠٢٥)",
       "en": "A summit café (a Raslania branch, opened early 2025)"
-    },
-    {
-      "ar": "في برنامج الشتاء: «شروق على الجبل» أيام السبت، وليلة اكتمال القمر، ومخيم شتوي، ورحلات للنساء",
-      "en": "In the winter programme: Saturday sunrise on the mountain, full-moon nights, a winter camp and women's trips"
     }
   ],
   "social": [

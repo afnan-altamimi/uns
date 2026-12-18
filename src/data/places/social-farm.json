@@ -14,7 +14,6 @@
   "tags": [
     "dinner",
     "outdoor",
-    "winter",
     "near-uns"
   ],
   "lat": 24.415097,
@@ -59,16 +58,16 @@
   ],
   "lastVerified": "2026-12-16",
   "bestTime": {
-    "ar": "بعد المغرب في الشتاء.",
-    "en": "After Maghrib in winter."
+    "ar": "بعد المغرب.",
+    "en": "After Maghrib."
   },
   "hours": {
     "ar": "مساءً حتى ساعات متأخرة من الليل بحسب قائمة Google (ديسمبر ٢٠٢٦).",
     "en": "Evening until late at night according to its Google listing (December 2026)."
   },
   "reservationNote": {
-    "ar": "ذكر صناع المحتوى الحجز عبر تطبيق MyTable، وتذكر صفحة الموسم رسوم حجز مقعد ١٠ ريالات للشخص و٢٠ لمنطقة VIP.",
-    "en": "Creators mention booking through the MyTable app, and the season page lists a seat booking fee of 10 SAR per person (20 SAR in the VIP area)."
+    "ar": "ذكر صناع المحتوى الحجز عبر تطبيق MyTable، وقد تُفرض رسوم لحجز المقعد.",
+    "en": "Creators mention booking through the MyTable app; a seat booking fee may apply."
   },
   "inside": [
     {

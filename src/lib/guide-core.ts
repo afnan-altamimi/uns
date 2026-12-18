@@ -16,7 +16,7 @@ const TYPE_BY_CATEGORY: Record<string, DiscoverType> = {
 export const discoverType = (category: string): DiscoverType => TYPE_BY_CATEGORY[category] ?? 'service';
 
 export const TYPE_LABEL: Record<DiscoverType, { ar: string; en: string }> = {
-  outing: { ar: 'مشاوير', en: 'Outings' },
+  outing: { ar: 'تجارب', en: 'Experiences' },
   food: { ar: 'أكل وقهوة', en: 'Food & coffee' },
   landmark: { ar: 'معالم', en: 'Landmarks' },
   nature: { ar: 'طبيعة وعائلة', en: 'Nature & family' },

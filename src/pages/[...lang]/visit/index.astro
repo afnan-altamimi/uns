@@ -1,7 +1,7 @@
 ---
 /**
- * Your visit: what is on this season, ready plans, my outing, saved places
- * and practical information, on one page with jump links.
+ * Your visit: saved places, my plan, ready plans and practical information,
+ * on one page with jump links. A dated season block shows last, only while live.
  */
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
@@ -23,10 +23,9 @@ const L = ar
   ? { phrases: 'عبارات عربية مفيدة', faq: 'أسئلة شائعة', src: 'المصادر', checked: 'آخر تحقق', say: 'العبارة', tr: 'النطق', plansNote: 'الأوقات تقديرية والمسافات بخط مستقيم. رتّب يومك حول أوقات الصلاة.', local: 'يُحفظ على هذا الجهاز فقط، دون حساب أو تسجيل.', practicalLead: 'الطوارئ، والمسجد النبوي والروضة، والتنقل، والطقس، والآداب. لكل قسم مصادره وتاريخ آخر تحقق، والمرجع النهائي دائمًا الجهات الرسمية.' }
   : { phrases: 'Useful Arabic phrases', faq: 'FAQ', src: 'Sources', checked: 'Last checked', say: 'Arabic', tr: 'Say it', plansNote: 'Times are estimates and distances are straight-line. Plan your day around prayer times.', local: 'Kept on this device only, with no account or sign-up.', practicalLead: 'Emergencies, the Prophet\'s Mosque and the Rawdah, getting around, weather and etiquette. Each section lists its sources and the date we checked; official bodies are always the final reference.' };
 const jump = [
-  { id: 'season', label: G.seasonNow },
-  { id: 'plans', label: G.plans },
-  { id: 'my-outing', label: G.myOuting },
   { id: 'saved', label: G.savedTitle },
+  { id: 'my-outing', label: G.myOuting },
+  { id: 'plans', label: G.plans },
   { id: 'practical', label: G.practical },
 ];
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q[lang], acceptedAnswer: { '@type': 'Answer', text: f.a[lang] } })) };
@@ -39,58 +38,31 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       <p class="lead">{G.visitLead}</p>
       <nav class="v-jump" aria-label={G.jump}>
         {jump.map((j) => <a class="chip" href={`#${j.id}`} data-jump={j.id}>{j.label}</a>)}
+        {SEASON && <a class="chip" href="#season" data-jump="season" data-live-from={SEASON.from} data-live-to={SEASON.to}>{G.seasonNow}</a>}
       </nav>
     </div>
   </header>
 
-  {SEASON && (
-    <section id="season" class="section v-season section--dark" data-live-from={SEASON.from} data-live-to={SEASON.to}>
-      <div class="container">
-        <div class="v-season__head">
-          <p class="eyebrow">{G.seasonNow}</p>
-          <h2>{SEASON.title[lang]}</h2>
-          <p class="muted">{SEASON.summary[lang]}</p>
-        </div>
-        <ol class="v-hl">
-          {SEASON.highlights.map((h) => {
-            const p = h.place ? PLACE_BY_ID.get(h.place) : undefined;
-            return (
-              <li data-live-from={h.from} data-live-to={h.to}>
-                <span class="v-hl__when">{h.when[lang]}</span>
-                <strong>{h.title[lang]}</strong>
-                {(h.note?.[lang] || p) && <span class="v-hl__note">{h.note?.[lang]}{p && <> {h.note?.[lang] ? '· ' : ''}<a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a></>}</span>}
-              </li>
-            );
-          })}
-        </ol>
-        <p class="v-season__foot">
-          <a class="btn btn--outline-light" href={SEASON.link} target="_blank" rel="noopener">{G.seasonLink} <span class="arrow" aria-hidden="true">→</span></a>
-          <span class="small muted">{ar ? 'المواعيد تتغير؛ راجع التقويم الرسمي قبل الذهاب.' : 'Dates change; check the official calendar before you go.'}</span>
-        </p>
-      </div>
-    </section>
-  )}
-
-  <section id="plans" class="section">
-    <div class="container">
-      <div class="section-head"><h2>{G.plans}</h2><p class="muted">{L.plansNote}</p></div>
-      <div class="v-plans">{its.map((it) => <ItineraryCard lang={lang} itinerary={it} />)}</div>
-    </div>
-  </section>
-
   <section class="section section--paper v-mine">
     <div class="container v-mine__grid">
-      <div id="my-outing">
-        <h2>{G.myOuting}</h2>
-        <p class="muted">{G.myOutingLead} {L.local}</p>
-        <PersonalList lang={lang} mode="plan" />
-      </div>
       <div id="saved">
         <h2>{G.savedTitle}</h2>
         <p class="muted">{L.local}</p>
         <PersonalList lang={lang} mode="saved" />
         <p class="v-mine__more"><a class="link-arrow" href={href(lang, 'discover')}>{s.nav.discover} <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
+      <div id="my-outing">
+        <h2>{G.myOuting}</h2>
+        <p class="muted">{G.myOutingLead} {L.local}</p>
+        <PersonalList lang={lang} mode="plan" />
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" class="section">
+    <div class="container">
+      <div class="section-head"><h2>{G.plans}</h2><p class="muted">{L.plansNote}</p></div>
+      <div class="v-plans">{its.map((it) => <ItineraryCard lang={lang} itinerary={it} />)}</div>
     </div>
   </section>
 
@@ -131,6 +103,34 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </div>
     </div>
   </section>
+  {SEASON && (
+    <section id="season" class="section v-season section--dark" data-live-from={SEASON.from} data-live-to={SEASON.to}>
+      <div class="container">
+        <div class="v-season__head">
+          <p class="eyebrow">{G.seasonNow}</p>
+          <h2>{SEASON.title[lang]}</h2>
+          <p class="muted">{SEASON.summary[lang]}</p>
+        </div>
+        <ol class="v-hl">
+          {SEASON.highlights.map((h) => {
+            const p = h.place ? PLACE_BY_ID.get(h.place) : undefined;
+            return (
+              <li data-live-from={h.from} data-live-to={h.to}>
+                <span class="v-hl__when">{h.when[lang]}</span>
+                <strong>{h.title[lang]}</strong>
+                {(h.note?.[lang] || p) && <span class="v-hl__note">{h.note?.[lang]}{p && <> {h.note?.[lang] ? '· ' : ''}<a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a></>}</span>}
+              </li>
+            );
+          })}
+        </ol>
+        <p class="v-season__foot">
+          <a class="btn btn--outline-light" href={SEASON.link} target="_blank" rel="noopener">{G.seasonLink} <span class="arrow" aria-hidden="true">→</span></a>
+          <span class="small muted">{ar ? 'المواعيد تتغير؛ راجع التقويم الرسمي قبل الذهاب.' : 'Dates change; check the official calendar before you go.'}</span>
+        </p>
+      </div>
+    </section>
+  )}
+
 </Base>
 
 <script>

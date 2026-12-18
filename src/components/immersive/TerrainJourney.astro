@@ -93,7 +93,7 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
       <p class="arrival__alt" lang={ar ? 'en' : 'ar'}>{SITE.brand.tagline[ar ? 'en' : 'ar']}</p>
       <div class="arrival__foot">
         <span class="cue"><span class="cue__line" aria-hidden="true"></span>{c.scrollCue}</span>
-        <a class="skip" href={href(lang, 'map')}>{c.skipToMap}</a>
+        <span class="skips"><a class="skip" href="#must-see">{ar ? 'ابدأ بالأماكن' : 'Start with the places'}</a><a class="skip" href={href(lang, 'map')}>{c.skipToMap}</a></span>
       </div>
     </div>
 
@@ -119,7 +119,7 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
 </section>
 
 <style>
-  .journey { position: relative; height: 420svh; background: var(--ink); color: var(--ivory); --p: 0; }
+  .journey { position: relative; height: 300svh; background: var(--ink); color: var(--ivory); --p: 0; }
   .journey__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; }
   .journey__sky {
     position: absolute; inset: 0; z-index: -3;
@@ -218,6 +218,7 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
   .cue { display: inline-flex; align-items: center; gap: 0.8rem; font-size: 0.8rem; color: rgba(245, 240, 230, 0.7); }
   .cue__line { width: 1px; height: 2.6rem; background: linear-gradient(var(--sand), transparent); animation: cue 2.4s var(--ease) infinite; transform-origin: top; }
   @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+  .skips { display: inline-flex; gap: 1.2rem; flex-wrap: wrap; }
   .skip { color: var(--ivory); font-size: 0.85rem; text-decoration: none; border-bottom: 1px solid rgba(245, 240, 230, 0.4); padding-bottom: 2px; }
   .skip:hover { color: var(--sand); border-color: var(--sand); }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -231,7 +232,7 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
   .journey__meter span { position: absolute; inset: 0; background: var(--sand); transform-origin: top; transform: scaleY(var(--p)); }
 
   @media (max-width: 720px) {
-    .journey { height: 340svh; }
+    .journey { height: 250svh; }
     .beat--2, .beat--3 { bottom: 4.5rem; }
     .journey__note { inset-inline-start: var(--gutter); text-align: start; bottom: 0.8rem; }
     .arrival__foot { flex-direction: column-reverse; gap: 1.2rem; }
@@ -325,7 +326,15 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
             });
             // Stop drawing entirely when the hero is off screen or the tab is hidden.
             let onScreen = true;
-            const sync = () => { terrain?.setActive(onScreen && !document.hidden); if (onScreen && !document.hidden && terrain && !terrain.render(shown)) kick(); };
+            let idleTimer = 0;
+            const sync = () => {
+              terrain?.setActive(onScreen && !document.hidden);
+              if (onScreen && !document.hidden && terrain && !terrain.render(shown)) kick();
+              // On phones, free the GPU memory once the hero has been off screen for a while
+              // (Safari reclaims WebGL contexts under memory pressure anyway); the still relief takes over.
+              clearTimeout(idleTimer);
+              if (mobile && !onScreen) idleTimer = window.setTimeout(toStill, 20000);
+            };
             new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; sync(); }).observe(root);
             document.addEventListener('visibilitychange', sync);
             window.addEventListener('pagehide', (e) => { if (!(e as PageTransitionEvent).persisted) terrain?.dispose(); });

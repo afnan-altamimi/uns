@@ -1,0 +1,118 @@
+---
+/**
+ * Discover: a short heading with one search box, then photo rows by theme
+ * (not to miss, experiences, restaurants, coffee…). Typing shows one grid of
+ * matching cards instead of the rows. Each row has "See all" → /discover/<theme>/.
+ */
+import Base from '../../../layouts/Base.astro';
+import Rail from '../../../components/guide/Rail.astro';
+import Icon from '../../../components/Icon.astro';
+import { langPaths } from '../../../i18n/paths';
+import { t, href, type Lang } from '../../../i18n/ui';
+import { g } from '../../../i18n/guide';
+import { THEMES, themePicks, searchPicks, pickPhoto, stopsOf } from '../../../lib/themes';
+import { CATEGORY_BY_ID } from '../../../config/categories';
+import { formatDistance } from '../../../lib/geo';
+import { withBase } from '../../../lib/base';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+const G = g(lang);
+const ar = lang === 'ar';
+const rows = THEMES.map((th) => ({ th, picks: themePicks(th.id) }));
+// Search results are drawn on the client from this compact list (keeps the page light).
+const nf = new Intl.NumberFormat(ar ? 'ar-SA' : 'en');
+const found = searchPicks().map(({ pick: x, q }) => {
+  const ph = pickPhoto(x);
+  const p = x.kind === 'place' ? x.place : undefined;
+  const o = x.kind === 'outing' ? x.outing : undefined;
+  return {
+    q,
+    id: p ? p.id : '',
+    u: p ? href(lang, `places/${p.slug}`) : href(lang, `outings/${o!.id}`),
+    t: p ? p.name[lang] : o!.title[lang],
+    k: p ? CATEGORY_BY_ID[p.category].label[lang] : (ar ? `تجربة · ${nf.format(o!.stops.length)} أماكن` : `Experience · ${o!.stops.length} places`),
+    m: `${formatDistance(p ? p.distanceM : Math.min(...stopsOf(o!).map((y) => y.distanceM)), lang)} ${ar ? 'من الأنس' : 'from UNS'}`,
+    i: ph ? withBase(`${ph.base}-480.webp`) : '',
+    map: `${href(lang, 'map')}?place=${p ? p.id : o!.stops[0].place}`,
+  };
+});
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: G.discoverTitle,
+  itemListElement: rows[0].picks.filter((x) => x.kind === 'place').map((x, i) => ({
+    '@type': 'ListItem', position: i + 1, name: x.place.name[lang], url: new URL(href(lang, `places/${x.place.slug}`), Astro.site).href,
+  })),
+};
+---
+<Base lang={lang} title={s.nav.discover} description={G.discoverLead} active="discover" jsonLd={jsonLd}>
+  <div class="disc" data-discover data-lang={lang}>
+    <header class="disc-head container">
+      <h1>{G.discoverTitle}</h1>
+      <form class="disc-search" role="search" data-form action="">
+        <label class="visually-hidden" for="disc-q">{s.search}</label>
+        <Icon name="search" size={20} />
+        <input id="disc-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder={G.searchAll} data-search />
+        <button type="button" class="disc-x" data-clear hidden aria-label={G.clear}>×</button>
+      </form>
+      <nav class="disc-jump" aria-label={ar ? 'أقسام الصفحة' : 'On this page'} data-jump>
+        {rows.filter((r) => r.picks.length).map(({ th }) => <a href={href(lang, `discover/${th.id}`)} data-jump-to={th.id}>{th.title[lang]}</a>)}
+      </nav>
+    </header>
+
+    <div class="disc-rows" data-rows>
+      {rows.map(({ th, picks }, i) => (
+        <Rail lang={lang} id={th.id} title={th.title[lang]} line={th.line[lang]} picks={picks} all={`discover/${th.id}`} eagerFirst={i === 0} tone={i === 1 ? 'dark' : 'light'} />
+      ))}
+      <p class="container small disc-note">{s.editorialNote} {s.straightLineNote}</p>
+    </div>
+
+    <section class="disc-results container" data-results hidden aria-labelledby="res-h">
+      <h2 id="res-h" class="disc-count" data-count aria-live="polite"></h2>
+      <p class="disc-none" data-none hidden>{G.none}</p>
+      <ul class="disc-grid" data-grid></ul>
+    </section>
+    <script type="application/json" data-strings set:html={JSON.stringify({ results: [0, 1, 2, 3, 11].map((n) => G.results(n)), lang, save: s.save, saved: s.saved, onMap: ar ? 'على الخريطة' : 'On the map' })} />
+    <script type="application/json" data-hits set:html={JSON.stringify(found)} />
+  </div>
+</Base>
+
+<script>
+  import { initDiscover } from '../../../scripts/discover';
+  document.querySelectorAll<HTMLElement>('[data-discover]').forEach(initDiscover);
+</script>
+
+<style>
+  .disc { overflow-x: clip; padding-bottom: var(--section); }
+  .disc-head { padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) 0.5rem; display: grid; gap: 1rem; }
+  .disc-head h1 { font-size: var(--t-xl); margin: 0; }
+  .disc-search { display: flex; align-items: center; gap: 0.6rem; border: 1px solid var(--line); border-radius: 999px; padding-inline: 1.1rem 0.4rem; background: var(--paper); min-height: 54px; max-width: 40rem; box-shadow: 0 6px 24px rgba(22, 25, 19, 0.06); }
+  .disc-search:focus-within { border-color: var(--olive-700); }
+  .disc-search :global(.icon) { color: var(--muted); flex: none; }
+  .disc-search input { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; font-size: 1rem; padding-block: 0.8rem; }
+  .disc-search input::-webkit-search-cancel-button { display: none; }
+  .disc-x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--sand); color: var(--night); font-size: 1.3rem; cursor: pointer; }
+  .disc-jump { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 0.25rem var(--gutter); }
+  .disc-jump::-webkit-scrollbar { display: none; }
+  .disc-jump a { white-space: nowrap; font-size: 0.85rem; text-decoration: none; color: var(--charcoal); border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 0.9rem; min-height: 40px; display: inline-flex; align-items: center; }
+  .disc-jump a:hover { border-color: var(--olive-700); color: var(--olive-900); }
+  .disc-note { margin-top: var(--space-6); color: var(--muted); }
+  .disc-results { padding-top: var(--space-5); }
+  .disc-count { font-size: var(--t-s); font-family: var(--font-body); font-weight: 500; color: var(--muted); margin: 0 0 var(--space-4); }
+  .disc-none { padding: var(--space-6); border: 1px dashed var(--line); border-radius: var(--radius-m); color: var(--muted); }
+  .disc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 700px) { .disc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .disc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .disc-grid :global(.hit) { position: relative; min-width: 0; }
+  .disc-grid :global(.hit a.hit__link) { display: grid; gap: 0.5rem; text-decoration: none; color: var(--charcoal); }
+  .disc-grid :global(.hit__img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; background: var(--sand-100); display: block; }
+  .disc-grid :global(.hit__blank) { aspect-ratio: 4 / 5; border-radius: 14px; background: linear-gradient(160deg, var(--olive-800), var(--night)); display: flex; align-items: flex-end; padding: 1rem; font-family: var(--font-display); font-weight: 300; font-size: 1.3rem; color: var(--sand); }
+  .disc-grid :global(.hit__k) { font-size: 0.74rem; font-weight: 600; color: var(--brown-700); }
+  .disc-grid :global(.hit__t) { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; line-height: 1.3; color: var(--olive-900); }
+  .disc-grid :global(.hit__m) { font-size: 0.76rem; color: var(--muted); }
+  .disc-grid :global(.hit__tools) { position: absolute; top: 0.5rem; inset-inline-end: 0.5rem; display: flex; gap: 0.35rem; }
+  .disc-grid :global(.hit__btn) { width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; background: rgba(250, 246, 238, 0.9); color: var(--night); box-shadow: 0 2px 10px rgba(22, 25, 19, 0.18); }
+  .disc-grid :global(.hit__btn[aria-pressed='true']) { background: var(--brown-700); color: #fff; }
+  .disc-grid :global(.hit__btn[aria-pressed='true'] svg) { fill: currentColor; }
+</style>

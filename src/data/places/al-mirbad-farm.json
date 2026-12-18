@@ -19,8 +19,7 @@
     "near-uns",
     "family",
     "breakfast",
-    "coffee",
-    "winter"
+    "coffee"
   ],
   "lat": 24.442561,
   "lng": 39.627963,
@@ -73,8 +72,8 @@
   ],
   "lastVerified": "2026-12-16",
   "bestTime": {
-    "ar": "المساء في الشتاء.",
-    "en": "Winter evenings."
+    "ar": "المساء، وأجمله في الأشهر المعتدلة.",
+    "en": "Evenings, best in the milder months."
   },
   "duration": {
     "ar": "ساعتان تقريبًا",

@@ -26,7 +26,8 @@ interface ClientPlace {
   fam: boolean | null;
   pr: string | null;
   set: string | null;
-  img: string | null;
+  /** [thumbnail 480w, card 960w] licensed photo URLs. */
+  img: [string, string] | null;
   t: string;
   wh: string[];
   cl: 0 | 1;
@@ -152,7 +153,7 @@ export function initExplorer(root: HTMLElement) {
         const cat = catById[p.c];
         return `<li data-id="${p.id}" class="item${p.id === state.selected ? ' is-selected' : ''}" style="--c:${groupColor[p.g]}">
           <button type="button" class="item__main" data-select="${p.id}" aria-label="${esc(p.n[lang])}">
-            <span class="item__icon">${icon(cat?.icon ?? 'pin', 18)}</span>
+            ${p.img ? `<img class="item__ph" src="${esc(p.img[0])}" alt="" loading="lazy" decoding="async" width="56" height="56">` : `<span class="item__icon">${icon(cat?.icon ?? 'pin', 18)}</span>`}
             <span class="item__text">
               <span class="item__name">${esc(p.n[lang])}${p.cl ? ` <span class="badge">${esc(S.closedTemp)}</span>` : ''}</span>
               <span class="item__meta">${esc(cat?.label ?? '')} · ${distanceLabel(p)}</span>
@@ -182,7 +183,7 @@ export function initExplorer(root: HTMLElement) {
     detail.innerHTML = `
       <div class="detail" style="--c:${groupColor[p.g]}">
         <button type="button" class="detail__close" data-close aria-label="${esc(S.close)}">${icon('close', 18)}</button>
-        ${p.img ? `<img class="detail__img" src="${esc(p.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<div class="detail__band" aria-hidden="true"></div>'}
+        ${p.img ? `<a href="${url}" class="detail__imgl" tabindex="-1" aria-hidden="true"><img class="detail__img" src="${esc(p.img[1])}" srcset="${esc(p.img[0])} 480w, ${esc(p.img[1])} 960w" sizes="(min-width: 900px) 400px, 100vw" alt="" decoding="async" width="960" height="480"></a>` : '<div class="detail__band" aria-hidden="true"></div>'}
         <p class="detail__cat"><span class="dot"></span>${esc(cat?.label ?? '')}${p.cl ? ` <span class="badge">${esc(S.closedTemp)}</span>` : ''}</p>
         <h2 class="detail__name">${esc(p.n[lang])}</h2>
         ${lang === 'en' ? `<p class="detail__alt" lang="ar">${esc(p.n.ar)}</p>` : ''}
@@ -190,9 +191,8 @@ export function initExplorer(root: HTMLElement) {
         <p class="detail__dist" title="${esc(walkable ? S.walkRouteNote : S.straightLineNote)}">${icon('pin', 16)} ${distanceLabel(p)}${userPos ? '' : ` ${esc(S.fromUns)}`}</p>
         ${p.pa ? `<p class="detail__pin small muted">${esc(S.pinArea)}</p>` : ''}
         <div class="detail__actions">
-          <a class="btn" href="${url}">${esc(S.details)}</a>
-          <a class="btn btn--ghost" href="${directionsUrl(p, { mode: 'walking' })}" target="_blank" rel="noopener">${icon('walk', 18)} ${esc(S.walk)}</a>
-          <a class="btn btn--ghost" href="${directionsUrl(p, { mode: 'driving' })}" target="_blank" rel="noopener">${icon('directions', 18)} ${esc(S.drive)}</a>
+          <a class="btn" href="${directionsUrl(p, { mode: walkable ? 'walking' : 'driving' })}" target="_blank" rel="noopener">${icon('directions', 18)} ${esc(S.directions)}</a>
+          <a class="btn btn--ghost" href="${url}">${esc(S.details)}</a>
           <button type="button" class="btn btn--ghost" data-detail-save aria-pressed="${isSaved(p.id)}">${icon('heart', 18)} <span>${esc(isSaved(p.id) ? S.saved : S.save)}</span></button>
           <button type="button" class="btn btn--ghost" data-detail-plan aria-pressed="${inPlan(p.id)}">${icon('plus', 18)} <span>${esc(inPlan(p.id) ? S.inPlan : S.addToPlan)}</span></button>
           <button type="button" class="btn btn--ghost btn--icon" data-share="${url}" data-title="${esc(p.n[lang])}" data-copied="${esc(S.copied)}" aria-label="${esc(S.share)}">${icon('share', 18)}</button>

@@ -11,6 +11,8 @@ export default defineConfig({
   base,
   trailingSlash: 'always',
   build: { format: 'directory' },
+  // Fetch the next page when a link is hovered or focused, so page changes feel instant.
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'ar', locales: { ar: 'ar-SA', en: 'en' } },

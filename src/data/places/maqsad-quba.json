@@ -16,19 +16,18 @@
     "quba",
     "coffee",
     "tea",
-    "winter",
     "family"
   ],
   "lat": 24.43729,
   "lng": 39.61636,
   "coordinateSource": "osm",
   "summary": {
-    "ar": "ساحة بجوار مسجد قباء فيها مقاهٍ ومطاعم ومحلات بطابع تراثي، وتستضيف فعاليات الشتاء.",
-    "en": "A square next to Quba Mosque with cafés, restaurants and shops in a heritage style, and a home for winter events."
+    "ar": "ساحة بجوار مسجد قباء فيها مقاهٍ ومطاعم ومحلات بطابع تراثي.",
+    "en": "A square next to Quba Mosque with cafés, restaurants and shops in a heritage style."
   },
   "why": {
-    "ar": "يكمل زيارة قباء: تصلي، ثم شاي أو قهوة بإطلالة على المسجد، ثم تمشي على ممشى قباء. ذكره عدد من صناع المحتوى المحليين، وهو من وجهات برنامج «شتاء المدينة».",
-    "en": "It completes a visit to Quba: pray, then tea or coffee overlooking the mosque, then walk the Quba Walkway. Several local creators recommend it, and it is part of the Madinah Winter programme."
+    "ar": "يكمل زيارة قباء: تصلي، ثم شاي أو قهوة بإطلالة على المسجد، ثم تمشي على ممشى قباء. ذكره عدد من صناع المحتوى المحليين.",
+    "en": "It completes a visit to Quba: pray, then tea or coffee overlooking the mosque, then walk the Quba Walkway. Several local creators recommend it."
   },
   "sources": [
     {
@@ -75,10 +74,6 @@
     {
       "ar": "مقاهٍ ومحلات شاي ومطاعم تطل على مسجد قباء (ذُكر منها «عطرة» للشاي و«بيتزا بينو» في يناير ٢٠٢٥)",
       "en": "Cafés, tea shops and restaurants overlooking Quba Mosque (Atra tea and Pizza Bino were named in January 2025)"
-    },
-    {
-      "ar": "نسخة شتوية بفعاليات موسمية",
-      "en": "A winter edition with seasonal events"
     }
   ],
   "social": [

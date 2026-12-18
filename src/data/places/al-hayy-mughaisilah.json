@@ -25,9 +25,7 @@
     "heritage",
     "breakfast",
     "madani-food",
-    "market",
-    "winter",
-    "friday"
+    "market"
   ],
   "lat": 24.454471,
   "lng": 39.605062,
@@ -37,8 +35,8 @@
     "en": "The historic Al-Mughaisilah district south-west of the Prophet's Mosque, revived with old Madani houses turned into breakfast places, cafés, a Friday market and cultural walks."
   },
   "why": {
-    "ar": "أكثر وجهة تكررت في محتوى المدينة خلال الدراسة، وأقرب شيء لتجربة «المدينة كما عاشها أهلها». الدخول بلا تذاكر، ويحتضن برنامج الشتاء سوق الجمعة والجولات الثقافية حتى نهاية مارس.",
-    "en": "The destination that came up most often in Madinah content during our study, and the closest thing to Madinah as its people lived it. Entry needs no ticket, and the winter programme brings a Friday market and cultural walks until the end of March."
+    "ar": "أكثر وجهة تكررت في محتوى المدينة خلال الدراسة، وأقرب شيء لتجربة «المدينة كما عاشها أهلها». الدخول بلا تذاكر، وفيه مطاعم فطور ومقاهٍ في بيوت مدينية قديمة.",
+    "en": "The destination that came up most often in Madinah content during our study, and the closest thing to Madinah as its people lived it. Entry needs no ticket, and old Madani houses now hold breakfast places and cafés."
   },
   "sources": [
     {
@@ -88,8 +86,8 @@
   ],
   "lastVerified": "2026-12-16",
   "bestTime": {
-    "ar": "صباح الجمعة في موسم الشتاء، أو للفطور في أي صباح.",
-    "en": "Friday morning in the winter season, or any morning for breakfast."
+    "ar": "الصباح للفطور، أو المساء للمشي.",
+    "en": "Morning for breakfast, or evening for a walk."
   },
   "duration": {
     "ar": "ساعتان إلى ثلاث",
@@ -121,12 +119,8 @@
       "en": "Rou Al Hayy café"
     },
     {
-      "ar": "سوق الجمعة: أكل شعبي ومنتجات محلية وحرف (كل جمعة حتى نهاية مارس ٢٠٢٧)",
-      "en": "Friday Market: street food, local products and crafts (every Friday until the end of March 2027)"
-    },
-    {
-      "ar": "ثلاث جولات ثقافية يومية في «شارع الحي» حتى نهاية مارس",
-      "en": "Three daily cultural walks on Al-Hayy Street until the end of March"
+      "ar": "«شارع الحي» للمشي بين البيوت القديمة",
+      "en": "Al-Hayy Street, for a walk among the old houses"
     }
   ],
   "social": [

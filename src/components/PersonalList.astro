@@ -8,19 +8,23 @@ import '../styles/explorer.css';
 import { t, href, type Lang } from '../i18n/ui';
 import { PLACES } from '../lib/data';
 import { CATEGORY_BY_ID, categoryColor } from '../config/categories';
+import { photoOf } from '../lib/photos';
+import { withBase } from '../lib/base';
 interface Props { lang: Lang; mode: 'saved' | 'plan' }
 const { lang, mode } = Astro.props;
 const s = t(lang);
 const payload = Object.fromEntries(PLACES.map((p) => [p.id, {
   n: p.name[lang], c: CATEGORY_BY_ID[p.category].label[lang], col: categoryColor(p.category),
   lat: p.lat, lng: p.lng, d: Math.round(p.distanceM), u: href(lang, `places/${p.slug}`),
+  i: (() => { const ph = photoOf(p.id); return ph ? withBase(`${ph.base}-480.webp`) : undefined; })(),
 }]));
 const strings = {
   empty: mode === 'saved' ? s.savedEmpty : s.planEmpty,
   moveUp: s.moveUp, moveDown: s.moveDown, remove: s.remove, straight: s.straightLine,
-  shared: lang === 'ar' ? 'هذا مشوار مشترك عبر رابط. هل تريد إضافته إلى مشوارك؟' : 'This is an outing shared by link. Add it to your outing?',
-  importBtn: lang === 'ar' ? 'أضف إلى مشواري' : 'Add to my outing',
-  copied: s.copied, cleared: lang === 'ar' ? 'مُسح المشوار' : 'Outing cleared',
+  shared: lang === 'ar' ? 'هذه خطة وصلتك عبر رابط. هل تريد إضافتها إلى خطتك؟' : 'This plan was shared by link. Add it to your plan?',
+  importBtn: lang === 'ar' ? 'أضف إلى خطتي' : 'Add to my plan',
+  copied: s.copied, cleared: lang === 'ar' ? 'مُسحت الخطة' : 'Plan cleared',
+  addToPlan: s.addToPlan, inPlan: s.inPlan,
   confirmClear: lang === 'ar' ? 'اضغط مرة أخرى للتأكيد' : 'Tap again to confirm',
 };
 ---

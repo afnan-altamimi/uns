@@ -1,9 +1,9 @@
-import { getSaved, removeSaved, getPlan, addToPlan, removeFromPlan, movePlanStop, clearPlan, onStorageChange } from '../lib/storage';
+import { getSaved, removeSaved, getPlan, inPlan, addToPlan, removeFromPlan, movePlanStop, clearPlan, onStorageChange } from '../lib/storage';
 import { multiStopUrl, formatDistance } from '../lib/geo';
 import { PRIMARY_PROPERTY } from '../config/site';
 import { toast } from './saved-ui';
 
-interface P { n: string; c: string; col: string; lat: number; lng: number; d: number; u: string }
+interface P { n: string; c: string; col: string; lat: number; lng: number; d: number; u: string; i?: string }
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const ID = /^[a-z0-9-]+$/;
 
@@ -33,10 +33,10 @@ export function initPersonal(root: HTMLElement) {
              <button type="button" class="btn btn--ghost btn--icon" data-move="1" data-id="${id}" aria-label="${esc(str.moveDown)}: ${esc(p.n)}" ${i === cur.length - 1 ? 'disabled' : ''}>↓</button>`
           : '';
         return `<li class="pl-item" style="--c:${p.col}">
-          ${mode === 'plan' ? `<span class="pl-item__n" aria-hidden="true">${i + 1}</span>` : '<span class="pl-item__dot" aria-hidden="true"></span>'}
+          ${mode === 'plan' ? `<span class="pl-item__n" aria-hidden="true">${i + 1}</span>` : p.i ? `<img class="pl-item__ph" src="${p.i}" alt="" loading="lazy" decoding="async" width="56" height="56">` : '<span class="pl-item__dot" aria-hidden="true"></span>'}
           <div class="pl-item__body"><a href="${p.u}">${esc(p.n)}</a>
             <span class="pl-item__meta">${esc(p.c)} · ${formatDistance(p.d, lang)} <span class="muted">(${esc(str.straight)})</span></span></div>
-          <div class="pl-item__tools">${move}
+          <div class="pl-item__tools">${move}${mode === 'saved' ? `<button type="button" class="btn btn--ghost btn--icon" data-plan-add="${id}" aria-pressed="${inPlan(id)}" aria-label="${esc(inPlan(id) ? str.inPlan : str.addToPlan)}: ${esc(p.n)}" data-toast="${esc(str.inPlan)}">+</button>` : ''}
             <button type="button" class="btn btn--ghost btn--icon" data-remove="${id}" aria-label="${esc(str.remove)}: ${esc(p.n)}">×</button></div>
         </li>`;
       })
