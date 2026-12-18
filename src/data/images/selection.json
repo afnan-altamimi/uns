@@ -191,9 +191,9 @@
       "en": "The layered stone facade of As-Safiyyah Museum and Park on the First Ring Road"
     },
     "equirect": {
-      "yaw": 0,
-      "fov": 85,
-      "pitch": -8
+      "yaw": 22,
+      "fov": 75,
+      "pitch": 14
     }
   },
   "wadi-al-jinn": {

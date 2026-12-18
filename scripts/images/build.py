@@ -58,7 +58,7 @@ def commons(title):
 
 def view(im, yaw, fov=80, pitch=0.0, W=1600, H=1067):
     """Rectilinear view of an equirectangular 360 panorama, supersampled 2x for smooth edges.
-    yaw is degrees from the image centre (positive turns right), pitch positive looks down."""
+    yaw is degrees from the image centre (positive turns right), pitch positive looks up."""
     import numpy as np
     eq = np.asarray(im)
     h, w = eq.shape[:2]
