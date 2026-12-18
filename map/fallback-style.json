@@ -1,0 +1,17 @@
+{
+  "version": 8,
+  "name": "UNS offline fallback",
+  "glyphs": "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "roads": {
+      "type": "geojson",
+      "data": "/map/roads.geojson",
+      "attribution": "Roads © OpenStreetMap contributors via Overture Maps (ODbL)"
+    }
+  },
+  "layers": [
+    { "id": "background", "type": "background", "paint": { "background-color": "#f3eee4" } },
+    { "id": "roads-minor", "type": "line", "source": "roads", "filter": ["==", ["get", "r"], 3], "paint": { "line-color": "#ffffff", "line-width": ["interpolate", ["linear"], ["zoom"], 11, 0.6, 16, 5] } },
+    { "id": "roads-major", "type": "line", "source": "roads", "filter": ["<=", ["get", "r"], 2], "paint": { "line-color": "#e3d6c0", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 1, 16, 9] } }
+  ]
+}

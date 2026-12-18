@@ -1,0 +1,1 @@
+var e=`/uns/`,t=e.endsWith(`/`)?e:`${e}/`;function n(e){return/^[a-z][a-z0-9+.-]*:/i.test(e)||e.startsWith(`//`)?e:t+e.replace(/^\/+/,``)}export{n as t};
