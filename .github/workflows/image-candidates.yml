@@ -3,8 +3,7 @@ name: Image candidates
 # Runs only on the image-jobs branch: searches freely licensed photos for each
 # place and publishes thumbnails + metadata to the image-candidates branch.
 on:
-  push:
-    branches: [image-jobs]
+  workflow_dispatch:
 
 permissions:
   contents: write

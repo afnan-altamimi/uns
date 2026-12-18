@@ -1,0 +1,31 @@
+name: Image build
+# Downloads the photos chosen in src/data/images/selection.json (free licences only),
+# makes AVIF/WebP sizes and the manifest, and publishes them to the image-assets branch.
+on:
+  push:
+    branches: [image-jobs]
+    paths: ['src/data/images/selection.json', 'scripts/images/build.py', '.github/workflows/image-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow==11.3.0
+      - run: python -c "from PIL import features; assert features.check('avif'), 'no AVIF'"
+      - run: python scripts/images/build.py
+      - name: Publish image assets
+        run: |
+          mkdir -p /tmp/out && cp -r public/images /tmp/out/ && cp src/data/generated/images.json /tmp/out/
+          cd /tmp/out
+          git init -q -b image-assets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Image assets for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" image-assets
