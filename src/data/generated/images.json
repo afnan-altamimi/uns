@@ -3,6 +3,7 @@
   "base": "images/places/masjid-an-nabawi",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -24,6 +25,7 @@
   "base": "images/places/quba-mosque",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -45,6 +47,7 @@
   "base": "images/places/masjid-al-qiblatayn",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -65,6 +68,7 @@
   "base": "images/places/sayyid-al-shuhada-mosque",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -85,6 +89,7 @@
   "base": "images/places/mount-uhud",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -106,6 +111,7 @@
   "base": "images/places/jabal-al-rumah",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -127,6 +133,7 @@
   "base": "images/places/seven-mosques",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -147,6 +154,7 @@
   "base": "images/places/masjid-al-ghamama",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -167,6 +175,7 @@
   "base": "images/places/dar-al-madinah-museum",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -187,6 +196,7 @@
   "base": "images/places/hejaz-railway-museum",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -207,6 +217,7 @@
   "base": "images/places/ghars-well",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -227,6 +238,7 @@
   "base": "images/places/miqat-dhul-hulayfah",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -247,6 +259,7 @@
   "base": "images/places/king-fahd-quran-complex",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -267,6 +280,7 @@
   "base": "images/places/museum-prophets-biography",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -287,6 +301,7 @@
   "base": "images/places/al-mirbad-farm",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -308,6 +323,7 @@
   "base": "images/places/al-rashid-mega-mall",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -328,6 +344,7 @@
   "base": "images/places/king-fahd-park",
   "widths": [
    480,
+   720,
    960
   ],
   "w": 960,
@@ -347,6 +364,7 @@
   "base": "images/places/madinah-arts-center",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -367,6 +385,7 @@
   "base": "images/places/masjid-al-jumuah",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -388,6 +407,7 @@
   "base": "images/places/al-baqi",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -409,6 +429,7 @@
   "base": "images/places/city-haram",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -429,6 +450,7 @@
   "base": "images/places/city-skyline",
   "widths": [
    480,
+   720,
    960,
    1600
   ],
@@ -445,5 +467,252 @@
   "provider": "Wikimedia Commons",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "focus": "50% 40%"
+ },
+ "as-safiyyah-museum": {
+  "base": "images/places/as-safiyyah-museum",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoYABAAPu1orU6ppiSiMAgBMB2JZwC06A8O8kXICwTTjAAA/f8AryvcCHd0Y9+C7UcVocvIN+j8IT5nqV7B+iYOPIOX8qAA",
+  "alt": {
+   "ar": "واجهة متحف وبستان الصافية الحجرية على الطريق الدائري الأول",
+   "en": "The layered stone facade of As-Safiyyah Museum and Park on the First Ring Road"
+  },
+  "credit": "mahmoud12",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Mapillary_(1755929091750801,_0OwKMeCAURqGkLTIEvYJPl)_(mahmoud12)_2026-01-17_04H19M58S000.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "wadi-al-jinn": {
+  "base": "images/places/wadi-al-jinn",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoYABIAPu1kqU2ppaOiMAgBMB2JZQDDNCP/yxBmJPxCXQAgAP3eAi0gwihkdE1AdsUsAkJY1AOKXi0fE7Pss1kNA8sVu9e+8MZGfdE+BkpAAA==",
+  "alt": {
+   "ar": "الطريق بين جبال وادي الجن شمال غرب المدينة",
+   "en": "The road between the mountains of Wadi al-Jinn, north-west of Madinah"
+  },
+  "credit": "khadim-un-nabi Rao",
+  "license": "CC BY-SA 3.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Wadi_Jinn_29_K.m_from_Madina_-_panoramio_(2).jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "dish-ajwa": {
+  "base": "images/places/dish-ajwa",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1205,
+  "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADQBACdASoYABIAPu1sqlEppiOiqAqpMB2JZQDE2A9nO62XqkFvhkkyECZXpS/nYAD+pQ6yzX7VModkXclcKc71kWyGQb5VmK6KVMUxERDMYlebZ4UmIqDc6oguwdCMb88VZRqAVBPVmZo6curMKrvr/6EvphgAAAA=",
+  "alt": {
+   "ar": "تمر العجوة",
+   "en": "Ajwa dates"
+  },
+  "credit": "Abdulaziz Omer",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:%D8%A8%D9%84%D8%AD_%D8%B9%D8%AC%D9%88%D8%A9.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "illustrative": true,
+  "caption": {
+   "ar": "تمر العجوة",
+   "en": "Ajwa dates"
+  }
+ },
+ "dish-dates": {
+  "base": "images/places/dish-dates",
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "w": 960,
+  "h": 639,
+  "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYABAAPu1iqk2ppaQiMAgBMB2JZACdMoADQXl+c5cKHMiQAP1O804jWr6E72oQ60hMpd9oK3X63pWLOsahlp13Uk+EjpCvjQgFsPQ6+kL+6MAA",
+  "alt": {
+   "ar": "صناديق تمور في سوق بالمدينة المنورة",
+   "en": "Trays of dates at a market in Madinah"
+  },
+  "credit": "Adiput (talk)",
+  "license": "Public domain",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Medina_dates_market.JPG",
+  "provider": "Wikimedia Commons",
+  "illustrative": true,
+  "caption": {
+   "ar": "تمور في سوق بالمدينة",
+   "en": "Dates at a Madinah market"
+  }
+ },
+ "dish-breakfast": {
+  "base": "images/places/dish-breakfast",
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "w": 960,
+  "h": 720,
+  "lqip": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBQCdASoYABIAPu1sq1EppiOiqAqpMB2JYwC06AoC56cd6KVgvhfIUF6ZSwJ+EygAAPm3mH8Ck5xsxhWeO7Lt78PwAnF5JbxxqlkIdQbSxdKUaEJ+hmjOMBkGCNsRbVScn4MtjnzFtTvX2K0zUsLpS2CglQnmAAA=",
+  "alt": {
+   "ar": "طبق فول مع خبز وخضار",
+   "en": "Ful medames with bread and vegetables"
+  },
+  "credit": "Zachbe at en.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Ful_medames.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "illustrative": true,
+  "caption": {
+   "ar": "فطور شعبي",
+   "en": "A traditional breakfast"
+  }
+ },
+ "dish-steak": {
+  "base": "images/places/dish-steak",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABwBQCdASoYABIAPu1usFIppiSiqAgBMB2JQBOmXRAy7lNK6mz99lI1Bd12NPRfErTCBL8AAP7o7hrdNBOHGtpZH9mXXZMQ7Y2f3TRTa4bPSIjXfJd1ej0ROC45w8knixaudzwZrT4f8g1qcwx90bQgIFgmIMY3W3GSsvo0TOmxx3+hgAA=",
+  "alt": {
+   "ar": "شريحة لحم مع زبدة الأعشاب وبطاطس",
+   "en": "Steak with herb butter and fries"
+  },
+  "credit": "Arnaud 25",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Bouillon_Chartier_Montparnasse_6.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "illustrative": true,
+  "caption": {
+   "ar": "ستيك مع زبدة الأعشاب",
+   "en": "Steak with herb butter"
+  }
+ },
+ "dish-specialty-coffee": {
+  "base": "images/places/dish-specialty-coffee",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1066,
+  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAwCdASoYABAAPu1oqk6ppiQiMAgBMB2JYwCdABAJ4qL21gh8YZQAAPm8L/YP1R5vJ8nsU3yqs+HGWy1fP4FbPsDo6G00H9HvgAAA",
+  "alt": {
+   "ar": "كوب قهوة مختصة برسمة حليب",
+   "en": "A specialty coffee with latte art"
+  },
+  "credit": "Drew Coffman drewcoffman",
+  "license": "CC0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Two_Hands_Cafe_latte_art_(Unsplash).jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "illustrative": true,
+  "caption": {
+   "ar": "قهوة مختصة",
+   "en": "Specialty coffee"
+  }
+ },
+ "farm-palms": {
+  "base": "images/places/farm-palms",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1197,
+  "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBQCdASoYABIAPu1irVAppSQisBgIATAdiWMAv2shgaIqflDGUw6Z1n2euVdecytaAADc19RztsgIhb4YWek3pf8vwRsbXajZJun/VVwUbsuMjI639oSQWI9BO7CmQBfKoavr/w0J/hAiCWauVgcM4EKwBPUH4UAAAA==",
+  "alt": {
+   "ar": "نخلة تمر محمّلة بالعذوق",
+   "en": "A date palm heavy with fruit"
+  },
+  "credit": "Kerina yin",
+  "license": "CC0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Date_palm_with_fruits.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "illustrative": true,
+  "caption": {
+   "ar": "نخيل التمر",
+   "en": "Date palms"
+  }
+ },
+ "dish-seafood": {
+  "base": "images/places/dish-seafood",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABwBACdASoYABIAPu1kq06ppaOiKA1RMB2JQBdkGggucIy2QWJ2UzmO2yQSaAD+V4oPGuaidRkbHpucn8jRFiM8wI5NfR23O9L4SFtglqdNzr59K7vqPGdZVEtjBY8fOodso1yjDqPPN4MROueyJZIdlznmdJ3Q39et98B30dov8eUZD7LHAAAA",
+  "alt": {
+   "ar": "طبق مأكولات بحرية مشوية",
+   "en": "A platter of grilled seafood"
+  },
+  "credit": "Gerda Arendt",
+  "license": "CC0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Platter_of_grilled_seafood,_Charco_Azul,_La_Palma.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "illustrative": true,
+  "caption": {
+   "ar": "مأكولات بحرية مشوية",
+   "en": "Grilled seafood"
+  }
+ },
+ "dish-saudi-coffee": {
+  "base": "images/places/dish-saudi-coffee",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 2133,
+  "lqip": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADwBQCdASoYACAAPulkqU2pJaQiMBgMASAdCUAVHoIXnzda6wN2VJvGLZjvFBJj0LK/EI9xeTzPIAD944I1ecnfxoLNc4AFj9YLJrbEGpJRa9rjrujH+5rwxxVU9iwO0FrT/d0FWHCcEFuLQKVAJ6Q6NKa8aJDrvgPKIPZX1jHX/36Yf+2nyf2zGx+7nkTP6LmOyDQA7N17vQF2zG9dc2c/gOKg/l/weC6AAA==",
+  "alt": {
+   "ar": "قهوة عربية مع تمر",
+   "en": "Arabic coffee with dates"
+  },
+  "credit": "Slywire",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Arabic_coffee_with_dates.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "illustrative": true,
+  "caption": {
+   "ar": "قهوة عربية وتمر",
+   "en": "Arabic coffee and dates"
+  }
  }
 }

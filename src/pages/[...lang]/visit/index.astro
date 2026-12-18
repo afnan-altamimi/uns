@@ -38,7 +38,6 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       <p class="lead">{G.visitLead}</p>
       <nav class="v-jump" aria-label={G.jump}>
         {jump.map((j) => <a class="chip" href={`#${j.id}`} data-jump={j.id}>{j.label}</a>)}
-        {SEASON && <a class="chip" href="#season" data-jump="season" data-live-from={SEASON.from} data-live-to={SEASON.to}>{G.seasonNow}</a>}
       </nav>
     </div>
   </header>
@@ -104,29 +103,26 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
     </div>
   </section>
   {SEASON && (
-    <section id="season" class="section v-season section--dark" data-live-from={SEASON.from} data-live-to={SEASON.to}>
-      <div class="container">
-        <div class="v-season__head">
-          <p class="eyebrow">{G.seasonNow}</p>
-          <h2>{SEASON.title[lang]}</h2>
-          <p class="muted">{SEASON.summary[lang]}</p>
-        </div>
-        <ol class="v-hl">
-          {SEASON.highlights.map((h) => {
-            const p = h.place ? PLACE_BY_ID.get(h.place) : undefined;
-            return (
-              <li data-live-from={h.from} data-live-to={h.to}>
-                <span class="v-hl__when">{h.when[lang]}</span>
-                <strong>{h.title[lang]}</strong>
-                {(h.note?.[lang] || p) && <span class="v-hl__note">{h.note?.[lang]}{p && <> {h.note?.[lang] ? '· ' : ''}<a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a></>}</span>}
-              </li>
-            );
-          })}
-        </ol>
-        <p class="v-season__foot">
-          <a class="btn btn--outline-light" href={SEASON.link} target="_blank" rel="noopener">{G.seasonLink} <span class="arrow" aria-hidden="true">→</span></a>
-          <span class="small muted">{ar ? 'المواعيد تتغير؛ راجع التقويم الرسمي قبل الذهاب.' : 'Dates change; check the official calendar before you go.'}</span>
-        </p>
+    <section id="season" class="section--tight v-season" data-live-from={SEASON.from} data-live-to={SEASON.to}>
+      <div class="container narrow">
+        <details class="v-prac__sec">
+          <summary><Icon name="info" /> <span>{ar ? 'فعاليات تقام حاليًا (معلومة إضافية)' : 'Events on at the moment (extra)'}</span></summary>
+          <div class="v-prac__body">
+            <p><strong>{SEASON.title[lang]}</strong> · {SEASON.summary[lang]}</p>
+            <ul class="v-hl">
+              {SEASON.highlights.map((h) => {
+                const p = h.place ? PLACE_BY_ID.get(h.place) : undefined;
+                return (
+                  <li data-live-from={h.from} data-live-to={h.to}>
+                    <strong>{h.title[lang]}</strong> <span class="muted">({h.when[lang]})</span>
+                    {p && <> · <a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a></>}
+                  </li>
+                );
+              })}
+            </ul>
+            <p class="small muted"><a href={SEASON.link} target="_blank" rel="noopener">{G.seasonLink}</a> · {ar ? 'المواعيد تتغير؛ راجع التقويم الرسمي قبل الذهاب.' : 'Dates change; check the official calendar before you go.'}</p>
+          </div>
+        </details>
       </div>
     </section>
   )}
@@ -153,15 +149,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   .v-head { padding-block: clamp(3rem, 1rem + 6vw, 7rem) var(--space-6); }
   .v-head h1 { font-size: var(--t-xxl); margin-bottom: var(--space-4); }
   .v-jump { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: var(--space-6); }
-  .v-season__head { max-width: 60ch; margin-bottom: var(--space-6); }
-  .v-season__head h2 { font-size: var(--t-xl); }
-  .v-hl { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line-dark); }
-  @media (min-width: 900px) { .v-hl { grid-template-columns: repeat(2, 1fr); column-gap: var(--space-7); } }
-  .v-hl li { display: grid; gap: 0.2rem; padding-block: var(--space-4); border-bottom: 1px solid var(--line-dark); }
-  .v-hl__when { font-size: 0.8rem; color: var(--sand); font-weight: 600; }
-  .v-hl strong { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; }
-  .v-hl__note { font-size: 0.92rem; color: var(--on-dark-muted); }
-  .v-season__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin: var(--space-6) 0 0; }
+  .v-hl { padding-inline-start: 1.1rem; display: grid; gap: 0.35rem; }
   .v-plans { border-bottom: 1px solid var(--line); }
   .v-mine__grid { display: grid; gap: var(--space-8); }
   @media (min-width: 980px) { .v-mine__grid { grid-template-columns: 1fr 1fr; gap: var(--space-7); } }

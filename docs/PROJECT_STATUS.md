@@ -3,11 +3,19 @@
 _Last updated: 2026-12-18 · branch `develop` · Phase One_
 
 ## Done
+- **Second visual pass** (owner message 2026-12-18 11:02Z, full authority): Discover is one page whose themes are
+  filter chips (`/discover/?t=<theme>`, old `/discover/<theme>/` forwards); wider licensed photo search (Commons
+  text/geo, Openverse, views cut from CC BY-SA 360° panoramas: As-Safiyyah facade, Wadi al-Jinn); labelled
+  illustrations (`dish-*`, `farm-*`) for venues with no photo of their own; creators' TikTok clips on place pages
+  through TikTok's official player, loaded only on tap; light typographic tiles instead of dark ones; season block
+  folded into a closed "extra" item; first Discover rows load eagerly; per-card backdrop blur removed (WebKit
+  scrolling). Deployed-site performance measured in Actions (`docs/perf/live.cjs`, results on branch
+  `perf-results`, summary in PERFORMANCE.md).
 - **Visual content and customer-experience overhaul** (owner brief 2026-12-18, full authority): real licensed
   photos (Wikimedia Commons, each checked by eye to show the right place; source, author and licence in
   `src/data/generated/images.json` and on each place page) for the main landmarks; Discover reorganised as photo
   rows by theme (not to miss, experiences, restaurants, coffee and breakfast, families, nature and views, shopping,
-  historic and sacred) with a page per theme (`/discover/<theme>/`) and one search; photo-first cards with save and
+  historic and sacred) and one search; photo-first cards with save and
   "on the map" in place; place pages lead with the photo, sources folded into "Details and sources"; outings are
   called experiences and show stop photos; "my outing" is "my plan"; map list and card show photos and one
   Directions button; home after the hero is three photo blocks with no dates; year-round content (winter wording and
@@ -39,7 +47,7 @@ _Last updated: 2026-12-18 · branch `develop` · Phase One_
 - Docs: this folder, README, CLAUDE.md.
 
 ## Planned / open (Phase One backlog)
-See [ROADMAP.md](ROADMAP.md). Main items: photos for places Commons does not cover (restaurants, cafés, As-Safiyyah, markets), field verification of 14 places, opening hours from
+See [ROADMAP.md](ROADMAP.md). Main items: own photos for venues that still only have an illustration or videos (restaurants, cafés, markets, Maqsad Quba, Al-Hayy, Social Farm, Jabal Ayr), field verification of 14 places, opening hours from
 official sources, more places near UNS, contact channel.
 
 28 places are hidden as drafts until a second source confirms their location (see `UNCONFIRMED` in `scripts/authoring/run_all.py`, decision #18). Overture business points proved unreliable; confirm new places against a Google-derived listing or OSM before publishing.

@@ -3,8 +3,8 @@
 import Card from './Card.astro';
 import { href, type Lang } from '../../i18n/ui';
 import type { Pick } from '../../lib/themes';
-interface Props { lang: Lang; id: string; title: string; line?: string; picks: Pick[]; all?: string; limit?: number; eagerFirst?: boolean; tone?: 'light' | 'dark' }
-const { lang, id, title, line, picks, all, limit = 10, eagerFirst = false, tone = 'light' } = Astro.props;
+interface Props { lang: Lang; id: string; title: string; line?: string; picks: Pick[]; all?: string; allLabel?: string; limit?: number; eagerFirst?: boolean; tone?: 'light' | 'dark' }
+const { lang, id, title, line, picks, all, allLabel, limit = 10, eagerFirst = false, tone = 'light' } = Astro.props;
 const shown = picks.slice(0, limit);
 ---
 {shown.length > 0 && (
@@ -14,11 +14,11 @@ const shown = picks.slice(0, limit);
         <h2 id={`${id}-h`}>{title}</h2>
         {line && <p>{line}</p>}
       </div>
-      {all && picks.length > 3 && <a class="rail__all" href={href(lang, all)}>{lang === 'ar' ? 'عرض الكل' : 'See all'} <span class="arrow" aria-hidden="true">→</span></a>}
+      {all && picks.length > 3 && <a class="rail__all" href={all.includes('?') ? all : href(lang, all)} data-show-theme={id}>{allLabel ?? (lang === 'ar' ? 'عرض الكل' : 'See all')} <span class="arrow" aria-hidden="true">→</span></a>}
     </div>
     <div class="rail__scroller">
       <ul class="rail__list">
-        {shown.map((p, i) => <li><Card lang={lang} pick={p} eager={eagerFirst && i < 2} /></li>)}
+        {shown.map((p, i) => <li><Card lang={lang} pick={p} eager={eagerFirst && i < 3} /></li>)}
       </ul>
     </div>
   </section>

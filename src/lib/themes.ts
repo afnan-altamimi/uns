@@ -6,7 +6,7 @@
 import { PLACES, DISCOVER_PLACES, OUTINGS, PLACE_BY_ID, COLLECTIONS } from './data';
 import { discoverType } from './guide-core';
 import { entries } from './guide';
-import { hasPhoto, photoOf, type Photo } from './photos';
+import { visualOf, visualRank, type Photo } from './photos';
 import type { EnrichedPlace } from './places-core';
 import type { Outing } from './schema';
 
@@ -50,21 +50,37 @@ const RULES: Record<ThemeId, (p: EnrichedPlace) => boolean> = {
 
 /** A pick's photo: its own, or (for an experience) the first stop that has one. */
 export function pickPhoto(x: Pick): Photo | undefined {
-  if (x.kind === 'place') return photoOf(x.id);
+  if (x.kind === 'place') return visualOf(x.id);
   for (const s of x.outing.stops) {
-    const ph = photoOf(s.place);
+    const ph = visualOf(s.place);
+    if (ph && !ph.illustrative) return ph;
+  }
+  for (const s of x.outing.stops) {
+    const ph = visualOf(s.place);
     if (ph) return ph;
   }
   return undefined;
 }
 
+const pickRank = (x: Pick) => { const p = pickPhoto(x); return p ? (p.illustrative ? 1 : 2) : 0; };
+
+/** Theme ids a place or experience belongs to (for in-page filtering). */
+export function themesOf(x: Pick): ThemeId[] {
+  return THEMES.filter((t) => themePicks(t.id).some((y) => y.kind === x.kind && y.id === x.id)).map((t) => t.id);
+}
+
+const cache = new Map<ThemeId, Pick[]>();
 export function themePicks(id: ThemeId): Pick[] {
-  const places = POOL.filter(RULES[id]).sort((a, b) => Number(hasPhoto(b.id)) - Number(hasPhoto(a.id)) || Number(b.featured) - Number(a.featured) || a.distanceM - b.distanceM);
+  if (!cache.has(id)) cache.set(id, computePicks(id));
+  return cache.get(id)!;
+}
+function computePicks(id: ThemeId): Pick[] {
+  const places = POOL.filter(RULES[id]).sort((a, b) => visualRank(b.id) - visualRank(a.id) || Number(b.featured) - Number(a.featured) || a.distanceM - b.distanceM);
   const picks: Pick[] = places.map((p) => ({ kind: 'place', id: p.id, place: p }));
   if (id === 'experiences') {
     const outs: Pick[] = OUTINGS.map((o) => ({ kind: 'outing', id: o.id, outing: o }));
     // Experiences with a photo lead; places follow.
-    return [...outs, ...picks].sort((a, b) => Number(!!pickPhoto(b)) - Number(!!pickPhoto(a)));
+    return [...outs, ...picks].sort((a, b) => pickRank(b) - pickRank(a));
   }
   return picks;
 }
@@ -87,5 +103,5 @@ export function searchPicks(): { pick: Pick; q: string }[] {
     if (e.kind === 'outing') out.push({ pick: { kind: 'outing', id: e.id, outing: e.outing! }, q: e.q });
     else if (e.kind === 'place') out.push({ pick: { kind: 'place', id: e.id, place: e.place! }, q: e.q });
   }
-  return out.sort((a, b) => Number(!!pickPhoto(b.pick)) - Number(!!pickPhoto(a.pick)));
+  return out.sort((a, b) => pickRank(b.pick) - pickRank(a.pick));
 }

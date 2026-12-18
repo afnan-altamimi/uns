@@ -30,7 +30,7 @@ const tiles = THEMES.filter((th) => th.id !== 'must-see').map((th) => {
 const mapPhoto = photoOf('city-skyline') ?? photoOf('city-haram');
 ---
 <div class="after">
-  <Rail lang={lang} id="must-see" title={ar ? 'أماكن لا تفوتك' : 'Not to miss'} line={ar ? 'ابدأ من هنا: ما يأتي الزائر من أجله.' : 'Start here: what visitors come for.'} picks={must} all="discover/must-see" tone="dark" />
+  <Rail lang={lang} id="must-see" title={ar ? 'أماكن لا تفوتك' : 'Not to miss'} line={ar ? 'ابدأ من هنا: ما يأتي الزائر من أجله.' : 'Start here: what visitors come for.'} picks={must} all={`${href(lang, 'discover')}?t=must-see`} tone="dark" />
 
   <section class="themes" aria-labelledby="themes-h">
     <div class="container">
@@ -38,7 +38,7 @@ const mapPhoto = photoOf('city-skyline') ?? photoOf('city-haram');
       <ul class="themes__grid">
         {tiles.map(({ th, photo }) => (
           <li>
-            <a class="tile" href={href(lang, `discover/${th.id}`)}>
+            <a class="tile" href={`${href(lang, 'discover')}?t=${th.id}`}>
               {photo ? <Photo photo={photo} lang={lang} ratio="4 / 3" sizes="(min-width: 1000px) 25vw, 50vw" class="tile__ph" /> : <span class="tile__blank" aria-hidden="true"></span>}
               <span class="tile__t">{th.title[lang]}</span>
             </a>
@@ -72,7 +72,7 @@ const mapPhoto = photoOf('city-skyline') ?? photoOf('city-haram');
   .tile { position: relative; display: block; border-radius: var(--radius-l); overflow: hidden; color: #fff; text-decoration: none; isolation: isolate; }
   .tile :global(.tile__ph img) { transition: transform 0.9s var(--ease); }
   .tile:hover :global(.tile__ph img) { transform: scale(1.05); }
-  .tile__blank { display: block; aspect-ratio: 4 / 3; background: linear-gradient(160deg, var(--olive-700), var(--night)); }
+  .tile__blank { display: block; aspect-ratio: 4 / 3; background: radial-gradient(circle at 85% 0%, rgba(255,255,255,0.55), transparent 60%), linear-gradient(160deg, color-mix(in srgb, var(--sand) 55%, var(--paper)), color-mix(in srgb, var(--olive-700) 16%, var(--sand))); }
   .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22, 25, 19, 0.78), rgba(22, 25, 19, 0) 60%); z-index: 1; }
   .tile__t { position: absolute; inset-inline: 0.9rem; bottom: 0.8rem; z-index: 2; font-family: var(--font-display); font-weight: 500; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem); line-height: 1.25; }
   .themes__all { margin: var(--space-5) 0 0; }

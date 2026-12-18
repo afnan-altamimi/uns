@@ -1,61 +1,14 @@
 ---
-/** One Discover theme as a photo grid, with the other themes one tap away. */
-import Base from '../../../layouts/Base.astro';
-import Card from '../../../components/guide/Card.astro';
-import { t, href, type Lang } from '../../../i18n/ui';
-import { THEMES, themePicks, type Theme } from '../../../lib/themes';
-
+/** Old theme pages (2026-12-18 morning) now open the same view inside Discover. */
+import Redirect from '../../../components/Redirect.astro';
+import { href, type Lang } from '../../../i18n/ui';
+import { THEMES } from '../../../lib/themes';
 export function getStaticPaths() {
-  return THEMES.filter((th) => themePicks(th.id).length > 0).flatMap((th) => [
-    { params: { lang: undefined, theme: th.id }, props: { lang: 'ar' as Lang, th } },
-    { params: { lang: 'en', theme: th.id }, props: { lang: 'en' as Lang, th } },
+  return THEMES.flatMap((th) => [
+    { params: { lang: undefined, theme: th.id }, props: { lang: 'ar' as Lang, id: th.id } },
+    { params: { lang: 'en', theme: th.id }, props: { lang: 'en' as Lang, id: th.id } },
   ]);
 }
-const { lang, th } = Astro.props as { lang: Lang; th: Theme };
-const s = t(lang);
-const ar = lang === 'ar';
-const picks = themePicks(th.id);
-const nf = new Intl.NumberFormat(ar ? 'ar-SA' : 'en');
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: th.title[lang],
-  itemListElement: picks.filter((x) => x.kind === 'place').map((x, i) => ({
-    '@type': 'ListItem', position: i + 1, name: x.place.name[lang], url: new URL(href(lang, `places/${x.place.slug}`), Astro.site).href,
-  })),
-};
+const { lang, id } = Astro.props as { lang: Lang; id: string };
 ---
-<Base lang={lang} title={th.title[lang]} description={th.line[lang]} active="discover" jsonLd={jsonLd}>
-  <div class="theme container">
-    <nav class="crumbs" aria-label={ar ? 'مسار التصفح' : 'Breadcrumb'}><a href={href(lang, 'discover')}>{s.nav.discover}</a></nav>
-    <header class="theme__head">
-      <h1>{th.title[lang]}</h1>
-      <p>{th.line[lang]} <span class="theme__n">{ar ? `${nf.format(picks.length)} اختيارًا` : `${picks.length} picks`}</span></p>
-    </header>
-    <nav class="theme__others" aria-label={ar ? 'مواضيع أخرى' : 'Other themes'}>
-      {THEMES.filter((x) => themePicks(x.id).length > 0).map((x) => (
-        <a href={href(lang, `discover/${x.id}`)} aria-current={x.id === th.id ? 'page' : undefined}>{x.title[lang]}</a>
-      ))}
-    </nav>
-    <ul class="theme__grid">
-      {picks.map((x, i) => <li><Card lang={lang} pick={x} size="grid" eager={i < 2} /></li>)}
-    </ul>
-    <p class="small theme__note">{s.editorialNote} {s.straightLineNote}</p>
-  </div>
-</Base>
-<style>
-  .theme { padding-block: clamp(1.5rem, 1rem + 3vw, 3.5rem) var(--section); }
-  .crumbs { font-size: 0.85rem; margin-bottom: 0.5rem; }
-  .crumbs a { color: var(--olive-700); text-decoration: none; }
-  .theme__head h1 { font-size: var(--t-xl); margin: 0 0 0.4rem; }
-  .theme__head p { color: var(--muted); margin: 0; }
-  .theme__n { color: var(--brown-700); font-size: 0.85rem; white-space: nowrap; }
-  .theme__others { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; margin: 1.25rem calc(-1 * var(--gutter)) 1.5rem; padding: 0.25rem var(--gutter); }
-  .theme__others::-webkit-scrollbar { display: none; }
-  .theme__others a { white-space: nowrap; font-size: 0.85rem; text-decoration: none; color: var(--charcoal); border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 0.9rem; min-height: 40px; display: inline-flex; align-items: center; }
-  .theme__others a[aria-current='page'] { background: var(--night); border-color: var(--night); color: var(--ivory); }
-  .theme__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 700px) { .theme__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) { .theme__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .theme__note { margin-top: var(--space-6); color: var(--muted); }
-</style>
+<Redirect to={`${href(lang, 'discover')}?t=${id}`} hash="" />

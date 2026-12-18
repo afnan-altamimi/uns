@@ -3,8 +3,9 @@ import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
 import SaveButton from '../../../components/SaveButton.astro';
 import Photo from '../../../components/Photo.astro';
+import Videos from '../../../components/guide/Videos.astro';
 import Card from '../../../components/guide/Card.astro';
-import { photoOf, fallbackSrc } from '../../../lib/photos';
+import { visualOf, visualRank, fallbackSrc } from '../../../lib/photos';
 import { THEMES, themePicks } from '../../../lib/themes';
 import { t, href, type Lang } from '../../../i18n/ui';
 import { PLACES, OUTINGS_FOR, TASTES } from '../../../lib/data';
@@ -32,18 +33,18 @@ const crumb = dtype === 'service'
   ? { label: s.nav.map, url: `${href(lang, 'map')}?type=service` }
   : (() => {
       const th = THEMES.find((x) => x.id !== 'must-see' && themePicks(x.id).some((k) => k.id === p.id));
-      return th ? { label: th.title[lang], url: href(lang, `discover/${th.id}`) } : { label: s.nav.discover, url: href(lang, 'discover') };
+      return th ? { label: th.title[lang], url: `${href(lang, 'discover')}?t=${th.id}` } : { label: s.nav.discover, url: href(lang, 'discover') };
     })();
 const outings = OUTINGS_FOR(p.id);
 const tastes = TASTES.filter((x) => x.where.some((w) => w.place === p.id));
 const platformName: Record<string, string> = { tiktok: 'TikTok', instagram: 'Instagram', snapchat: 'Snapchat', x: 'X', youtube: 'YouTube', web: 'Web' };
 const nearby = PLACES.filter((x) => x.id !== p.id && (dtype === 'service' || discoverType(x.category) !== 'service'))
   .map((x) => ({ x, d: haversine(p.lat, p.lng, x.lat, x.lng) }))
-  .sort((a, b) => Number(!!photoOf(b.x.id)) - Number(!!photoOf(a.x.id)) || a.d - b.d)
+  .sort((a, b) => visualRank(b.x.id) - visualRank(a.x.id) || a.d - b.d)
   .filter((n) => n.d < 6000)
   .slice(0, 4)
   .map(({ x }) => x);
-const photo = photoOf(p.id);
+const photo = visualOf(p.id);
 const fmtDate = (d: string) => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA-u-ca-gregory' : 'en-GB', { dateStyle: 'long' }).format(new Date(d));
 
 const schemaType: Record<string, string> = {
@@ -104,6 +105,7 @@ const ar = lang === 'ar';
       {photo
         ? <Photo photo={photo} lang={lang} eager ratio="16 / 9" sizes="(min-width: 1320px) 1320px, 100vw" class="place__photo" />
         : <div class="place__blank" aria-hidden="true"><span>{p.name[lang]}</span></div>}
+      {photo?.illustrative && <p class="place__ill">{ar ? 'صورة توضيحية لما يقدّمه المكان، وليست صورة المكان نفسه.' : 'An illustration of what the place serves, not a photo of the place itself.'}</p>}
     </div>
 
     <div class="container place__wrap">
@@ -149,6 +151,8 @@ const ar = lang === 'ar';
           </dl>
         )}
         {!p.hours?.[lang] && dtype !== 'landmark' && <p class="small muted">{ar ? 'تأكد من ساعات العمل قبل الذهاب.' : 'Check opening hours before you go.'}</p>}
+
+        <Videos lang={lang} social={p.social} name={p.name[lang]} />
 
         {outings.length > 0 && (
           <section aria-labelledby="exp-h">
@@ -197,7 +201,7 @@ const ar = lang === 'ar';
             </>
           )}
           {photo && (
-            <p class="small">{ar ? 'الصورة' : 'Photo'}: <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}</a> : photo.license}</p>
+            <p class="small">{photo.illustrative ? (ar ? 'صورة توضيحية' : 'Illustration') : (ar ? 'الصورة' : 'Photo')}: <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}</a> : photo.license}</p>
           )}
           <p class="small muted">{(s.editorialBasis as Record<string, string>)[p.editorialBasis]} · {s.editorialNote} {walkable ? s.walkRouteNote : s.straightLineNote}</p>
         </div>
@@ -211,8 +215,12 @@ const ar = lang === 'ar';
   .place__hero { max-width: var(--container); margin-inline: auto; }
   .place__hero :global(.place__photo) { aspect-ratio: 4 / 3; }
   @media (min-width: 760px) { .place__hero { padding: var(--space-4) var(--gutter) 0; } .place__hero :global(.place__photo) { aspect-ratio: 21 / 9; border-radius: var(--radius-l); } .place__blank { border-radius: var(--radius-l); } }
-  .place__blank { aspect-ratio: 21 / 9; min-height: 220px; background: radial-gradient(circle at 80% 10%, color-mix(in srgb, var(--c) 40%, transparent), transparent 60%), linear-gradient(160deg, var(--olive-800), var(--night)); display: flex; align-items: flex-end; padding: var(--gutter); }
-  .place__blank span { font-family: var(--font-display); font-weight: 300; font-size: var(--t-l); color: var(--sand); }
+  .place__hero { position: relative; }
+  .place__ill { position: absolute; bottom: 0.6rem; inset-inline-start: calc(var(--gutter) + 0.6rem); margin: 0; font-size: 0.72rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: rgba(22, 25, 19, 0.65); color: #fff; }
+  @media (max-width: 759px) { .place__ill { inset-inline-start: 0.6rem; } }
+  .place__blank { min-height: 200px; background: radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--c) 30%, transparent), transparent 65%), linear-gradient(160deg, var(--paper), color-mix(in srgb, var(--c) 14%, var(--ivory))); display: flex; align-items: flex-end; padding: var(--gutter); }
+  @media (min-width: 760px) { .place__blank { aspect-ratio: 21 / 9; min-height: 0; } }
+  .place__blank span { font-family: var(--font-display); font-weight: 300; font-size: var(--t-l); color: color-mix(in srgb, var(--c) 55%, var(--night)); }
   .crumbs { display: flex; gap: 0.6rem; color: var(--muted); margin: var(--space-4) 0 var(--space-4); }
   .crumbs a { color: var(--muted); text-decoration: none; }
   .crumbs a:hover { color: var(--olive-900); }
@@ -226,7 +234,7 @@ const ar = lang === 'ar';
   .place__walk { display: inline-flex; gap: 0.3rem; align-items: center; color: var(--olive-700); }
   .place__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-5); }
   .place__actions :global([aria-pressed='true'] svg) { fill: currentColor; }
-  .place__body { max-width: 46rem; margin-top: var(--space-6); display: grid; gap: var(--space-5); }
+  .place__body { max-width: 46rem; margin-top: var(--space-6); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
   .place__body h2, .place__near h2 { font-size: var(--t-m); margin: 0 0 var(--space-2); }
   .place__body p { font-size: 1.05rem; margin: 0 0 var(--space-3); }
   .try { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: 0.35rem; }

@@ -49,9 +49,10 @@ for (const p of pages) {
 
 // Pages from before the 2026-12 rebuild forward to their new home.
 const moved: [string, RegExp][] = [
-  ['restaurants/', /\/discover\/restaurants\/$/],
-  ['en/heritage/', /\/en\/discover\/landmarks\/$/],
-  ['cafes/', /\/discover\/coffee\/$/],
+  ['restaurants/', /\/discover\/\?t=restaurants$/],
+  ['en/heritage/', /\/en\/discover\/\?t=landmarks$/],
+  ['cafes/', /\/discover\/\?t=coffee$/],
+  ['en/discover/coffee/', /\/en\/discover\/\?t=coffee$/],
   ['around/', /\/map\/\?(near=uns|r=5)$/],
   ['essentials/', /\/visit\/#practical$/],
   ['en/saved/', /\/en\/visit\/#saved$/],
@@ -67,7 +68,7 @@ for (const [from, to] of moved) {
 }
 
 test.describe('discover', () => {
-  test('opens with photo rows by theme, each with its own page', async ({ page }) => {
+  test('opens with photo rows by theme, filtered in place without a separate page', async ({ page }) => {
     await page.goto('/en/discover/');
     const rows = page.locator('[data-rows] .rail');
     expect(await rows.count()).toBeGreaterThanOrEqual(6);
@@ -75,8 +76,15 @@ test.describe('discover', () => {
     // No dated or seasonal collection is part of the permanent guide.
     await expect(page.locator('main')).not.toContainText(/winter/i);
     await page.locator('[data-rows] .rail a.rail__all').first().click();
-    await expect(page).toHaveURL(/\/en\/discover\/must-see\/$/);
-    expect(await page.locator('.theme__grid .card').count()).toBeGreaterThan(3);
+    await expect(page).toHaveURL(/\/en\/discover\/\?t=must-see$/);
+    await expect(page.locator('[data-rows]')).toBeHidden();
+    expect(await page.locator('[data-grid] .hit').count()).toBeGreaterThan(3);
+    await expect(page.locator('[data-chips] [aria-current="true"]')).toHaveCount(1);
+    // A chip switches theme in place; "All" returns to the rows.
+    await page.locator('[data-chips] a[data-theme="coffee"]').click();
+    await expect(page).toHaveURL(/\?t=coffee$/);
+    await page.locator('[data-chips] a[data-theme=""]').click();
+    await expect(page.locator('[data-rows]')).toBeVisible();
   });
 
   test('one search finds experiences and places, and clears back to the rows', async ({ page }) => {
@@ -99,8 +107,8 @@ test.describe('discover', () => {
   });
 
   test('every card has save and show-on-map in place', async ({ page }) => {
-    await page.goto('/en/discover/coffee/');
-    const card = page.locator('.theme__grid .card').first();
+    await page.goto('/en/discover/?t=coffee');
+    const card = page.locator('[data-grid] .hit').first();
     await expect(card.locator('a[href*="/en/map/?place="]')).toHaveCount(1);
     await expect(card.locator('[data-save]')).toHaveCount(1);
   });
@@ -231,3 +239,15 @@ test('main landmarks show a licensed photo with its credit', async ({ page }) =>
   await expect(page.locator('details#sources a[href*="commons.wikimedia.org"]').first()).toBeVisible();
 });
 
+
+test('a venue without its own photo shows a labelled illustration and tap-to-load videos', async ({ page }) => {
+  await page.goto('/en/places/swiss-butter/');
+  await expect(page.locator('.place__ill')).toContainText(/not a photo of the place itself/);
+  await page.goto('/en/places/social-farm/');
+  await expect(page.locator('.vid__poster').first()).toBeVisible();
+  // Nothing is requested from TikTok until the visitor taps.
+  await expect(page.locator('iframe[src*="tiktok.com"]')).toHaveCount(0);
+  await page.route(/tiktok\.com/, (r) => r.abort());
+  await page.locator('[data-vid-play]').first().click();
+  await expect(page.locator('iframe[src*="tiktok.com/player/v1/"]')).toHaveCount(1);
+});

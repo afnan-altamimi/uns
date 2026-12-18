@@ -42,7 +42,7 @@ const jsonLd = {
     <header class="o-hero section--dark">
       <div class="container o-hero__grid">
         <div class="o-hero__text">
-          <p class="eyebrow"><a href={href(lang, 'discover/experiences')}>{G.outing}</a> · {o.area[lang]}</p>
+          <p class="eyebrow"><a href={`${href(lang, 'discover')}?t=experiences`}>{G.outing}</a> · {o.area[lang]}</p>
           <h1>{o.title[lang]}</h1>
           <p class="o-promise">{o.promise[lang]}</p>
           <dl class="o-facts">
@@ -130,7 +130,7 @@ const jsonLd = {
         <ul class="o-more__list">
           {nextTwo.map((x) => <li><Card lang={lang} pick={{ kind: 'outing', id: x.id, outing: x }} size="wide" /></li>)}
         </ul>
-        <a class="link-arrow" href={href(lang, 'discover/experiences')}>{ar ? 'كل التجارب' : 'All experiences'} <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="link-arrow" href={`${href(lang, 'discover')}?t=experiences`}>{ar ? 'كل التجارب' : 'All experiences'} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </section>
   </article>

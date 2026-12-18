@@ -96,3 +96,24 @@ closing scene.
 | both | GL draws when idle / past the hero | 0 | 0 |
 
 Scroll fps on desktop moves within run-to-run noise on the software renderer; the rest is unchanged or better.
+
+## Deployed site (2026-12-18, `docs/perf/live.cjs` in GitHub Actions against https://afnan-altamimi.github.io/uns/)
+Runs on a GitHub runner: Android = Chromium, Pixel 7 profile, CPU 4× slower, ~9 Mbps / 60 ms; iPhone = WebKit,
+iPhone 14 profile. Neither has a GPU, so WebGL and compositing are software-rendered: absolute scroll numbers are
+pessimistic, compare runs with each other. Raw data on branch `perf-results`. Baseline = commit f678c32.
+
+| Measure | Android baseline | iPhone (WebKit) baseline |
+| --- | --- | --- |
+| Home, cold: first paint / largest paint | 0.58 s / 1.36 s | 0.24 s / 3.7 s |
+| Discover: photos in view loaded at load | 7 of 7 | 2 of 7 |
+| Discover scroll: fps / frames > 33 ms | 60 / 0 | 22 / 70 |
+| Home (hero) scroll: fps | 44 | 7.5 (software WebGL) |
+| Tap → next frame: save / search / map chip | 55 / 44 / 231 ms | 93 / 78 / 148 ms |
+| Section change: Discover→Map / Map→Visit / Visit→Discover | 0.50 / 1.56 / 0.43 s | 0.20 / 0.52 / 0.23 s |
+| Map: main-thread blocking during load | 1.45 s (MapLibre compile + software GL) | — |
+| JS heap after home scroll | 7.8 MB | n/a |
+
+Changes from these numbers: the first two Discover rows load their first three photos eagerly (WebKit left them
+lazy); per-card `backdrop-filter` blur removed (dozens of blur layers per page cost WebKit scrolling); a 720 px
+image size for phone cards (was 960); TikTok players load only on tap. The run now also records a plain-page
+scroll on each engine (calibration for the runner) and which hero mode ran (3D or still).

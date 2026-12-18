@@ -1,0 +1,63 @@
+---
+/**
+ * Short videos of the place, embedded with TikTok's official Embed Player
+ * (https://developers.tiktok.com/docs/en/embed-player). Nothing is loaded from
+ * TikTok until the visitor taps a video: a light poster with the creator's name
+ * stands in, so the page stays fast and no third-party request happens on view.
+ */
+import type { Lang } from '../../i18n/ui';
+import Icon from '../Icon.astro';
+interface Social { url: string; platform: string; creator: string; date?: string; paid?: boolean }
+interface Props { lang: Lang; social: Social[]; name: string }
+const { lang, social, name } = Astro.props;
+const ar = lang === 'ar';
+const vids = social
+  .filter((x) => x.platform === 'tiktok')
+  .map((x) => ({ ...x, vid: x.url.match(/\/video\/(\d{8,})/)?.[1] }))
+  .filter((x) => x.vid)
+  .slice(0, 3);
+---
+{vids.length > 0 && (
+  <section class="vids" aria-labelledby="vids-h">
+    <h2 id="vids-h">{ar ? 'شاهد المكان' : 'See the place'}</h2>
+    <p class="small muted">{ar ? 'مقاطع نشرها أصحابها على تيك توك، تُعرض عبر مشغّل تيك توك الرسمي ولا تُحمَّل إلا عند الضغط.' : 'Clips their creators posted on TikTok, shown with TikTok\'s official player and loaded only when you tap.'}</p>
+    <ul class="vids__list">
+      {vids.map((v) => (
+        <li class="vid" data-vid={v.vid}>
+          <button type="button" class="vid__poster" data-vid-play aria-label={`${ar ? 'تشغيل فيديو' : 'Play video'}: ${name} · @${v.creator.replace(/^@/, '')}`}>
+            <span class="vid__play" aria-hidden="true"><Icon name="play" size={26} /></span>
+            <span class="vid__by">@{v.creator.replace(/^@/, '')}</span>
+            <span class="vid__src">TikTok{v.paid ? (ar ? ' · محتوى مدفوع' : ' · paid post') : ''}</span>
+          </button>
+          <a class="vid__link small" href={v.url} target="_blank" rel="noopener nofollow">{ar ? 'افتح في تيك توك' : 'Open in TikTok'}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<script>
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-vid-play]');
+    if (!b) return;
+    const li = b.closest<HTMLElement>('[data-vid]')!;
+    const f = document.createElement('iframe');
+    f.src = `https://www.tiktok.com/player/v1/${li.dataset.vid}?autoplay=1&rel=0&description=1&music_info=0`;
+    f.title = b.getAttribute('aria-label') ?? 'TikTok';
+    f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
+    f.setAttribute('allowfullscreen', '');
+    f.className = 'vid__frame';
+    b.replaceWith(f);
+  });
+</script>
+<style>
+  .vids { margin-top: 2.5rem; min-width: 0; max-width: 100%; overflow: hidden; }
+  .vids__list { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(15rem, 62vw); gap: 0.9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.4rem; }
+  .vid { scroll-snap-align: start; display: grid; gap: 0.4rem; }
+  .vid__poster, .vid__frame { aspect-ratio: 9 / 16; width: 100%; border: 0; border-radius: 16px; }
+  .vid__poster { position: relative; cursor: pointer; display: grid; place-items: center; align-content: center; gap: 0.5rem; color: var(--night); background: linear-gradient(160deg, color-mix(in srgb, var(--c, var(--olive)) 22%, var(--paper)), var(--sand, #efe6d6)); font: inherit; }
+  .vid__play { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--night); color: var(--ivory); }
+  .vid__by { font-weight: 600; }
+  .vid__src { font-size: 0.78rem; opacity: 0.7; }
+  .vid__poster:focus-visible { outline: 3px solid var(--night); outline-offset: 3px; }
+  .vid__frame { background: #000; }
+</style>

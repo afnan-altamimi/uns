@@ -1,8 +1,8 @@
 ---
 /**
- * Discover: a short heading with one search box, then photo rows by theme
- * (not to miss, experiences, restaurants, coffee…). Typing shows one grid of
- * matching cards instead of the rows. Each row has "See all" → /discover/<theme>/.
+ * Discover, one page: a search box and theme chips over photo rows. Picking a theme
+ * (chip or a row's "See all") or typing swaps the rows for one grid of matching cards,
+ * in place (?t=<theme>&q=…), so there are no separate theme pages.
  */
 import Base from '../../../layouts/Base.astro';
 import Rail from '../../../components/guide/Rail.astro';
@@ -10,7 +10,7 @@ import Icon from '../../../components/Icon.astro';
 import { langPaths } from '../../../i18n/paths';
 import { t, href, type Lang } from '../../../i18n/ui';
 import { g } from '../../../i18n/guide';
-import { THEMES, themePicks, searchPicks, pickPhoto, stopsOf } from '../../../lib/themes';
+import { THEMES, themePicks, searchPicks, pickPhoto, stopsOf, themesOf } from '../../../lib/themes';
 import { CATEGORY_BY_ID } from '../../../config/categories';
 import { formatDistance } from '../../../lib/geo';
 import { withBase } from '../../../lib/base';
@@ -34,6 +34,11 @@ const found = searchPicks().map(({ pick: x, q }) => {
     k: p ? CATEGORY_BY_ID[p.category].label[lang] : (ar ? `تجربة · ${nf.format(o!.stops.length)} أماكن` : `Experience · ${o!.stops.length} places`),
     m: `${formatDistance(p ? p.distanceM : Math.min(...stopsOf(o!).map((y) => y.distanceM)), lang)} ${ar ? 'من الأنس' : 'from UNS'}`,
     i: ph ? withBase(`${ph.base}-480.webp`) : '',
+    a: ph ? `${withBase(`${ph.base}-480.avif`)} 480w, ${withBase(`${ph.base}-960.avif`)} 960w` : '',
+    w: ph ? `${withBase(`${ph.base}-480.webp`)} 480w, ${withBase(`${ph.base}-960.webp`)} 960w` : '',
+    il: ph?.illustrative ? 1 : 0,
+    v: p?.social.some((y) => y.platform === 'tiktok') ? 1 : 0,
+    th: themesOf(x),
     map: `${href(lang, 'map')}?place=${p ? p.id : o!.stops[0].place}`,
   };
 });
@@ -56,24 +61,26 @@ const jsonLd = {
         <input id="disc-q" name="q" type="search" autocomplete="off" enterkeyhint="search" placeholder={G.searchAll} data-search />
         <button type="button" class="disc-x" data-clear hidden aria-label={G.clear}>×</button>
       </form>
-      <nav class="disc-jump" aria-label={ar ? 'أقسام الصفحة' : 'On this page'} data-jump>
-        {rows.filter((r) => r.picks.length).map(({ th }) => <a href={href(lang, `discover/${th.id}`)} data-jump-to={th.id}>{th.title[lang]}</a>)}
-      </nav>
+      <div class="disc-chips" role="group" aria-label={ar ? 'اختر موضوعًا' : 'Choose a theme'} data-chips>
+        <a class="chip" href={href(lang, 'discover')} data-theme="" aria-current="true">{ar ? 'الكل' : 'All'}</a>
+        {rows.filter((r) => r.picks.length).map(({ th }) => <a class="chip" href={`${href(lang, 'discover')}?t=${th.id}`} data-theme={th.id}>{th.title[lang]}</a>)}
+      </div>
     </header>
 
     <div class="disc-rows" data-rows>
       {rows.map(({ th, picks }, i) => (
-        <Rail lang={lang} id={th.id} title={th.title[lang]} line={th.line[lang]} picks={picks} all={`discover/${th.id}`} eagerFirst={i === 0} tone={i === 1 ? 'dark' : 'light'} />
+        <Rail lang={lang} id={th.id} title={th.title[lang]} line={th.line[lang]} picks={picks} all={`${href(lang, 'discover')}?t=${th.id}`} limit={8} eagerFirst={i < 2} tone={i === 1 ? 'dark' : 'light'} />
       ))}
       <p class="container small disc-note">{s.editorialNote} {s.straightLineNote}</p>
     </div>
 
     <section class="disc-results container" data-results hidden aria-labelledby="res-h">
-      <h2 id="res-h" class="disc-count" data-count aria-live="polite"></h2>
+      <h2 id="res-h" class="disc-title" data-res-title></h2>
+      <p class="disc-count" data-count aria-live="polite"></p>
       <p class="disc-none" data-none hidden>{G.none}</p>
       <ul class="disc-grid" data-grid></ul>
     </section>
-    <script type="application/json" data-strings set:html={JSON.stringify({ results: [0, 1, 2, 3, 11].map((n) => G.results(n)), lang, save: s.save, saved: s.saved, onMap: ar ? 'على الخريطة' : 'On the map' })} />
+    <script type="application/json" data-strings set:html={JSON.stringify({ results: [0, 1, 2, 3, 11].map((n) => G.results(n)), lang, save: s.save, saved: s.saved, onMap: ar ? 'على الخريطة' : 'On the map', ill: ar ? 'صورة توضيحية' : 'Illustration', video: ar ? 'فيديو للمكان' : 'Video of the place', themes: Object.fromEntries(THEMES.map((t) => [t.id, t.title[lang]])) })} />
     <script type="application/json" data-hits set:html={JSON.stringify(found)} />
   </div>
 </Base>
@@ -93,12 +100,14 @@ const jsonLd = {
   .disc-search input { flex: 1; min-width: 0; border: 0; background: transparent; outline: 0; font-size: 1rem; padding-block: 0.8rem; }
   .disc-search input::-webkit-search-cancel-button { display: none; }
   .disc-x { width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--sand); color: var(--night); font-size: 1.3rem; cursor: pointer; }
-  .disc-jump { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 0.25rem var(--gutter); }
-  .disc-jump::-webkit-scrollbar { display: none; }
-  .disc-jump a { white-space: nowrap; font-size: 0.85rem; text-decoration: none; color: var(--charcoal); border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 0.9rem; min-height: 40px; display: inline-flex; align-items: center; }
-  .disc-jump a:hover { border-color: var(--olive-700); color: var(--olive-900); }
+  .disc-chips { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 0.25rem var(--gutter); }
+  .disc-chips::-webkit-scrollbar { display: none; }
+  .disc-chips .chip { white-space: nowrap; font-size: 0.86rem; text-decoration: none; color: var(--charcoal); border: 1px solid var(--line); border-radius: 999px; padding: 0.5rem 0.95rem; min-height: 42px; display: inline-flex; align-items: center; background: var(--paper); transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  .disc-chips .chip:hover { border-color: var(--olive-700); }
+  .disc-chips .chip[aria-current="true"] { background: var(--night); border-color: var(--night); color: var(--ivory); }
   .disc-note { margin-top: var(--space-6); color: var(--muted); }
   .disc-results { padding-top: var(--space-5); }
+  .disc-title { font-size: var(--t-l); margin: 0 0 0.25rem; }
   .disc-count { font-size: var(--t-s); font-family: var(--font-body); font-weight: 500; color: var(--muted); margin: 0 0 var(--space-4); }
   .disc-none { padding: var(--space-6); border: 1px dashed var(--line); border-radius: var(--radius-m); color: var(--muted); }
   .disc-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -106,8 +115,12 @@ const jsonLd = {
   @media (min-width: 1100px) { .disc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .disc-grid :global(.hit) { position: relative; min-width: 0; }
   .disc-grid :global(.hit a.hit__link) { display: grid; gap: 0.5rem; text-decoration: none; color: var(--charcoal); }
+  .disc-grid :global(.hit a.hit__link) { position: relative; }
+  .disc-grid :global(.hit__media) { position: relative; display: block; }
+  .disc-grid :global(.hit__media:has(.hit__ill) .hit__blank) { padding-bottom: 2.4rem; }
+  .disc-grid :global(.hit__ill) { position: absolute; bottom: 0.5rem; max-width: calc(100% - 1rem); inset-inline-start: 0.5rem; font-size: 0.66rem; padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(22, 25, 19, 0.62); color: #fff; }
   .disc-grid :global(.hit__img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; background: var(--sand-100); display: block; }
-  .disc-grid :global(.hit__blank) { aspect-ratio: 4 / 5; border-radius: 14px; background: linear-gradient(160deg, var(--olive-800), var(--night)); display: flex; align-items: flex-end; padding: 1rem; font-family: var(--font-display); font-weight: 300; font-size: 1.3rem; color: var(--sand); }
+  .disc-grid :global(.hit__blank) { aspect-ratio: 4 / 5; border-radius: 14px; background: radial-gradient(circle at 85% 0%, rgba(255,255,255,0.55), transparent 60%), linear-gradient(160deg, color-mix(in srgb, var(--sand) 55%, var(--paper)), color-mix(in srgb, var(--olive-700) 16%, var(--sand))); display: flex; align-items: flex-end; padding: 1rem; font-family: var(--font-display); font-weight: 300; font-size: 1.3rem; color: var(--olive-800); }
   .disc-grid :global(.hit__k) { font-size: 0.74rem; font-weight: 600; color: var(--brown-700); }
   .disc-grid :global(.hit__t) { font-family: var(--font-display); font-weight: 500; font-size: 1.05rem; line-height: 1.3; color: var(--olive-900); }
   .disc-grid :global(.hit__m) { font-size: 0.76rem; color: var(--muted); }

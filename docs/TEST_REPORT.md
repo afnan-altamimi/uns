@@ -1,5 +1,15 @@
 # Test report
 
+## Second visual pass — 2026-12-18 (development sandbox + deployed site from GitHub Actions)
+- `npm run validate` OK (22 places with their own licensed photo, 8 labelled illustrations, 33 with a light
+  typographic tile, video badge where clips exist). `astro check` 0 errors, ESLint clean, 32 unit tests pass.
+- Playwright: 177 tests pass on desktop, iPhone and Android profiles (new/changed: theme chips filter in place,
+  old theme URLs forward to `?t=`, illustration label and tap-to-load TikTok player). axe: no serious violations
+  (theme chips use `aria-current`).
+- Every new photo and every 360° view was looked at; mobile and desktop screenshots of Discover, place pages,
+  Your visit and the map were reviewed.
+- Deployed-site performance (Android Chromium 4× CPU and iPhone WebKit): see PERFORMANCE.md "Deployed site".
+
 ## Visual and CX overhaul — 2026-12-18 (development sandbox, Node 22, Chrome via Playwright)
 - `npm run validate` OK (20 built places with a licensed photo, 35 with the typographic tile; every photo has
   credit, licence, source page and ar/en alt). `astro check` 0 errors, ESLint clean, 32 unit tests pass.

@@ -31,7 +31,15 @@
 - Pipeline: `scripts/images/candidates.py` (Actions, `image-jobs` branch, manual run) searches Commons and Openverse
   and publishes contact sheets to `image-candidates`. A person (or Claude) looks at every candidate and writes the
   chosen file into `src/data/images/selection.json` with Arabic and English alt text. `scripts/images/build.py`
-  (Actions, on push of the selection to `image-jobs`) refuses non-free licences, makes AVIF/WebP at 480/960/1600 and
+  (Actions, on push of the selection to `image-jobs`) refuses non-free licences, makes AVIF/WebP at 480/720/960/1600 and
   a blurred preview, and publishes `images/` + `images.json` to `image-assets`; copy them into `public/images/` and
   `src/data/generated/images.json` and look at each result before committing.
+- Wider search: `scripts/images/candidates2.py` (push-triggered) adds Commons text search and cuts four flat views out
+  of each 360° panorama near the place; a chosen view is built from the original with `"equirect": {yaw, fov, pitch}`
+  (pitch positive looks up).
+- Illustrations: where a venue has no photo of its own, a free photo of what it serves (ids `dish-*`, `farm-*`,
+  mapped in `ILLUSTRATION_FOR`, `src/lib/photos.ts`) may be shown, marked `illustrative` with a caption, and always
+  labelled "صورة توضيحية" on screen. Never for landmarks, never presented as the venue.
+- Videos: creators' TikTok posts already listed in a place's `social` show on its page through TikTok's official
+  Embed Player, loaded only when the visitor taps. Never download or re-host them.
 - Credit (author, licence, source page) is shown on the place page under "Details and sources" and in `images.json`.
