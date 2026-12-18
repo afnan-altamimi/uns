@@ -304,7 +304,9 @@ export async function initTerrain(o: TerrainOptions): Promise<TerrainHandle> {
   function adapt(now: number) {
     const dt = now - lastFrame;
     lastFrame = now;
-    if (dt <= 0 || dt > 120) return; // not consecutive frames (idle in between)
+    // Idle gaps reset lastFrame (render with an unchanged p) or exceed 400 ms. The limit used to be 120 ms,
+    // which threw away every sample on devices drawing below ~8 fps, so they never fell back to the still image.
+    if (dt <= 0 || dt > 400) return;
     const per = halfRate ? dt / 2 : dt;
     ema += (per - ema) * 0.12;
     samples++;

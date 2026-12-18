@@ -102,16 +102,27 @@ Runs on a GitHub runner: Android = Chromium, Pixel 7 profile, CPU 4× slower, ~9
 iPhone 14 profile. Neither has a GPU, so WebGL and compositing are software-rendered: absolute scroll numbers are
 pessimistic, compare runs with each other. Raw data on branch `perf-results`. Baseline = commit f678c32.
 
-| Measure | Android baseline | iPhone (WebKit) baseline |
+| Measure | Android before → after | iPhone (WebKit) before → after |
 | --- | --- | --- |
-| Home, cold: first paint / largest paint | 0.58 s / 1.36 s | 0.24 s / 3.7 s |
-| Discover: photos in view loaded at load | 7 of 7 | 2 of 7 |
-| Discover scroll: fps / frames > 33 ms | 60 / 0 | 22 / 70 |
-| Home (hero) scroll: fps | 44 | 7.5 (software WebGL) |
-| Tap → next frame: save / search / map chip | 55 / 44 / 231 ms | 93 / 78 / 148 ms |
-| Section change: Discover→Map / Map→Visit / Visit→Discover | 0.50 / 1.56 / 0.43 s | 0.20 / 0.52 / 0.23 s |
+| Home, cold: largest paint (two runs) | 1.36 / 1.28 s → 1.03 / 1.27 s | 3.7 / 2.4 s → 3.4 / 1.3 s |
+| Discover: photos in view loaded at load | 7/7 → 7/8 | 2/7 → 3/8 |
+| Discover scroll: fps / frames > 33 ms | 60 / 0 → 60 / 0 | 22–27 / 70–87 → **32–34 / 9–11** |
+| Plain text page scroll on the same runner (ceiling) | 60 | 34–36 |
+| Home (hero) scroll fps (software WebGL) | 44 → 45 | 7.5 → 8 (hero stayed 3D: see fix below) |
+| Tap → next frame: save / search / map chip | 55 / 44 / 231 → 50 / 41 / 244 ms | 93 / 78 / 148 → 34–117 / 38 / 133 ms |
+| Section change: Discover→Map / Map→Visit / Visit→Discover | 0.50 / 1.56 / 0.43 → 0.47 / 1.53 / 0.40 s | 0.20 / 0.52 / 0.23 → 0.15 / 0.35–0.48 / 0.19–0.26 s |
+| Place page images | 557 → 366 KB (720 px size) | — |
 | Map: main-thread blocking during load | 1.45 s (MapLibre compile + software GL) | — |
-| JS heap after home scroll | 7.8 MB | n/a |
+
+"After" = commit 375941a. Discover on WebKit now scrolls at the runner's own ceiling for a plain page. The map's
+load cost and the Map→Visit change are MapLibre parsing and drawing on a CPU-only runner; on phones with a GPU this
+is much smaller, and the map is the only page that loads it.
+
+**Hero fix found by this run:** on WebKit without a GPU the hero drew at ~8 fps but never fell back to the still
+image, because the adaptive loop ignored any frame interval over 120 ms as "idle". The limit is now 400 ms
+(idle gaps are still excluded by the reset when nothing changes). `bench.cjs`, same machine, one run each,
+before → after: desktop scroll 26.4 → 25.6 fps, phone 53.9 → 52.7 fps, idle and past-hero draws 0 → 0 (noise);
+devices drawing faster than 8 fps are unaffected.
 
 Changes from these numbers: the first two Discover rows load their first three photos eagerly (WebKit left them
 lazy); per-card `backdrop-filter` blur removed (dozens of blur layers per page cost WebKit scrolling); a 720 px
