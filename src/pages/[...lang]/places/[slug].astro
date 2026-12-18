@@ -98,7 +98,7 @@ const tryItems = [
 ];
 const ar = lang === 'ar';
 ---
-<Base lang={lang} title={p.name[lang]} description={p.summary[lang]} image={photo ? fallbackSrc(photo) : undefined} jsonLd={jsonLd}>
+<Base lang={lang} title={p.name[lang]} description={p.summary[lang]} image={photo ? `${photo.base}-960.webp` : undefined} jsonLd={jsonLd}>
   <article class="place" style={`--c:${group.color}`}>
     <div class="place__hero">
       {photo
