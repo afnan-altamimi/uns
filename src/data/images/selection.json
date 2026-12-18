@@ -182,5 +182,110 @@
       "en": "The Prophet's Mosque at sunset"
     },
     "focus": "50% 40%"
+  },
+  "as-safiyyah-museum": {
+    "provider": "commons",
+    "title": "File:Mapillary (1755929091750801, 0OwKMeCAURqGkLTIEvYJPl) (mahmoud12) 2026-01-17 04H19M58S000.jpg",
+    "alt": {
+      "ar": "واجهة متحف وبستان الصافية الحجرية على الطريق الدائري الأول",
+      "en": "The layered stone facade of As-Safiyyah Museum and Park on the First Ring Road"
+    },
+    "equirect": {
+      "yaw": 0,
+      "fov": 85,
+      "pitch": -8
+    }
+  },
+  "wadi-al-jinn": {
+    "provider": "commons",
+    "title": "File:Wadi Jinn 29 K.m from Madina - panoramio (2).jpg",
+    "alt": {
+      "ar": "الطريق بين جبال وادي الجن شمال غرب المدينة",
+      "en": "The road between the mountains of Wadi al-Jinn, north-west of Madinah"
+    }
+  },
+  "dish-ajwa": {
+    "provider": "commons",
+    "title": "File:بلح عجوة.jpg",
+    "alt": {
+      "ar": "تمر العجوة",
+      "en": "Ajwa dates"
+    },
+    "illustrative": true,
+    "caption": {
+      "ar": "تمر العجوة",
+      "en": "Ajwa dates"
+    }
+  },
+  "dish-dates": {
+    "provider": "commons",
+    "title": "File:Medina dates market.JPG",
+    "alt": {
+      "ar": "صناديق تمور في سوق بالمدينة المنورة",
+      "en": "Trays of dates at a market in Madinah"
+    },
+    "illustrative": true,
+    "caption": {
+      "ar": "تمور في سوق بالمدينة",
+      "en": "Dates at a Madinah market"
+    },
+    "crop": [
+      0,
+      0.45,
+      0.62,
+      1.0
+    ]
+  },
+  "dish-breakfast": {
+    "provider": "commons",
+    "title": "File:Ful medames.jpg",
+    "alt": {
+      "ar": "طبق فول مع خبز وخضار",
+      "en": "Ful medames with bread and vegetables"
+    },
+    "illustrative": true,
+    "caption": {
+      "ar": "فطور شعبي",
+      "en": "A traditional breakfast"
+    }
+  },
+  "dish-steak": {
+    "provider": "commons",
+    "title": "File:Bouillon Chartier Montparnasse 6.jpg",
+    "alt": {
+      "ar": "شريحة لحم مع زبدة الأعشاب وبطاطس",
+      "en": "Steak with herb butter and fries"
+    },
+    "illustrative": true,
+    "caption": {
+      "ar": "ستيك مع زبدة الأعشاب",
+      "en": "Steak with herb butter"
+    }
+  },
+  "dish-specialty-coffee": {
+    "provider": "commons",
+    "title": "File:Two Hands Cafe latte art (Unsplash).jpg",
+    "alt": {
+      "ar": "كوب قهوة مختصة برسمة حليب",
+      "en": "A specialty coffee with latte art"
+    },
+    "illustrative": true,
+    "caption": {
+      "ar": "قهوة مختصة",
+      "en": "Specialty coffee"
+    }
+  },
+  "farm-palms": {
+    "provider": "commons",
+    "title": "File:Date palm with fruits.jpg",
+    "alt": {
+      "ar": "نخلة تمر محمّلة بالعذوق",
+      "en": "A date palm heavy with fruit"
+    },
+    "illustrative": true,
+    "caption": {
+      "ar": "نخيل التمر",
+      "en": "Date palms"
+    }
   }
 }
