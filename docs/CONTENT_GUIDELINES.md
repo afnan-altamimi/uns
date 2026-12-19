@@ -26,8 +26,15 @@
   closed before publishing.
 
 ## Photos
-- Only real photos of the same place, with a free licence (CC0, public domain, CC BY, CC BY-SA). No AI images, no
-  stock, no photo of a different restaurant or café, no copies of social-media posts.
+- Only real photos of the same place. Two kinds (owner decision 2026-12-19, Saudi market, local context):
+  1. Freely licensed photos (CC0, public domain, CC BY, CC BY-SA), mainly for landmarks.
+  2. For restaurants, cafés, bakeries and shops: the venue's own official marketing photos, taken from its public
+     website, menu platform (e.g. Foodics) or link page. Provider `venue`; credit the venue ("صورة من المكان"),
+     keep the source page in `selection.json`, and remove a photo at once if the venue asks.
+  No AI images, no stock, no photo of a different venue, no photos posted by private individuals, and nothing taken
+  from behind a login or a private API.
+- Candidates for kind 2: `scripts/venues/candidates.py` (Actions, `image-jobs`) reads `scripts/venues/sources.json`
+  and publishes numbered contact sheets to the `venue-candidates` branch; look at each before choosing.
 - Pipeline: `scripts/images/candidates.py` (Actions, `image-jobs` branch, manual run) searches Commons and Openverse
   and publishes contact sheets to `image-candidates`. A person (or Claude) looks at every candidate and writes the
   chosen file into `src/data/images/selection.json` with Arabic and English alt text. `scripts/images/build.py`
@@ -39,7 +46,7 @@
   (pitch positive looks up).
 - No illustrations (removed 2026-12-19, owner request): every image shows the place itself. `validate` rejects
   `dish-*`/`farm-*` ids and any `illustrative` photo.
-- Restaurants and cafés: never copy photos from Google Maps, Instagram or venue sites. Link the venue's Google Maps
+- Restaurants and cafés: besides the venue's official photo (above), link the venue's Google Maps
   page (`googleMapsUrl`) and official account (`socials`), and embed official/creator posts through the platform's
   own player. Prefer the venue's own account; mark paid posts (`paid: true`).
 - Dining entries (`scripts/authoring/dining.py`): `order` = what reviewers and local creators repeatedly single out;

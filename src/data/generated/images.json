@@ -1,513 +1,649 @@
 {
-  "masjid-an-nabawi": {
-    "base": "images/places/masjid-an-nabawi",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoYABIAPu1ip02ppaOiMAgBMB2JYwDH5ApXwzp8M9ELzcAAtd2peyCdrytAQg1UqNH1WGvQVDfNZiNiDl6csngbmdsNst/IvVkyb9xSi3Owi7z7RaweFSu/mQYTwvuAAAA=",
-    "alt": {
-      "ar": "القبة الخضراء ومآذن المسجد النبوي من الساحة",
-      "en": "The Green Dome and minarets of the Prophet's Mosque from the courtyard"
-    },
-    "credit": "Selami Akceylan",
-    "license": "CC BY 3.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:HAC_2010_MEDINE_MESCIDI_NEBEVI_-_panoramio.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "focus": "50% 40%"
+ "masjid-an-nabawi": {
+  "base": "images/places/masjid-an-nabawi",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoYABIAPu1ip02ppaOiMAgBMB2JYwDH5ApXwzp8M9ELzcAAtd2peyCdrytAQg1UqNH1WGvQVDfNZiNiDl6csngbmdsNst/IvVkyb9xSi3Owi7z7RaweFSu/mQYTwvuAAAA=",
+  "alt": {
+   "ar": "القبة الخضراء ومآذن المسجد النبوي من الساحة",
+   "en": "The Green Dome and minarets of the Prophet's Mosque from the courtyard"
   },
-  "quba-mosque": {
-    "base": "images/places/quba-mosque",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBQCdASoYABIAPu1eq02ppKQiMBgMATAdiUAYUAIdhgvimEUbmRf+exWr/11SExEAAP6dLe/1fGVQGzYoJ7i4gytB46XUM9WgaBs0OhatZSF4epq5t4fjBoouzYjRwwcw28AA",
-    "alt": {
-      "ar": "مسجد قباء بقبابه البيضاء ومآذنه الأربع",
-      "en": "Quba Mosque with its white domes and four minarets"
-    },
-    "credit": "Kaliper1",
-    "license": "CC BY-SA 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Quba_Mosque_(2024).jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "focus": "50% 45%"
+  "credit": "Selami Akceylan",
+  "license": "CC BY 3.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:HAC_2010_MEDINE_MESCIDI_NEBEVI_-_panoramio.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "focus": "50% 40%"
+ },
+ "quba-mosque": {
+  "base": "images/places/quba-mosque",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBQCdASoYABIAPu1eq02ppKQiMBgMATAdiUAYUAIdhgvimEUbmRf+exWr/11SExEAAP6dLe/1fGVQGzYoJ7i4gytB46XUM9WgaBs0OhatZSF4epq5t4fjBoouzYjRwwcw28AA",
+  "alt": {
+   "ar": "مسجد قباء بقبابه البيضاء ومآذنه الأربع",
+   "en": "Quba Mosque with its white domes and four minarets"
   },
-  "masjid-al-qiblatayn": {
-    "base": "images/places/masjid-al-qiblatayn",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1199,
-    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBQCdASoYABIAPt1cpU2opSOiN/qoARAbiWUAuwAiH1UQiUKBXl086EE1EknccMAoAP6Xux3KbWyfWcaAepNqgcq9/0kKiBM5zv+a4umtAT+pvR4Vv5CYYoojedHQeYiYo+NBiBOnAAAA",
-    "alt": {
-      "ar": "مسجد القبلتين بمئذنتيه وقبته",
-      "en": "Masjid al-Qiblatayn with its two minarets and dome"
-    },
-    "credit": "Aiman titi",
-    "license": "CC BY-SA 3.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Masjid_al-Qiblatain.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "credit": "Kaliper1",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Quba_Mosque_(2024).jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": "50% 45%"
+ },
+ "masjid-al-qiblatayn": {
+  "base": "images/places/masjid-al-qiblatayn",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1199,
+  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBQCdASoYABIAPt1cpU2opSOiN/qoARAbiWUAuwAiH1UQiUKBXl086EE1EknccMAoAP6Xux3KbWyfWcaAepNqgcq9/0kKiBM5zv+a4umtAT+pvR4Vv5CYYoojedHQeYiYo+NBiBOnAAAA",
+  "alt": {
+   "ar": "مسجد القبلتين بمئذنتيه وقبته",
+   "en": "Masjid al-Qiblatayn with its two minarets and dome"
   },
-  "sayyid-al-shuhada-mosque": {
-    "base": "images/places/sayyid-al-shuhada-mosque",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQBACdASoYABIAPu1iqE2ppaOiMAgBMB2JZzcAA9FAose6ntcRU+1ZtH4AAP7nNeUeR8YaTdQmBiI2XQ7+IyPB42n+GC02SNikv8t9M8Na5a24AAA=",
-    "alt": {
-      "ar": "مسجد سيد الشهداء عند جبل أحد",
-      "en": "Sayyid al-Shuhada Mosque at the foot of Mount Uhud"
-    },
-    "credit": "Ashashyou",
-    "license": "CC BY-SA 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Madina_trip_37.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "credit": "Aiman titi",
+  "license": "CC BY-SA 3.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Masjid_al-Qiblatain.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "sayyid-al-shuhada-mosque": {
+  "base": "images/places/sayyid-al-shuhada-mosque",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAABQBACdASoYABIAPu1iqE2ppaOiMAgBMB2JZzcAA9FAose6ntcRU+1ZtH4AAP7nNeUeR8YaTdQmBiI2XQ7+IyPB42n+GC02SNikv8t9M8Na5a24AAA=",
+  "alt": {
+   "ar": "مسجد سيد الشهداء عند جبل أحد",
+   "en": "Sayyid al-Shuhada Mosque at the foot of Mount Uhud"
   },
-  "mount-uhud": {
-    "base": "images/places/mount-uhud",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 980,
-    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JaACdIMgBBko+eLq4APnfNcPaNmEriE7rQHhkUqvpHzHXXkdgg33DNWiD0zW2IyFnE40970+Daqw2qpj4gsSexQAAAA==",
-    "alt": {
-      "ar": "جبل أحد كما يُرى من جهة مقبرة الشهداء",
-      "en": "Mount Uhud seen from the martyrs' cemetery"
-    },
-    "credit": "CR Guru PK",
-    "license": "CC BY-SA 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Jabal_e_Uhud.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "focus": "50% 55%"
+  "credit": "Ashashyou",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Madina_trip_37.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "mount-uhud": {
+  "base": "images/places/mount-uhud",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 980,
+  "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAACQAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JaACdIMgBBko+eLq4APnfNcPaNmEriE7rQHhkUqvpHzHXXkdgg33DNWiD0zW2IyFnE40970+Daqw2qpj4gsSexQAAAA==",
+  "alt": {
+   "ar": "جبل أحد كما يُرى من جهة مقبرة الشهداء",
+   "en": "Mount Uhud seen from the martyrs' cemetery"
   },
-  "jabal-al-rumah": {
-    "base": "images/places/jabal-al-rumah",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 2133,
-    "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQBACdASoYACAAPuFipU2opiOiN/VYARAcCWQAAIMBqYv8sI/wU41yycyLHggA2OhHBD6TKqWeCv/qVv1pl7/6TiCkyUVD8mLaF99JpEovIe37tUKGaf/rTEpyu+uKnhO/pHN9n3z1Mq0CXAAAAA==",
-    "alt": {
-      "ar": "زوار على جبل الرماة",
-      "en": "Visitors on Jabal al-Rumah, the Archers' Hill"
-    },
-    "credit": "Bjelica",
-    "license": "CC0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Ayneyn_Tepesi_-_Ok%C3%A7ular_Tepesi_(%D8%AC%D8%A8%D9%84_%D8%A7%D9%84%D8%B1%D9%85%D8%A7%D8%A9).jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "focus": "50% 60%"
+  "credit": "CR Guru PK",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Jabal_e_Uhud.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": "50% 55%"
+ },
+ "jabal-al-rumah": {
+  "base": "images/places/jabal-al-rumah",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 2133,
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACQBACdASoYACAAPuFipU2opiOiN/VYARAcCWQAAIMBqYv8sI/wU41yycyLHggA2OhHBD6TKqWeCv/qVv1pl7/6TiCkyUVD8mLaF99JpEovIe37tUKGaf/rTEpyu+uKnhO/pHN9n3z1Mq0CXAAAAA==",
+  "alt": {
+   "ar": "زوار على جبل الرماة",
+   "en": "Visitors on Jabal al-Rumah, the Archers' Hill"
   },
-  "seven-mosques": {
-    "base": "images/places/seven-mosques",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASoYABIAPu1qq0+ppiOiMBgIATAdiUAXZB/gK4KHm1VQKqKh5CoiTgF8STpWUAAA/FyF85PD92Ukz1ltqUGvR1Hs3fmyaqcg+AuXLYF2QXFMWXzbHgY/h6HV+PcbsRLLYz2/uRtJlplJ0XMgdNFAAA==",
-    "alt": {
-      "ar": "مسجد علي بن أبي طالب ضمن المساجد السبعة",
-      "en": "The Mosque of Ali ibn Abi Talib at the Seven Mosques"
-    },
-    "credit": "Richard Mortel",
-    "license": "CC BY 2.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mosque_of_Ali_ibn_Abi_Talib_at_the_Seven_Mosques,_Madinah,_Saudi_Arabia_(2).jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "credit": "Bjelica",
+  "license": "CC0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Ayneyn_Tepesi_-_Ok%C3%A7ular_Tepesi_(%D8%AC%D8%A8%D9%84_%D8%A7%D9%84%D8%B1%D9%85%D8%A7%D8%A9).jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "focus": "50% 60%"
+ },
+ "seven-mosques": {
+  "base": "images/places/seven-mosques",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABQBQCdASoYABIAPu1qq0+ppiOiMBgIATAdiUAXZB/gK4KHm1VQKqKh5CoiTgF8STpWUAAA/FyF85PD92Ukz1ltqUGvR1Hs3fmyaqcg+AuXLYF2QXFMWXzbHgY/h6HV+PcbsRLLYz2/uRtJlplJ0XMgdNFAAA==",
+  "alt": {
+   "ar": "مسجد علي بن أبي طالب ضمن المساجد السبعة",
+   "en": "The Mosque of Ali ibn Abi Talib at the Seven Mosques"
   },
-  "masjid-al-ghamama": {
-    "base": "images/places/masjid-al-ghamama",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoYABIAPu1gp02ppSMpMAgBMB2JQBOmdDhGBA33olifgp32GADWhe2NeqweLrQVxfQhaQ0d3uxcM4u81xtsOgrb0wrmW7KtWmktdJsfFVQUYlP/PZeQ/B4yKP4UDnCPjL3jQAAA",
-    "alt": {
-      "ar": "واجهة مسجد الغمامة الحجرية وقبابه مساءً",
-      "en": "The stone façade and domes of Masjid al-Ghamama at dusk"
-    },
-    "credit": "Indonesiagood",
-    "license": "CC BY 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Masjid_Al-Ghamamah_(Umroh_Ramadhan_2023)-6.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  "credit": "Richard Mortel",
+  "license": "CC BY 2.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Mosque_of_Ali_ibn_Abi_Talib_at_the_Seven_Mosques,_Madinah,_Saudi_Arabia_(2).jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "masjid-al-ghamama": {
+  "base": "images/places/masjid-al-ghamama",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAAAQBACdASoYABIAPu1gp02ppSMpMAgBMB2JQBOmdDhGBA33olifgp32GADWhe2NeqweLrQVxfQhaQ0d3uxcM4u81xtsOgrb0wrmW7KtWmktdJsfFVQUYlP/PZeQ/B4yKP4UDnCPjL3jQAAA",
+  "alt": {
+   "ar": "واجهة مسجد الغمامة الحجرية وقبابه مساءً",
+   "en": "The stone façade and domes of Masjid al-Ghamama at dusk"
   },
-  "dar-al-madinah-museum": {
-    "base": "images/places/dar-al-madinah-museum",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1067,
-    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCdMoACX8HuFjDGLuqKAAD1QcC2jE1mCJ7oXYbFRc9PyPQn0ZPBk0E4vXWjHhEb1m2ySpIlezqhaD6h7mymzOQtOkKfn7r9avGgAAA=",
-    "alt": {
-      "ar": "مجسم المسجد النبوي في متحف دار المدينة",
-      "en": "A model of the Prophet's Mosque at Dar Al-Madinah Museum"
-    },
-    "credit": "Abuhamzah 28",
-    "license": "CC BY-SA 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AA%D8%AD%D9%81_%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_3.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "credit": "Indonesiagood",
+  "license": "CC BY 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Masjid_Al-Ghamamah_(Umroh_Ramadhan_2023)-6.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "dar-al-madinah-museum": {
+  "base": "images/places/dar-al-madinah-museum",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCdMoACX8HuFjDGLuqKAAD1QcC2jE1mCJ7oXYbFRc9PyPQn0ZPBk0E4vXWjHhEb1m2ySpIlezqhaD6h7mymzOQtOkKfn7r9avGgAAA=",
+  "alt": {
+   "ar": "مجسم المسجد النبوي في متحف دار المدينة",
+   "en": "A model of the Prophet's Mosque at Dar Al-Madinah Museum"
   },
-  "hejaz-railway-museum": {
-    "base": "images/places/hejaz-railway-museum",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 900,
-    "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoYAA4ALrV2u12jqampiYC0SgCdGuAAsOgrhCPypAIQAP7v0KhZAqq80cN5clCUOXXm/mcwVzcAnaEQnP0/8I+7rHE5/ZogAAA=",
-    "alt": {
-      "ar": "مبنى محطة سكة حديد الحجاز التاريخية",
-      "en": "The historic Hejaz Railway station building"
-    },
-    "credit": "Richard Mortel",
-    "license": "CC BY 2.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Hijaz_Railway_Station_2020.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+  "credit": "Abuhamzah 28",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:%D9%85%D8%AA%D8%AD%D9%81_%D8%AF%D8%A7%D8%B1_%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9_3.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "hejaz-railway-museum": {
+  "base": "images/places/hejaz-railway-museum",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 900,
+  "lqip": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoYAA4ALrV2u12jqampiYC0SgCdGuAAsOgrhCPypAIQAP7v0KhZAqq80cN5clCUOXXm/mcwVzcAnaEQnP0/8I+7rHE5/ZogAAA=",
+  "alt": {
+   "ar": "مبنى محطة سكة حديد الحجاز التاريخية",
+   "en": "The historic Hejaz Railway station building"
   },
-  "ghars-well": {
-    "base": "images/places/ghars-well",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1067,
-    "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC+SCHV/oMa/Iy97CgAAP63SPwEpxGLRq/o2+hKqcDWZ+bIWsaVvUotNb+jJFBpHMyqc2UYAAAA",
-    "alt": {
-      "ar": "بئر غرس التاريخية بجدرانها الحجرية",
-      "en": "The stone walls of the historic Ghars Well"
-    },
-    "credit": "Ayman dhū alghiná",
-    "license": "CC BY-SA 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%A6%D8%B1_%D8%BA%D8%B1%D8%B3.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "credit": "Richard Mortel",
+  "license": "CC BY 2.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Hijaz_Railway_Station_2020.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "ghars-well": {
+  "base": "images/places/ghars-well",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "lqip": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JYwC+SCHV/oMa/Iy97CgAAP63SPwEpxGLRq/o2+hKqcDWZ+bIWsaVvUotNb+jJFBpHMyqc2UYAAAA",
+  "alt": {
+   "ar": "بئر غرس التاريخية بجدرانها الحجرية",
+   "en": "The stone walls of the historic Ghars Well"
   },
-  "miqat-dhul-hulayfah": {
-    "base": "images/places/miqat-dhul-hulayfah",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 2133,
-    "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBACdASoYACAAPu1kqU2ppaOiMAgBMB2JQBdgBDv0ze0c6OvLyKdrGTRyP8O9SAD+zslpaudPbqtC2NQEsUd97lorAudq15sR0EjiJcHdxO6BzbrV4sHvmWL4fVbSf/DFQ6qR5diptp4YHF6jDr/dQftiu5JJM9t7u5q7M5Ws8aMezqjtw0AA",
-    "alt": {
-      "ar": "أروقة مسجد ذي الحليفة (ميقات أبيار علي)",
-      "en": "The arcades of Dhul Hulayfah Mosque (Abyar Ali Miqat)"
-    },
-    "credit": "Imam Khairul Annas",
-    "license": "CC BY-SA 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Masjid_Dzulhulaifah_(3).jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "credit": "Ayman dhū alghiná",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%A6%D8%B1_%D8%BA%D8%B1%D8%B3.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "miqat-dhul-hulayfah": {
+  "base": "images/places/miqat-dhul-hulayfah",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 2133,
+  "lqip": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBACdASoYACAAPu1kqU2ppaOiMAgBMB2JQBdgBDv0ze0c6OvLyKdrGTRyP8O9SAD+zslpaudPbqtC2NQEsUd97lorAudq15sR0EjiJcHdxO6BzbrV4sHvmWL4fVbSf/DFQ6qR5diptp4YHF6jDr/dQftiu5JJM9t7u5q7M5Ws8aMezqjtw0AA",
+  "alt": {
+   "ar": "أروقة مسجد ذي الحليفة (ميقات أبيار علي)",
+   "en": "The arcades of Dhul Hulayfah Mosque (Abyar Ali Miqat)"
   },
-  "king-fahd-quran-complex": {
-    "base": "images/places/king-fahd-quran-complex",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwBACdASoYABIAPulmqk2pJiQiMBgMASAdCWUAwNwQ71NdOmhUz7kAazstcVTEnMAA/ryFAfQiUXClJcmZktkd73t4V1U7DugbA1Su21WdXFv9dmx8ZUDk2xd8vuHaRTTifaPFWauBZAnAAAA=",
-    "alt": {
-      "ar": "قاعة الطباعة في مجمع الملك فهد لطباعة المصحف الشريف",
-      "en": "The printing hall at the King Fahd Quran Printing Complex"
-    },
-    "credit": "علاء",
-    "license": "CC BY-SA 3.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:King_Fahd_Complex_for_the_Printing_of_the_Holy_Quran_01.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+  "credit": "Imam Khairul Annas",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Masjid_Dzulhulaifah_(3).jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "king-fahd-quran-complex": {
+  "base": "images/places/king-fahd-quran-complex",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwBACdASoYABIAPulmqk2pJiQiMBgMASAdCWUAwNwQ71NdOmhUz7kAazstcVTEnMAA/ryFAfQiUXClJcmZktkd73t4V1U7DugbA1Su21WdXFv9dmx8ZUDk2xd8vuHaRTTifaPFWauBZAnAAAA=",
+  "alt": {
+   "ar": "قاعة الطباعة في مجمع الملك فهد لطباعة المصحف الشريف",
+   "en": "The printing hall at the King Fahd Quran Printing Complex"
   },
-  "museum-prophets-biography": {
-    "base": "images/places/museum-prophets-biography",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoYABIAPtVWo02oJKMiN+gBABqJZQC7OUAADTZGE3JTCdEPoAD27cXXcSrBPwlSdeMPh+LDJH8Z6XLIJNEKlSTGuBYvzeALGscL/9Wfo+h1wSDQPJ3AAA==",
-    "alt": {
-      "ar": "لوحة المعرض والمتحف الدولي للسيرة النبوية",
-      "en": "Sign of the International Fair and Museum of the Prophet's Biography"
-    },
-    "credit": "Indonesiagood",
-    "license": "CC BY 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Museum_Nabi_Muhammad_Madinah_(Umroh_Ramadhan_2023)-1.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+  "credit": "علاء",
+  "license": "CC BY-SA 3.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:King_Fahd_Complex_for_the_Printing_of_the_Holy_Quran_01.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "museum-prophets-biography": {
+  "base": "images/places/museum-prophets-biography",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAQBACdASoYABIAPtVWo02oJKMiN+gBABqJZQC7OUAADTZGE3JTCdEPoAD27cXXcSrBPwlSdeMPh+LDJH8Z6XLIJNEKlSTGuBYvzeALGscL/9Wfo+h1wSDQPJ3AAA==",
+  "alt": {
+   "ar": "لوحة المعرض والمتحف الدولي للسيرة النبوية",
+   "en": "Sign of the International Fair and Museum of the Prophet's Biography"
   },
-  "al-mirbad-farm": {
-    "base": "images/places/al-mirbad-farm",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwBQCdASoYABIAPu1sqk+ppiOiMBgIATAdiWUAvzgPQVUeFEt4ITd163HctabXHjOTgADzZKX/Udb+Q67XXEgaDugicbHawUxcdj/Qn0DApmd1PBSPvj1kL5KhoUgYAAA=",
-    "alt": {
-      "ar": "جلسات تحت النخيل في مزرعة تمور قرب قباء",
-      "en": "Seating under date palms at the farm near Quba"
-    },
-    "credit": "Indonesiagood",
-    "license": "CC BY 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Kebun_Kurma_Madinah_(Umroh_Ramadhan_2023)-6.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "focus": "50% 60%"
+  "credit": "Indonesiagood",
+  "license": "CC BY 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Museum_Nabi_Muhammad_Madinah_(Umroh_Ramadhan_2023)-1.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ "al-mirbad-farm": {
+  "base": "images/places/al-mirbad-farm",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwBQCdASoYABIAPu1sqk+ppiOiMBgIATAdiWUAvzgPQVUeFEt4ITd163HctabXHjOTgADzZKX/Udb+Q67XXEgaDugicbHawUxcdj/Qn0DApmd1PBSPvj1kL5KhoUgYAAA=",
+  "alt": {
+   "ar": "جلسات تحت النخيل في مزرعة تمور قرب قباء",
+   "en": "Seating under date palms at the farm near Quba"
   },
-  "al-rashid-mega-mall": {
-    "base": "images/places/al-rashid-mega-mall",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 900,
-    "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBOkERhMKBiTPKC+xsMAANbZ/L5CLctMvqxS3Djq4KWgeecgggznVpl+R2g+c7hf8rBjcaIdEsFPI0AbgAAA",
-    "alt": {
-      "ar": "مبنى الراشد ميجا مول",
-      "en": "Al Rashid Mega Mall building"
-    },
-    "credit": "Imam Khairul Annas",
-    "license": "CC BY-SA 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Al_Rashid_Mega_Mall.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "credit": "Indonesiagood",
+  "license": "CC BY 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Kebun_Kurma_Madinah_(Umroh_Ramadhan_2023)-6.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "focus": "50% 60%"
+ },
+ "al-rashid-mega-mall": {
+  "base": "images/places/al-rashid-mega-mall",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 900,
+  "lqip": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JQBOkERhMKBiTPKC+xsMAANbZ/L5CLctMvqxS3Djq4KWgeecgggznVpl+R2g+c7hf8rBjcaIdEsFPI0AbgAAA",
+  "alt": {
+   "ar": "مبنى الراشد ميجا مول",
+   "en": "Al Rashid Mega Mall building"
   },
-  "king-fahd-park": {
-    "base": "images/places/king-fahd-park",
-    "widths": [
-      480,
-      720,
-      960
-    ],
-    "w": 960,
-    "h": 720,
-    "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoYABIAPu1gp02ppSMiMAgBMB2JQBZwAk10Zlyi9YliMAAA/scWnBq3ZQW+gBSZnvVf242ppFOlkmVAMkfOuYOzGWi+JHgxdXw9XQ5/HeUstYrECmlaLmBoAAA=",
-    "alt": {
-      "ar": "أشجار ومسطحات خضراء في حديقة الملك فهد المركزية",
-      "en": "Trees and lawns at King Fahd Central Park"
-    },
-    "credit": "99Abdullah99",
-    "license": "CC BY-SA 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:%D8%AD%D8%AF%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D9%85%D9%84%D9%83_%D9%81%D9%87%D8%AF_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "credit": "Imam Khairul Annas",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Al_Rashid_Mega_Mall.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "king-fahd-park": {
+  "base": "images/places/king-fahd-park",
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "w": 960,
+  "h": 720,
+  "lqip": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoYABIAPu1gp02ppSMiMAgBMB2JQBZwAk10Zlyi9YliMAAA/scWnBq3ZQW+gBSZnvVf242ppFOlkmVAMkfOuYOzGWi+JHgxdXw9XQ5/HeUstYrECmlaLmBoAAA=",
+  "alt": {
+   "ar": "أشجار ومسطحات خضراء في حديقة الملك فهد المركزية",
+   "en": "Trees and lawns at King Fahd Central Park"
   },
-  "madinah-arts-center": {
-    "base": "images/places/madinah-arts-center",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwBACdASoYABIAPtlgo02oJiMiN/qoAQAbCWcAyRAeiRnnCbkrJ7J9P7YBypQAAP5UeGiQfivt4jNS4WVLEYAqfQxNgonwLOzvg5PDdIzAC01sXa9scT7fD2uTpVREs+LgAA==",
-    "alt": {
-      "ar": "مبنى مركز المدينة للفنون",
-      "en": "The Madinah Arts Center building"
-    },
-    "credit": "Chaosone21",
-    "license": "CC BY-SA 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Medina_Art_Center.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "credit": "99Abdullah99",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:%D8%AD%D8%AF%D9%8A%D9%82%D8%A9_%D8%A7%D9%84%D9%85%D9%84%D9%83_%D9%81%D9%87%D8%AF_%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A%D8%A9.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "madinah-arts-center": {
+  "base": "images/places/madinah-arts-center",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwBACdASoYABIAPtlgo02oJiMiN/qoAQAbCWcAyRAeiRnnCbkrJ7J9P7YBypQAAP5UeGiQfivt4jNS4WVLEYAqfQxNgonwLOzvg5PDdIzAC01sXa9scT7fD2uTpVREs+LgAA==",
+  "alt": {
+   "ar": "مبنى مركز المدينة للفنون",
+   "en": "The Madinah Arts Center building"
   },
-  "masjid-al-jumuah": {
-    "base": "images/places/masjid-al-jumuah",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1053,
-    "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JQBYhhsikfiYt6+gA/tJhj8aWX72fwJtKu3POsDjoJticI8eIReksHuoQAA==",
-    "alt": {
-      "ar": "مسجد الجمعة بقبابه البيضاء",
-      "en": "Masjid al-Jumu'ah with its white domes"
-    },
-    "credit": "Imam Khairul Annas",
-    "license": "CC BY-SA 3.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Masjid_Jum%27ah.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "focus": "50% 60%"
+  "credit": "Chaosone21",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Medina_Art_Center.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "masjid-al-jumuah": {
+  "base": "images/places/masjid-al-jumuah",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1053,
+  "lqip": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JQBYhhsikfiYt6+gA/tJhj8aWX72fwJtKu3POsDjoJticI8eIReksHuoQAA==",
+  "alt": {
+   "ar": "مسجد الجمعة بقبابه البيضاء",
+   "en": "Masjid al-Jumu'ah with its white domes"
   },
-  "al-baqi": {
-    "base": "images/places/al-baqi",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAwCdASoYABIAPu1qq04tJqQiMAgBoB2JZQC/7Cs9pQAA4+57khMyhFZDX2B6ezEstRn1lzmo7S6ZSgAAAA==",
-    "alt": {
-      "ar": "مقبرة البقيع وخلفها مآذن المسجد النبوي",
-      "en": "Al-Baqi cemetery with the Prophet's Mosque minarets behind"
-    },
-    "credit": "Selami Akceylan",
-    "license": "CC BY 3.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:HAC_2010_MEDINE_CENNET%C3%9CL_BAKI_VE_MESCIDI_NEBEVI_-_panoramio.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "focus": "50% 50%"
+  "credit": "Imam Khairul Annas",
+  "license": "CC BY-SA 3.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Masjid_Jum%27ah.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": "50% 60%"
+ },
+ "al-baqi": {
+  "base": "images/places/al-baqi",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAQAwCdASoYABIAPu1qq04tJqQiMAgBoB2JZQC/7Cs9pQAA4+57khMyhFZDX2B6ezEstRn1lzmo7S6ZSgAAAA==",
+  "alt": {
+   "ar": "مقبرة البقيع وخلفها مآذن المسجد النبوي",
+   "en": "Al-Baqi cemetery with the Prophet's Mosque minarets behind"
   },
-  "city-haram": {
-    "base": "images/places/city-haram",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBQCdASoYABIAPu1qqk8ppiOiMBgIATAdiWUAuwAMdmrxvP5p5OhgJoj7Jokyd+4AAP6QlNs1semlDM0Hyu2ZVjJcVnHv9hz8Hb/CMRxewu0vMJ2ny88IX6bKKPYi9KOKBSSSAAA=",
-    "alt": {
-      "ar": "القبة الخضراء عند الغروب",
-      "en": "The Green Dome at sunset"
-    },
-    "credit": "Selami Akceylan",
-    "license": "CC BY 3.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:HAC_2010_MEDINE_YESILKUBBE_VE_G%C3%9CN_BATIMI_-_panoramio.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+  "credit": "Selami Akceylan",
+  "license": "CC BY 3.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:HAC_2010_MEDINE_CENNET%C3%9CL_BAKI_VE_MESCIDI_NEBEVI_-_panoramio.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "focus": "50% 50%"
+ },
+ "city-haram": {
+  "base": "images/places/city-haram",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBQCdASoYABIAPu1qqk8ppiOiMBgIATAdiWUAuwAMdmrxvP5p5OhgJoj7Jokyd+4AAP6QlNs1semlDM0Hyu2ZVjJcVnHv9hz8Hb/CMRxewu0vMJ2ny88IX6bKKPYi9KOKBSSSAAA=",
+  "alt": {
+   "ar": "القبة الخضراء عند الغروب",
+   "en": "The Green Dome at sunset"
   },
-  "city-skyline": {
-    "base": "images/places/city-skyline",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoYABIAPtlgo02oJiMiN/qoAQAbCWcAyywha/jscGe1kWk7hGsAAP7tWoHwzURQg1DMYr611FYYkhvco7+NH8JWKvVvY0mrjzyKC8M9GQ7VBTt6KVnwrtcCy4QAAA==",
-    "alt": {
-      "ar": "المسجد النبوي عند الغروب",
-      "en": "The Prophet's Mosque at sunset"
-    },
-    "credit": "marviikad from Al Khobar, Saudi Arabia",
-    "license": "CC BY-SA 2.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Madinah_Haram_at_sunset_(2560580351).jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "focus": "50% 40%"
+  "credit": "Selami Akceylan",
+  "license": "CC BY 3.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:HAC_2010_MEDINE_YESILKUBBE_VE_G%C3%9CN_BATIMI_-_panoramio.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "city-skyline": {
+  "base": "images/places/city-skyline",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQBACdASoYABIAPtlgo02oJiMiN/qoAQAbCWcAyywha/jscGe1kWk7hGsAAP7tWoHwzURQg1DMYr611FYYkhvco7+NH8JWKvVvY0mrjzyKC8M9GQ7VBTt6KVnwrtcCy4QAAA==",
+  "alt": {
+   "ar": "المسجد النبوي عند الغروب",
+   "en": "The Prophet's Mosque at sunset"
   },
-  "as-safiyyah-museum": {
-    "base": "images/places/as-safiyyah-museum",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1067,
-    "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoYABAAPu1orU6ppiSiMAgBMB2JZwC06A8O8kXICwTTjAAA/f8AryvcCHd0Y9+C7UcVocvIN+j8IT5nqV7B+iYOPIOX8qAA",
-    "alt": {
-      "ar": "واجهة متحف وبستان الصافية الحجرية على الطريق الدائري الأول",
-      "en": "The layered stone facade of As-Safiyyah Museum and Park on the First Ring Road"
-    },
-    "credit": "mahmoud12",
-    "license": "CC BY-SA 4.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Mapillary_(1755929091750801,_0OwKMeCAURqGkLTIEvYJPl)_(mahmoud12)_2026-01-17_04H19M58S000.jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+  "credit": "marviikad from Al Khobar, Saudi Arabia",
+  "license": "CC BY-SA 2.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Madinah_Haram_at_sunset_(2560580351).jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "focus": "50% 40%"
+ },
+ "as-safiyyah-museum": {
+  "base": "images/places/as-safiyyah-museum",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1067,
+  "lqip": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoYABAAPu1orU6ppiSiMAgBMB2JZwC06A8O8kXICwTTjAAA/f8AryvcCHd0Y9+C7UcVocvIN+j8IT5nqV7B+iYOPIOX8qAA",
+  "alt": {
+   "ar": "واجهة متحف وبستان الصافية الحجرية على الطريق الدائري الأول",
+   "en": "The layered stone facade of As-Safiyyah Museum and Park on the First Ring Road"
   },
-  "wadi-al-jinn": {
-    "base": "images/places/wadi-al-jinn",
-    "widths": [
-      480,
-      720,
-      960,
-      1600
-    ],
-    "w": 1600,
-    "h": 1200,
-    "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoYABIAPu1kqU2ppaOiMAgBMB2JZQDDNCP/yxBmJPxCXQAgAP3eAi0gwihkdE1AdsUsAkJY1AOKXi0fE7Pss1kNA8sVu9e+8MZGfdE+BkpAAA==",
-    "alt": {
-      "ar": "الطريق بين جبال وادي الجن شمال غرب المدينة",
-      "en": "The road between the mountains of Wadi al-Jinn, north-west of Madinah"
-    },
-    "credit": "khadim-un-nabi Rao",
-    "license": "CC BY-SA 3.0",
-    "sourcePage": "https://commons.wikimedia.org/wiki/File:Wadi_Jinn_29_K.m_from_Madina_-_panoramio_(2).jpg",
-    "provider": "Wikimedia Commons",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
-  }
+  "credit": "mahmoud12",
+  "license": "CC BY-SA 4.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Mapillary_(1755929091750801,_0OwKMeCAURqGkLTIEvYJPl)_(mahmoud12)_2026-01-17_04H19M58S000.jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "wadi-al-jinn": {
+  "base": "images/places/wadi-al-jinn",
+  "widths": [
+   480,
+   720,
+   960,
+   1600
+  ],
+  "w": 1600,
+  "h": 1200,
+  "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADwAwCdASoYABIAPu1kqU2ppaOiMAgBMB2JZQDDNCP/yxBmJPxCXQAgAP3eAi0gwihkdE1AdsUsAkJY1AOKXi0fE7Pss1kNA8sVu9e+8MZGfdE+BkpAAA==",
+  "alt": {
+   "ar": "الطريق بين جبال وادي الجن شمال غرب المدينة",
+   "en": "The road between the mountains of Wadi al-Jinn, north-west of Madinah"
+  },
+  "credit": "khadim-un-nabi Rao",
+  "license": "CC BY-SA 3.0",
+  "sourcePage": "https://commons.wikimedia.org/wiki/File:Wadi_Jinn_29_K.m_from_Madina_-_panoramio_(2).jpg",
+  "provider": "Wikimedia Commons",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "redston": {
+  "base": "images/places/redston",
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "w": 960,
+  "h": 960,
+  "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBQCdASoYABgAPu1qqk8ppiOiMBgIATAdiWIAnTKAAVrjiQCBb67XG6n4QdpEMxd1klugAP3DNP57WVqEe1bTnDprmcfoqmNvMDfTME5w4wUGCg0j+IxMcYAI0/2RXhDhJjrrPBg4nSbK2gsSF51kU7SZORHOKcTHbfuoAAA=",
+  "alt": {
+   "ar": "ستيك واغيو من ريدستون",
+   "en": "Wagyu steak at Redston"
+  },
+  "credit": "Redston",
+  "license": "Official marketing photo (used with credit)",
+  "sourcePage": "https://redston.sa/ar",
+  "provider": "Official venue photo"
+ },
+ "zaitoon-taiba": {
+  "base": "images/places/zaitoon-taiba",
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "w": 960,
+  "h": 537,
+  "lqip": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAAAQBACdASoYAA0APu1kqU2ppaQiMAgBMB2JZQCsIP8DA4sk5SCOu09vcADLDpB73BgWWsjV1dDoIEoMMbITkgagsnxJka3Kzfm/rQwiCMAvkbsgczQAAA==",
+  "alt": {
+   "ar": "واجهة مطعم زيتون من الداخل",
+   "en": "Inside Zaitoon Restaurant"
+  },
+  "credit": "Zaitoon Restaurant",
+  "license": "Official marketing photo (used with credit)",
+  "sourcePage": "https://zaitoonksa.com/",
+  "provider": "Official venue photo",
+  "focus": "35% 50%"
+ },
+ "chopper": {
+  "base": "images/places/chopper",
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "w": 960,
+  "h": 1199,
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwBQCdASoYAB4APt1UpE2opCOiN/qoARAbiWYAsR+AiH33nTUc8MSVEJoSyq0oIsbZJKMQAP75EDjFRTUSfAffJ6aCYTtrepgo2UITz70tpi+O/0GMNMQ85j26QIJa/H7ae4fEDHtqCsRJjMaoujCkg8+AAA==",
+  "alt": {
+   "ar": "برغر لحم مدخّن من تشوبر",
+   "en": "A smoked-beef burger at Chopper"
+  },
+  "credit": "Chopper",
+  "license": "Official marketing photo (used with credit)",
+  "sourcePage": "https://chopper.foodics.online/menu",
+  "provider": "Official venue photo",
+  "focus": "50% 55%"
+ },
+ "kiffa-quba": {
+  "base": "images/places/kiffa-quba",
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "w": 960,
+  "h": 960,
+  "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBQCdASoYABgAPu1kqk2ppaQiMAgBMB2JagC06CHXYIYSxL7xtNGT5ZZJrOkuUbzMAP7x0NG9ZZjfo928CPqiOCaWZ2GMjX0srQOZswc/o2xCvgkbTjzkIfd/4u2VnMQHFQVIcV/BJGTWLPZwa7tQSBZCG+JWu43HF8O5aYwoiePnbAsAAA==",
+  "alt": {
+   "ar": "قهوة كِفّة المختصة وكوبها",
+   "en": "Kiffa specialty coffee and its cup"
+  },
+  "credit": "Kiffa",
+  "license": "Official marketing photo (used with credit)",
+  "sourcePage": "https://kiffa.sa/",
+  "provider": "Official venue photo"
+ },
+ "kiffa-ring-road": {
+  "base": "images/places/kiffa-ring-road",
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "w": 960,
+  "h": 960,
+  "lqip": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBQCdASoYABgAPu1kqk2ppaQiMAgBMB2JagC06CHXYIYSxL7xtNGT5ZZJrOkuUbzMAP7x0NG9ZZjfo928CPqiOCaWZ2GMjX0srQOZswc/o2xCvgkbTjzkIfd/4u2VnMQHFQVIcV/BJGTWLPZwa7tQSBZCG+JWu43HF8O5aYwoiePnbAsAAA==",
+  "alt": {
+   "ar": "قهوة كِفّة المختصة وكوبها",
+   "en": "Kiffa specialty coffee and its cup"
+  },
+  "credit": "Kiffa",
+  "license": "Official marketing photo (used with credit)",
+  "sourcePage": "https://kiffa.sa/",
+  "provider": "Official venue photo"
+ },
+ "tyam-cafe": {
+  "base": "images/places/tyam-cafe",
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "w": 960,
+  "h": 960,
+  "lqip": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAADwBACdASoYABgAPu1mrE+ppSQiMBgIATAdiWMAv+wQspVRGz2Lms6PTHX1usH5moAA/t7OsxKxc/CNaeBU/mmC7rSEKWx5CViMKU3VZN/mwN2R7fFdRFFRP5sVPYX3t9oTrbQv91sN2eD4mFd6UKGPpxLhZ/fRG0ZCGSiAAAA=",
+  "alt": {
+   "ar": "واجهة تيام للقهوة المختصة",
+   "en": "The front of Tyam specialty coffee"
+  },
+  "credit": "Tyam Café",
+  "license": "Official marketing photo (used with credit)",
+  "sourcePage": "https://linktr.ee/tyam.cafe",
+  "provider": "Official venue photo",
+  "focus": "50% 40%"
+ },
+ "the-view-sultana": {
+  "base": "images/places/the-view-sultana",
+  "widths": [
+   480,
+   720,
+   960
+  ],
+  "w": 960,
+  "h": 480,
+  "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABwBACdASoYAAwAPu1kq04ppaQiMAgBMB2JQBOmUGR0ozASEXiAccY7dW2AAAD+wFpkuEOKR0w7ABmw5z11qXQ7qldPovpkfaOVa3KF0TieXVw+YEvaNbe7LXFVHNkhWQAAAA==",
+  "alt": {
+   "ar": "جلسة بجانب النافذة في ذا فيو",
+   "en": "Window seating at The View"
+  },
+  "credit": "The View",
+  "license": "Official marketing photo (used with credit)",
+  "sourcePage": "https://easymenu.site/restaurants/Roqh",
+  "provider": "Official venue photo"
+ }
 }

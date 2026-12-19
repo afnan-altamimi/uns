@@ -203,5 +203,92 @@
       "ar": "الطريق بين جبال وادي الجن شمال غرب المدينة",
       "en": "The road between the mountains of Wadi al-Jinn, north-west of Madinah"
     }
+  },
+  "redston": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://cdn.salla.sa/form-builder/HyybOMWb72R2HkuuhGYg6eqhJCHVOQ1te1rLVvvV.jpg",
+    "page": "https://redston.sa/ar",
+    "author": "Redston",
+    "license": "Official marketing photo (used with credit)",
+    "alt": {
+      "ar": "ستيك واغيو من ريدستون",
+      "en": "Wagyu steak at Redston"
+    }
+  },
+  "zaitoon-taiba": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://zaitoonksa.com/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-15-at-7.02.34-PM-1024x573.jpeg",
+    "page": "https://zaitoonksa.com/",
+    "author": "Zaitoon Restaurant",
+    "license": "Official marketing photo (used with credit)",
+    "alt": {
+      "ar": "واجهة مطعم زيتون من الداخل",
+      "en": "Inside Zaitoon Restaurant"
+    },
+    "focus": "35% 50%"
+  },
+  "chopper": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/880433_1785339262_a2602b41-78a2-4fc7-96d6-247f7d2e8549.jpg",
+    "page": "https://chopper.foodics.online/menu",
+    "author": "Chopper",
+    "license": "Official marketing photo (used with credit)",
+    "alt": {
+      "ar": "برغر لحم مدخّن من تشوبر",
+      "en": "A smoked-beef burger at Chopper"
+    },
+    "focus": "50% 55%"
+  },
+  "kiffa-quba": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://img.zid.store/img/w=1200,q=85,f=auto/https://media.zid.store/52ed14bd-6baf-41c5-b177-f31d72230645/e2ccd2f6-aae8-4c2a-bdfc-7b5fdbe7ca64.jpg",
+    "page": "https://kiffa.sa/",
+    "author": "Kiffa",
+    "license": "Official marketing photo (used with credit)",
+    "alt": {
+      "ar": "قهوة كِفّة المختصة وكوبها",
+      "en": "Kiffa specialty coffee and its cup"
+    }
+  },
+  "kiffa-ring-road": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://img.zid.store/img/w=1200,q=85,f=auto/https://media.zid.store/52ed14bd-6baf-41c5-b177-f31d72230645/e2ccd2f6-aae8-4c2a-bdfc-7b5fdbe7ca64.jpg",
+    "page": "https://kiffa.sa/",
+    "author": "Kiffa",
+    "license": "Official marketing photo (used with credit)",
+    "alt": {
+      "ar": "قهوة كِفّة المختصة وكوبها",
+      "en": "Kiffa specialty coffee and its cup"
+    }
+  },
+  "tyam-cafe": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://ugc.production.linktr.ee/38090cb5-0c78-4d7f-a0f3-490e7290b603_AG0ilSySU8Pf1-va9H6quvudy-YHgg169CV8bmNT1p97bongS8JCEyz-ZdahJziwtJ-m2w0aXvzk6oprzKewDBCbnwZYbE2zGohj.jpeg",
+    "page": "https://linktr.ee/tyam.cafe",
+    "author": "Tyam Café",
+    "license": "Official marketing photo (used with credit)",
+    "alt": {
+      "ar": "واجهة تيام للقهوة المختصة",
+      "en": "The front of Tyam specialty coffee"
+    },
+    "focus": "50% 40%"
+  },
+  "the-view-sultana": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://easymenu.site/uploads/sliders/update_67b66a7a91d4a84512.jpg",
+    "page": "https://easymenu.site/restaurants/Roqh",
+    "author": "The View",
+    "license": "Official marketing photo (used with credit)",
+    "alt": {
+      "ar": "جلسة بجانب النافذة في ذا فيو",
+      "en": "Window seating at The View"
+    }
   }
 }

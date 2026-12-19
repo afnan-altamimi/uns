@@ -213,9 +213,9 @@ const official = (() => {
               <p class="small muted">{G.seenOnNote}</p>
             </>
           )}
-          {photo && (
-            <p class="small">{ar ? 'الصورة' : 'Photo'}: <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}</a> : photo.license}</p>
-          )}
+          {photo && (photo.provider === 'Official venue photo'
+              ? <p class="small">{ar ? 'الصورة: من الصور الرسمية للمكان' : 'Photo: the venue\'s official photo'} · <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a></p>
+              : <p class="small">{ar ? 'الصورة' : 'Photo'}: <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}</a> : photo.license}</p>)}
           <p class="small muted">{(s.editorialBasis as Record<string, string>)[p.editorialBasis]} · {s.editorialNote} {walkable ? s.walkRouteNote : s.straightLineNote}</p>
         </div>
       </details>

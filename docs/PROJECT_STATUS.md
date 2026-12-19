@@ -1,13 +1,18 @@
 # Project status
 
-_Last updated: 2026-12-18 · branch `develop` · Phase One_
+_Last updated: 2026-12-19 · branch `develop` · Phase One_
 
 ## Done
+- **Venue official photos** (owner decision 2026-12-19, DECISIONS 41): photo policy now allows a venue's own
+  marketing photos from its website, menu platform or link page, credited on the place page. First 7 venues:
+  Redston, Zaitoon Taiba, Chopper, Kiffa (Quba and Ring Road), Tyam, The View. Candidates come from the
+  `venue-candidates` job on `image-jobs` (`scripts/venues/`). TikTok oEmbed no longer gives thumbnails (route
+  dropped); delivery apps (HungerStation) refuse automated access; no private or login-gated APIs.
 - **Dining study** (owner message 2026-12-19, full authority): about 130 restaurants, cafés, bakeries and sweet
   shops studied (`docs/research/dining-2026-12.md`); 26 new picks + 3 map-only venues in `scripts/authoring/dining.py`,
   each with a Google-derived pin, what to order, best time, vibe, Google Maps link, official account and creator
   videos (tap to load, shown first when there is no photo). New `order` field. Illustrations removed. The coffee
-  theme now covers sweets. Card thumbnails from TikTok oEmbed wait on the owner's answer (auto mode blocked the job).
+  theme now covers sweets.
 - **Second visual pass** (owner message 2026-12-18 11:02Z, full authority): Discover is one page whose themes are
   filter chips (`/discover/?t=<theme>`, old `/discover/<theme>/` forwards); wider licensed photo search (Commons
   text/geo, Openverse, views cut from CC BY-SA 360° panoramas: As-Safiyyah facade, Wadi al-Jinn); labelled
@@ -62,7 +67,7 @@ Production: https://afnan-altamimi.github.io/uns/ (GitHub Pages, auto-deploy fro
 ## Needs the owner
 - Approval before a domain, indexing, or a paid map provider. Pushing to `main` deploys to production.
 - Decision on a corrections/contact channel.
-- Photos the owner holds rights to, or permission from venues, for restaurants and cafés (no licensed photo exists for them).
+- Photos for the venues whose own public pages show none (the owner can send any she has).
 
 ## How to continue
 Read `CLAUDE.md`, run the checks listed there, and keep `TEST_REPORT.md` honest after each change.
