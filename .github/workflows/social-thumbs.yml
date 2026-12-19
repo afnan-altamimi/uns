@@ -1,0 +1,32 @@
+name: Social thumbnails
+# Resolves TikTok's official oEmbed thumbnails for the videos linked from places and
+# publishes social-thumbs.json to the social-thumbs branch (read by the site build).
+on:
+  push:
+    branches: [image-jobs]
+    paths: ['scripts/social/**', '.github/workflows/social-thumbs.yml']
+  schedule:
+    - cron: '20 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  thumbs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: image-jobs }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python scripts/social/thumbs.py
+      - name: Publish
+        run: |
+          mkdir -p /tmp/out && cp social-thumbs.json social-fails.json /tmp/out/
+          cd /tmp/out
+          git init -q -b social-thumbs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Social thumbnails $(date -u +%F)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" social-thumbs
