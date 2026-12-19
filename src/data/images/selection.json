@@ -204,114 +204,91 @@
       "en": "The road between the mountains of Wadi al-Jinn, north-west of Madinah"
     }
   },
-  "dish-ajwa": {
-    "provider": "commons",
-    "title": "File:بلح عجوة.jpg",
+  "redston": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://cdn.salla.sa/form-builder/HyybOMWb72R2HkuuhGYg6eqhJCHVOQ1te1rLVvvV.jpg",
+    "page": "https://redston.sa/ar",
+    "author": "Redston",
+    "license": "Official marketing photo (used with credit)",
     "alt": {
-      "ar": "تمر العجوة",
-      "en": "Ajwa dates"
-    },
-    "illustrative": true,
-    "caption": {
-      "ar": "تمر العجوة",
-      "en": "Ajwa dates"
+      "ar": "ستيك واغيو من ريدستون",
+      "en": "Wagyu steak at Redston"
     }
   },
-  "dish-dates": {
-    "provider": "commons",
-    "title": "File:Medina dates market.JPG",
+  "zaitoon-taiba": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://zaitoonksa.com/wp-content/uploads/2025/09/WhatsApp-Image-2025-09-15-at-7.02.34-PM-1024x573.jpeg",
+    "page": "https://zaitoonksa.com/",
+    "author": "Zaitoon Restaurant",
+    "license": "Official marketing photo (used with credit)",
     "alt": {
-      "ar": "صناديق تمور في سوق بالمدينة المنورة",
-      "en": "Trays of dates at a market in Madinah"
+      "ar": "واجهة مطعم زيتون من الداخل",
+      "en": "Inside Zaitoon Restaurant"
     },
-    "illustrative": true,
-    "caption": {
-      "ar": "تمور في سوق بالمدينة",
-      "en": "Dates at a Madinah market"
-    },
-    "crop": [
-      0,
-      0.45,
-      0.62,
-      1.0
-    ]
+    "focus": "35% 50%"
   },
-  "dish-breakfast": {
-    "provider": "commons",
-    "title": "File:Ful medames.jpg",
+  "chopper": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/880433_1785339262_a2602b41-78a2-4fc7-96d6-247f7d2e8549.jpg",
+    "page": "https://chopper.foodics.online/menu",
+    "author": "Chopper",
+    "license": "Official marketing photo (used with credit)",
     "alt": {
-      "ar": "طبق فول مع خبز وخضار",
-      "en": "Ful medames with bread and vegetables"
+      "ar": "برغر لحم مدخّن من تشوبر",
+      "en": "A smoked-beef burger at Chopper"
     },
-    "illustrative": true,
-    "caption": {
-      "ar": "فطور شعبي",
-      "en": "A traditional breakfast"
+    "focus": "50% 55%"
+  },
+  "kiffa-quba": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://img.zid.store/img/w=1200,q=85,f=auto/https://media.zid.store/52ed14bd-6baf-41c5-b177-f31d72230645/e2ccd2f6-aae8-4c2a-bdfc-7b5fdbe7ca64.jpg",
+    "page": "https://kiffa.sa/",
+    "author": "Kiffa",
+    "license": "Official marketing photo (used with credit)",
+    "alt": {
+      "ar": "قهوة كِفّة المختصة وكوبها",
+      "en": "Kiffa specialty coffee and its cup"
     }
   },
-  "dish-steak": {
-    "provider": "commons",
-    "title": "File:Bouillon Chartier Montparnasse 6.jpg",
+  "kiffa-ring-road": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://img.zid.store/img/w=1200,q=85,f=auto/https://media.zid.store/52ed14bd-6baf-41c5-b177-f31d72230645/e2ccd2f6-aae8-4c2a-bdfc-7b5fdbe7ca64.jpg",
+    "page": "https://kiffa.sa/",
+    "author": "Kiffa",
+    "license": "Official marketing photo (used with credit)",
     "alt": {
-      "ar": "شريحة لحم مع زبدة الأعشاب وبطاطس",
-      "en": "Steak with herb butter and fries"
-    },
-    "illustrative": true,
-    "caption": {
-      "ar": "ستيك مع زبدة الأعشاب",
-      "en": "Steak with herb butter"
+      "ar": "قهوة كِفّة المختصة وكوبها",
+      "en": "Kiffa specialty coffee and its cup"
     }
   },
-  "dish-specialty-coffee": {
-    "provider": "commons",
-    "title": "File:Two Hands Cafe latte art (Unsplash).jpg",
+  "tyam-cafe": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://ugc.production.linktr.ee/38090cb5-0c78-4d7f-a0f3-490e7290b603_AG0ilSySU8Pf1-va9H6quvudy-YHgg169CV8bmNT1p97bongS8JCEyz-ZdahJziwtJ-m2w0aXvzk6oprzKewDBCbnwZYbE2zGohj.jpeg",
+    "page": "https://linktr.ee/tyam.cafe",
+    "author": "Tyam Café",
+    "license": "Official marketing photo (used with credit)",
     "alt": {
-      "ar": "كوب قهوة مختصة برسمة حليب",
-      "en": "A specialty coffee with latte art"
+      "ar": "واجهة تيام للقهوة المختصة",
+      "en": "The front of Tyam specialty coffee"
     },
-    "illustrative": true,
-    "caption": {
-      "ar": "قهوة مختصة",
-      "en": "Specialty coffee"
-    }
+    "focus": "50% 40%"
   },
-  "farm-palms": {
-    "provider": "commons",
-    "title": "File:Date palm with fruits.jpg",
+  "the-view-sultana": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "original": "https://easymenu.site/uploads/sliders/update_67b66a7a91d4a84512.jpg",
+    "page": "https://easymenu.site/restaurants/Roqh",
+    "author": "The View",
+    "license": "Official marketing photo (used with credit)",
     "alt": {
-      "ar": "نخلة تمر محمّلة بالعذوق",
-      "en": "A date palm heavy with fruit"
-    },
-    "illustrative": true,
-    "caption": {
-      "ar": "نخيل التمر",
-      "en": "Date palms"
-    }
-  },
-  "dish-seafood": {
-    "provider": "commons",
-    "title": "File:Platter of grilled seafood, Charco Azul, La Palma.jpg",
-    "alt": {
-      "ar": "طبق مأكولات بحرية مشوية",
-      "en": "A platter of grilled seafood"
-    },
-    "illustrative": true,
-    "caption": {
-      "ar": "مأكولات بحرية مشوية",
-      "en": "Grilled seafood"
-    }
-  },
-  "dish-saudi-coffee": {
-    "provider": "commons",
-    "title": "File:Arabic coffee with dates.jpg",
-    "alt": {
-      "ar": "قهوة عربية مع تمر",
-      "en": "Arabic coffee with dates"
-    },
-    "illustrative": true,
-    "caption": {
-      "ar": "قهوة عربية وتمر",
-      "en": "Arabic coffee and dates"
+      "ar": "جلسة بجانب النافذة في ذا فيو",
+      "en": "Window seating at The View"
     }
   }
 }
