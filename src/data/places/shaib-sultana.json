@@ -1,0 +1,115 @@
+{
+  "id": "shaib-sultana",
+  "slug": "shaib-sultana",
+  "name": {
+    "ar": "مطعم شعيب (سلطانة)",
+    "en": "Shaib (Sultana)"
+  },
+  "aliases": [
+    "Shoaib",
+    "Shuaib",
+    "شعيب",
+    "فطور مديني",
+    "معصوب",
+    "مطبق"
+  ],
+  "category": "restaurant",
+  "subcategory": "Madani breakfast",
+  "tags": [
+    "breakfast",
+    "madani-food",
+    "family"
+  ],
+  "lat": 24.489968,
+  "lng": 39.581385,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "فطور مديني شعبي: مطبق ومعصوب وفول وخبز سمسم حار، بجلسات داخلية وخارجية تتسع للمجموعات.",
+    "en": "A popular Madani breakfast house: mutabbaq, maasoub, fuul and hot sesame bread, with indoor and outdoor seating for groups."
+  },
+  "why": {
+    "ar": "اسم يتكرر كلما سأل أحد عن الفطور الشعبي في المدينة، بآلاف المراجعات وأغلبها راضٍ. له فروع أخرى منها داخل «الحي» بالمغيسلة، وهذا الفرع الأكبر في سلطانة.",
+    "en": "The name locals give first when asked where to have a traditional breakfast, with thousands of mostly happy reviews. It also has branches, including one inside Al-Hayy in Mughaisilah; this is the large Sultana branch."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Shaib, Sultana (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/12228230",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Osama Jamal (Madinah creator, TikTok) — Shaib: seating, hours, branches",
+      "url": "https://www.tiktok.com/@osamajamal.m/video/7526941660123532562",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "جلسات داخلية مكيّفة وأخرى خارجية، وطاولات كبيرة للعائلات والمجموعات.",
+    "en": "Air-conditioned indoor seating, an outdoor area and large tables for families and groups."
+  },
+  "bestTime": {
+    "ar": "بعد الفجر إلى الضحى؛ يزدحم صباح الجمعة والسبت.",
+    "en": "From after Fajr until mid-morning; busiest on Friday and Saturday mornings."
+  },
+  "hours": {
+    "ar": "٥:٥٠ ص–١٢ ظ، ثم ٦:١٠ م–١٢ ل (بحسب Google Maps، ديسمبر ٢٠٢٦)",
+    "en": "5:50am–noon, then 6:10pm–midnight (per Google Maps, December 2026)"
+  },
+  "neighborhood": {
+    "ar": "سلطانة",
+    "en": "Sultana"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B7%D8%B9%D9%85%20%D8%B4%D8%B9%D9%8A%D8%A8%20%D8%B3%D9%84%D8%B7%D8%A7%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9",
+  "socials": [
+    "https://www.instagram.com/shoaib_rest/",
+    "https://www.tiktok.com/@shoaib_rest"
+  ],
+  "order": [
+    {
+      "ar": "المطبق المالح والحلو",
+      "en": "Savoury and sweet mutabbaq"
+    },
+    {
+      "ar": "المعصوب",
+      "en": "Maasoub"
+    },
+    {
+      "ar": "الفول مع خبز السمسم الحار",
+      "en": "Fuul with hot sesame bread"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "evening"
+  ],
+  "setting": "both",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@osamajamal.m/video/7526941660123532562",
+      "platform": "tiktok",
+      "creator": "osamajamal.m",
+      "date": "2025-07-14",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

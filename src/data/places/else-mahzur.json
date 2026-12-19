@@ -1,0 +1,119 @@
+{
+  "id": "else-mahzur",
+  "slug": "else-mahzur",
+  "name": {
+    "ar": "إلس",
+    "en": "else"
+  },
+  "aliases": [
+    "Else",
+    "إلس",
+    "السي",
+    "ايلس"
+  ],
+  "category": "restaurant",
+  "subcategory": "International",
+  "tags": [
+    "near-uns",
+    "dinner",
+    "upscale",
+    "international",
+    "late-night",
+    "dessert"
+  ],
+  "lat": 24.436414,
+  "lng": 39.659223,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم عصري على طريق الملك عبدالله بمطبخ عالمي وحلويات فرنسية، على بعد نحو كيلومترين من السكن.",
+    "en": "A contemporary restaurant on King Abdullah Road with an international menu and French pastries, about two kilometres from UNS."
+  },
+  "why": {
+    "ar": "من أعلى مطاعم المدينة تقييمًا مع آلاف المراجعات. يمدح الرواد كتف الخروف المطهو ببطء وريزوتو الزعفران، ويفتح حتى الثانية فجرًا.",
+    "en": "One of Madinah's highest-rated restaurants across thousands of reviews. Reviewers praise the slow-braised lamb shoulder and saffron risotto, and it stays open until 2am."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — else, King Abdullah Rd (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/5986770",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "else (official TikTok)",
+      "url": "https://www.tiktok.com/@elseksa",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "مكان أنيق بإضاءة هادئة، يصلح لعشاء ثنائي أو عائلي.",
+    "en": "Stylish and softly lit, suited to a dinner for two or with family."
+  },
+  "bestTime": {
+    "ar": "العشاء، أو بعد العشاء لحلى وقهوة.",
+    "en": "Dinner, or after dinner for dessert and coffee."
+  },
+  "hours": {
+    "ar": "يوميًا ١٢ ظ–٢ ص (بحسب Google Maps، ديسمبر ٢٠٢٦)",
+    "en": "daily noon–2am (per Google Maps, December 2026)"
+  },
+  "neighborhood": {
+    "ar": "مهزور",
+    "en": "Mahzur"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=else%20restaurant%20King%20Abdullah%20Rd%20Madinah",
+  "socials": [
+    "https://www.tiktok.com/@elseksa"
+  ],
+  "order": [
+    {
+      "ar": "سلطة «إي»",
+      "en": "The E-salad"
+    },
+    {
+      "ar": "لوليبوب التندرلوين",
+      "en": "Tenderloin lollipops"
+    },
+    {
+      "ar": "كتف الخروف المطهو ببطء",
+      "en": "Braised lamb shoulder"
+    },
+    {
+      "ar": "ريزوتو الزعفران",
+      "en": "Saffron risotto"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "couples",
+    "families"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@memo_1959f/video/7390371342165495057",
+      "platform": "tiktok",
+      "creator": "memo_1959f",
+      "date": "2024-07-11",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

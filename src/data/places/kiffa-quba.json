@@ -1,0 +1,108 @@
+{
+  "id": "kiffa-quba",
+  "slug": "kiffa-quba",
+  "name": {
+    "ar": "كِفّة (طريق قباء)",
+    "en": "Kiffa (Quba Road)"
+  },
+  "aliases": [
+    "Kiffa",
+    "Kaffa",
+    "كفة",
+    "كفه",
+    "كِفّة"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee",
+  "tags": [
+    "specialty-coffee",
+    "coffee",
+    "view"
+  ],
+  "lat": 24.440485,
+  "lng": 39.615767,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "فرع محمصة كِفّة على طريق قباء، ومن نوافذه يرى بعض الرواد مآذن المسجد النبوي.",
+    "en": "Kiffa's branch on Quba Road; some reviewers see the minarets of the Prophet's Mosque from its windows."
+  },
+  "why": {
+    "ar": "كِفّة من أكثر أسماء القهوة المختصة ثقة في المدينة، وهذا الفرع على الطريق بين السكن وقباء.",
+    "en": "Kiffa is among Madinah's most trusted specialty-coffee names, and this branch sits on the road between UNS and Quba."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Kiffa Roaster Cafe, Quba Rd (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/5986776",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Kiffa (official website)",
+      "url": "https://kiffa.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "جلسة داخلية بنوافذ واسعة.",
+    "en": "Indoor seating with wide windows."
+  },
+  "bestTime": {
+    "ar": "الصباح قبل زيارة قباء، أو العصر.",
+    "en": "Morning before visiting Quba, or late afternoon."
+  },
+  "neighborhood": {
+    "ar": "الدويمة (طريق قباء)",
+    "en": "Al Duwaimah (Quba Rd)"
+  },
+  "website": "https://kiffa.sa/",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kiffa%20Roaster%20Cafe%20Quba%20Road%20Madinah",
+  "socials": [
+    "https://www.tiktok.com/@kiffaroaster"
+  ],
+  "order": [
+    {
+      "ar": "سبانش لاتيه بارد",
+      "en": "Iced Spanish latte"
+    },
+    {
+      "ar": "فلات وايت",
+      "en": "Flat white"
+    },
+    {
+      "ar": "تشيز كيك التمر",
+      "en": "Date cheesecake"
+    }
+  ],
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "audience": [
+    "solo",
+    "couples"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@kiffaroaster/video/7567008929201310994",
+      "platform": "tiktok",
+      "creator": "kiffaroaster",
+      "date": "2025-10-30",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

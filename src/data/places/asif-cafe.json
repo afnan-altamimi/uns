@@ -1,0 +1,125 @@
+{
+  "id": "asif-cafe",
+  "slug": "asif-cafe",
+  "name": {
+    "ar": "عسيف",
+    "en": "Asif Café"
+  },
+  "aliases": [
+    "Asif",
+    "Aseef",
+    "عسيف",
+    "آسف",
+    "cheesecake",
+    "تشيز كيك"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee and cheesecake",
+  "tags": [
+    "near-uns",
+    "specialty-coffee",
+    "coffee",
+    "dessert",
+    "24h"
+  ],
+  "lat": 24.436204,
+  "lng": 39.675108,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مقهى مختص قرب السكن مفتوح على مدار الساعة، اشتهر بالتشيز كيك وكيكة التمر الموسمية.",
+    "en": "A specialty café near UNS, open around the clock, known for its cheesecake and seasonal date cake."
+  },
+  "why": {
+    "ar": "يراهن عليه صناع المحتوى المحليون بأنه «ألذ تشيز كيك في المدينة»، وعلى بعد نحو ٣٫٥ كم من سكن الأنس.",
+    "en": "Local creators bet on it as \"the best cheesecake in Madinah\", and it is about 3.5 km from UNS."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Asif Cafe, Mudhainib (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/7455603",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "aamjadu (TikTok) — Asif cheesecake",
+      "url": "https://www.tiktok.com/@aamjadu/video/7325924166530551042",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "تصميم داخلي هادئ، يناسب جلسة قهوة طويلة.",
+    "en": "A calm interior suited to a long coffee."
+  },
+  "bestTime": {
+    "ar": "العصر أو المساء.",
+    "en": "Late afternoon or evening."
+  },
+  "hours": {
+    "ar": "٢٤ ساعة (بحسب Google Maps، ديسمبر ٢٠٢٦)",
+    "en": "open 24 hours (per Google Maps, December 2026)"
+  },
+  "neighborhood": {
+    "ar": "المدينيب",
+    "en": "Mudhainib"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Asif%20Cafe%20Mudhainib%20Madinah",
+  "socials": [
+    "https://www.instagram.com/asifcoffee/",
+    "https://www.tiktok.com/@asif.cafe"
+  ],
+  "order": [
+    {
+      "ar": "التشيز كيك",
+      "en": "Cheesecake"
+    },
+    {
+      "ar": "كيكة التمر (موسمية)",
+      "en": "Date cake (seasonal)"
+    },
+    {
+      "ar": "القهوة المختصة",
+      "en": "Specialty coffee"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "audience": [
+    "couples",
+    "solo",
+    "groups"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@aamjadu/video/7325924166530551042",
+      "platform": "tiktok",
+      "creator": "aamjadu",
+      "date": "2024-01-19",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@med_cafes/video/7362624960243813639",
+      "platform": "tiktok",
+      "creator": "med_cafes",
+      "date": "2024-04-27",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

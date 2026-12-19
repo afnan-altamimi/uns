@@ -1,0 +1,62 @@
+{
+  "id": "cacao-and-more",
+  "slug": "cacao-and-more",
+  "name": {
+    "ar": "كاكاو آند مور",
+    "en": "Cacao & More"
+  },
+  "aliases": [
+    "Kakao and more",
+    "Cacao",
+    "كاكاو"
+  ],
+  "category": "cafe",
+  "subcategory": "Café and desserts",
+  "tags": [
+    "dessert",
+    "breakfast"
+  ],
+  "lat": 24.467719,
+  "lng": 39.548238,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مقهى ومطعم حلويات في غاردن بلازا بالعزيزية: وافل، كيك النوتيلا، وفطور غربي.",
+    "en": "A café and dessert restaurant in Garden Plaza, Al Aziziyah: waffles, Nutella fudge cake and Western breakfast."
+  },
+  "why": {
+    "ar": "محبوب لحلوياته وحصصه الكبيرة، مع شكاوى من بطء الخدمة ونفاد بعض الأصناف.",
+    "en": "Loved for its desserts and big portions, with complaints about slow service and items running out."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Cacao & More, Garden Plaza (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/792919",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "neighborhood": {
+    "ar": "العزيزية (غاردن بلازا)",
+    "en": "Al Aziziyah (Garden Plaza)"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Cacao%20%26%20More%20Garden%20Plaza%20Madinah",
+  "socials": [
+    "https://www.instagram.com/cacaoandmore_sa/"
+  ],
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "map"
+}

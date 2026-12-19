@@ -45,7 +45,19 @@
       "accessed": "2026-12-15"
     }
   ],
-  "lastVerified": "2026-12-15",
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "في العروبة مول؛ الطبق الرئيسي يكفي شخصين عند كثير من الرواد.",
+    "en": "In Al Oroba Mall; many reviewers say one main is enough for two."
+  },
+  "bestTime": {
+    "ar": "العشاء.",
+    "en": "Dinner."
+  },
+  "hours": {
+    "ar": "يوميًا ١٢ ظ–١ ص (بحسب Google Maps، ديسمبر ٢٠٢٦)",
+    "en": "daily noon–1am (per Google Maps, December 2026)"
+  },
   "priceRange": "$$",
   "familyFriendly": true,
   "setting": "indoor",
@@ -54,7 +66,24 @@
     "families"
   ],
   "verificationStatus": "partially-verified",
-  "editorialBasis": "editorial",
+  "editorialBasis": "visitor-reported",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Swiss%20Butter%20Al%20Oroba%20Mall%20Madinah",
+  "website": "https://swissbutter.com/",
+  "order": [
+    {
+      "ar": "ستيك الريب آي بصلصة الزبدة",
+      "en": "Ribeye in the signature butter sauce"
+    },
+    {
+      "ar": "الفوندان بالشوكولاتة",
+      "en": "Molten chocolate fondant"
+    },
+    {
+      "ar": "بان بيردو",
+      "en": "Pain perdu"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
   "operationalStatus": "unknown",
   "layer": "discover",
   "when": [

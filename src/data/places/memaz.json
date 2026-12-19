@@ -1,0 +1,118 @@
+{
+  "id": "memaz",
+  "slug": "memaz",
+  "name": {
+    "ar": "ميماز",
+    "en": "Memaz"
+  },
+  "aliases": [
+    "Memaz",
+    "Mimaz",
+    "ميماز",
+    "مماز"
+  ],
+  "category": "restaurant",
+  "subcategory": "International",
+  "tags": [
+    "near-uns",
+    "dinner",
+    "upscale",
+    "international",
+    "celebration"
+  ],
+  "lat": 24.431128,
+  "lng": 39.652949,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم راقٍ على بعد كيلومتر من سكن الأنس: بيتزا وباستا بالترفل، كباب الخشخاش، وسلطات، مع غرف عائلية خاصة.",
+    "en": "An upscale restaurant a kilometre from UNS: truffle pizza and pasta, khashkhash kebab and salads, with private family rooms."
+  },
+  "why": {
+    "ar": "الأقرب بين مطاعم المدينة الراقية إلى السكن، وتقييمه عالٍ مع أكثر من عشرة آلاف مراجعة. مناسب لعشاء مناسبة أو ضيف عزيز.",
+    "en": "The closest of Madinah's upscale restaurants to UNS, highly rated across more than ten thousand reviews. Right for a celebration or a dear guest."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Memaz Restaurant & Cafe (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/8020853",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "a_hazll (TikTok) — Memaz, \"not an ad, my own experience\"",
+      "url": "https://www.tiktok.com/@a_hazll/video/7306459247078886657",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "صالة أنيقة وغرف عائلية خاصة، وجلسات داخلية وخارجية.",
+    "en": "An elegant dining room, private family rooms, and indoor and outdoor seating."
+  },
+  "bestTime": {
+    "ar": "العشاء؛ احجز أو تعال مبكرًا في نهاية الأسبوع.",
+    "en": "Dinner; book or come early at weekends."
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%8A%D9%85%D8%A7%D8%B2%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9",
+  "socials": [
+    "https://www.instagram.com/memaz_sa/"
+  ],
+  "order": [
+    {
+      "ar": "بيتزا الترفل",
+      "en": "Truffle pizza"
+    },
+    {
+      "ar": "باستا الترفل",
+      "en": "Truffle pasta"
+    },
+    {
+      "ar": "كباب الخشخاش",
+      "en": "Khashkhash kebab"
+    },
+    {
+      "ar": "سلطة الكيل",
+      "en": "Kale salad"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "both",
+  "familyFriendly": true,
+  "reservation": "recommended",
+  "audience": [
+    "families",
+    "couples",
+    "groups"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@a_hazll/video/7306459247078886657",
+      "platform": "tiktok",
+      "creator": "a_hazll",
+      "date": "2023-11-28",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@sno0ow.white/video/7363231245851069701",
+      "platform": "tiktok",
+      "creator": "sno0ow.white",
+      "date": "2024-04-29",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

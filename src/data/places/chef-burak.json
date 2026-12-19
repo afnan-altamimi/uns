@@ -1,0 +1,114 @@
+{
+  "id": "chef-burak",
+  "slug": "chef-burak",
+  "name": {
+    "ar": "شيف بوراك",
+    "en": "Chef Burak Gurme"
+  },
+  "aliases": [
+    "Burak",
+    "CZN Burak",
+    "بوراك",
+    "تركي",
+    "Turkish"
+  ],
+  "category": "restaurant",
+  "subcategory": "Turkish",
+  "tags": [
+    "dinner",
+    "turkish",
+    "international",
+    "family",
+    "new"
+  ],
+  "lat": 24.426417,
+  "lng": 39.597072,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "أول فرع في السعودية للشيف التركي بوراك، في ممشى الهجرة: كباب أضنة، ريش، وكنافة بالقشطة.",
+    "en": "Turkish chef Burak's first Saudi branch, on the Hijrah Walkway: Adana kebab, lamb chops and kunefe with cream."
+  },
+  "why": {
+    "ar": "افتُتح في سبتمبر ٢٠٢٥ وحصد آلاف المراجعات العالية بسرعة. يمدح الرواد الريش والكباب والخدمة، ويقدّم الشاي التركي والفاكهة ضيافة.",
+    "en": "Opened in September 2025 and drew thousands of high reviews fast. Reviewers praise the chops, kebabs and service; Turkish tea and fruit come on the house."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Chef Burak Gurme Madina (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/15853756",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Soon Madinah (TikTok) — Burak opening on Hijrah Walkway, 1 Sep 2025",
+      "url": "https://www.tiktok.com/@soonmadinah/video/7541136009031978258",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "صالة واسعة على الممشى مع غرفة ألعاب للأطفال.",
+    "en": "A large room on the walkway with a children's playroom."
+  },
+  "bestTime": {
+    "ar": "العشاء، ثم مشي على ممشى الهجرة.",
+    "en": "Dinner, then a stroll along the Hijrah Walkway."
+  },
+  "neighborhood": {
+    "ar": "ممشى الهجرة",
+    "en": "Hijrah Walkway"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chef%20Burak%20Gurme%20Madina",
+  "socials": [
+    "https://www.instagram.com/chefburakgurmemadinah/"
+  ],
+  "order": [
+    {
+      "ar": "ريش الغنم",
+      "en": "Lamb chops"
+    },
+    {
+      "ar": "كباب أضنة",
+      "en": "Adana kebab"
+    },
+    {
+      "ar": "شوربة السلمون بالفطر",
+      "en": "Creamy mushroom salmon soup"
+    },
+    {
+      "ar": "كنافة بالقشطة",
+      "en": "Kunefe with cream"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@soonmadinah/video/7541136009031978258",
+      "platform": "tiktok",
+      "creator": "soonmadinah",
+      "date": "2025-08-21",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

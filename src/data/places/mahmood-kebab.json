@@ -1,0 +1,113 @@
+{
+  "id": "mahmood-kebab",
+  "slug": "mahmood-kebab",
+  "name": {
+    "ar": "كباب محمود",
+    "en": "Mahmood Kebab"
+  },
+  "aliases": [
+    "Mahmoud Kebab",
+    "Kabab Mahmood",
+    "محمود كباب",
+    "أوزبكي",
+    "Uzbek",
+    "plov",
+    "بلوف"
+  ],
+  "category": "restaurant",
+  "subcategory": "Uzbek",
+  "tags": [
+    "lunch",
+    "dinner",
+    "international",
+    "near-haram"
+  ],
+  "lat": 24.463682,
+  "lng": 39.610771,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم أوزبكي معروف من طشقند، فرعه في الطابق الرابع بمجمع الصافية: بلوف، سمسة، ومشويات.",
+    "en": "A well-known Uzbek restaurant from Tashkent, on the fourth floor of the As-Safiyyah complex: plov, samsa and grills."
+  },
+  "why": {
+    "ar": "مطبخ نادر في المدينة وبتقييم من الأعلى فيها. يجتمع مع زيارة متحف الصافية في مشوار واحد قريب من الحرم.",
+    "en": "A cuisine you rarely find in Madinah, with one of the city's top ratings. Pairs with a visit to the As-Safiyyah Museum, close to the Haram."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Mahmood Kebab, As-Safiyyah (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/12114016",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Mahmood Kebab (official website)",
+      "url": "https://mahmoodkebab.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "في طابق علوي بمجمع الصافية؛ مناسب بعد زيارة المتحف.",
+    "en": "On an upper floor of the As-Safiyyah complex; easy after the museum."
+  },
+  "bestTime": {
+    "ar": "الغداء أو العشاء بعد زيارة الصافية.",
+    "en": "Lunch or dinner after As-Safiyyah."
+  },
+  "neighborhood": {
+    "ar": "الصافية",
+    "en": "As-Safiyyah"
+  },
+  "website": "https://mahmoodkebab.com/",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mahmood%20Kebab%20As%20Safiyyah%20Madinah",
+  "order": [
+    {
+      "ar": "البلوف الأوزبكي",
+      "en": "Uzbek plov"
+    },
+    {
+      "ar": "السمسة",
+      "en": "Samsa"
+    },
+    {
+      "ar": "الدمبلنغ",
+      "en": "Dumplings"
+    },
+    {
+      "ar": "الكباب",
+      "en": "Kebabs"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups",
+    "pilgrims"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@soonmadinah/video/7572688811256335624",
+      "platform": "tiktok",
+      "creator": "soonmadinah",
+      "date": "2025-11-14",
+      "paid": true
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

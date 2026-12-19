@@ -1,0 +1,63 @@
+{
+  "id": "the-view-sultana",
+  "slug": "the-view-sultana",
+  "name": {
+    "ar": "ذا فيو",
+    "en": "The View"
+  },
+  "aliases": [
+    "The View",
+    "ذا فيو",
+    "view"
+  ],
+  "category": "restaurant",
+  "subcategory": "International",
+  "tags": [
+    "view",
+    "dinner",
+    "late-night"
+  ],
+  "lat": 24.486909,
+  "lng": 39.57599,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم بإطلالة بانورامية على طريق سلطانة، بقائمة واسعة من الستيك إلى المندي.",
+    "en": "A restaurant with panoramic views on Sultana Road and a wide menu from steak to mandi."
+  },
+  "why": {
+    "ar": "الإطلالة والمساحة أقوى ما فيه؛ التقييم أقل من اختياراتنا الأولى والأسعار مرتفعة نسبيًا.",
+    "en": "The view and space are its strengths; it rates below our top picks and prices run high."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — The View, Sultana Rd (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/12526468",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "neighborhood": {
+    "ar": "سلطانة",
+    "en": "Sultana"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=The%20View%20restaurant%20Sultana%20Road%20Madinah",
+  "when": [
+    "evening",
+    "night"
+  ],
+  "setting": "both",
+  "familyFriendly": true,
+  "audience": [
+    "groups",
+    "families"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "map"
+}

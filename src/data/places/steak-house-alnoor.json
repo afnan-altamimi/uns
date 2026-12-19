@@ -1,0 +1,105 @@
+{
+  "id": "steak-house-alnoor",
+  "slug": "steak-house-alnoor",
+  "name": {
+    "ar": "ستيك هاوس (النور مول)",
+    "en": "Steak House (Al Noor Mall)"
+  },
+  "aliases": [
+    "Steakhouse",
+    "ستيك هاوس",
+    "Al Noor Mall"
+  ],
+  "category": "restaurant",
+  "subcategory": "Steakhouse",
+  "tags": [
+    "dinner",
+    "steak",
+    "family"
+  ],
+  "lat": 24.496095,
+  "lng": 39.596138,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "فرع المدينة من «ستيك هاوس» في النور مول: ستيك واغيو، ريش غنم، ومحطة شوربة وسلطة مع الوجبة.",
+    "en": "The Madinah branch of Steak House at Al Noor Mall: wagyu, lamb chops, and a soup and salad station with your meal."
+  },
+  "why": {
+    "ar": "افتُتح في ٢٠٢٥ وصار من أعلى مطاعم الستيك تقييمًا. قيمة جيدة لمن يريد ستيك متقن دون رسمية.",
+    "en": "Opened in 2025 and quickly among the city's highest-rated steak places. Good value for a well-cooked steak without formality."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Steak House, Al Noor Mall (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/14894767",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Steak House (official TikTok) — Al Noor Mall opening, April 2025",
+      "url": "https://www.tiktok.com/@steakhousesa/video/7494963163977321734",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "داخل مول، بجلسات عائلية مريحة؛ مناسب بعد التسوق.",
+    "en": "Inside a mall with comfortable family seating; handy after shopping."
+  },
+  "bestTime": {
+    "ar": "الغداء أو العشاء.",
+    "en": "Lunch or dinner."
+  },
+  "neighborhood": {
+    "ar": "العيون (النور مول)",
+    "en": "Al'uyun (Al Noor Mall)"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Steak%20House%20Al%20Noor%20Mall%20Madinah",
+  "socials": [
+    "https://www.tiktok.com/@steakhousesa"
+  ],
+  "order": [
+    {
+      "ar": "ستيك واغيو",
+      "en": "Wagyu steak"
+    },
+    {
+      "ar": "ريش الغنم",
+      "en": "Lamb chops"
+    },
+    {
+      "ar": "محطة الشوربة والسلطة",
+      "en": "The soup and salad station"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@steakhousesa/video/7494963163977321734",
+      "platform": "tiktok",
+      "creator": "steakhousesa",
+      "date": "2025-04-19",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

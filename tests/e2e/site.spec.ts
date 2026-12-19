@@ -240,9 +240,9 @@ test('main landmarks show a licensed photo with its credit', async ({ page }) =>
 });
 
 
-test('a venue without its own photo shows a labelled illustration and tap-to-load videos', async ({ page }) => {
+test('a venue without its own photo shows no stand-in illustration, and its videos load only on tap', async ({ page }) => {
   await page.goto('/en/places/swiss-butter/');
-  await expect(page.locator('.place__ill')).toContainText(/not a photo of the place itself/);
+  await expect(page.locator('.place__hero picture')).toHaveCount(0);
   await page.goto('/en/places/social-farm/');
   await expect(page.locator('.vid__poster').first()).toBeVisible();
   // Nothing is requested from TikTok until the visitor taps.
@@ -250,4 +250,23 @@ test('a venue without its own photo shows a labelled illustration and tap-to-loa
   await page.route(/tiktok\.com/, (r) => r.abort());
   await page.locator('[data-vid-play]').first().click();
   await expect(page.locator('iframe[src*="tiktok.com/player/v1/"]')).toHaveCount(1);
+});
+
+test('a restaurant page says what to order, links its official account and Google Maps page', async ({ page }) => {
+  await page.goto('/places/pino-mahzur/');
+  await expect(page.locator('#try-h')).toHaveText('ماذا تطلب');
+  await expect(page.locator('.try li').first()).toContainText('الترفل');
+  await expect(page.locator('.place__actions a[href*="instagram.com/pino_ksa"]')).toBeVisible();
+  await page.locator('details#sources summary').click();
+  await expect(page.locator('details#sources a[href^="https://www.google.com/maps/search/"]').first()).toBeVisible();
+  // Videos come first when there is no photo, and still load only on tap.
+  await expect(page.locator('.place__body > .vids')).toHaveCount(1);
+  await expect(page.locator('iframe[src*="tiktok.com"]')).toHaveCount(0);
+});
+
+test('Discover offers the new dining picks under their themes', async ({ page }) => {
+  await page.goto('/en/discover/?t=coffee');
+  await expect(page.locator('[data-grid] a[href*="/places/saweeg/"]').first()).toBeVisible();
+  await page.goto('/en/discover/?t=restaurants');
+  await expect(page.locator('[data-grid] a[href*="/places/redston/"]').first()).toBeVisible();
 });

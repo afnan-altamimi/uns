@@ -1,0 +1,124 @@
+{
+  "id": "pino-mahzur",
+  "slug": "pino-mahzur",
+  "name": {
+    "ar": "بينو",
+    "en": "Pino"
+  },
+  "aliases": [
+    "Pino",
+    "بينو",
+    "ايطالي",
+    "Italian",
+    "pizza",
+    "بيتزا",
+    "باستا"
+  ],
+  "category": "restaurant",
+  "subcategory": "Italian",
+  "tags": [
+    "near-uns",
+    "dinner",
+    "italian",
+    "international",
+    "family"
+  ],
+  "lat": 24.434767,
+  "lng": 39.657178,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم إيطالي قريب من السكن: باستا طازجة وبيتزا، وأشهر أطباقه ريغاتوني الترفل الأسود.",
+    "en": "An Italian restaurant close to UNS: fresh pasta and pizza, best known for its black truffle rigatoni."
+  },
+  "why": {
+    "ar": "أفضل خيار إيطالي في المدينة بحسب آلاف المراجعات وصناع المحتوى المحليين، وعلى بعد نحو ١٫٥ كم من سكن الأنس.",
+    "en": "Madinah's best Italian option by thousands of reviews and local creators, about 1.5 km from UNS."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Pino, Mahzur (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/7834974",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Ask Al-Madina (TikTok) — Pino",
+      "url": "https://www.tiktok.com/@ask_almadina/video/7195972435605261569",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "جلسة إيطالية دافئة تناسب العائلة والأصدقاء.",
+    "en": "A warm Italian-style room that suits families and friends."
+  },
+  "bestTime": {
+    "ar": "الغداء المتأخر أو العشاء؛ الخدمة أبطأ في الذروة.",
+    "en": "Late lunch or dinner; service slows at peak times."
+  },
+  "neighborhood": {
+    "ar": "مهزور",
+    "en": "Mahzur"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Pino%20Italian%20restaurant%20Mahzur%20Madinah",
+  "socials": [
+    "https://www.instagram.com/pino_ksa/"
+  ],
+  "order": [
+    {
+      "ar": "ريغاتوني الترفل الأسود",
+      "en": "Black truffle rigatoni"
+    },
+    {
+      "ar": "كرات الباستا (مقبلات)",
+      "en": "Pasta balls (starter)"
+    },
+    {
+      "ar": "بيتزا جبن الماعز",
+      "en": "Goat cheese pizza"
+    },
+    {
+      "ar": "مارغريتا",
+      "en": "Margherita"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "couples",
+    "groups"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@ask_almadina/video/7195972435605261569",
+      "platform": "tiktok",
+      "creator": "ask_almadina",
+      "date": "2023-02-03",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@rahaft_/video/7334836951347907860",
+      "platform": "tiktok",
+      "creator": "rahaft_",
+      "date": "2024-02-12",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

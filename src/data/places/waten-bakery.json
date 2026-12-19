@@ -1,0 +1,91 @@
+{
+  "id": "waten-bakery",
+  "slug": "waten-bakery",
+  "name": {
+    "ar": "مخبز واتن",
+    "en": "Waten Bakery"
+  },
+  "aliases": [
+    "Waten",
+    "واتن",
+    "مخبز",
+    "bakery",
+    "معجنات"
+  ],
+  "category": "bakery",
+  "subcategory": "Bakery",
+  "tags": [
+    "breakfast",
+    "bakery",
+    "budget"
+  ],
+  "lat": 24.470615,
+  "lng": 39.656874,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مخبز معجنات في الخالدية: فطيرة الفيتا، دنش الفراولة، وبريوش طري.",
+    "en": "A pastry bakery in Al Khalidiyah: feta pie, strawberry danish and a soft brioche."
+  },
+  "why": {
+    "ar": "معجنات يصفها الرواد بالخفيفة وغير الدسمة وبأسعار معقولة؛ مناسب لفطور سريع أو زاد للطريق.",
+    "en": "Pastries reviewers call light, not greasy and fairly priced; good for a quick breakfast or a road snack."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Waten Bakery, Al Khalidiyyah (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/12010295",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "الصباح بعد السابعة.",
+    "en": "Morning, from 7am."
+  },
+  "hours": {
+    "ar": "٧ ص–١١ م (الخميس حتى ١٢ل، والجمعة ٧–١١ ص ثم ١ م–١٢ ل) (بحسب Google Maps، ديسمبر ٢٠٢٦)",
+    "en": "7am–11pm (Thursday to midnight; Friday 7–11am, then 1pm–midnight) (per Google Maps, December 2026)"
+  },
+  "neighborhood": {
+    "ar": "الخالدية",
+    "en": "Al Khalidiyyah"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Waten%20Bakery%20Al%20Khalidiyyah%20Madinah",
+  "socials": [
+    "https://linktr.ee/watenbakery"
+  ],
+  "order": [
+    {
+      "ar": "فطيرة الفيتا",
+      "en": "Feta mix pie"
+    },
+    {
+      "ar": "دنش الفراولة",
+      "en": "Strawberry danish"
+    },
+    {
+      "ar": "البريوش",
+      "en": "Brioche"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "solo"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

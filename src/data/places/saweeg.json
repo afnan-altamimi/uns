@@ -1,0 +1,117 @@
+{
+  "id": "saweeg",
+  "slug": "saweeg",
+  "name": {
+    "ar": "سويق",
+    "en": "Saweeg"
+  },
+  "aliases": [
+    "Saweeg",
+    "Suwaiq",
+    "سويق",
+    "تلبينة",
+    "talbina"
+  ],
+  "category": "dessert",
+  "subcategory": "Madani desserts",
+  "tags": [
+    "dessert",
+    "sweets",
+    "madani-food",
+    "quba"
+  ],
+  "lat": 24.436935,
+  "lng": 39.615894,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "محل حلى مديني يعيد تقديم التلبينة: آيس كريم التلبينة، والتلبينة الحارة والباردة، وتشيز كيك.",
+    "en": "A Madani dessert shop reinventing talbina: talbina ice cream, hot and cold talbina, and cheesecake."
+  },
+  "why": {
+    "ar": "فكرة محلية خالصة قرب قباء، وتقييمه من الأعلى في المدينة. حلى تجربه هنا ولا تجده في مكان آخر.",
+    "en": "A purely local idea near Quba, with one of the highest ratings in the city. A sweet you try here and won't find elsewhere."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Saweeg, Al Khatim (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/13951158",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Saweeg (official TikTok)",
+      "url": "https://www.tiktok.com/@saweeg.sa/video/7540817365852900616",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "محل صغير؛ مناسب لحلى بعد المغرب في قباء.",
+    "en": "A small shop; a sweet stop after Maghrib at Quba."
+  },
+  "bestTime": {
+    "ar": "بعد العصر أو المغرب؛ يفتح عصرًا.",
+    "en": "After Asr or Maghrib; it opens in the afternoon."
+  },
+  "neighborhood": {
+    "ar": "مقصد قباء (الخاتم)",
+    "en": "Maqsad Quba (Al Khatim)"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D9%88%D9%8A%D9%82%20%D8%AA%D9%84%D8%A8%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9",
+  "socials": [
+    "https://linktr.ee/saweeg",
+    "https://www.tiktok.com/@saweeg.sa"
+  ],
+  "order": [
+    {
+      "ar": "آيس كريم التلبينة",
+      "en": "Talbina ice cream"
+    },
+    {
+      "ar": "التلبينة الحارة أو الباردة",
+      "en": "Hot or cold talbina"
+    },
+    {
+      "ar": "تشيز كيك",
+      "en": "Cheesecake"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "couples",
+    "pilgrims"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@saweeg.sa/video/7540817365852900616",
+      "platform": "tiktok",
+      "creator": "saweeg.sa",
+      "date": "2025-08-20",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@rhoom_1/video/7539649694713023752",
+      "platform": "tiktok",
+      "creator": "rhoom_1",
+      "date": "2025-08-17",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

@@ -1,0 +1,87 @@
+{
+  "id": "maknoon-cafe",
+  "slug": "maknoon-cafe",
+  "name": {
+    "ar": "مكنون كافيه",
+    "en": "Maknoon Café"
+  },
+  "aliases": [
+    "Maknoon",
+    "مكنون"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee",
+  "tags": [
+    "specialty-coffee",
+    "coffee",
+    "24h",
+    "work-friendly"
+  ],
+  "lat": 24.456941,
+  "lng": 39.588997,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مقهى مختص هادئ في العصيفرين مفتوح على مدار الساعة.",
+    "en": "A quiet specialty café in Al Usayfirin, open around the clock."
+  },
+  "why": {
+    "ar": "تقييم مرتفع ومستقر؛ بعض الرواد يرون أسعاره أعلى من غيره، لكنه يُمدح على هدوئه وجودته.",
+    "en": "A high, steady rating; some reviewers find it pricier than others, but praise its calm and quality."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Maknoon cafe, Al Usayfirin (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/15845370",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "أي وقت؛ أهدأ صباحًا.",
+    "en": "Any time; calmest in the morning."
+  },
+  "hours": {
+    "ar": "٢٤ ساعة (بحسب Google Maps، ديسمبر ٢٠٢٦)",
+    "en": "open 24 hours (per Google Maps, December 2026)"
+  },
+  "neighborhood": {
+    "ar": "العصيفرين",
+    "en": "Al Usayfirin"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Maknoon%20cafe%20Madinah",
+  "socials": [
+    "https://linktr.ee/maknooncafe"
+  ],
+  "order": [
+    {
+      "ar": "قهوة اليوم",
+      "en": "Coffee of the day"
+    },
+    {
+      "ar": "حلى المقهى",
+      "en": "House desserts"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "audience": [
+    "solo",
+    "remote-workers",
+    "couples"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

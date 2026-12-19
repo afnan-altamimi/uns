@@ -20,10 +20,6 @@ export interface Photo {
   provider: string;
   /** CSS object-position, e.g. "50% 40%". */
   focus?: string;
-  /** True when the photo illustrates what a place serves or sells, not the place itself. */
-  illustrative?: boolean;
-  /** For an illustration: what it shows, e.g. "Specialty coffee". */
-  caption?: { ar: string; en: string };
 }
 
 const PHOTOS = manifest as Record<string, Photo>;
@@ -34,29 +30,13 @@ export const fallbackSrc = (p: Photo) => withBase(`${p.base}-${p.widths[Math.min
 export const allPhotos = () => PHOTOS;
 
 /**
- * Illustrations for places that have no licensed photo of their own: a real photo of
- * what they serve or sell (coffee, dates, a dish), always labelled as an illustration.
- * Keys are place ids; values are illustration ids in the manifest (dish-*, farm-*).
+ * The place's own licensed photo, or nothing. Illustrations (a photo of a dish or a
+ * palm grove standing in for a venue) were removed on 2026-12-19 at the owner's request:
+ * every image shown is of the place itself. Venues without one show their tap-to-load
+ * official videos instead.
  */
-const ILLUSTRATION_FOR: Record<string, string> = {
-  'soul-specialty-coffee': 'dish-specialty-coffee',
-  '44x-specialty-coffee': 'dish-specialty-coffee',
-  'kiffa-ring-road': 'dish-specialty-coffee',
-  'agate-al-qaswa': 'dish-saudi-coffee',
-  'swiss-butter': 'dish-steak',
-  'bahrya-seafood': 'dish-seafood',
-  'central-dates-market': 'dish-dates',
-  'reef-al-bustan': 'dish-ajwa',
-  'al-hayy-mughaisilah': 'dish-breakfast',
-  'salman-al-farsi-farm-and-faqir-well': 'farm-palms',
-};
-
-/** The place's own photo, else a labelled illustration, else nothing. */
 export function visualOf(id: string): Photo | undefined {
-  const own = PHOTOS[id];
-  if (own) return own;
-  const ill = ILLUSTRATION_FOR[id] ? PHOTOS[ILLUSTRATION_FOR[id]] : undefined;
-  return ill ? { ...ill, illustrative: true } : undefined;
+  return PHOTOS[id];
 }
-/** 2 = own photo, 1 = illustration, 0 = none (for sorting). */
-export const visualRank = (id: string) => (PHOTOS[id] ? 2 : visualOf(id) ? 1 : 0);
+/** 1 = own photo, 0 = none (for sorting). */
+export const visualRank = (id: string) => (PHOTOS[id] ? 1 : 0);

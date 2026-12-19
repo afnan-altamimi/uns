@@ -25,7 +25,7 @@ export const THEMES: Theme[] = [
   { id: 'nature', title: { ar: 'طبيعة وإطلالات', en: 'Nature and views' }, line: { ar: 'جبال ونخيل وممشى بأفق مفتوح.', en: 'Mountains, palms and walks with open views.' } },
   { id: 'family', title: { ar: 'أماكن للعائلة', en: 'For families' }, line: { ar: 'مساحات مفتوحة وأنشطة يستمتع بها الصغار.', en: 'Open spaces and things children enjoy.' } },
   { id: 'restaurants', title: { ar: 'مطاعم تستحق الزيارة', en: 'Restaurants worth the trip' }, line: { ar: 'موائد يقصدها أهل المدينة وزوارها.', en: 'Tables locals and visitors go out of their way for.' } },
-  { id: 'coffee', title: { ar: 'قهوة وفطور', en: 'Coffee and breakfast' }, line: { ar: 'فطور مديني ومقاهٍ مختصة.', en: 'Madani breakfast and specialty coffee.' } },
+  { id: 'coffee', title: { ar: 'قهوة وفطور وحلى', en: 'Coffee, breakfast and sweets' }, line: { ar: 'فطور مديني، مقاهٍ مختصة، وحلى يستحق المشوار.', en: 'Madani breakfast, specialty coffee and sweets worth the trip.' } },
   { id: 'shopping', title: { ar: 'تسوق ومنتجات محلية', en: 'Shopping and local products' }, line: { ar: 'تمور المدينة وهداياها، ومراكز حديثة.', en: 'Madinah dates and gifts, and modern malls.' } },
 ];
 export const THEME_BY_ID = Object.fromEntries(THEMES.map((t) => [t.id, t])) as Record<ThemeId, Theme>;
@@ -41,7 +41,7 @@ const RULES: Record<ThemeId, (p: EnrichedPlace) => boolean> = {
   'must-see': (p) => p.featured || essentials.has(p.id),
   experiences: (p) => ['experience', 'culture'].includes(p.category),
   restaurants: (p) => p.category === 'restaurant' || tag(p, 'dinner', 'madani-food'),
-  coffee: (p) => ['cafe', 'bakery'].includes(p.category) || tag(p, 'breakfast', 'coffee'),
+  coffee: (p) => ['cafe', 'bakery', 'dessert'].includes(p.category) || tag(p, 'breakfast', 'coffee'),
   family: (p) => p.familyFriendly === true && discoverType(p.category) !== 'landmark',
   nature: (p) => ['park', 'trail'].includes(p.category) || tag(p, 'view', 'nature', 'mountain', 'palms', 'farm'),
   shopping: (p) => discoverType(p.category) === 'shopping',
@@ -53,16 +53,12 @@ export function pickPhoto(x: Pick): Photo | undefined {
   if (x.kind === 'place') return visualOf(x.id);
   for (const s of x.outing.stops) {
     const ph = visualOf(s.place);
-    if (ph && !ph.illustrative) return ph;
-  }
-  for (const s of x.outing.stops) {
-    const ph = visualOf(s.place);
     if (ph) return ph;
   }
   return undefined;
 }
 
-const pickRank = (x: Pick) => { const p = pickPhoto(x); return p ? (p.illustrative ? 1 : 2) : 0; };
+const pickRank = (x: Pick) => (pickPhoto(x) ? 1 : 0);
 
 /** Theme ids a place or experience belongs to (for in-page filtering). */
 export function themesOf(x: Pick): ThemeId[] {

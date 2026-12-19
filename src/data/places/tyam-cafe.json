@@ -1,0 +1,107 @@
+{
+  "id": "tyam-cafe",
+  "slug": "tyam-cafe",
+  "name": {
+    "ar": "تيام كافيه",
+    "en": "Tyam Café"
+  },
+  "aliases": [
+    "Tyam",
+    "Taim",
+    "تيام"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee",
+  "tags": [
+    "specialty-coffee",
+    "coffee",
+    "dessert",
+    "24h",
+    "late-night"
+  ],
+  "lat": 24.46325,
+  "lng": 39.665255,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مقهى مختص في الخالدية مفتوح على مدار الساعة، بحلويات مقدَّمة بعناية.",
+    "en": "A specialty café in Al Khalidiyah, open around the clock, with carefully presented desserts."
+  },
+  "why": {
+    "ar": "تقييم مرتفع ومراجعات حديثة كثيرة، وساعاته تناسب ما بعد العشاء أو قبل الفجر.",
+    "en": "Highly rated with many recent reviews, and its hours suit late evenings or pre-dawn."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Tyam Cafe, Al Khalidiyah (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/15845360",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Tyam Cafe (official TikTok)",
+      "url": "https://www.tiktok.com/@tyamcafe/video/7517382968705420552",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "المساء وما بعد العشاء.",
+    "en": "Evening and after Isha."
+  },
+  "hours": {
+    "ar": "٢٤ ساعة (بحسب Google Maps، ديسمبر ٢٠٢٦)",
+    "en": "open 24 hours (per Google Maps, December 2026)"
+  },
+  "neighborhood": {
+    "ar": "الخالدية",
+    "en": "Al Khalidiyah"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Tyam%20Cafe%20Al%20Khalidiyah%20Madinah",
+  "socials": [
+    "https://linktr.ee/tyam.cafe",
+    "https://www.tiktok.com/@tyamcafe"
+  ],
+  "order": [
+    {
+      "ar": "إسبريسو وقهوة مختصة",
+      "en": "Espresso and specialty coffee"
+    },
+    {
+      "ar": "حلويات المقهى",
+      "en": "The café's plated desserts"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "audience": [
+    "couples",
+    "groups",
+    "solo"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@tyamcafe/video/7517382968705420552",
+      "platform": "tiktok",
+      "creator": "tyamcafe",
+      "date": "2025-06-18",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

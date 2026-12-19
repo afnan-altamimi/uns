@@ -1,0 +1,94 @@
+{
+  "id": "etruh-cafe",
+  "slug": "etruh-cafe",
+  "name": {
+    "ar": "اطرح كافيه",
+    "en": "Etruh Café"
+  },
+  "aliases": [
+    "Etruh",
+    "Itruh",
+    "اطرح",
+    "أطرح"
+  ],
+  "category": "cafe",
+  "subcategory": "Café",
+  "tags": [
+    "coffee",
+    "evening",
+    "saudi-coffee",
+    "heritage"
+  ],
+  "lat": 24.458944,
+  "lng": 39.608979,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مقهى مسائي بطابع تراثي: قهوة تركية، شاي مغربي بالنعناع، وتشيز كيك التمر.",
+    "en": "An evening café with a heritage feel: Turkish coffee, Moroccan mint tea and date cheesecake."
+  },
+  "why": {
+    "ar": "جلسة مسائية بطابع قديم قريبة من وسط المدينة، يحبها من يريد شايًا وحديثًا أكثر من القهوة المختصة.",
+    "en": "An old-style evening sit-down near the centre, for those who want tea and conversation more than specialty coffee."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Etruh Cafe, Al Jumah (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/7455585",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "ديكور تراثي وجلسات مسائية دافئة.",
+    "en": "Heritage décor and warm evening seating."
+  },
+  "bestTime": {
+    "ar": "بعد المغرب.",
+    "en": "After Maghrib."
+  },
+  "hours": {
+    "ar": "يوميًا ٥ م–٢ ص (بحسب Google Maps، ديسمبر ٢٠٢٦)",
+    "en": "daily 5pm–2am (per Google Maps, December 2026)"
+  },
+  "neighborhood": {
+    "ar": "الجمعة",
+    "en": "Al Jumah"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Etruh%20Cafe%20Madinah",
+  "socials": [
+    "https://www.instagram.com/etruh__cafe/"
+  ],
+  "order": [
+    {
+      "ar": "القهوة التركية",
+      "en": "Turkish coffee"
+    },
+    {
+      "ar": "الشاي المغربي بالنعناع",
+      "en": "Moroccan mint tea"
+    },
+    {
+      "ar": "تشيز كيك التمر",
+      "en": "Date cheesecake"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "audience": [
+    "groups",
+    "couples"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

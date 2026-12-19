@@ -1,0 +1,115 @@
+{
+  "id": "woktime",
+  "slug": "woktime",
+  "name": {
+    "ar": "ووك تايم",
+    "en": "WokTime"
+  },
+  "aliases": [
+    "Wok Time",
+    "ووك",
+    "صيني",
+    "آسيوي",
+    "Asian",
+    "Chinese",
+    "teppanyaki"
+  ],
+  "category": "restaurant",
+  "subcategory": "Asian",
+  "tags": [
+    "dinner",
+    "asian",
+    "international",
+    "family"
+  ],
+  "lat": 24.426388,
+  "lng": 39.595409,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم آسيوي في ممشى الهجرة: أطباق صينية ويابانية وهندية، وعرض تبنياكي على الطاولة.",
+    "en": "An Asian restaurant on the Hijrah Walkway: Chinese, Japanese and Indian dishes, with teppanyaki cooked at the table."
+  },
+  "why": {
+    "ar": "يعمل منذ ٢٠١٥ وانتقل إلى الممشى، وتقييمه من الأعلى في المدينة. خيار ممتاز حين تريد تغييرًا عن المطبخ العربي.",
+    "en": "Running since 2015 and now on the walkway, with one of the highest ratings in the city. A strong choice when you want a change from Arabic food."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — WokTime, Hijrah Walkway (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/4284572",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Osama Jamal (TikTok) — WokTime: seating, hours, location",
+      "url": "https://www.tiktok.com/@osamajamal.m/video/7498361959230819600",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "جلسات داخلية وخارجية، وتتسع للأعداد الكبيرة؛ يمكن طلب إيقاف الموسيقى.",
+    "en": "Indoor and outdoor seating for large groups; music can be turned off on request."
+  },
+  "bestTime": {
+    "ar": "العشاء.",
+    "en": "Dinner."
+  },
+  "hours": {
+    "ar": "يوميًا ١ م–١ ص (بحسب Google Maps، ديسمبر ٢٠٢٦)",
+    "en": "daily 1pm–1am (per Google Maps, December 2026)"
+  },
+  "neighborhood": {
+    "ar": "ممشى الهجرة",
+    "en": "Hijrah Walkway"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=WokTime%20Hijrah%20Walkway%20Madinah",
+  "socials": [
+    "https://www.instagram.com/woktimesa/",
+    "https://www.tiktok.com/@woktime.sa"
+  ],
+  "order": [
+    {
+      "ar": "دجاج سيشوان",
+      "en": "Szechuan chicken"
+    },
+    {
+      "ar": "تبنياكي على الطاولة",
+      "en": "Teppanyaki at the table"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "both",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups",
+    "couples"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@osamajamal.m/video/7498361959230819600",
+      "platform": "tiktok",
+      "creator": "osamajamal.m",
+      "date": "2025-04-28",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

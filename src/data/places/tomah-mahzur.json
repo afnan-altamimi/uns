@@ -1,0 +1,119 @@
+{
+  "id": "tomah-mahzur",
+  "slug": "tomah-mahzur",
+  "name": {
+    "ar": "طُعمة",
+    "en": "To'mah"
+  },
+  "aliases": [
+    "Tomah",
+    "Tuamah",
+    "طعمه",
+    "طعمة",
+    "أكل مديني",
+    "كابلي"
+  ],
+  "category": "restaurant",
+  "subcategory": "Madani home cooking",
+  "tags": [
+    "madani-food",
+    "near-uns",
+    "family",
+    "lunch"
+  ],
+  "lat": 24.440297,
+  "lng": 39.662988,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم يقدّم أكل أهل المدينة البيتي: رز حجازي، كابلي، ومنتو، في ديكور يستعيد بيوت المدينة القديمة.",
+    "en": "A restaurant serving the home cooking of Madinah families, Hijazi rice, kabli and mantu, in a setting that recalls the city's old houses."
+  },
+  "why": {
+    "ar": "من الأماكن القليلة التي تقدّم أطباق المدينة البيتية خارج البيوت، وعلى بعد نحو ٢٫٥ كم من سكن الأنس. يمدح الرواد اللحم الكابلي ورز الحمص.",
+    "en": "One of the few places serving Madinah home dishes outside a family kitchen, about 2.5 km from UNS. Reviewers praise the kabli lamb and the chickpea rice."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — To'mah, King Abdullah Branch Rd (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/16035323",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "To'mah (official TikTok)",
+      "url": "https://www.tiktok.com/@tomah_sa/video/7607940781910822162",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "ديكور مديني قديم وتفاصيل من «الزمن الجميل»، وجلسات عائلية.",
+    "en": "Old-Madinah décor with vintage details, and family seating."
+  },
+  "bestTime": {
+    "ar": "الغداء، أو عشاء مبكر مع العائلة.",
+    "en": "Lunch, or an early family dinner."
+  },
+  "neighborhood": {
+    "ar": "مهزور",
+    "en": "Mahzur"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%D8%B7%D8%B9%D9%85%D8%A9%20%D9%85%D8%B7%D8%B9%D9%85%20%D9%85%D9%87%D8%B2%D9%88%D8%B1%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9",
+  "socials": [
+    "https://linktr.ee/Tomah.sa",
+    "https://www.tiktok.com/@tomah_sa"
+  ],
+  "order": [
+    {
+      "ar": "اللحم الكابلي",
+      "en": "Kabli lamb"
+    },
+    {
+      "ar": "المنتو المحشي بالقرع واللحم",
+      "en": "Mantu stuffed with pumpkin and meat"
+    },
+    {
+      "ar": "رز الحمص باللحم",
+      "en": "Chickpea rice with beef"
+    }
+  ],
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups",
+    "couples"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@tomah_sa/video/7607940781910822162",
+      "platform": "tiktok",
+      "creator": "tomah_sa",
+      "date": "2026-02-17",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@madinahfoodies/video/7444563850122251537",
+      "platform": "tiktok",
+      "creator": "madinahfoodies",
+      "date": "2024-12-04",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

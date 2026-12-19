@@ -39,3 +39,6 @@
 | 35 | 2026-12-18 | Themes are filters inside Discover (`/discover/?t=<theme>`); `/discover/<theme>/` forwards there | Owner: no separate page per theme, keep three sections |
 | 36 | 2026-12-18 | Season/events folded into a closed "extra" item at the end of Your visit | Owner: no prominent winter/season presence |
 | 37 | 2026-12-18 | Performance is measured on the deployed site by `docs/perf/live.cjs` in Actions (Android Chromium with 4× CPU + iPhone WebKit), not only by tests | Owner: passing tests do not mean fast |
+| 38 | 2026-12-19 | Illustrations (`dish-*`, `farm-*`) removed; decision 33 reversed | Owner: no generic images; every image must show the place |
+| 39 | 2026-12-19 | Dining picks need a Google-derived pin plus at least two independent signals; ratings kept in research notes, not published | Owner: no invented ratings or prices; quality over count |
+| 40 | 2026-12-19 | Venues without a licensed photo lead their page with official/creator TikTok embeds (tap to load) and link their Google Maps page and official account | Copying Google/Instagram photos is not allowed; embedding is the platforms' reuse route |

@@ -1,0 +1,106 @@
+{
+  "id": "al-khayal-mutabbaq",
+  "slug": "al-khayal-mutabbaq",
+  "name": {
+    "ar": "فطير خيال (طريق الهجرة)",
+    "en": "Al Khayal Mutabbaq & Pastries (Hijrah Rd)"
+  },
+  "aliases": [
+    "Khayal",
+    "خيال",
+    "فطير",
+    "مطبق",
+    "mutabbaq"
+  ],
+  "category": "restaurant",
+  "subcategory": "Mutabbaq and pastries",
+  "tags": [
+    "breakfast",
+    "madani-food",
+    "budget"
+  ],
+  "lat": 24.420121,
+  "lng": 39.562721,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "محل فطائر ومطبق على طريق الهجرة، يقصده أهل المدينة لفطور شعبي سريع أو عشاء خفيف.",
+    "en": "A mutabbaq and pastry house on Hijrah Road that locals head to for a quick traditional breakfast or a light supper."
+  },
+  "why": {
+    "ar": "المطبق هنا هو النجم، ويذكره الرواد بالاسم. يفتح فترتين: الفجر حتى الظهر، والمغرب حتى منتصف الليل.",
+    "en": "The mutabbaq is the star and reviewers name it again and again. It opens twice a day: dawn to noon, and sunset to midnight."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Al Khayal Mutabbaq, Hijrah Rd (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/12137032",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "osamafilm (TikTok) — Al Khayal mutabbaq",
+      "url": "https://www.tiktok.com/@osamafilm/video/7605143005892283656",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "محل شعبي بسيط؛ الأكل هنا أهم من الجلسة، وكثيرون يأخذونه سفريًا.",
+    "en": "A simple, popular place: the food matters more than the seating, and many take it away."
+  },
+  "bestTime": {
+    "ar": "الصباح الباكر، أو بعد المغرب.",
+    "en": "Early morning, or after Maghrib."
+  },
+  "hours": {
+    "ar": "٥:٣٠ ص–١٢ ظ و٥ م–١٢ ل (الجمعة صباحًا حتى ١١) (بحسب Google Maps، ديسمبر ٢٠٢٦)",
+    "en": "5:30am–noon and 5pm–midnight (Friday morning until 11am) (per Google Maps, December 2026)"
+  },
+  "neighborhood": {
+    "ar": "أبو بريقاء",
+    "en": "Abu Burayqa"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%D9%81%D8%B7%D9%8A%D8%B1%20%D8%AE%D9%8A%D8%A7%D9%84%20%D9%81%D8%B1%D8%B9%20%D8%A7%D9%84%D9%87%D8%AC%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9",
+  "order": [
+    {
+      "ar": "المطبق باللحم أو بالجبن",
+      "en": "Meat or cheese mutabbaq"
+    },
+    {
+      "ar": "الفطائر المشكّلة",
+      "en": "Mixed fatayer"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups",
+    "solo"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@osamafilm/video/7605143005892283656",
+      "platform": "tiktok",
+      "creator": "osamafilm",
+      "date": "2026-02-10",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

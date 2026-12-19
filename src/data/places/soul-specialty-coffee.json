@@ -48,7 +48,25 @@
     }
   ],
   "lastVerified": "2026-12-15",
+  "bestTime": {
+    "ar": "الصباح، أو العصر قبل حديقة الملك فهد.",
+    "en": "Morning, or late afternoon before King Fahd Park."
+  },
   "featured": true,
+  "order": [
+    {
+      "ar": "القهوة السعودية",
+      "en": "Saudi coffee"
+    },
+    {
+      "ar": "سبانش لاتيه",
+      "en": "Spanish latte"
+    },
+    {
+      "ar": "دونات الزعتر بالشوكولاتة",
+      "en": "Thyme-chocolate doughnut"
+    }
+  ],
   "setting": "indoor",
   "familyFriendly": true,
   "audience": [

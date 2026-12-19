@@ -7,12 +7,12 @@ import { matches } from '../lib/search';
 import { iconSvg } from '../config/icons';
 import { isSaved } from '../lib/storage';
 
-interface Hit { q: string; id: string; u: string; t: string; k: string; m: string; i: string; a: string; w: string; il: 0 | 1; v: 0 | 1; th: string[]; map: string }
+interface Hit { q: string; id: string; u: string; t: string; k: string; m: string; i: string; a: string; w: string; v: 0 | 1; th: string[]; map: string }
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const TYPE_TO_THEME: Record<string, string> = { food: 'restaurants', landmark: 'landmarks', nature: 'nature', shopping: 'shopping', outing: 'experiences' };
 
 export function initDiscover(root: HTMLElement) {
-  const str = JSON.parse(root.querySelector('[data-strings]')!.textContent!) as { results: string[]; lang: string; save: string; saved: string; onMap: string; ill: string; video: string; themes: Record<string, string> };
+  const str = JSON.parse(root.querySelector('[data-strings]')!.textContent!) as { results: string[]; lang: string; save: string; saved: string; onMap: string; video: string; themes: Record<string, string> };
   const all = JSON.parse(root.querySelector('[data-hits]')!.textContent!) as Hit[];
   const grid = root.querySelector<HTMLElement>('[data-grid]')!;
   const input = root.querySelector<HTMLInputElement>('[data-search]')!;
@@ -36,7 +36,7 @@ export function initDiscover(root: HTMLElement) {
   function card(h: Hit): string {
     const on = h.id ? isSaved(h.id) : false;
     const img = h.i
-      ? `<picture><source type="image/avif" srcset="${h.a}" sizes="${sizes}"><source type="image/webp" srcset="${h.w}" sizes="${sizes}"><img class="hit__img" src="${h.i}" alt="" loading="lazy" decoding="async" width="480" height="600"></picture>${h.il ? `<span class="hit__ill">${esc(str.ill)}</span>` : ''}`
+      ? `<picture><source type="image/avif" srcset="${h.a}" sizes="${sizes}"><source type="image/webp" srcset="${h.w}" sizes="${sizes}"><img class="hit__img" src="${h.i}" alt="" loading="lazy" decoding="async" width="480" height="600"></picture>`
       : `<span class="hit__blank" aria-hidden="true">${esc(h.t)}</span>${h.v ? `<span class="hit__ill">▶ ${esc(str.video)}</span>` : ''}`;
     return `<li class="hit"><a class="hit__link" href="${h.u}"><span class="hit__media">${img}</span>
       <span class="hit__k">${esc(h.k)}</span><span class="hit__t">${esc(h.t)}</span><span class="hit__m">${esc(h.m)}</span></a>

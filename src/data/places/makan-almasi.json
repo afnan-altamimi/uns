@@ -1,0 +1,82 @@
+{
+  "id": "makan-almasi",
+  "slug": "makan-almasi",
+  "name": {
+    "ar": "مكان الماسي",
+    "en": "Makan Almasi"
+  },
+  "aliases": [
+    "Makan Almasi",
+    "مكان الماسي",
+    "برانش",
+    "brunch"
+  ],
+  "category": "restaurant",
+  "subcategory": "Breakfast and brunch",
+  "tags": [
+    "breakfast",
+    "brunch",
+    "family"
+  ],
+  "lat": 24.425063,
+  "lng": 39.597813,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم فطور وبرانش في ممشى الهجرة، بصحن فطور كبير للمشاركة وغرفة خاصة للمناسبات.",
+    "en": "A breakfast and brunch restaurant on the Hijrah Walkway, with a big sharing breakfast plate and a private room for occasions."
+  },
+  "why": {
+    "ar": "خيار مريح لبرانش هادئ مع العائلة أو الصديقات، وجلساته واسعة.",
+    "en": "An easy pick for an unhurried brunch with family or friends, with roomy seating."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Makan Almasi, Hijrah Walkway (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/2917782",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "جلسات مريحة وغرفة VIP مزيّنة للمناسبات الصغيرة.",
+    "en": "Comfortable seating and a decorated VIP room for small celebrations."
+  },
+  "bestTime": {
+    "ar": "الضحى لبرانش هادئ.",
+    "en": "Late morning for a calm brunch."
+  },
+  "neighborhood": {
+    "ar": "ممشى الهجرة",
+    "en": "Hijrah Walkway"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Makan%20Almasi%20Hijrah%20Walkway%20Madinah",
+  "order": [
+    {
+      "ar": "صحن «مكان» للفطور (للمشاركة)",
+      "en": "The Makan breakfast plate (to share)"
+    },
+    {
+      "ar": "كيش السبانخ والجبن",
+      "en": "Spinach and cheese quiche"
+    }
+  ],
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

@@ -33,7 +33,11 @@ place('swiss-butter', 'restaurant', 'سويس بتر', 'Swiss Butter', 24.493702
   ('مطعم ستيك بقائمة مركّزة: فيليه أو دجاج أو سلمون بصلصة الزبدة السويسرية مع السلطة والخبز.', 'A steakhouse with a focused menu: fillet, chicken or salmon in its signature butter sauce, with salad and bread.'),
   ('قائمة بسيطة يصعب الخطأ فيها، وحلوى الفوندان مشهورة.', 'A simple menu that is hard to get wrong; the molten chocolate fondant is a favourite.'),
   [SRC['url']('https://wanderlog.com/place/details/12095794/swiss-butter-al-oroba', 'Wanderlog — Swiss Butter, Al Oroba Mall (Google Maps location)', ('coordinates',)), LF()], aliases=['steak', 'ستيك'], tags=['steak', 'international'], sub='Steakhouse', priceRange='$$', familyFriendly=True, setting='indoor',
-  audience=['couples', 'families'], verificationStatus='partially-verified', editorialBasis='editorial')
+  audience=['couples', 'families'], verificationStatus='partially-verified', editorialBasis='visitor-reported',
+  googleMapsUrl='https://www.google.com/maps/search/?api=1&query=Swiss%20Butter%20Al%20Oroba%20Mall%20Madinah', website='https://swissbutter.com/',
+  order=[{'ar': 'ستيك الريب آي بصلصة الزبدة', 'en': 'Ribeye in the signature butter sauce'}, {'ar': 'الفوندان بالشوكولاتة', 'en': 'Molten chocolate fondant'}, {'ar': 'بان بيردو', 'en': 'Pain perdu'}],
+  special=('في العروبة مول؛ الطبق الرئيسي يكفي شخصين عند كثير من الرواد.', 'In Al Oroba Mall; many reviewers say one main is enough for two.'),
+  bestTime=('العشاء.', 'Dinner.'), hours=('يوميًا ١٢ ظ–١ ص (بحسب Google Maps، ديسمبر ٢٠٢٦)', 'daily noon–1am (per Google Maps, December 2026)'), hoursChecked='2026-12-19', lastVerified='2026-12-19')
 place('agate-al-qaswa', 'restaurant', 'أقاتي (القصواء)', 'Agate Café & Restaurant (Al Qaswa)', 24.426388, 39.595559, 'overture',
   ('مطعم ومقهى عصري بنوافذ ممتدة وقائمة عالمية: سوشي ومشويات ومعكرونة وبيتزا.', 'A contemporary café-restaurant with floor-to-ceiling windows and an international menu: sushi, grills, pasta and pizza.'),
   ('يناسب المجموعات المختلفة الأذواق، ويفتح من الصباح الباكر حتى ساعات متأخرة.', 'Good for groups with mixed tastes, open from early morning until late.'),
@@ -82,6 +86,8 @@ place('soul-specialty-coffee', 'cafe', 'سول للقهوة المختصة', 'So
   ('مقهى مختص مضيء بجوار حديقة الملك فهد: قهوة سعودية، V60، سبانش لاتيه، ودونات الزعتر بالشوكولاتة.', 'A light-filled specialty café by King Fahd Park: Saudi coffee, V60, Spanish latte and a thyme-chocolate doughnut.'),
   ('من أقرب المقاهي المختصة المميزة إلى سكن الأنس، ويجمع القهوة السعودية مع المختصة.', 'One of the closest standout specialty cafés to UNS, combining Saudi and specialty coffee.'),
   [LC(), OV()], aliases=['Soul coffee', 'سول'], tags=['specialty', 'near-uns', 'saudi-coffee'], sub='Specialty coffee', featured=True,
+  order=[{'ar': 'القهوة السعودية', 'en': 'Saudi coffee'}, {'ar': 'سبانش لاتيه', 'en': 'Spanish latte'}, {'ar': 'دونات الزعتر بالشوكولاتة', 'en': 'Thyme-chocolate doughnut'}],
+  bestTime=('الصباح، أو العصر قبل حديقة الملك فهد.', 'Morning, or late afternoon before King Fahd Park.'),
   setting='indoor', familyFriendly=True, audience=['couples', 'solo', 'remote-workers'], verificationStatus='partially-verified', editorialBasis='editorial')
 place('namq-cafe', 'cafe', 'نمق كافيه', 'Namq Cafe', 24.483308, 39.572601, 'overture',
   ('مقهى دافئ في سلطانة قرب الجامعة الإسلامية: قهوة سعودية، فلات وايت، وكورتادو بالباشن فروت.', 'A cosy café in the Sultana area near the Islamic University: Saudi coffee, flat whites and a passion-fruit cortado.'),

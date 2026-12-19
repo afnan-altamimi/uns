@@ -32,7 +32,10 @@ const dtype = discoverType(p.category);
 const crumb = dtype === 'service'
   ? { label: s.nav.map, url: `${href(lang, 'map')}?type=service` }
   : (() => {
-      const th = THEMES.find((x) => x.id !== 'must-see' && themePicks(x.id).some((k) => k.id === p.id));
+      // A restaurant or café belongs first to its food theme, then to any other.
+      const food = ['restaurant', 'cafe', 'bakery', 'dessert'].includes(p.category);
+      const order = food ? [...THEMES].sort((a, b) => Number(['restaurants', 'coffee'].includes(b.id)) - Number(['restaurants', 'coffee'].includes(a.id))) : THEMES;
+      const th = order.find((x) => x.id !== 'must-see' && themePicks(x.id).some((k) => k.id === p.id));
       return th ? { label: th.title[lang], url: `${href(lang, 'discover')}?t=${th.id}` } : { label: s.nav.discover, url: href(lang, 'discover') };
     })();
 const outings = OUTINGS_FOR(p.id);
@@ -94,10 +97,19 @@ const more: [string, string | undefined][] = ([
   [s.phone, p.phone],
 ] as [string, string | undefined][]).filter(([, v]) => !!v);
 const tryItems = [
+  ...p.order.map((x) => x[lang]),
   ...p.inside.map((x) => x[lang]),
   ...tastes.map((tt) => tt.where.find((w) => w.place === p.id)?.note?.[lang] || tt.title[lang]),
 ];
 const ar = lang === 'ar';
+// The venue's own account: Instagram first, then TikTok, then a link page.
+const official = (() => {
+  const rank = (u: string) => (/instagram\.com/.test(u) ? 0 : /tiktok\.com/.test(u) ? 1 : 2);
+  const u = [...p.socials].sort((a, b) => rank(a) - rank(b))[0];
+  if (!u) return undefined;
+  const label = /instagram\.com/.test(u) ? 'Instagram' : /tiktok\.com/.test(u) ? 'TikTok' : new URL(u).hostname.replace(/^www\./, '');
+  return { url: u, label };
+})();
 ---
 <Base lang={lang} title={p.name[lang]} description={p.summary[lang]} image={photo ? `${photo.base}-960.webp` : undefined} jsonLd={jsonLd}>
   <article class="place" style={`--c:${group.color}`}>
@@ -105,7 +117,6 @@ const ar = lang === 'ar';
       {photo
         ? <Photo photo={photo} lang={lang} eager ratio="16 / 9" sizes="(min-width: 1320px) 1320px, 100vw" class="place__photo" />
         : <div class="place__blank" aria-hidden="true"><span>{p.name[lang]}</span></div>}
-      {photo?.illustrative && <p class="place__ill">{ar ? 'صورة توضيحية لما يقدّمه المكان، وليست صورة المكان نفسه.' : 'An illustration of what the place serves, not a photo of the place itself.'}</p>}
     </div>
 
     <div class="container place__wrap">
@@ -126,11 +137,13 @@ const ar = lang === 'ar';
           <a class="btn" href={directionsUrl(p, { origin: PRIMARY_PROPERTY, mode: walkable ? 'walking' : 'driving' })} target="_blank" rel="noopener"><Icon name="directions" /> {s.directions}</a>
           <a class="btn btn--ghost" href={`${href(lang, 'map')}?place=${p.id}`}><Icon name="map" /> {s.viewOnMap}</a>
           <SaveButton lang={lang} id={p.id} withLabel />
+          {official && <a class="btn btn--ghost" href={official.url} target="_blank" rel="noopener nofollow">{ar ? 'حساب المكان' : 'Official account'} · {official.label}</a>}
           <button type="button" class="btn btn--ghost btn--icon" data-share={Astro.url.pathname} data-title={p.name[lang]} data-copied={s.copied} aria-label={s.share}><Icon name="share" /></button>
         </div>
       </header>
 
       <div class="place__body">
+        {!photo && <Videos lang={lang} social={p.social} name={p.name[lang]} />}
         <section aria-labelledby="why-h">
           <h2 id="why-h">{s.whyVisit}</h2>
           <p>{p.why[lang]}</p>
@@ -140,7 +153,7 @@ const ar = lang === 'ar';
 
         {tryItems.length > 0 && (
           <section aria-labelledby="try-h">
-            <h2 id="try-h">{ar ? 'ماذا تجرّب هنا' : 'What to try'}</h2>
+            <h2 id="try-h">{p.order.length ? (ar ? 'ماذا تطلب' : 'What to order') : (ar ? 'ماذا تجرّب هنا' : 'What to try')}</h2>
             <ul class="try">{tryItems.map((x) => <li>{x}</li>)}</ul>
           </section>
         )}
@@ -152,7 +165,7 @@ const ar = lang === 'ar';
         )}
         {!p.hours?.[lang] && dtype !== 'landmark' && <p class="small muted">{ar ? 'تأكد من ساعات العمل قبل الذهاب.' : 'Check opening hours before you go.'}</p>}
 
-        <Videos lang={lang} social={p.social} name={p.name[lang]} />
+        {photo && <Videos lang={lang} social={p.social} name={p.name[lang]} />}
 
         {outings.length > 0 && (
           <section aria-labelledby="exp-h">
@@ -175,7 +188,7 @@ const ar = lang === 'ar';
           {more.length > 0 && <dl class="facts facts--s">{more.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
           <p class="small">
             {p.website && <><a href={p.website} rel="noopener" target="_blank">{new URL(p.website).hostname.replace(/^www\./, '')}</a> · </>}
-            <a href={placeSearchUrl(p.lat, p.lng)} target="_blank" rel="noopener">Google Maps</a>
+            <a href={p.googleMapsUrl ?? placeSearchUrl(p.lat, p.lng)} target="_blank" rel="noopener">{ar ? 'صفحته في Google Maps (صور ومراجعات)' : 'Its Google Maps page (photos and reviews)'}</a>
             {p.pinPrecision === 'area' && <> · {G.pinArea}</>}
           </p>
           <p class="small">
@@ -201,7 +214,7 @@ const ar = lang === 'ar';
             </>
           )}
           {photo && (
-            <p class="small">{photo.illustrative ? (ar ? 'صورة توضيحية' : 'Illustration') : (ar ? 'الصورة' : 'Photo')}: <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}</a> : photo.license}</p>
+            <p class="small">{ar ? 'الصورة' : 'Photo'}: <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}</a> : photo.license}</p>
           )}
           <p class="small muted">{(s.editorialBasis as Record<string, string>)[p.editorialBasis]} · {s.editorialNote} {walkable ? s.walkRouteNote : s.straightLineNote}</p>
         </div>
@@ -216,8 +229,6 @@ const ar = lang === 'ar';
   .place__hero :global(.place__photo) { aspect-ratio: 4 / 3; }
   @media (min-width: 760px) { .place__hero { padding: var(--space-4) var(--gutter) 0; } .place__hero :global(.place__photo) { aspect-ratio: 21 / 9; border-radius: var(--radius-l); } .place__blank { border-radius: var(--radius-l); } }
   .place__hero { position: relative; }
-  .place__ill { position: absolute; bottom: 0.6rem; inset-inline-start: calc(var(--gutter) + 0.6rem); margin: 0; font-size: 0.72rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: rgba(22, 25, 19, 0.65); color: #fff; }
-  @media (max-width: 759px) { .place__ill { inset-inline-start: 0.6rem; } }
   .place__blank { min-height: 200px; background: radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--c) 30%, transparent), transparent 65%), linear-gradient(160deg, var(--paper), color-mix(in srgb, var(--c) 14%, var(--ivory))); display: flex; align-items: flex-end; padding: var(--gutter); }
   @media (min-width: 760px) { .place__blank { aspect-ratio: 21 / 9; min-height: 0; } }
   .place__blank span { font-family: var(--font-display); font-weight: 300; font-size: var(--t-l); color: color-mix(in srgb, var(--c) 55%, var(--night)); }

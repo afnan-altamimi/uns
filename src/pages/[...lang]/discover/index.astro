@@ -36,7 +36,6 @@ const found = searchPicks().map(({ pick: x, q }) => {
     i: ph ? withBase(`${ph.base}-480.webp`) : '',
     a: ph ? `${withBase(`${ph.base}-480.avif`)} 480w, ${withBase(`${ph.base}-960.avif`)} 960w` : '',
     w: ph ? `${withBase(`${ph.base}-480.webp`)} 480w, ${withBase(`${ph.base}-960.webp`)} 960w` : '',
-    il: ph?.illustrative ? 1 : 0,
     v: p?.social.some((y) => y.platform === 'tiktok') ? 1 : 0,
     th: themesOf(x),
     map: `${href(lang, 'map')}?place=${p ? p.id : o!.stops[0].place}`,
@@ -80,7 +79,7 @@ const jsonLd = {
       <p class="disc-none" data-none hidden>{G.none}</p>
       <ul class="disc-grid" data-grid></ul>
     </section>
-    <script type="application/json" data-strings set:html={JSON.stringify({ results: [0, 1, 2, 3, 11].map((n) => G.results(n)), lang, save: s.save, saved: s.saved, onMap: ar ? 'على الخريطة' : 'On the map', ill: ar ? 'صورة توضيحية' : 'Illustration', video: ar ? 'فيديو للمكان' : 'Video of the place', themes: Object.fromEntries(THEMES.map((t) => [t.id, t.title[lang]])) })} />
+    <script type="application/json" data-strings set:html={JSON.stringify({ results: [0, 1, 2, 3, 11].map((n) => G.results(n)), lang, save: s.save, saved: s.saved, onMap: ar ? 'على الخريطة' : 'On the map', video: ar ? 'فيديو للمكان' : 'Video of the place', themes: Object.fromEntries(THEMES.map((t) => [t.id, t.title[lang]])) })} />
     <script type="application/json" data-hits set:html={JSON.stringify(found)} />
   </div>
 </Base>

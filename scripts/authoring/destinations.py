@@ -213,6 +213,8 @@ place('44x-specialty-coffee', 'cafe', 'فورتي فور إكس للقهوة ا�
   aliases=['Forty Four X', 'فورتي فور', '44 X', 'فورتي فور اكس'],
   tags=['specialty-coffee', 'breakfast', 'dessert'],
   neighborhood=('العريض', 'Al-Aridh'),
+  order=[{'ar': 'الفرنش توست بالكراميل', 'en': 'Caramel French toast'}, {'ar': 'حلى «جوي»', 'en': 'The "Joy" dessert'}],
+  bestTime=('الفطور أو العصر.', 'Breakfast or late afternoon.'),
   social=[T('https://www.tiktok.com/@s82w1/video/7486920582689246481')],
   when=['morning', 'afternoon', 'evening'], setting='both', audience=['couples', 'solo', 'remote-workers'],
   operationalStatus='operating', lastVerified=ACC2, verificationStatus='partially-verified', editorialBasis='visitor-reported')
@@ -225,6 +227,9 @@ place('kiffa-ring-road', 'cafe', 'مقهى ومحمصة كِفّة (الدائر
   aliases=['Kiffa', 'Kaffa', 'كفة', 'كفه', 'كِفّة'],
   tags=['specialty-coffee', 'work-friendly'],
   neighborhood=('شظاة', 'Shadhah'),
-  social=[],
+  website='https://kiffa.sa/', socials=['https://www.tiktok.com/@kiffaroaster'],
+  order=[{'ar': 'سبانش لاتيه', 'en': 'Spanish latte'}, {'ar': 'فلات وايت', 'en': 'Flat white'}, {'ar': 'كيكة الشوكولاتة أو التيراميسو', 'en': 'Chocolate cake or tiramisu'}],
+  bestTime=('الضحى (نحو العاشرة) أهدأ وقت.', 'Mid-morning (around 10) is the calmest time.'),
+  social=[T('https://www.tiktok.com/@a.mulla97/video/7348968007634341128')],
   when=['morning', 'afternoon', 'evening'], setting='indoor', audience=['solo', 'remote-workers', 'couples'],
   operationalStatus='operating', lastVerified=ACC2, verificationStatus='partially-verified', editorialBasis='visitor-reported')

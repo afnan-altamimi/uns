@@ -1,0 +1,132 @@
+{
+  "id": "redston",
+  "slug": "redston",
+  "name": {
+    "ar": "ريدستون",
+    "en": "Redston"
+  },
+  "aliases": [
+    "Redstone",
+    "Redston",
+    "ردستون",
+    "ريدستون",
+    "steak",
+    "ستيك"
+  ],
+  "category": "restaurant",
+  "subcategory": "Steakhouse",
+  "tags": [
+    "dinner",
+    "upscale",
+    "steak",
+    "celebration"
+  ],
+  "lat": 24.45766,
+  "lng": 39.668242,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم لحوم وستيك فاخر بملحمة داخل المطعم: واغيو وتوماهوك، وأضلاع غنم، وبرغر تكساس.",
+    "en": "A premium steak and meat restaurant with its own butcher counter: wagyu, tomahawk, lamb ribs and a Texas burger."
+  },
+  "why": {
+    "ar": "عند أهل المدينة هو العنوان الأول للستيك. يختار الضيف قطعته من الملحمة، ويمدح الرواد الواغيو وكرم الحصص.",
+    "en": "For locals it is the first address for steak. Guests pick their cut at the butcher counter, and reviewers praise the wagyu and generous portions."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Redston, King Abdullah Rd (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/12383756",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Soon Madinah (TikTok) — Redston",
+      "url": "https://www.tiktok.com/@soonmadinah/video/7477657490230889745",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Redston (official website)",
+      "url": "http://www.redston.sa/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "أجواء مطعم لحوم فاخر، وجلسات للكبار والصغار وبارتشن.",
+    "en": "A premium steakhouse room with family seating and partitions."
+  },
+  "bestTime": {
+    "ar": "العشاء، لمناسبة أو ضيف تكرمه.",
+    "en": "Dinner, for an occasion or a guest you want to honour."
+  },
+  "neighborhood": {
+    "ar": "الدائري الثاني",
+    "en": "Second Ring Road"
+  },
+  "website": "http://www.redston.sa/",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Redston%20restaurant%20Madinah",
+  "socials": [
+    "https://www.tiktok.com/@redstonsa"
+  ],
+  "order": [
+    {
+      "ar": "ستيك واغيو ريب آي",
+      "en": "Wagyu ribeye"
+    },
+    {
+      "ar": "توماهوك",
+      "en": "Tomahawk"
+    },
+    {
+      "ar": "أضلاع الغنم",
+      "en": "Lamb ribs"
+    },
+    {
+      "ar": "شوربة البروكلي",
+      "en": "Broccoli soup"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "reservation": "recommended",
+  "audience": [
+    "couples",
+    "families",
+    "groups"
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@redstonsa/video/7393721483110911250",
+      "platform": "tiktok",
+      "creator": "redstonsa",
+      "date": "2024-07-20",
+      "paid": false
+    },
+    {
+      "url": "https://www.tiktok.com/@soonmadinah/video/7477657490230889745",
+      "platform": "tiktok",
+      "creator": "soonmadinah",
+      "date": "2025-03-03",
+      "paid": false
+    }
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

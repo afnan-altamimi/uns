@@ -34,7 +34,6 @@ const sizes = size === 'wide' ? '(min-width: 1000px) 50vw, 92vw' : size === 'gri
       ? <Photo photo={photo} lang={lang} sizes={sizes} ratio={size === 'wide' ? '16 / 10' : '4 / 5'} eager={eager} class="card__photo" />
       : <div class="card__blank" aria-hidden="true"><span>{title}</span></div>}
     {!photo && p?.social.some((y) => y.platform === 'tiktok') && <span class="card__ill">▶ {ar ? 'فيديو للمكان' : 'Video of the place'}</span>}
-    {photo?.illustrative && <span class="card__ill">{ar ? 'صورة توضيحية' : 'Illustration'}{photo.caption ? `: ${photo.caption[lang]}` : ''}</span>}
     </div>
     <span class="card__body">
       <span class="card__kicker">{kicker}</span>

@@ -15,8 +15,16 @@
       "id": "madani-breakfast"
     },
     {
+      "kind": "place",
+      "id": "tomah-mahzur"
+    },
+    {
       "kind": "taste",
       "id": "ajwa-dates"
+    },
+    {
+      "kind": "place",
+      "id": "saweeg"
     },
     {
       "kind": "taste",

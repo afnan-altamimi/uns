@@ -1,0 +1,89 @@
+{
+  "id": "36ml-coffee",
+  "slug": "36ml-coffee",
+  "name": {
+    "ar": "ستة وثلاثين مل",
+    "en": "36ml Coffee"
+  },
+  "aliases": [
+    "36 ml",
+    "36ml",
+    "ستة وثلاثين",
+    "V60",
+    "specialty coffee",
+    "قهوة مختصة"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee",
+  "tags": [
+    "specialty-coffee",
+    "coffee"
+  ],
+  "lat": 24.430358,
+  "lng": 39.585436,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مقهى مختص صغير يعرفه محبو القهوة: V60 مضبوط، سبانش لاتيه بارد، وتيراميسو.",
+    "en": "A small specialty café coffee lovers know: well-made V60, iced Spanish latte and tiramisu."
+  },
+  "why": {
+    "ar": "تقييمه من الأعلى بين المقاهي المختصة؛ للقهوة نفسها أكثر من الجلسة.",
+    "en": "Among the top-rated specialty cafés; you come for the coffee itself more than the room."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — 36ml Coffee (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/7455590",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "مكان صغير؛ كثيرون يأخذون قهوتهم ويمضون.",
+    "en": "A small space; many take their coffee to go."
+  },
+  "bestTime": {
+    "ar": "الصباح.",
+    "en": "Morning."
+  },
+  "neighborhood": {
+    "ar": "القصواء",
+    "en": "Al Qaswa"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%D8%B3%D8%AA%D8%A9%20%D9%88%D8%AB%D9%84%D8%A7%D8%AB%D9%8A%D9%86%20%D9%85%D9%84%20%D9%83%D9%88%D9%81%D9%8A%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9",
+  "socials": [
+    "https://www.instagram.com/36ml_m/"
+  ],
+  "order": [
+    {
+      "ar": "V60 (قهوة مقطّرة)",
+      "en": "V60 pour-over"
+    },
+    {
+      "ar": "سبانش لاتيه بارد",
+      "en": "Iced Spanish latte"
+    },
+    {
+      "ar": "تيراميسو",
+      "en": "Tiramisu"
+    }
+  ],
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "setting": "indoor",
+  "audience": [
+    "solo",
+    "couples"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

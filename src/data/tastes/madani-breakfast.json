@@ -11,6 +11,20 @@
   },
   "where": [
     {
+      "place": "shaib-sultana",
+      "note": {
+        "ar": "المطبق والمعصوب والفول، في الفرع الكبير بسلطانة.",
+        "en": "Mutabbaq, maasoub and fuul at the big Sultana branch."
+      }
+    },
+    {
+      "place": "al-khayal-mutabbaq",
+      "note": {
+        "ar": "المطبق على طريق الهجرة.",
+        "en": "Mutabbaq on Hijrah Road."
+      }
+    },
+    {
       "place": "al-hayy-mughaisilah",
       "note": {
         "ar": "«شعيب» و«تقميرة» في بيوت مُرمَّمة.",

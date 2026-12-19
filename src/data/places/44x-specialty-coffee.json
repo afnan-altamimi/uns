@@ -40,10 +40,24 @@
     }
   ],
   "lastVerified": "2026-12-16",
+  "bestTime": {
+    "ar": "الفطور أو العصر.",
+    "en": "Breakfast or late afternoon."
+  },
   "neighborhood": {
     "ar": "العريض",
     "en": "Al-Aridh"
   },
+  "order": [
+    {
+      "ar": "الفرنش توست بالكراميل",
+      "en": "Caramel French toast"
+    },
+    {
+      "ar": "حلى «جوي»",
+      "en": "The \"Joy\" dessert"
+    }
+  ],
   "social": [
     {
       "url": "https://www.tiktok.com/@s82w1/video/7486920582689246481",

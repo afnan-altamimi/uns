@@ -1,0 +1,79 @@
+{
+  "id": "sea-spice",
+  "slug": "sea-spice",
+  "name": {
+    "ar": "سي سبايس",
+    "en": "Sea Spice"
+  },
+  "aliases": [
+    "Sea Spice",
+    "سي سبايس",
+    "seafood",
+    "سمك"
+  ],
+  "category": "restaurant",
+  "subcategory": "Seafood",
+  "tags": [
+    "near-haram",
+    "seafood",
+    "lunch",
+    "dinner"
+  ],
+  "lat": 24.471167,
+  "lng": 39.610657,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم مأكولات بحرية في مركز طيبة قرب الحرم، بنكهات هندية وبنغالية.",
+    "en": "A seafood restaurant in Taiba Center by the Haram, with Indian and Bangladeshi flavours."
+  },
+  "why": {
+    "ar": "من أعلى المطاعم تقييمًا في المنطقة المركزية، وبديل جيد للبرياني المعتاد قرب الحرم.",
+    "en": "One of the highest-rated restaurants in the central area, and a good alternative to the usual biryani near the Haram."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Sea Spice Restaurant, Taiba Center (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/7537396",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "الغداء بعد الظهر.",
+    "en": "Lunch after Dhuhr."
+  },
+  "neighborhood": {
+    "ar": "المنطقة المركزية",
+    "en": "Central area"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sea%20Spice%20Restaurant%20Taiba%20Madinah",
+  "order": [
+    {
+      "ar": "السمك المشوي",
+      "en": "Grilled fish"
+    },
+    {
+      "ar": "الروبيان بالبهارات",
+      "en": "Spiced prawns"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}

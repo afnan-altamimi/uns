@@ -67,7 +67,7 @@ export function clientPayload(places: EnrichedPlace[] = PLACES) {
     set: p.setting ?? null,
     img: (() => {
       const ph = visualOf(p.id);
-      return ph ? [withBase(`${ph.base}-480.webp`), withBase(`${ph.base}-960.webp`), ph.illustrative ? 1 : 0] as [string, string, number] : null;
+      return ph ? [withBase(`${ph.base}-480.webp`), withBase(`${ph.base}-960.webp`)] as [string, string] : null;
     })(),
     t: discoverType(p.category),
     wh: p.when,

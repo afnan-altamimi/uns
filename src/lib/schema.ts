@@ -70,6 +70,8 @@ export const PlaceSchema = z
     layer: z.enum(['discover', 'map', 'visit', 'internal']).default('discover'),
     /** Experiences inside a destination (cafés, breakfast house, kids' area…). */
     inside: z.array(Bilingual).default([]),
+    /** For restaurants and cafés: what reviewers and local creators repeatedly single out. */
+    order: z.array(Bilingual).default([]),
     /** Original public posts about the place. Never copied; linked and credited. */
     social: z
       .array(

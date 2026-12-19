@@ -1,0 +1,62 @@
+{
+  "id": "noodon",
+  "slug": "noodon",
+  "name": {
+    "ar": "نودن",
+    "en": "Noodon"
+  },
+  "aliases": [
+    "Noodon",
+    "نودن",
+    "ramen",
+    "رامن",
+    "noodles"
+  ],
+  "category": "restaurant",
+  "subcategory": "Asian noodles",
+  "tags": [
+    "asian",
+    "international"
+  ],
+  "lat": 24.478117,
+  "lng": 39.58844,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم نودلز ورامن آسيوي في حي الفتح.",
+    "en": "An Asian noodle and ramen restaurant in Al Fath."
+  },
+  "why": {
+    "ar": "خيار جيد لمحبي الرامن، بتقييم مرتفع وعدد مراجعات أقل.",
+    "en": "A good pick for ramen lovers, with a high rating on fewer reviews."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Noodon, Al Fath (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/2634005",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "neighborhood": {
+    "ar": "الفتح",
+    "en": "Al Fath"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Noodon%20Madinah",
+  "socials": [
+    "https://www.instagram.com/noodon.sa/"
+  ],
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "map"
+}

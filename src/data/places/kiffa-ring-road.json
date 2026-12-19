@@ -40,11 +40,41 @@
     }
   ],
   "lastVerified": "2026-12-16",
+  "bestTime": {
+    "ar": "الضحى (نحو العاشرة) أهدأ وقت.",
+    "en": "Mid-morning (around 10) is the calmest time."
+  },
   "neighborhood": {
     "ar": "شظاة",
     "en": "Shadhah"
   },
-  "social": [],
+  "website": "https://kiffa.sa/",
+  "socials": [
+    "https://www.tiktok.com/@kiffaroaster"
+  ],
+  "order": [
+    {
+      "ar": "سبانش لاتيه",
+      "en": "Spanish latte"
+    },
+    {
+      "ar": "فلات وايت",
+      "en": "Flat white"
+    },
+    {
+      "ar": "كيكة الشوكولاتة أو التيراميسو",
+      "en": "Chocolate cake or tiramisu"
+    }
+  ],
+  "social": [
+    {
+      "url": "https://www.tiktok.com/@a.mulla97/video/7348968007634341128",
+      "platform": "tiktok",
+      "creator": "a.mulla97",
+      "date": "2024-03-21",
+      "paid": false
+    }
+  ],
   "when": [
     "morning",
     "afternoon",

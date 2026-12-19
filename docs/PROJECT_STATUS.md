@@ -3,6 +3,11 @@
 _Last updated: 2026-12-18 · branch `develop` · Phase One_
 
 ## Done
+- **Dining study** (owner message 2026-12-19, full authority): about 130 restaurants, cafés, bakeries and sweet
+  shops studied (`docs/research/dining-2026-12.md`); 26 new picks + 3 map-only venues in `scripts/authoring/dining.py`,
+  each with a Google-derived pin, what to order, best time, vibe, Google Maps link, official account and creator
+  videos (tap to load, shown first when there is no photo). New `order` field. Illustrations removed. The coffee
+  theme now covers sweets. Card thumbnails from TikTok oEmbed wait on the owner's answer (auto mode blocked the job).
 - **Second visual pass** (owner message 2026-12-18 11:02Z, full authority): Discover is one page whose themes are
   filter chips (`/discover/?t=<theme>`, old `/discover/<theme>/` forwards); wider licensed photo search (Commons
   text/geo, Openverse, views cut from CC BY-SA 360° panoramas: As-Safiyyah facade, Wadi al-Jinn); labelled

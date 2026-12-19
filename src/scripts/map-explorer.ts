@@ -183,7 +183,7 @@ export function initExplorer(root: HTMLElement) {
     detail.innerHTML = `
       <div class="detail" style="--c:${groupColor[p.g]}">
         <button type="button" class="detail__close" data-close aria-label="${esc(S.close)}">${icon('close', 18)}</button>
-        ${p.img ? `<a href="${url}" class="detail__imgl" tabindex="-1" aria-hidden="true"><img class="detail__img" src="${esc(p.img[1])}" srcset="${esc(p.img[0])} 480w, ${esc(p.img[1])} 960w" sizes="(min-width: 900px) 400px, 100vw" alt="" decoding="async" width="960" height="480">${p.img[2] ? `<span class="detail__ill">${esc(S.illustration)}</span>` : ''}</a>` : '<div class="detail__band" aria-hidden="true"></div>'}
+        ${p.img ? `<a href="${url}" class="detail__imgl" tabindex="-1" aria-hidden="true"><img class="detail__img" src="${esc(p.img[1])}" srcset="${esc(p.img[0])} 480w, ${esc(p.img[1])} 960w" sizes="(min-width: 900px) 400px, 100vw" alt="" decoding="async" width="960" height="480"></a>` : '<div class="detail__band" aria-hidden="true"></div>'}
         <p class="detail__cat"><span class="dot"></span>${esc(cat?.label ?? '')}${p.cl ? ` <span class="badge">${esc(S.closedTemp)}</span>` : ''}</p>
         <h2 class="detail__name">${esc(p.n[lang])}</h2>
         ${lang === 'en' ? `<p class="detail__alt" lang="ar">${esc(p.n.ar)}</p>` : ''}

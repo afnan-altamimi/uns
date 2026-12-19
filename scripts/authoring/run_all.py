@@ -7,7 +7,7 @@ sys.path.insert(0, HERE)
 DATA = os.path.join(HERE, '..', '..', 'src', 'data')
 for f in glob.glob(os.path.join(DATA, 'places', '*.json')) + glob.glob(os.path.join(DATA, 'itineraries', '*.json')):
     os.remove(f)
-for name in ['heritage', 'experiences', 'food', 'essentials', 'extra', 'destinations', 'plans']:
+for name in ['heritage', 'experiences', 'food', 'essentials', 'extra', 'destinations', 'dining', 'plans']:
     runpy.run_path(os.path.join(HERE, f'{name}.py'), run_name='__main__')
 # Places kept as drafts until their coordinates are confirmed by a second source.
 # 2026-12-16: the owner chose to hide every Overture-only point that no second

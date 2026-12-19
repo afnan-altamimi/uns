@@ -37,9 +37,14 @@
 - Wider search: `scripts/images/candidates2.py` (push-triggered) adds Commons text search and cuts four flat views out
   of each 360° panorama near the place; a chosen view is built from the original with `"equirect": {yaw, fov, pitch}`
   (pitch positive looks up).
-- Illustrations: where a venue has no photo of its own, a free photo of what it serves (ids `dish-*`, `farm-*`,
-  mapped in `ILLUSTRATION_FOR`, `src/lib/photos.ts`) may be shown, marked `illustrative` with a caption, and always
-  labelled "صورة توضيحية" on screen. Never for landmarks, never presented as the venue.
+- No illustrations (removed 2026-12-19, owner request): every image shows the place itself. `validate` rejects
+  `dish-*`/`farm-*` ids and any `illustrative` photo.
+- Restaurants and cafés: never copy photos from Google Maps, Instagram or venue sites. Link the venue's Google Maps
+  page (`googleMapsUrl`) and official account (`socials`), and embed official/creator posts through the platform's
+  own player. Prefer the venue's own account; mark paid posts (`paid: true`).
+- Dining entries (`scripts/authoring/dining.py`): `order` = what reviewers and local creators repeatedly single out;
+  `special` = vibe and seating; `bestTime`; hours only from a dated listing; no prices without a reliable source;
+  ratings stay in `docs/research/dining-2026-12.md`, not on the site.
 - Videos: creators' TikTok posts already listed in a place's `social` show on its page through TikTok's official
   Embed Player, loaded only when the visitor taps. Never download or re-host them.
 - Credit (author, licence, source page) is shown on the place page under "Details and sources" and in `images.json`.

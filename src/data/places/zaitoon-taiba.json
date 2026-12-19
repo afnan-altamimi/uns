@@ -1,0 +1,104 @@
+{
+  "id": "zaitoon-taiba",
+  "slug": "zaitoon-taiba",
+  "name": {
+    "ar": "مطعم زيتون",
+    "en": "Zaitoon Restaurant"
+  },
+  "aliases": [
+    "Zaytoon",
+    "زيتون",
+    "باكستاني",
+    "Pakistani",
+    "biryani",
+    "برياني"
+  ],
+  "category": "restaurant",
+  "subcategory": "Pakistani",
+  "tags": [
+    "near-haram",
+    "lunch",
+    "dinner",
+    "international"
+  ],
+  "lat": 24.471468,
+  "lng": 39.610038,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم باكستاني في مركز طيبة التجاري قرب الحرم: برياني، كراهي، ونهاري.",
+    "en": "A Pakistani restaurant in Taiba Commercial Center by the Haram: biryani, karahi and nihari."
+  },
+  "why": {
+    "ar": "من أكثر مطاعم المدينة مراجعات على الإطلاق، بتقييم مرتفع ثابت. خيار مضمون لوجبة مشبعة بين الصلوات.",
+    "en": "One of the most-reviewed restaurants in Madinah, with a consistently high rating. A safe, filling meal between prayers."
+  },
+  "sources": [
+    {
+      "title": "Wanderlog — Zaitoon Restaurant, Taiba Commercial Center (Google Maps listing data)",
+      "url": "https://wanderlog.com/place/details/5734899",
+      "supports": [
+        "coordinates",
+        "hours",
+        "visitor-reviews"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Zaitoon (official website)",
+      "url": "https://zaitoonksa.com/",
+      "supports": [
+        "official"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "special": {
+    "ar": "في الطابق الأول من مركز طيبة؛ لا يقدّم خبز النان، فاطلب الكراهي مع الرز.",
+    "en": "On the first floor of Taiba Center; no naan, so pair the karahi with rice."
+  },
+  "bestTime": {
+    "ar": "بين الظهر والعصر، أو بعد العشاء.",
+    "en": "Between Dhuhr and Asr, or after Isha."
+  },
+  "neighborhood": {
+    "ar": "المنطقة المركزية",
+    "en": "Central area"
+  },
+  "website": "https://zaitoonksa.com/",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Zaitoon%20Restaurant%20Taiba%20Commercial%20Center%20Madinah",
+  "order": [
+    {
+      "ar": "برياني لحم",
+      "en": "Mutton biryani"
+    },
+    {
+      "ar": "كراهي دجاج",
+      "en": "Chicken karahi"
+    },
+    {
+      "ar": "نهاري",
+      "en": "Nihari"
+    },
+    {
+      "ar": "ميلك شيك مانجو",
+      "en": "Mango milkshake"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "pilgrims",
+    "families",
+    "groups"
+  ],
+  "operationalStatus": "operating",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover"
+}
