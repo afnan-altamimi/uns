@@ -51,5 +51,6 @@
   "familyFriendly": true,
   "notes": "Opening hours and fees not verified.",
   "operationalStatus": "unknown",
-  "layer": "internal"
+  "layer": "internal",
+  "featured": false
 }

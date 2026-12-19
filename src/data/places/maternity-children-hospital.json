@@ -58,5 +58,6 @@
   "curated": true,
   "editorialBasis": "verified-fact",
   "reviewStatus": "draft",
-  "layer": "map"
+  "layer": "map",
+  "featured": false
 }

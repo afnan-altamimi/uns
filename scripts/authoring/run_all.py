@@ -21,4 +21,6 @@ for pid in ['aliat-al-madinah-dates'] + UNCONFIRMED:
         json.dump(d, fh, ensure_ascii=False, indent=2); fh.write('\n')
 import curation
 curation.apply()
+import curated
+curated.apply()
 print('regenerated', len(glob.glob(os.path.join(DATA, 'places', '*.json'))), 'places')

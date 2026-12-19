@@ -57,5 +57,6 @@
   "verificationStatus": "partially-verified",
   "operationalStatus": "unknown",
   "editorialBasis": "editorial",
-  "layer": "discover"
+  "layer": "map",
+  "featured": false
 }

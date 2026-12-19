@@ -67,10 +67,11 @@
     "families"
   ],
   "operationalStatus": "unknown",
-  "layer": "discover",
+  "layer": "map",
   "when": [
     "morning",
     "afternoon",
     "evening"
-  ]
+  ],
+  "featured": false
 }

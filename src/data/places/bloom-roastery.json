@@ -1,0 +1,58 @@
+{
+  "id": "bloom-roastery",
+  "slug": "bloom-roastery",
+  "name": {
+    "ar": "بلوم روستري",
+    "en": "Bloom Roastery"
+  },
+  "aliases": [
+    "بلوم",
+    "Bloom"
+  ],
+  "category": "cafe",
+  "subcategory": "Roastery",
+  "tags": [
+    "coffee"
+  ],
+  "lat": 24.484434,
+  "lng": 39.572758,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "محمصة ومقهى قهوة مختصة في سلطانة، تحمّص حبوبها وتبيعها.",
+    "en": "A specialty roastery-café in Sultana that roasts and sells its own beans."
+  },
+  "why": {
+    "ar": "محمصة محلية يحبها رواد القهوة، وتصلح لشراء البن هدية.",
+    "en": "A local roaster coffee regulars love, and a good place to buy beans as a gift."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — Bloom Roastery (br.sa.com)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Bloom Roastery — official site",
+      "url": "http://www.br.sa.com/",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "website": "http://www.br.sa.com/",
+  "when": [
+    "morning",
+    "evening"
+  ],
+  "setting": "indoor",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "unknown",
+  "featured": false
+}

@@ -48,9 +48,11 @@ for (const [id, ph] of Object.entries(photos)) {
   if (!ph.credit || !ph.license || !ph.sourcePage || !ph.alt?.ar || !ph.alt?.en) { console.error(`error ${id}: photo lacks credit, licence, source or alt`); process.exitCode = 1; }
   // Every photo shows the place itself: illustrations were removed on 2026-12-19 (owner request).
   if (/^(dish|farm)-/.test(id) || (ph as { illustrative?: boolean }).illustrative) { console.error(`error ${id}: illustrations are not used; show the place itself`); process.exitCode = 1; }
-  if (!id.startsWith('city-') && !places.some((p) => p.id === id)) { console.error(`error ${id}: photo for an unknown place`); process.exitCode = 1; }
+  if (!id.startsWith('city-') && !places.some((p) => p.id === id.replace(/--g\d+$/, ''))) { console.error(`error ${id}: photo for an unknown place`); process.exitCode = 1; }
 }
 const noImg = pub.filter((p) => !photos[p.id]).length;
+const gallery = Object.keys(photos).filter((k) => /--g\d+$/.test(k)).length;
+console.log(`gallery: ${gallery} extra photos`);
 console.log(`photos: ${pub.length - noImg} places with a licensed photo, ${noImg} without (typographic tile used)`);
 for (const w of warns) console.warn(`warn  ${w.id}: ${w.message}`);
 if (errs.length) {

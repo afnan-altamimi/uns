@@ -1,7 +1,7 @@
 ---
 /**
  * Home after the hero (2026-12 visual overhaul): photos first, three short blocks.
- * 1 Not to miss (photo row) · 2 Find what you like (theme photo tiles)
+ * 1 UNS picks (photo row, owner's 8) · 2 Discover the city (six group photo tiles)
  * 3 The map starts at UNS (photo banner) + a one-line "Your visit" link.
  * No dates or seasons here: the home page stays true all year.
  */
@@ -10,17 +10,17 @@ import Photo from '../Photo.astro';
 import Icon from '../Icon.astro';
 import { href, t, type Lang } from '../../i18n/ui';
 import { g } from '../../i18n/guide';
-import { THEMES, themePicks, pickPhoto } from '../../lib/themes';
+import { THEMES, themePicks, pickPhoto, unsPicks } from '../../lib/themes';
 import { photoOf } from '../../lib/photos';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t(lang);
 const G = g(lang);
 const ar = lang === 'ar';
-const must = themePicks('must-see');
+const must = unsPicks();
 // One tile per theme, each with a different photo where possible.
-const used = new Set<string>(must.slice(0, 6).map((x) => pickPhoto(x)?.base ?? x.id));
-const tiles = THEMES.filter((th) => th.id !== 'must-see').map((th) => {
+const used = new Set<string>(must.map((x) => pickPhoto(x)?.base ?? x.id));
+const tiles = THEMES.map((th) => {
   const picks = themePicks(th.id);
   const withPh = picks.filter((x) => pickPhoto(x));
   const pick = withPh.find((x) => !used.has(pickPhoto(x)!.base));
@@ -30,11 +30,11 @@ const tiles = THEMES.filter((th) => th.id !== 'must-see').map((th) => {
 const mapPhoto = photoOf('city-skyline') ?? photoOf('city-haram');
 ---
 <div class="after">
-  <Rail lang={lang} id="must-see" title={ar ? 'أماكن لا تفوتك' : 'Not to miss'} line={ar ? 'ابدأ من هنا: ما يأتي الزائر من أجله.' : 'Start here: what visitors come for.'} picks={must} all={`${href(lang, 'discover')}?t=must-see`} tone="dark" />
+  <Rail lang={lang} id="uns-picks" title={ar ? 'مختارات الأنس' : 'UNS picks'} line={ar ? 'ثمانية أماكن تعرّفك على المدينة.' : 'Eight places that show you the city.'} picks={must} all={`${href(lang, 'discover')}?t=destinations`} tone="dark" />
 
   <section class="themes" aria-labelledby="themes-h">
     <div class="container">
-      <h2 id="themes-h">{ar ? 'ماذا تحب أن تفعل؟' : 'What are you in the mood for?'}</h2>
+      <h2 id="themes-h">{ar ? 'اكتشف المدينة' : 'Discover the city'}</h2>
       <ul class="themes__grid">
         {tiles.map(({ th, photo }) => (
           <li>
@@ -68,7 +68,7 @@ const mapPhoto = photoOf('city-skyline') ?? photoOf('city-haram');
   .themes { padding-block: clamp(3rem, 2rem + 4vw, 6rem); }
   .themes h2 { font-size: var(--t-l); font-weight: 400; margin: 0 0 var(--space-5); }
   .themes__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 900px) { .themes__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
+  @media (min-width: 900px) { .themes__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
   .tile { position: relative; display: block; border-radius: var(--radius-l); overflow: hidden; color: #fff; text-decoration: none; isolation: isolate; }
   .tile :global(.tile__ph img) { transition: transform 0.9s var(--ease); }
   .tile:hover :global(.tile__ph img) { transform: scale(1.05); }

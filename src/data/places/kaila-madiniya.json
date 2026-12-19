@@ -1,0 +1,77 @@
+{
+  "id": "kaila-madiniya",
+  "slug": "kaila-madiniya",
+  "name": {
+    "ar": "كيلة مدينية",
+    "en": "Kaila Madiniya"
+  },
+  "aliases": [
+    "Kaylah",
+    "كيلة",
+    "كيله"
+  ],
+  "category": "cafe",
+  "subcategory": "Farm café",
+  "tags": [
+    "coffee",
+    "dessert",
+    "palms",
+    "farm"
+  ],
+  "lat": 24.4765,
+  "lng": 39.6341,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "فرع مقهى «كيلة» داخل مزرعة واحة النخيل: قهوة مختصة وحلويات وأطباق خفيفة بين النخيل.",
+    "en": "The Kaila café branch inside the Palm Oasis farm: specialty coffee, desserts and light dishes among the palms."
+  },
+  "why": {
+    "ar": "جلسة قهوة في مزرعة داخل المدينة، تفتح من الفجر حتى الفجر تقريبًا.",
+    "en": "Coffee on a farm inside the city, open from dawn almost until the next dawn."
+  },
+  "sources": [
+    {
+      "title": "Osama Jamal (TikTok) — Kaila Madiniya: location, hours, branches",
+      "url": "https://www.tiktok.com/@osamajamal.m/video/7488710420706905364",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "med_cafes (TikTok) — Kaila opens inside a farm",
+      "url": "https://www.tiktok.com/@med_cafes/video/7350879423337450760",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "hours": {
+    "ar": "٥ ص – ١ ظ، ثم ٦ م – ٤ ص (بحسب أسامة جمال)",
+    "en": "5am–1pm, then 6pm–4am (per Osama Jamal)"
+  },
+  "neighborhood": {
+    "ar": "مزرعة واحة النخيل",
+    "en": "Palm Oasis farm"
+  },
+  "pinPrecision": "area",
+  "socials": [
+    "https://www.tiktok.com/@kaylah_ksa"
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "evening",
+    "night"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "featured": false
+}

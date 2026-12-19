@@ -51,8 +51,8 @@ for (const p of pages) {
 const moved: [string, RegExp][] = [
   ['restaurants/', /\/discover\/\?t=restaurants$/],
   ['en/heritage/', /\/en\/discover\/\?t=landmarks$/],
-  ['cafes/', /\/discover\/\?t=coffee$/],
-  ['en/discover/coffee/', /\/en\/discover\/\?t=coffee$/],
+  ['cafes/', /\/discover\/\?t=cafes$/],
+  ['en/discover/coffee/', /\/en\/discover\/\?t=cafes$/],
   ['around/', /\/map\/\?(near=uns|r=5)$/],
   ['essentials/', /\/visit\/#practical$/],
   ['en/saved/', /\/en\/visit\/#saved$/],
@@ -72,17 +72,17 @@ test.describe('discover', () => {
     await page.goto('/en/discover/');
     const rows = page.locator('[data-rows] .rail');
     expect(await rows.count()).toBeGreaterThanOrEqual(6);
-    await expect(rows.first().locator('h2')).toHaveText('Not to miss');
+    await expect(rows.first().locator('h2')).toHaveText('Places worth the trip');
     // No dated or seasonal collection is part of the permanent guide.
     await expect(page.locator('main')).not.toContainText(/winter/i);
     await page.locator('[data-rows] .rail a.rail__all').first().click();
-    await expect(page).toHaveURL(/\/en\/discover\/\?t=must-see$/);
+    await expect(page).toHaveURL(/\/en\/discover\/\?t=destinations$/);
     await expect(page.locator('[data-rows]')).toBeHidden();
     expect(await page.locator('[data-grid] .hit').count()).toBeGreaterThan(3);
     await expect(page.locator('[data-chips] [aria-current="true"]')).toHaveCount(1);
     // A chip switches theme in place; "All" returns to the rows.
-    await page.locator('[data-chips] a[data-theme="coffee"]').click();
-    await expect(page).toHaveURL(/\?t=coffee$/);
+    await page.locator('[data-chips] a[data-theme="cafes"]').click();
+    await expect(page).toHaveURL(/\?t=cafes$/);
     await page.locator('[data-chips] a[data-theme=""]').click();
     await expect(page.locator('[data-rows]')).toBeVisible();
   });
@@ -107,7 +107,7 @@ test.describe('discover', () => {
   });
 
   test('every card has save and show-on-map in place', async ({ page }) => {
-    await page.goto('/en/discover/?t=coffee');
+    await page.goto('/en/discover/?t=cafes');
     const card = page.locator('[data-grid] .hit').first();
     await expect(card.locator('a[href*="/en/map/?place="]')).toHaveCount(1);
     await expect(card.locator('[data-save]')).toHaveCount(1);
@@ -153,9 +153,9 @@ test.describe('interactive map', () => {
     await page.goto('/en/map/');
     const count = async () => Number((await page.locator('[data-count]').textContent())!.replace(/\D/g, ''));
     const all = await count();
-    await page.locator('[data-types] [data-type="food"]').click();
+    await page.locator('[data-types] [data-type="restaurants"]').click();
     await expect.poll(count).toBeLessThan(all);
-    await expect(page).toHaveURL(/type=food/);
+    await expect(page).toHaveURL(/type=restaurants/);
     const food = await count();
     await page.locator('[data-radii] [data-radius="3"]').click();
     await expect.poll(count).toBeLessThanOrEqual(food);
@@ -265,7 +265,7 @@ test('a restaurant page says what to order, links its official account and Googl
 });
 
 test('Discover offers the new dining picks under their themes', async ({ page }) => {
-  await page.goto('/en/discover/?t=coffee');
+  await page.goto('/en/discover/?t=cafes');
   await expect(page.locator('[data-grid] a[href*="/places/saweeg/"]').first()).toBeVisible();
   await page.goto('/en/discover/?t=restaurants');
   await expect(page.locator('[data-grid] a[href*="/places/redston/"]').first()).toBeVisible();

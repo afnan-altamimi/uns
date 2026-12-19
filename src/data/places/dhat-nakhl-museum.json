@@ -1,0 +1,80 @@
+{
+  "id": "dhat-nakhl-museum",
+  "slug": "dhat-nakhl-museum",
+  "name": {
+    "ar": "متحف ذات نخل",
+    "en": "Dhat Nakhl Museum"
+  },
+  "aliases": [
+    "That Nakhl",
+    "ذات نخل",
+    "متحف النخلة"
+  ],
+  "category": "museum",
+  "tags": [
+    "culture",
+    "museum",
+    "dates"
+  ],
+  "lat": 24.406688,
+  "lng": 39.700703,
+  "coordinateSource": "official",
+  "summary": {
+    "ar": "متحف تفاعلي عن النخلة والتمر في المدينة: نحو ٩٠ قطعة نادرة ومخطوطات ورسوم رحالة في خمس قاعات.",
+    "en": "An interactive museum of the palm and the date in Madinah: about 90 rare pieces, manuscripts and travellers' drawings in five halls."
+  },
+  "why": {
+    "ar": "أول متحف سعودي عن تاريخ النخيل، ويكمل زيارة سوق التمور المركزي.",
+    "en": "Saudi Arabia's first museum of the palm, and a natural pair with the central dates market."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Dhat Nakhl Museum",
+      "url": "https://visitmadinahsa.com/ar/destinations/dhat-nakhl-museum",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Dhat Nakhl Museum — official link page (tickets, Plus Code CP42+M7G)",
+      "url": "https://linktr.ee/ThatNakhl",
+      "supports": [
+        "coordinates",
+        "booking"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Al Arabiya — Dhat Nakhl, the first Saudi museum of the palm (Sep 2025)",
+      "url": "https://www.alarabiya.net/saudi-today/2025/09/12/ذات-نخل-اول-متحف-سعودي-يستعرض-تاريخ-النخيل-في-المدينة-المنورة-",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "duration": {
+    "ar": "ساعة تقريبًا",
+    "en": "About an hour"
+  },
+  "reservationNote": {
+    "ar": "تذكرة الدخول من منصة روح المدينة.",
+    "en": "Entry tickets are sold on the Visit Madinah platform."
+  },
+  "googleMapsUrl": "https://maps.app.goo.gl/8S8hmzQBnSY5q4eU9",
+  "bookingUrl": "https://visitmadinahsa.com/sa-ar/experiences/lmdyn-lmnor/tours/individual-entry-ticket",
+  "reservation": "required",
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

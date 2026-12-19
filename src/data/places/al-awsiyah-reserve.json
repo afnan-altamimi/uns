@@ -1,0 +1,78 @@
+{
+  "id": "al-awsiyah-reserve",
+  "slug": "al-awsiyah-reserve",
+  "name": {
+    "ar": "محمية الأوسية",
+    "en": "Al-Awsiyah Bird Reserve"
+  },
+  "aliases": [
+    "Awsiyah",
+    "Alosia",
+    "محمية الاوسيه",
+    "محمية الطيور"
+  ],
+  "category": "park",
+  "tags": [
+    "family",
+    "children",
+    "quba",
+    "nature"
+  ],
+  "lat": 24.4372,
+  "lng": 39.619,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "أول محمية طيور في المدينة: أكثر من ٣٠٠ طائر من ٢٥ نوعًا في تصميم ريفي يناسب المشي.",
+    "en": "Madinah's first bird reserve: over 300 birds of more than 25 species in a rural setting made for walking."
+  },
+  "why": {
+    "ar": "نزهة هادئة للعائلة والأطفال بجوار قباء، بين الطيور والنخيل.",
+    "en": "A calm outing for families and children near Quba, among birds and palms."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Al-Awsiyah Reserve",
+      "url": "https://visitmadinahsa.com/ar/destinations/al-awsiyah-reserve",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "jed_map (TikTok) — Al-Awsiyah reserve next to Quba Mosque",
+      "url": "https://www.tiktok.com/@jed_map/video/7449259131535428872",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "العصر.",
+    "en": "Late afternoon."
+  },
+  "neighborhood": {
+    "ar": "قباء",
+    "en": "Quba"
+  },
+  "pinPrecision": "area",
+  "socials": [
+    "https://www.tiktok.com/@alosia_sam"
+  ],
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "children"
+  ],
+  "verificationStatus": "needs-verification",
+  "layer": "discover",
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial",
+  "featured": false
+}

@@ -1,0 +1,63 @@
+{
+  "id": "awali-al-madinah-farms",
+  "slug": "awali-al-madinah-farms",
+  "name": {
+    "ar": "مزارع عالية المدينة",
+    "en": "Awali Al-Madinah Farms"
+  },
+  "aliases": [
+    "Al-Awali",
+    "Aliya farms",
+    "العوالي",
+    "مزارع العالية"
+  ],
+  "category": "experience",
+  "tags": [
+    "palms",
+    "farm",
+    "nature",
+    "dates"
+  ],
+  "lat": 24.456,
+  "lng": 39.6245,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "منطقة مزارع النخيل التاريخية جنوب شرق المسجد النبوي، بنخيل كثيف وجلسات بين المزارع.",
+    "en": "The historic palm-farm district south-east of the Prophet's Mosque, with dense palms and places to sit among the farms."
+  },
+  "why": {
+    "ar": "أقرب ما يكون إلى نخيل المدينة وتمورها في مكانها، على بعد دقائق من الحرم.",
+    "en": "The closest you get to Madinah's palms and dates where they grow, minutes from the Haram."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Awali Al-Madinah Farms",
+      "url": "https://visitmadinahsa.com/ar/destinations/awali-al-madinah-farms",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "موسم الرطب صيفًا، أو العصر في بقية العام.",
+    "en": "Ruttab season in summer, or late afternoon the rest of the year."
+  },
+  "neighborhood": {
+    "ar": "العوالي",
+    "en": "Al-Awali"
+  },
+  "pinPrecision": "area",
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "verificationStatus": "needs-verification",
+  "layer": "discover",
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial",
+  "featured": false
+}

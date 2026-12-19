@@ -61,7 +61,9 @@ interface State {
 }
 
 /** Old group ids (?g=) from before the 2026-12 rebuild. */
-const GROUP_TO_TYPE: Record<string, string> = { food: 'food', coffee: 'food', heritage: 'landmark', experiences: 'nature', shopping: 'shopping', essentials: 'service' };
+const GROUP_TO_TYPE: Record<string, string> = { food: 'restaurants', coffee: 'cafes', heritage: 'landmarks', experiences: 'destinations', shopping: 'shopping', essentials: 'service' };
+/** Old ?type= values (before the owner's six groups, 2026-12-19). */
+const OLD_TYPE: Record<string, string> = { food: 'restaurants', landmark: 'landmarks', nature: 'destinations' };
 export const periodNow = (h = new Date().getHours()) => (h >= 4 && h < 12 ? 'morning' : h < 16 ? 'afternoon' : h < 21 ? 'evening' : 'night');
 
 const WALKABLE_MAX = 1500;
@@ -95,7 +97,8 @@ export function initExplorer(root: HTMLElement) {
   const params = new URLSearchParams(location.search);
   const prefs = isFull ? getPrefs() : {};
   const near = isFull ? params.get('near') : null;
-  const askType = (isFull && (params.get('type') || GROUP_TO_TYPE[params.get('g') ?? ''])) || cfg.initial.type || '';
+  const rawType = (isFull && (params.get('type') || GROUP_TO_TYPE[params.get('g') ?? ''])) || cfg.initial.type || '';
+  const askType = OLD_TYPE[rawType] ?? rawType;
   const state: State = {
     q: (isFull && params.get('q')) || '',
     type: cfg.types.includes(askType) ? askType : '',
@@ -112,7 +115,8 @@ export function initExplorer(root: HTMLElement) {
     const q = normalize(state.q);
     const period = periodNow();
     let res = places.filter((p) => {
-      if (state.type ? p.t !== state.type : p.t === 'service' && !q && !saved) return false;
+      // 'All' = the six approved groups; services and supporting places are their own optional layers.
+      if (state.type ? p.t !== state.type : (p.t === 'service' || p.t === 'other') && !q && !saved) return false;
       if (state.radius && p.d > state.radius * 1000) return false;
       if (state.now && !p.wh.includes(period)) return false;
       if (state.family && p.fam !== true) return false;

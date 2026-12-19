@@ -28,6 +28,8 @@ export const hasPhoto = (id: string) => !!PHOTOS[id];
 export const srcset = (p: Photo, fmt: 'avif' | 'webp') => p.widths.map((w) => `${withBase(`${p.base}-${w}.${fmt}`)} ${w}w`).join(', ');
 export const fallbackSrc = (p: Photo) => withBase(`${p.base}-${p.widths[Math.min(1, p.widths.length - 1)]}.webp`);
 export const allPhotos = () => PHOTOS;
+/** Extra photos of the same place (keys "<id>--g2" … "<id>--g6"), shown as a small gallery on its page. */
+export const galleryOf = (id: string): Photo[] => [2, 3, 4, 5, 6].map((n) => PHOTOS[`${id}--g${n}`]).filter((x): x is Photo => !!x);
 
 /**
  * The place's own licensed photo, or nothing. Illustrations (a photo of a dish or a

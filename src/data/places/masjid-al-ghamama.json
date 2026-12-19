@@ -61,9 +61,10 @@
   "priceRange": "free",
   "setting": "outdoor",
   "operationalStatus": "unknown",
-  "layer": "discover",
+  "layer": "map",
   "when": [
     "morning",
     "afternoon"
-  ]
+  ],
+  "featured": false
 }

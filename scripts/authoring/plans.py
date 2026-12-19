@@ -1,4 +1,4 @@
-"""The three visit plans of the December 2026 rebuild (one day, three days, with family).
+"""The four visit plans (first visit, one day, three days, with family), approved list of 2026-12-19.
 
 They replace the ten itineraries of v1-v3, which are kept, unbuilt, in
 src/data/_archive/itineraries/ (and in scripts/authoring/itineraries.py).
@@ -31,47 +31,55 @@ HOURS = B('المواعيد تتغير؛ تأكد من مواعيد كل مكا�
 HEAT = B('في الصيف اجعل المحطات الخارجية في الصباح الباكر أو بعد العصر، واحمل الماء.', 'In summer keep outdoor stops to early morning or late afternoon, and carry water.')
 
 plans = []
-plans.append(dict(id='one-day', order=1, audience=['first-time', 'pilgrims'],
+plans.append(dict(id='first-visit', order=1, audience=['first-time', 'pilgrims'],
+  title=B('زيارتك الأولى', 'Your first visit'),
+  summary=B('الأساسيات بهدوء: الحرم، ثم قباء وجادتها، ثم أول عشاء مديني.', 'The essentials at an easy pace: the Haram, then Quba and its walkway, then a first Madani dinner.'),
+  days=[day(('الأساسيات في نصف يوم', 'The essentials in half a day'), [
+    seg('morning', [S('masjid-an-nabawi', 120, ar='الصلاة ثم السلام على النبي ﷺ وصاحبيه.', en='Prayer, then greeting the Prophet ﷺ and his two companions.'), S('as-safiyyah-museum', 45)], tr=WALK),
+    seg('afternoon', [S('quba-mosque', 40), S('quba-walkway', 45), S('maqsad-quba', 60, meal='coffee')], tr=NEAR),
+    seg('evening', [S('al-hayy-mughaisilah', 90, meal='dinner')], tr=NEAR),
+  ])], tips=[PRAY, RAWDAH, HOURS]))
+plans.append(dict(id='one-day', order=2, audience=['first-time', 'pilgrims'],
   title=B('يوم واحد في المدينة', 'One day in Madinah'),
-  summary=B('الحرم في الصباح، وقباء في العصر، وأمسية في مزرعة المربد قرب الأنس.', 'The Haram in the morning, Quba in the afternoon, and an evening at Al-Mirbad Farm near UNS.'),
+  summary=B('الحرم في الصباح، ومتحف في الظهيرة، وقباء في العصر، وأمسية في مزرعة المربد قرب الأنس.', 'The Haram in the morning, a museum at midday, Quba in the afternoon, and an evening at Al-Mirbad Farm near UNS.'),
   days=[day(('أهم ما في المدينة في يوم', 'The essentials in a day'), [
     seg('dawn', [S('masjid-an-nabawi', 120, ar='صلاة الفجر ثم السلام على النبي ﷺ وصاحبيه.', en='Fajr, then greeting the Prophet ﷺ and his two companions.')], tr=CAR),
-    seg('morning', [S('as-safiyyah-museum', 60), S('prophets-mosque-architecture-exhibition', 40)], tr=WALK),
+    seg('morning', [S('as-safiyyah-museum', 60), S('dar-al-madinah-museum', 60)], tr=CAR),
     seg('midday', [S('museum-prophets-biography', 60)], rest=REST),
     seg('afternoon', [S('quba-mosque', 45), S('maqsad-quba', 60, meal='coffee')], tr=NEAR),
     seg('evening', [S('al-mirbad-farm', 120, meal='dinner')], tr=NEAR),
   ])], tips=[PRAY, RAWDAH, HOURS]))
-plans.append(dict(id='three-days', order=2, audience=['first-time', 'history', 'food'],
+plans.append(dict(id='three-days', order=3, audience=['first-time', 'history', 'food'],
   title=B('ثلاثة أيام في المدينة', 'Three days in Madinah'),
-  summary=B('يوم للحرم وقباء، ويوم لأحد والشمال، ويوم للحي التراثي والتمور والإطلالات.', 'A day for the Haram and Quba, a day for Uhud and the north, and a day for the heritage quarter, dates and views.'),
+  summary=B('يوم للحرم وقباء، ويوم لأحد والقبلتين وواحة ميلاف، ويوم للحي والتمور وجبل عير.', 'A day for the Haram and Quba, a day for Uhud, Qiblatain and Milaf Oasis, and a day for Al-Hayy, dates and Jabal Ayr.'),
   days=[
     day(('الحرم وقباء', 'The Haram and Quba'), [
       seg('dawn', [S('masjid-an-nabawi', 120)], tr=CAR),
-      seg('morning', [S('as-safiyyah-museum', 60), S('masjid-al-ghamama', 20)], tr=WALK),
-      seg('midday', [S('prophets-mosque-architecture-exhibition', 40)], rest=REST),
-      seg('afternoon', [S('quba-mosque', 45), S('maqsad-quba', 60, meal='coffee')], tr=NEAR),
+      seg('morning', [S('as-safiyyah-museum', 60)], tr=WALK),
+      seg('midday', [S('museum-prophets-biography', 60)], rest=REST),
+      seg('afternoon', [S('quba-mosque', 45), S('quba-walkway', 45), S('maqsad-quba', 60, meal='coffee')], tr=NEAR),
       seg('evening', [S('al-mirbad-farm', 120, meal='dinner')], tr=NEAR),
     ]),
-    day(('أحد وشمال المدينة', 'Uhud and the north'), [
-      seg('morning', [S('mount-uhud', 45), S('jabal-al-rumah', 30), S('uhud-viewpoint', 60, ar='اختياري: صعود قصير أو رحلة بالسيارة للإطلالة.', en='Optional: a short climb or a ride up for the view.')], tr=('بالسيارة؛ أحد شمال المدينة.', 'By car; Uhud is north of the city.')),
-      seg('midday', [S('masjid-al-qiblatayn', 30)], rest=REST),
-      seg('afternoon', [S('seven-mosques', 40), S('kiffa-ring-road', 45, meal='coffee')]),
-      seg('evening', [S('reef-al-bustan', 90)]),
-    ]),
-    day(('الحي التراثي والتمور والإطلالة', 'Heritage, dates and a view'), [
-      seg('morning', [S('al-hayy-mughaisilah', 120, meal='breakfast', ar='فطور مديني في بيت قديم، ثم مشي في شارع الحي.', en='A Madani breakfast in an old house, then a walk along Al-Hayy Street.'), S('central-dates-market', 45, ar='لشراء العجوة والتمور هدايا.', en='For Ajwa and other dates to take home.')]),
-      seg('midday', [S('museum-prophets-biography', 60)], rest=REST),
-      seg('afternoon', [S('jabal-ayr', 120, ar='قبيل المغرب للإطلالة؛ الطريق يحتاج دفعًا رباعيًا أو صعودًا مشيًا.', en='Before Maghrib for the view; the road needs a 4×4, or hike up.')]),
+    day(('أحد والقبلتين وميلاف', 'Uhud, Qiblatain and Milaf'), [
+      seg('morning', [S('jabal-al-rumah', 40), S('uhud-viewpoint', 150, ar='اختياري: تجربة الصعود المنظّمة إلى القمة تحتاج حجزًا مسبقًا.', en='Optional: the organised summit climb needs booking in advance.')], tr=('بالسيارة؛ أحد شمال المدينة.', 'By car; Uhud is north of the city.')),
+      seg('midday', [S('masjid-al-qiblatayn', 30), S('seven-mosques', 40)], rest=REST),
+      seg('afternoon', [S('milaf-oasis', 90), S('hijrah-exhibition', 60)]),
       seg('evening', [S('social-farm', 120, meal='dinner')], tr=NEAR),
     ]),
+    day(('الحي والتمور وجبل عير', 'Al-Hayy, dates and Jabal Ayr'), [
+      seg('morning', [S('al-hayy-mughaisilah', 120, meal='breakfast', ar='فطور مديني ثم مشي في شارع الحي.', en='A Madani breakfast, then a walk along Al-Hayy Street.'), S('central-dates-market', 45, ar='لشراء العجوة والتمور هدايا.', en='For Ajwa and other dates to take home.')]),
+      seg('midday', [S('dar-al-qalam', 60)], rest=REST),
+      seg('afternoon', [S('jabal-ayr', 120, ar='قبيل المغرب للإطلالة؛ تحقق من طريقة الصعود قبل الذهاب.', en='Before Maghrib for the view; check how to get up before you go.')]),
+      seg('evening', [S('al-mustazil-garden', 90)], tr=NEAR),
+    ]),
   ], tips=[PRAY, RAWDAH, HEAT, HOURS]))
-plans.append(dict(id='with-family', order=3, audience=['family'],
+plans.append(dict(id='with-family', order=4, audience=['family'],
   title=B('يوم مع العائلة', 'A day with the family'),
-  summary=B('متحف تفاعلي وحديقة، ثم ممشى قباء، ثم أمسية بين الطيور والألعاب في المربد.', 'An interactive museum and garden, then Quba Walkway, then an evening of birds and play at Al-Mirbad.'),
+  summary=B('متحف وحديقة، ثم جادة قباء، ثم أمسية بين الطيور والألعاب في المربد.', 'A museum and garden, then Quba Walkway, then an evening of birds and play at Al-Mirbad.'),
   days=[day(('يوم عائلي هادئ', 'An easy family day'), [
     seg('morning', [S('as-safiyyah-museum', 90, ar='متحف وحديقة وساحة طعام بجوار الحرم.', en='A museum, garden and food court next to the Haram.')], tr=CAR),
     seg('midday', [S('museum-prophets-biography', 45)], rest=REST),
-    seg('afternoon', [S('quba-mosque', 40), S('quba-walkway', 45, ar='جزء قصير من الممشى؛ تتوفر عربات غولف ودراجات بحسب الزوار.', en='A short stretch of the walkway; visitors mention golf carts and bikes.')], tr=NEAR),
+    seg('afternoon', [S('quba-mosque', 40), S('quba-walkway', 45, ar='جزء قصير من الجادة؛ تتوفر عربات غولف ودراجات بحسب الزوار.', en='A short stretch of the walkway; visitors mention golf carts and bikes.')], tr=NEAR),
     seg('evening', [S('al-mirbad-farm', 120, meal='dinner', ar='محمية الطيور ومنطقة الألعاب والجسر المعلّق.', en='The bird sanctuary, play area and suspension bridge.')], tr=NEAR),
   ])], tips=[HEAT, HOURS, B('كل محطات هذا اليوم ضمن نحو ٦ كم بخط مستقيم من السكن.', 'Every stop today is within about 6 km of UNS in a straight line.')]))
 for p in plans:

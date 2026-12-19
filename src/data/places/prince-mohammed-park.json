@@ -1,0 +1,74 @@
+{
+  "id": "prince-mohammed-park",
+  "slug": "prince-mohammed-park",
+  "name": {
+    "ar": "حديقة الأمير محمد بن عبدالعزيز",
+    "en": "Prince Mohammed bin Abdulaziz Park"
+  },
+  "aliases": [
+    "PMBA Park",
+    "حديقة الأمير محمد"
+  ],
+  "category": "park",
+  "tags": [
+    "family",
+    "children",
+    "nature",
+    "uhud"
+  ],
+  "lat": 24.525707,
+  "lng": 39.588238,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "حديقة واسعة قرب جبل أحد على الدائري، بمسطحات خضراء وإطلالات ومقاهٍ وألعاب أطفال وحظائر للأرانب والطيور.",
+    "en": "A large park near Mount Uhud on the ring road, with lawns, views, cafés, play areas and rabbit and bird enclosures."
+  },
+  "why": {
+    "ar": "من أجمل حدائق المدينة لعصرية عائلية، والدخول مجاني.",
+    "en": "One of the city's finest parks for a family afternoon, and entry is free."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Prince Mohammed bin Abdulaziz Park",
+      "url": "https://visitmadinahsa.com/ar/destinations/prince-mohammed-bin-abdulaziz-park",
+      "supports": [
+        "editorial",
+        "prices"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — حديقة الامير محمد بن عبدالعزيز",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "العصر إلى ما بعد المغرب.",
+    "en": "Late afternoon into the evening."
+  },
+  "neighborhood": {
+    "ar": "أحد",
+    "en": "Uhud"
+  },
+  "priceRange": "free",
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "children"
+  ],
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

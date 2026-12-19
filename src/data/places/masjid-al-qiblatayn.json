@@ -70,5 +70,6 @@
   "when": [
     "morning",
     "afternoon"
-  ]
+  ],
+  "featured": false
 }

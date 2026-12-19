@@ -58,6 +58,8 @@ export const PlaceSchema = z
     reservationNote: OptBilingual.optional(),
     phone: z.string().optional(),
     website: z.url().optional(),
+    /** Official booking or ticket page (venue, operator or the official Visit Madinah / webook listing). */
+    bookingUrl: z.url().optional(),
     socials: z.array(z.url()).default([]),
     accessibility: OptBilingual.optional(),
     familyFriendly: z.boolean().optional(),

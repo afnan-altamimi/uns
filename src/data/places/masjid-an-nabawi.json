@@ -75,7 +75,7 @@
     "ar": "زيارة الروضة الشريفة تتطلب حجز تصريح مجاني عبر تطبيق «نسك»، والمواعيد منفصلة للرجال والنساء. التزم باللباس المحتشم وبتعليمات المنظمين. المسجد مكان عبادة للمسلمين.",
     "en": "Visiting the Rawdah requires a free time-slot permit booked in the Nusuk app, with separate times for men and women. Dress modestly and follow the stewards. The mosque is a place of worship for Muslims."
   },
-  "featured": true,
+  "featured": false,
   "verificationStatus": "verified",
   "editorialBasis": "verified-fact",
   "operationalStatus": "operating",

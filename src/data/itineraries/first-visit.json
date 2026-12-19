@@ -1,0 +1,97 @@
+{
+  "id": "first-visit",
+  "order": 1,
+  "audience": [
+    "first-time",
+    "pilgrims"
+  ],
+  "title": {
+    "ar": "زيارتك الأولى",
+    "en": "Your first visit"
+  },
+  "summary": {
+    "ar": "الأساسيات بهدوء: الحرم، ثم قباء وجادتها، ثم أول عشاء مديني.",
+    "en": "The essentials at an easy pace: the Haram, then Quba and its walkway, then a first Madani dinner."
+  },
+  "days": [
+    {
+      "title": {
+        "ar": "الأساسيات في نصف يوم",
+        "en": "The essentials in half a day"
+      },
+      "segments": [
+        {
+          "period": "morning",
+          "stops": [
+            {
+              "place": "masjid-an-nabawi",
+              "minutes": 120,
+              "note": {
+                "ar": "الصلاة ثم السلام على النبي ﷺ وصاحبيه.",
+                "en": "Prayer, then greeting the Prophet ﷺ and his two companions."
+              }
+            },
+            {
+              "place": "as-safiyyah-museum",
+              "minutes": 45
+            }
+          ],
+          "transport": {
+            "ar": "المحطات حول المسجد النبوي متقاربة ويمكن التنقل بينها مشيًا.",
+            "en": "The stops around the Prophet's Mosque are close together and walkable."
+          }
+        },
+        {
+          "period": "afternoon",
+          "stops": [
+            {
+              "place": "quba-mosque",
+              "minutes": 40
+            },
+            {
+              "place": "quba-walkway",
+              "minutes": 45
+            },
+            {
+              "place": "maqsad-quba",
+              "minutes": 60,
+              "meal": "coffee"
+            }
+          ],
+          "transport": {
+            "ar": "قريب من سكن الأنس بالسيارة.",
+            "en": "A short drive from UNS."
+          }
+        },
+        {
+          "period": "evening",
+          "stops": [
+            {
+              "place": "al-hayy-mughaisilah",
+              "minutes": 90,
+              "meal": "dinner"
+            }
+          ],
+          "transport": {
+            "ar": "قريب من سكن الأنس بالسيارة.",
+            "en": "A short drive from UNS."
+          }
+        }
+      ]
+    }
+  ],
+  "tips": [
+    {
+      "ar": "رتّب المحطات حول أوقات الصلاة، وتحقق من أوقاتها اليومية من مصدر رسمي.",
+      "en": "Plan the stops around prayer times, and check the day's times from an official source."
+    },
+    {
+      "ar": "زيارة الروضة الشريفة تتطلب حجز موعد مجاني عبر تطبيق «نسك».",
+      "en": "Visiting the Rawdah needs a free booked slot in the Nusuk app."
+    },
+    {
+      "ar": "المواعيد تتغير؛ تأكد من مواعيد كل مكان قبل الذهاب.",
+      "en": "Hours change; confirm each place's hours before you go."
+    }
+  ]
+}

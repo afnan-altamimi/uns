@@ -14,7 +14,7 @@ test('arrival scene: one h1 with the tagline and a skip link straight to the map
   await expect(page.locator('h1')).toHaveCount(1);
   await expect(page.locator('h1')).toContainText('للمدينة');
   await expect(page.locator('[data-journey] a.skip[href$="/map/"]')).toHaveCount(1);
-  await expect(page.locator('[data-journey] a.skip[href="#must-see"]')).toHaveCount(1);
+  await expect(page.locator('[data-journey] a.skip[href="#uns-picks"]')).toHaveCount(1);
   await page.goto('/en/');
   await expect(page.locator('h1')).toContainText('Madinah, with a warmth of its own');
 });
@@ -53,9 +53,9 @@ test('without WebGL the journey falls back to the still relief', async ({ page }
   await expect(page.locator('[data-journey] img, [data-journey] svg').first()).toBeAttached();
 });
 
-test('after the hero: photo row of must-sees, theme tiles, the map — and no dates', async ({ page }) => {
+test('after the hero: photo row of UNS picks, theme tiles, the map — and no dates', async ({ page }) => {
   await page.goto('/en/');
-  const must = page.locator('#must-see .card');
+  const must = page.locator('#uns-picks .card');
   expect(await must.count()).toBeGreaterThanOrEqual(5);
   for (const href of (await must.locator('a.card__link').evaluateAll((a) => a.map((x) => x.getAttribute('href')!))).slice(0, 4)) {
     expect((await page.request.get(href)).status()).toBe(200);

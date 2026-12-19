@@ -1,0 +1,87 @@
+{
+  "id": "into-sushi",
+  "slug": "into-sushi",
+  "name": {
+    "ar": "إنتو سوشي",
+    "en": "Into Sushi"
+  },
+  "aliases": [
+    "انتو سوشي",
+    "Into sushi"
+  ],
+  "category": "restaurant",
+  "subcategory": "Japanese",
+  "tags": [
+    "dinner",
+    "al-hayy"
+  ],
+  "lat": 24.454871,
+  "lng": 39.605362,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "سوشي ومطبخ ياباني داخل بيت تراثي في مشروع «الحي» بالمغيسلة.",
+    "en": "Sushi and Japanese cooking inside a heritage house in Al-Hayy, Al-Mughaisilah."
+  },
+  "why": {
+    "ar": "بدأ عربة طعام وصار عنوانًا للسوشي في المدينة، والجلسة هنا في بيت مديني قديم.",
+    "en": "It started as a food truck and became a sushi address in the city; here you eat in an old Madani house."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Into Sushi",
+      "url": "https://visitmadinahsa.com/ar/destinations/into-sushi",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Into Sushi — official link page (menu, reservations, address)",
+      "url": "https://linktr.ee/into_sushi",
+      "supports": [
+        "address",
+        "menu",
+        "booking"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "madinahfoodies (TikTok) — Into Sushi, Al-Mughaisilah branch",
+      "url": "https://www.tiktok.com/@madinahfoodies/video/7343698832078703892",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "reservationNote": {
+    "ar": "الحجز عبر واتساب المطعم (من صفحة روابطه).",
+    "en": "Book through the restaurant's WhatsApp (from its link page)."
+  },
+  "neighborhood": {
+    "ar": "المغيسلة — مشروع الحي",
+    "en": "Al-Mughaisilah, Al-Hayy"
+  },
+  "address": {
+    "ar": "شارع راشد بن المعلى، المغيسلة",
+    "en": "Rashid bin Almaali St, Al-Mughaisilah"
+  },
+  "pinPrecision": "area",
+  "socials": [
+    "https://instagram.com/Into_sushi",
+    "https://tiktok.com/@into.sushi"
+  ],
+  "googleMapsUrl": "https://maps.app.goo.gl/BQMPQxGnawP7USDK7",
+  "reservation": "recommended",
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

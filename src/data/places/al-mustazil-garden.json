@@ -1,0 +1,89 @@
+{
+  "id": "al-mustazil-garden",
+  "slug": "al-mustazil-garden",
+  "name": {
+    "ar": "بستان المستظل وبئر عذق",
+    "en": "Al-Mustazil Garden & Adhq Well"
+  },
+  "aliases": [
+    "Bustan al-Mustadhill",
+    "Adhq",
+    "Ethq",
+    "بئر عذق",
+    "المستظل"
+  ],
+  "category": "historical",
+  "tags": [
+    "quba",
+    "seerah",
+    "palms"
+  ],
+  "lat": 24.438564,
+  "lng": 39.615807,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "بستان نخيل غرب مسجد قباء فيه بئر عذق، حيث استراح النبي ﷺ عند وصوله إلى المدينة مهاجرًا.",
+    "en": "A palm orchard west of Quba Mosque with the Adhq Well, where the Prophet ﷺ rested when he first reached Madinah."
+  },
+  "why": {
+    "ar": "محطة من قصة الهجرة نفسها، ما زالت البئر فيها بالماء، ورُمّم البستان بسور حجري وجلسات وممر قصير.",
+    "en": "A stop from the Hijrah story itself: the well still holds water, and the orchard has been restored with a stone wall, seating and a short path."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Adhq Well (Al-Mustazil Garden)",
+      "url": "https://visitmadinahsa.com/ar/destinations/adhq-well",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — Bustan AlMustadal & Ethiq Well",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Sabq — Al-Mustazil Garden beside Quba Mosque",
+      "url": "https://sabq.org/article/2tjyko3",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "الصباح أو العصر، قبل قباء أو بعده.",
+    "en": "Morning or late afternoon, before or after Quba."
+  },
+  "duration": {
+    "ar": "٢٠–٣٠ دقيقة",
+    "en": "20–30 minutes"
+  },
+  "hours": {
+    "ar": "٦ ص – ١١ م (بحسب روح المدينة)",
+    "en": "6am–11pm (per Visit Madinah)"
+  },
+  "neighborhood": {
+    "ar": "قباء",
+    "en": "Quba"
+  },
+  "website": "http://www.ethqwell.com/",
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

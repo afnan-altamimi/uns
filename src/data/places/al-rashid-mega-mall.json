@@ -53,5 +53,6 @@
     "families"
   ],
   "operationalStatus": "unknown",
-  "layer": "map"
+  "layer": "discover",
+  "featured": false
 }

@@ -1,0 +1,67 @@
+{
+  "id": "dar-basma",
+  "slug": "dar-basma",
+  "name": {
+    "ar": "دار بسمة",
+    "en": "Dar Basma"
+  },
+  "aliases": [
+    "دار بسمه",
+    "Dar Basmah"
+  ],
+  "category": "restaurant",
+  "subcategory": "Al-Ahsa cuisine",
+  "tags": [
+    "dinner",
+    "family",
+    "al-hayy"
+  ],
+  "lat": 24.454471,
+  "lng": 39.605062,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "مطعم الأكل الحساوي بلمسة معاصرة، فرعه في مشروع «الحي» بالمغيسلة، بجلسات للعائلات والمجموعات.",
+    "en": "Al-Ahsa cooking with a contemporary touch, with a branch inside Al-Hayy in Al-Mughaisilah and seating for families and groups."
+  },
+  "why": {
+    "ar": "من أشهر مطاعم الأحساء، وفرعه هنا داخل بيوت المغيسلة المرممة قرب الحرم.",
+    "en": "One of Al-Ahsa's best-known restaurants, here inside the restored houses of Al-Mughaisilah near the Haram."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Dar Basma",
+      "url": "https://visitmadinahsa.com/ar/destinations/dar-basma",
+      "supports": [
+        "editorial",
+        "booking"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "neighborhood": {
+    "ar": "المغيسلة — مشروع الحي",
+    "en": "Al-Mughaisilah, Al-Hayy"
+  },
+  "pinPrecision": "area",
+  "socials": [
+    "https://www.tiktok.com/@darbasma.sa"
+  ],
+  "bookingUrl": "https://www.foodbooking.com/ordering/restaurant/menu/reservation?restaurant_uid=ae1b6bda-45ac-4d96-b9dd-650d8d06a447&reservation=true",
+  "reservation": "recommended",
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

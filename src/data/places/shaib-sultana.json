@@ -2,8 +2,8 @@
   "id": "shaib-sultana",
   "slug": "shaib-sultana",
   "name": {
-    "ar": "مطعم شعيب (سلطانة)",
-    "en": "Shaib (Sultana)"
+    "ar": "شعيب (سلطانة)",
+    "en": "Shoaib (Sultana)"
   },
   "aliases": [
     "Shoaib",
@@ -111,5 +111,6 @@
   "operationalStatus": "operating",
   "verificationStatus": "partially-verified",
   "editorialBasis": "visitor-reported",
-  "layer": "discover"
+  "layer": "discover",
+  "featured": false
 }

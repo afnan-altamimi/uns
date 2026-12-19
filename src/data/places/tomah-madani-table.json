@@ -1,0 +1,78 @@
+{
+  "id": "tomah-madani-table",
+  "slug": "tomah-madani-table",
+  "name": {
+    "ar": "تجربة المائدة المدينية في طُعمة",
+    "en": "Madani table experience at To'mah"
+  },
+  "aliases": [
+    "Tomah",
+    "To'mah",
+    "طعمة",
+    "تجربة طعمة",
+    "ورشة طعمة"
+  ],
+  "category": "experience",
+  "tags": [
+    "madani-food",
+    "culture"
+  ],
+  "lat": 24.440297,
+  "lng": 39.662988,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "تجربة تذوق تُحجز مسبقًا في مطعم طُعمة: سلطة ومشروب ورز بالدجاج وإدام وحلى على الطريقة المدينية.",
+    "en": "A pre-booked tasting at To'mah: salad, drink, rice with chicken, a Madani stew and dessert."
+  },
+  "why": {
+    "ar": "تعريف كامل بأكل أهل المدينة في جلسة واحدة، بديكور يستعيد بيوت المدينة القديمة.",
+    "en": "A full introduction to how Madinah families eat, in one sitting, in a room styled after the city's old houses."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah — A culinary journey through authentic Madini flavours at To'mah",
+      "url": "https://visitmadinahsa.com/sa-en/experiences/almadinah-almunawarah/tours/a-culinary-journey-through-authentic-madini-flavors-at-tomah-restaurant",
+      "supports": [
+        "editorial",
+        "prices",
+        "booking"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "To'mah — official link page (menu, reservations)",
+      "url": "https://linktr.ee/Tomah.sa",
+      "supports": [
+        "booking"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "duration": {
+    "ar": "نحو ٣ ساعات",
+    "en": "About 3 hours"
+  },
+  "reservationNote": {
+    "ar": "تُحجز عبر منصة روح المدينة؛ تبدأ من ٢٣٣٫١٠ ريال وتستغرق نحو ٣ ساعات (بحسب صفحة الحجز، ديسمبر ٢٠٢٦).",
+    "en": "Booked on Visit Madinah; from SAR 233.10, about 3 hours (per the booking page, December 2026)."
+  },
+  "neighborhood": {
+    "ar": "مهزور",
+    "en": "Mahzur"
+  },
+  "bookingUrl": "https://visitmadinahsa.com/sa-en/experiences/almadinah-almunawarah/tours/a-culinary-journey-through-authentic-madini-flavors-at-tomah-restaurant",
+  "reservation": "required",
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "notes": "Owner listed \"cooking workshop at To'mah\". No public source shows a cooking class; the bookable experience is a guided Madani tasting meal. Reported to the owner.",
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

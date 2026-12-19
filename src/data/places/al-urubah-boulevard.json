@@ -1,0 +1,75 @@
+{
+  "id": "al-urubah-boulevard",
+  "slug": "al-urubah-boulevard",
+  "name": {
+    "ar": "بوليفارد العروبة",
+    "en": "Al-Urubah Boulevard"
+  },
+  "aliases": [
+    "Al-Oroba Boulevard",
+    "Orouba",
+    "العروبة",
+    "بوليفارد العروبه"
+  ],
+  "category": "mall",
+  "tags": [
+    "evening",
+    "family",
+    "dining"
+  ],
+  "lat": 24.4937,
+  "lng": 39.5952,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "وجهة مفتوحة مساحتها ١٠ آلاف م² مقابل النور مول، بواجهات خضراء ومطاعم ومقاهٍ وساحات للفعاليات.",
+    "en": "A 10,000 m² open-air destination opposite Al-Noor Mall, with green façades, restaurants, cafés and event spaces."
+  },
+  "why": {
+    "ar": "مشوار مسائي سهل للعائلة يجمع الأكل والقهوة والمشي في مكان واحد.",
+    "en": "An easy family evening with food, coffee and a stroll in one place."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Al-Urubah Boulevard",
+      "url": "https://visitmadinahsa.com/ar/destinations/al-urubah-boulevard",
+      "supports": [
+        "editorial",
+        "address"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "med_cafes (TikTok) — Swiss Butter opens at Al-Urubah Boulevard",
+      "url": "https://www.tiktok.com/@med_cafes/video/7393084249223515399",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "بعد المغرب.",
+    "en": "After Maghrib."
+  },
+  "neighborhood": {
+    "ar": "الراية — طريق الملك عبدالله",
+    "en": "Al-Raya, King Abdullah Rd"
+  },
+  "pinPrecision": "area",
+  "when": [
+    "evening",
+    "night"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

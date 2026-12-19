@@ -1,0 +1,97 @@
+{
+  "id": "ulus-turkish",
+  "slug": "ulus-turkish",
+  "name": {
+    "ar": "مطعم أولوس التركي",
+    "en": "Ulus Turkish Restaurant"
+  },
+  "aliases": [
+    "Ulus",
+    "أولوس",
+    "اولوس"
+  ],
+  "category": "restaurant",
+  "subcategory": "Turkish",
+  "tags": [
+    "breakfast",
+    "dinner",
+    "family"
+  ],
+  "lat": 24.485073,
+  "lng": 39.57756,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مطبخ تركي على بوليفارد الرِّواق قرب مسجد القبلتين: لحم بعجين وبيدا ومشاوي وحلويات تركية، من الفطور حتى آخر الليل.",
+    "en": "Turkish cooking on Arriwaq Boulevard near Al-Qiblatayn Mosque: lahmacun, pide, grills and Turkish sweets, from breakfast to late night."
+  },
+  "why": {
+    "ar": "مراجعة «عرب نيوز» (أبريل ٢٠٢٦) تمتدح اللحم بعجين والبيدا، والجلسة على السطح.",
+    "en": "Arab News (April 2026) singles out the lahmacun and pide, and the rooftop terrace."
+  },
+  "sources": [
+    {
+      "title": "Arab News — Where we are going today: Ulus (7 Apr 2026)",
+      "url": "https://www.arabnews.com/food-health/where-we-are-going-today-ulus-authentic-taste-of-turkish-cuisine-in-madinah-2639136",
+      "supports": [
+        "editorial",
+        "hours",
+        "address"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — Ulus restaurant مطعم أولوس التركي",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "hours": {
+    "ar": "٦:٣٠ ص – ٢ ص (بحسب عرب نيوز، أبريل ٢٠٢٦)",
+    "en": "6:30am–2am (per Arab News, April 2026)"
+  },
+  "neighborhood": {
+    "ar": "القبلتين",
+    "en": "Al-Qiblatayn"
+  },
+  "address": {
+    "ar": "بوليفارد الرواق قرب مسجد القبلتين",
+    "en": "Arriwaq Boulevard, near Al-Qiblatayn Mosque"
+  },
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ulus%20restaurant%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A3%D9%88%D9%84%D9%88%D8%B3%20%D8%A7%D9%84%D8%AA%D8%B1%D9%83%D9%8A%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9",
+  "order": [
+    {
+      "ar": "اللحم بعجين",
+      "en": "Lahmacun"
+    },
+    {
+      "ar": "بيدا الجبن واللحم",
+      "en": "Cheese and beef pide"
+    },
+    {
+      "ar": "أضنة كباب",
+      "en": "Adana kebab"
+    },
+    {
+      "ar": "منملة وحلويات تركية",
+      "en": "Menemen and Turkish desserts"
+    }
+  ],
+  "hoursChecked": "2026-04-07",
+  "reservation": "not-needed",
+  "when": [
+    "morning",
+    "evening",
+    "night"
+  ],
+  "setting": "both",
+  "familyFriendly": true,
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "featured": false
+}

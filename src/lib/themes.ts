@@ -1,16 +1,14 @@
 /**
- * Discover themes: plain-language ways in ("Coffee and breakfast", "For families"…).
- * They are views over the same places, not sections: a place can sit in several.
- * Places with a photo come first, so every row opens with something to see.
+ * Discover groups (owner-approved list, 2026-12-19): six groups over one Discover page.
  */
-import { PLACES, DISCOVER_PLACES, OUTINGS, PLACE_BY_ID, COLLECTIONS } from './data';
-import { discoverType } from './guide-core';
+import { OUTINGS, PLACE_BY_ID } from './data';
 import { entries } from './guide';
-import { visualOf, visualRank, type Photo } from './photos';
+import { visualOf, type Photo } from './photos';
+import curated from '../data/curated.json';
 import type { EnrichedPlace } from './places-core';
 import type { Outing } from './schema';
 
-export type ThemeId = 'must-see' | 'experiences' | 'restaurants' | 'coffee' | 'family' | 'nature' | 'shopping' | 'landmarks';
+export type ThemeId = 'destinations' | 'landmarks' | 'experiences' | 'shopping' | 'restaurants' | 'cafes';
 
 export interface Theme {
   id: ThemeId;
@@ -18,35 +16,27 @@ export interface Theme {
   line: { ar: string; en: string };
 }
 
-export const THEMES: Theme[] = [
-  { id: 'must-see', title: { ar: 'أماكن لا تفوتك', en: 'Not to miss' }, line: { ar: 'ما يأتي الزائر من أجله، والأقرب إلى قلب المدينة.', en: 'What visitors come for, and what sits closest to the city\'s heart.' } },
-  { id: 'landmarks', title: { ar: 'معالم تاريخية ودينية', en: 'Historic and sacred sites' }, line: { ar: 'مساجد ومعالم السيرة ومتاحف المدينة.', en: 'Mosques, sites of the Seerah and the city\'s museums.' } },
-  { id: 'experiences', title: { ar: 'أفضل تجارب المدينة', en: 'The best of Madinah' }, line: { ar: 'أماكن تقضي فيها ساعة أو أمسية كاملة.', en: 'Places for an hour or a whole evening.' } },
-  { id: 'nature', title: { ar: 'طبيعة وإطلالات', en: 'Nature and views' }, line: { ar: 'جبال ونخيل وممشى بأفق مفتوح.', en: 'Mountains, palms and walks with open views.' } },
-  { id: 'family', title: { ar: 'أماكن للعائلة', en: 'For families' }, line: { ar: 'مساحات مفتوحة وأنشطة يستمتع بها الصغار.', en: 'Open spaces and things children enjoy.' } },
-  { id: 'restaurants', title: { ar: 'مطاعم تستحق الزيارة', en: 'Restaurants worth the trip' }, line: { ar: 'موائد يقصدها أهل المدينة وزوارها.', en: 'Tables locals and visitors go out of their way for.' } },
-  { id: 'coffee', title: { ar: 'قهوة وفطور وحلى', en: 'Coffee, breakfast and sweets' }, line: { ar: 'فطور مديني، مقاهٍ مختصة، وحلى يستحق المشوار.', en: 'Madani breakfast, specialty coffee and sweets worth the trip.' } },
-  { id: 'shopping', title: { ar: 'تسوق ومنتجات محلية', en: 'Shopping and local products' }, line: { ar: 'تمور المدينة وهداياها، ومراكز حديثة.', en: 'Madinah dates and gifts, and modern malls.' } },
-];
+/**
+ * The six Discover groups and their places come from the owner-approved list
+ * (src/data/curated.json, written by scripts/authoring/curated.py). Order inside a
+ * group is the owner's order. A place sits in exactly one group.
+ */
+export const THEMES: Theme[] = curated.groups.map((g) => ({ id: g.id as ThemeId, title: g.title, line: g.line }));
 export const THEME_BY_ID = Object.fromEntries(THEMES.map((t) => [t.id, t])) as Record<ThemeId, Theme>;
+/** Old theme ids (?t=) from before the curated list, mapped to the nearest group. */
+export const THEME_ALIASES: Record<string, ThemeId> = { 'must-see': 'destinations', coffee: 'cafes', family: 'destinations', nature: 'destinations' };
 
 export type Pick = { kind: 'place'; id: string; place: EnrichedPlace } | { kind: 'outing'; id: string; outing: Outing };
 
-const tag = (p: EnrichedPlace, ...t: string[]) => p.tags.some((x) => t.includes(x));
-const essentials = new Set(COLLECTIONS.find((c) => c.id === 'essentials')?.items.map((i) => i.id) ?? []);
-/** Places shown in Discover: editorial picks plus shopping places kept on the map layer. */
-const POOL = [...DISCOVER_PLACES, ...PLACES.filter((p) => p.layer === 'map' && discoverType(p.category) === 'shopping')];
-
-const RULES: Record<ThemeId, (p: EnrichedPlace) => boolean> = {
-  'must-see': (p) => p.featured || essentials.has(p.id),
-  experiences: (p) => ['experience', 'culture'].includes(p.category),
-  restaurants: (p) => p.category === 'restaurant' || tag(p, 'dinner', 'madani-food'),
-  coffee: (p) => ['cafe', 'bakery', 'dessert'].includes(p.category) || tag(p, 'breakfast', 'coffee'),
-  family: (p) => p.familyFriendly === true && discoverType(p.category) !== 'landmark',
-  nature: (p) => ['park', 'trail'].includes(p.category) || tag(p, 'view', 'nature', 'mountain', 'palms', 'farm'),
-  shopping: (p) => discoverType(p.category) === 'shopping',
-  landmarks: (p) => discoverType(p.category) === 'landmark' && p.category !== 'culture',
+const placePick = (id: string): Pick[] => {
+  const place = PLACE_BY_ID.get(id);
+  return place ? [{ kind: 'place', id, place }] : [];
 };
+const GROUP_OF = new Map<string, ThemeId>(curated.groups.flatMap((g) => g.items.map((id) => [id, g.id as ThemeId] as const)));
+/** The Discover group a place belongs to, if it is on the approved list. */
+export const groupOf = (id: string): ThemeId | undefined => GROUP_OF.get(id);
+/** Places shown in Discover: exactly the approved list. */
+const POOL = curated.groups.flatMap((g) => g.items.flatMap((id) => (PLACE_BY_ID.has(id) ? [PLACE_BY_ID.get(id)!] : [])));
 
 /** A pick's photo: its own, or (for an experience) the first stop that has one. */
 export function pickPhoto(x: Pick): Photo | undefined {
@@ -60,26 +50,18 @@ export function pickPhoto(x: Pick): Photo | undefined {
 
 const pickRank = (x: Pick) => (pickPhoto(x) ? 1 : 0);
 
-/** Theme ids a place or experience belongs to (for in-page filtering). */
+/** Group ids a place belongs to (for in-page filtering): at most one. */
 export function themesOf(x: Pick): ThemeId[] {
-  return THEMES.filter((t) => themePicks(t.id).some((y) => y.kind === x.kind && y.id === x.id)).map((t) => t.id);
+  const g = x.kind === 'place' ? groupOf(x.id) : undefined;
+  return g ? [g] : [];
 }
 
-const cache = new Map<ThemeId, Pick[]>();
 export function themePicks(id: ThemeId): Pick[] {
-  if (!cache.has(id)) cache.set(id, computePicks(id));
-  return cache.get(id)!;
+  return (curated.groups.find((g) => g.id === id)?.items ?? []).flatMap(placePick);
 }
-function computePicks(id: ThemeId): Pick[] {
-  const places = POOL.filter(RULES[id]).sort((a, b) => visualRank(b.id) - visualRank(a.id) || Number(b.featured) - Number(a.featured) || a.distanceM - b.distanceM);
-  const picks: Pick[] = places.map((p) => ({ kind: 'place', id: p.id, place: p }));
-  if (id === 'experiences') {
-    const outs: Pick[] = OUTINGS.map((o) => ({ kind: 'outing', id: o.id, outing: o }));
-    // Experiences with a photo lead; places follow.
-    return [...outs, ...picks].sort((a, b) => pickRank(b) - pickRank(a));
-  }
-  return picks;
-}
+
+/** The home page's "UNS picks", in the owner's order. */
+export const unsPicks = (): Pick[] => curated.picks.flatMap(placePick);
 
 /** Everything Discover can show, for search. */
 export const allPicks = (): Pick[] => [

@@ -43,5 +43,6 @@
   "setting": "outdoor",
   "notes": "Coordinates from a single Overture record (confidence 0.72); confirm on the ground.",
   "operationalStatus": "unknown",
-  "layer": "discover"
+  "layer": "map",
+  "featured": false
 }

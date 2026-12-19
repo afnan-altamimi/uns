@@ -1,0 +1,72 @@
+{
+  "id": "mandi-bakran",
+  "slug": "mandi-bakran",
+  "name": {
+    "ar": "مندي بكران",
+    "en": "Mandi Bakran"
+  },
+  "aliases": [
+    "Bakran",
+    "بكران",
+    "مطبخ بكران"
+  ],
+  "category": "restaurant",
+  "subcategory": "Mandi",
+  "tags": [
+    "lunch",
+    "madani-food",
+    "groups"
+  ],
+  "lat": 24.444929,
+  "lng": 39.623955,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مطعم مندي ومطبخ للمناسبات قرب قباء، معروف بلحم المندي وأرزه.",
+    "en": "A mandi restaurant and event kitchen near Quba, known for its mandi lamb and rice."
+  },
+  "why": {
+    "ar": "خيار مدينيّ مشهور للغداء الجماعي والعزائم.",
+    "en": "A well-known local choice for group lunches and gatherings."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — مطبخ ومطعم بكران",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "shwail26 (TikTok) — Bakran among Madani restaurants",
+      "url": "https://www.tiktok.com/@shwail26/video/7564831067501366536",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%86%D8%AF%D9%8A%20%D8%A8%D9%83%D8%B1%D8%A7%D9%86%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9",
+  "order": [
+    {
+      "ar": "مندي اللحم",
+      "en": "Lamb mandi"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "unknown",
+  "featured": false
+}

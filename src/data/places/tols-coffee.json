@@ -1,0 +1,58 @@
+{
+  "id": "tols-coffee",
+  "slug": "tols-coffee",
+  "name": {
+    "ar": "تولز للقهوة المختصة",
+    "en": "TOLS Specialty Coffee"
+  },
+  "aliases": [
+    "تولز",
+    "Tols"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee",
+  "tags": [
+    "coffee"
+  ],
+  "lat": 24.43372,
+  "lng": 39.657349,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مقهى قهوة مختصة صغير يقصده محبو القهوة المقطرة والإسبريسو.",
+    "en": "A small specialty café that coffee lovers seek out for filter and espresso."
+  },
+  "why": {
+    "ar": "من أعلى المقاهي تقييمًا لدى رواد القهوة المختصة في المدينة.",
+    "en": "Among the city's highest-rated cafés with specialty-coffee regulars."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — TOLS | تولز - Specialty Coffee",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "TOLS — official site",
+      "url": "https://tols.sa",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "website": "https://tols.sa",
+  "when": [
+    "morning",
+    "evening"
+  ],
+  "setting": "indoor",
+  "verificationStatus": "needs-verification",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "unknown",
+  "featured": false
+}

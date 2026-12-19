@@ -61,7 +61,7 @@
     "ar": "٣٠–٦٠ دقيقة",
     "en": "30–60 minutes"
   },
-  "featured": true,
+  "featured": false,
   "verificationStatus": "verified",
   "editorialBasis": "verified-fact",
   "operationalStatus": "operating",

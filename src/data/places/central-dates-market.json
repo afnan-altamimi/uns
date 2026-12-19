@@ -74,7 +74,7 @@
     "ar": "الصباح الباكر لأفضل اختيار، والمساومة معتادة.",
     "en": "Early morning for the best choice; bargaining is normal."
   },
-  "featured": true,
+  "featured": false,
   "verificationStatus": "partially-verified",
   "editorialBasis": "editorial",
   "setting": "both",

@@ -50,5 +50,6 @@
   "curated": true,
   "editorialBasis": "verified-fact",
   "operationalStatus": "unknown",
-  "layer": "visit"
+  "layer": "visit",
+  "featured": false
 }

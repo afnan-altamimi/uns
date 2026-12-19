@@ -114,5 +114,6 @@
   "operationalStatus": "operating",
   "verificationStatus": "partially-verified",
   "editorialBasis": "visitor-reported",
-  "layer": "discover"
+  "layer": "discover",
+  "featured": false
 }

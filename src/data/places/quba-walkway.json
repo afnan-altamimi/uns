@@ -97,5 +97,6 @@
     "morning",
     "afternoon",
     "evening"
-  ]
+  ],
+  "featured": false
 }

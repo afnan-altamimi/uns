@@ -118,5 +118,6 @@
   "hoursChecked": "2026-12-16",
   "verificationStatus": "verified",
   "editorialBasis": "editorial",
-  "layer": "discover"
+  "layer": "discover",
+  "featured": true
 }

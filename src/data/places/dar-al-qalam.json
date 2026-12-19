@@ -1,0 +1,97 @@
+{
+  "id": "dar-al-qalam",
+  "slug": "dar-al-qalam",
+  "name": {
+    "ar": "دار القلم — مركز الأمير محمد بن سلمان العالمي للخط العربي",
+    "en": "Dar Al-Qalam — Prince Mohammed bin Salman Global Center for Arabic Calligraphy"
+  },
+  "aliases": [
+    "Dar al-Qalam",
+    "دار القلم",
+    "مركز الخط العربي",
+    "calligraphy"
+  ],
+  "category": "museum",
+  "tags": [
+    "culture",
+    "museum",
+    "near-haram"
+  ],
+  "lat": 24.467213,
+  "lng": 39.60245,
+  "coordinateSource": "official",
+  "summary": {
+    "ar": "مركز للخط العربي في المناخة: مخطوطات نادرة وأعمال خطية معروضة وتجارب رقمية تفاعلية.",
+    "en": "A centre for Arabic calligraphy in Al-Manakhah: rare manuscripts, calligraphy works and interactive digital displays."
+  },
+  "why": {
+    "ar": "ترى فيه الخط العربي من المخطوطة إلى الشاشة، قرب المسجد النبوي، والدخول مجاني بحجز مسبق.",
+    "en": "Arabic script from manuscript to screen, close to the Prophet's Mosque, free with a booking."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Dar Al-Qalam",
+      "url": "https://visitmadinahsa.com/ar/destinations/prince-mohammed-bin-salman-global-center-for-arabic-calligraphy",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "webook — Calligraphy Center museum tickets (address, coordinates, free entry)",
+      "url": "https://webook.com/ar/experiences/the-prince-mohammed-bin-salman-global-center-for-arabic-calligraphy-museum-1",
+      "supports": [
+        "coordinates",
+        "prices",
+        "booking"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Saudi Gazette — the center opens in Madinah (Dec 2025)",
+      "url": "https://cdn.saudigazette.com.sa/article/657635/SAUDI-ARABIA/Prince-Mohammed-bin-Salman-Global-Center-for-Arabic-Calligraphy-opens-in-Madinah",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "duration": {
+    "ar": "ساعة تقريبًا",
+    "en": "About an hour"
+  },
+  "hours": {
+    "ar": "٩ ص – ١٢ ل (بحسب روح المدينة)",
+    "en": "9am–midnight (per Visit Madinah)"
+  },
+  "reservationNote": {
+    "ar": "الدخول مجاني بتذكرة تُحجز عبر webook.",
+    "en": "Entry is free with a ticket booked on webook."
+  },
+  "neighborhood": {
+    "ar": "المناخة",
+    "en": "Al-Manakhah"
+  },
+  "address": {
+    "ar": "٢١٠٤ طريق السلام، المناخة",
+    "en": "2104 As Salam Rd, Al-Manakhah"
+  },
+  "priceRange": "free",
+  "bookingUrl": "https://webook.com/ar/experiences/the-prince-mohammed-bin-salman-global-center-for-arabic-calligraphy-museum-1",
+  "reservation": "required",
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "verificationStatus": "verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

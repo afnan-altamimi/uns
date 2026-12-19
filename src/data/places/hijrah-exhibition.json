@@ -1,0 +1,85 @@
+{
+  "id": "hijrah-exhibition",
+  "slug": "hijrah-exhibition",
+  "name": {
+    "ar": "معرض الهجرة — على خطى الرسول ﷺ",
+    "en": "Hijrah Exhibition — In the Footsteps of the Prophet ﷺ"
+  },
+  "aliases": [
+    "Hijra exhibit",
+    "معرض الهجرة",
+    "على خطى الرسول",
+    "إثراء"
+  ],
+  "category": "museum",
+  "tags": [
+    "culture",
+    "museum",
+    "quba",
+    "seerah"
+  ],
+  "lat": 24.4386,
+  "lng": 39.6176,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "معرض تفاعلي في واحة ميلاف بجوار قباء يروي رحلة الهجرة في ١٤ محطة، بأعمال فنية وتجربة واقع افتراضي.",
+    "en": "An interactive exhibition at Milaf Oasis beside Quba that tells the Hijrah journey in 14 stations, with artworks and a virtual-reality experience."
+  },
+  "why": {
+    "ar": "تمشي الطريق من مكة إلى المدينة محطةً محطة، على بعد خطوات من أول مسجد في الإسلام.",
+    "en": "You walk the road from Makkah to Madinah station by station, steps from the first mosque in Islam."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Hijrah Exhibition",
+      "url": "https://visitmadinahsa.com/ar/destinations/hijrah-exhibition-in-the-footsteps-of-the-messenger",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Okaz — the Hijrah exhibition opens in Madinah next to Quba Mosque (Feb 2026)",
+      "url": "https://www.okaz.com.sa/local/na/2236003",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Ithra — Hijrah: In the Footsteps of the Prophet (programme page)",
+      "url": "https://www.ithra.com/ar/special-programs/hijrah-exhibit",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "duration": {
+    "ar": "ساعة إلى ساعة ونصف",
+    "en": "1 to 1½ hours"
+  },
+  "hours": {
+    "ar": "٩ ص – ٧ م (بحسب روح المدينة)",
+    "en": "9am–7pm (per Visit Madinah)"
+  },
+  "neighborhood": {
+    "ar": "قباء — واحة ميلاف",
+    "en": "Quba — Milaf Oasis"
+  },
+  "pinPrecision": "area",
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

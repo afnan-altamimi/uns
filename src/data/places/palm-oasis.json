@@ -1,0 +1,74 @@
+{
+  "id": "palm-oasis",
+  "slug": "palm-oasis",
+  "name": {
+    "ar": "واحة النخيل",
+    "en": "Palm Oasis farm"
+  },
+  "aliases": [
+    "Wahat Al-Nakhil",
+    "واحة النخيل",
+    "مزرعة واحة النخيل"
+  ],
+  "category": "experience",
+  "tags": [
+    "palms",
+    "farm",
+    "coffee"
+  ],
+  "lat": 24.4762,
+  "lng": 39.6338,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "مزرعة نخيل بأجواء ريفية حقيقية خلف مستشفى الحياة الوطني، فيها مقهى «كيلة مدينية».",
+    "en": "A palm farm with a real rural feel behind Al-Hayat National Hospital, home to the Kaila Madiniya café."
+  },
+  "why": {
+    "ar": "جلسة بين النخيل داخل المدينة، من الصباح الباكر إلى ما بعد منتصف الليل.",
+    "en": "A seat among palms inside the city, from early morning until after midnight."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Palm Oasis",
+      "url": "https://visitmadinahsa.com/ar/destinations/palm-oasis",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Osama Jamal (TikTok) — Kaila Madiniya inside Palm Oasis farm, behind Al-Hayat National Hospital",
+      "url": "https://www.tiktok.com/@osamajamal.m/video/7488710420706905364",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "الصباح الباكر أو المساء.",
+    "en": "Early morning or evening."
+  },
+  "hours": {
+    "ar": "٦:٣٠ ص – ١:٣٠ ل (بحسب روح المدينة)",
+    "en": "6:30am–1:30am (per Visit Madinah)"
+  },
+  "pinPrecision": "area",
+  "googleMapsUrl": "https://maps.app.goo.gl/MWHN1iRNa576tL3N9",
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "morning",
+    "evening",
+    "night"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

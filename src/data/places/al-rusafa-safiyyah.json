@@ -1,0 +1,78 @@
+{
+  "id": "al-rusafa-safiyyah",
+  "slug": "al-rusafa-safiyyah",
+  "name": {
+    "ar": "مطعم الرصافة (متحف وبستان الصافية)",
+    "en": "Al Rusafa (As-Safiyyah Museum & Park)"
+  },
+  "aliases": [
+    "Rusafa",
+    "الرصافة"
+  ],
+  "category": "restaurant",
+  "subcategory": "Arabic grill",
+  "tags": [
+    "dinner",
+    "family",
+    "near-haram"
+  ],
+  "lat": 24.4674,
+  "lng": 39.6145,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "مطعم مأكولات شرقية بجلسات داخلية وخارجية وقسم للعائلات؛ فرعه في بستان الصافية الأقرب للحرم.",
+    "en": "An Arabic grill restaurant with indoor and outdoor seating and a family section; its As-Safiyyah Park branch is the closest to the Haram."
+  },
+  "why": {
+    "ar": "غداء أو عشاء في حديقة الصافية نفسها، بعد زيارة المتحف.",
+    "en": "Lunch or dinner inside As-Safiyyah Park itself, after the museum."
+  },
+  "sources": [
+    {
+      "title": "Osama Jamal (TikTok) — Al Rusafa: branches (Al-Jurf, Quba Boulevard, As-Safiyyah), hours",
+      "url": "https://www.tiktok.com/@osamajamal.m/video/7434218849786006801",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Al Rusafa — official TikTok",
+      "url": "https://www.tiktok.com/@rusafarestaurant",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "hours": {
+    "ar": "فرع الصافية: ١ ظ – ١٢ ل (بحسب أسامة جمال)",
+    "en": "As-Safiyyah branch: 1pm–midnight (per Osama Jamal)"
+  },
+  "neighborhood": {
+    "ar": "متحف وبستان الصافية",
+    "en": "As-Safiyyah Museum & Park"
+  },
+  "pinPrecision": "area",
+  "socials": [
+    "https://www.tiktok.com/@rusafarestaurant"
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "both",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "featured": false
+}

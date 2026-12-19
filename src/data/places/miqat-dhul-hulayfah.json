@@ -58,5 +58,6 @@
   "audience": [
     "pilgrims"
   ],
-  "layer": "visit"
+  "layer": "visit",
+  "featured": false
 }

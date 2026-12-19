@@ -70,6 +70,7 @@
   "verificationStatus": "partially-verified",
   "editorialBasis": "editorial",
   "operationalStatus": "unknown",
-  "reviewStatus": "draft",
-  "layer": "internal"
+  "reviewStatus": "published",
+  "layer": "discover",
+  "featured": false
 }

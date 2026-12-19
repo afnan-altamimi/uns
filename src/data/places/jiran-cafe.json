@@ -1,0 +1,61 @@
+{
+  "id": "jiran-cafe",
+  "slug": "jiran-cafe",
+  "name": {
+    "ar": "جيران كافيه",
+    "en": "Jiran (Neighbors) Café"
+  },
+  "aliases": [
+    "جيران",
+    "Neighbors Cafe",
+    "Jiran"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee",
+  "tags": [
+    "coffee"
+  ],
+  "lat": 24.446095,
+  "lng": 39.668137,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مقهى قهوة مختصة داخل حي سكني، بطابقين وجلسات خارجية.",
+    "en": "A specialty café tucked into a residential street, on two floors with outdoor seating."
+  },
+  "why": {
+    "ar": "أجواء حيّ هادئة بعيدًا عن الطرق الرئيسية، ويحبه صناع المحتوى المحليون.",
+    "en": "A quiet neighbourhood feel away from the main roads, much liked by local creators."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — جيران cafe",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Osama Jamal (TikTok) — Jiran (Neighbors) Café: indoor and outdoor seating",
+      "url": "https://www.tiktok.com/@osamajamal.m/video/7584512125968665876",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "socials": [
+    "https://www.instagram.com/neighborscafeksa"
+  ],
+  "when": [
+    "morning",
+    "evening"
+  ],
+  "setting": "both",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "unknown",
+  "featured": false
+}

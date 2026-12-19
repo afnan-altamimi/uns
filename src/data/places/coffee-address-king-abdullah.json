@@ -51,5 +51,6 @@
   "curated": false,
   "operationalStatus": "unknown",
   "reviewStatus": "draft",
-  "layer": "internal"
+  "layer": "internal",
+  "featured": false
 }

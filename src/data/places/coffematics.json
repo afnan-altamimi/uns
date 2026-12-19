@@ -1,0 +1,75 @@
+{
+  "id": "coffematics",
+  "slug": "coffematics",
+  "name": {
+    "ar": "كوفيماتكس",
+    "en": "Coffematics"
+  },
+  "aliases": [
+    "كوفيماتكس",
+    "Coffee matics"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee",
+  "tags": [
+    "coffee"
+  ],
+  "lat": 24.488247,
+  "lng": 39.569828,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مقهى قهوة مختصة قرب الجامعة الإسلامية بقائمة واسعة: تركي وآيس دريب وكورتادو وماتشا، مع براونيز وكوكيز.",
+    "en": "A specialty café near the Islamic University with a wide menu: Turkish coffee, ice drip, cortado and matcha, with brownies and cookies."
+  },
+  "why": {
+    "ar": "أجواء ودودة وقائمة تناسب كل ذوق، وله فرع قرب قباء.",
+    "en": "A friendly room and a menu for every taste; there is also a branch near Quba."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best cafés in Madinah",
+      "url": "https://www.listmag.com/en/eat-and-drink/casual/best-cafes-medina-madinah",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — Coffematics",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "website": "https://coffematics.com/",
+  "socials": [
+    "https://www.instagram.com/coffematics"
+  ],
+  "order": [
+    {
+      "ar": "الآيس دريب",
+      "en": "Ice drip"
+    },
+    {
+      "ar": "الكورتادو",
+      "en": "Cortado"
+    },
+    {
+      "ar": "البراونيز",
+      "en": "Brownies"
+    }
+  ],
+  "when": [
+    "morning",
+    "evening"
+  ],
+  "setting": "indoor",
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "featured": false
+}

@@ -49,5 +49,6 @@
   "curated": true,
   "editorialBasis": "verified-fact",
   "operationalStatus": "unknown",
-  "layer": "map"
+  "layer": "map",
+  "featured": false
 }

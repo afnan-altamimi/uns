@@ -56,9 +56,10 @@
   "priceRange": "free",
   "setting": "indoor",
   "operationalStatus": "operating",
-  "layer": "discover",
+  "layer": "map",
   "when": [
     "morning",
     "afternoon"
-  ]
+  ],
+  "featured": false
 }

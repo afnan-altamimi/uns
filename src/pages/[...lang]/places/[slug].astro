@@ -5,8 +5,8 @@ import SaveButton from '../../../components/SaveButton.astro';
 import Photo from '../../../components/Photo.astro';
 import Videos from '../../../components/guide/Videos.astro';
 import Card from '../../../components/guide/Card.astro';
-import { visualOf, visualRank, fallbackSrc } from '../../../lib/photos';
-import { THEMES, themePicks } from '../../../lib/themes';
+import { visualOf, visualRank, fallbackSrc, galleryOf } from '../../../lib/photos';
+import { THEME_BY_ID, groupOf } from '../../../lib/themes';
 import { t, href, type Lang } from '../../../i18n/ui';
 import { PLACES, OUTINGS_FOR, TASTES } from '../../../lib/data';
 import { g } from '../../../i18n/guide';
@@ -32,10 +32,9 @@ const dtype = discoverType(p.category);
 const crumb = dtype === 'service'
   ? { label: s.nav.map, url: `${href(lang, 'map')}?type=service` }
   : (() => {
-      // A restaurant or café belongs first to its food theme, then to any other.
-      const food = ['restaurant', 'cafe', 'bakery', 'dessert'].includes(p.category);
-      const order = food ? [...THEMES].sort((a, b) => Number(['restaurants', 'coffee'].includes(b.id)) - Number(['restaurants', 'coffee'].includes(a.id))) : THEMES;
-      const th = order.find((x) => x.id !== 'must-see' && themePicks(x.id).some((k) => k.id === p.id));
+      // Each approved place sits in one Discover group.
+      const gid = groupOf(p.id);
+      const th = gid ? THEME_BY_ID[gid] : undefined;
       return th ? { label: th.title[lang], url: `${href(lang, 'discover')}?t=${th.id}` } : { label: s.nav.discover, url: href(lang, 'discover') };
     })();
 const outings = OUTINGS_FOR(p.id);
@@ -48,6 +47,7 @@ const nearby = PLACES.filter((x) => x.id !== p.id && (dtype === 'service' || dis
   .slice(0, 4)
   .map(({ x }) => x);
 const photo = visualOf(p.id);
+const gallery = photo ? galleryOf(p.id) : [];
 const fmtDate = (d: string) => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA-u-ca-gregory' : 'en-GB', { dateStyle: 'long' }).format(new Date(d));
 
 const schemaType: Record<string, string> = {
@@ -136,7 +136,9 @@ const official = (() => {
         <div class="place__actions">
           <a class="btn" href={directionsUrl(p, { origin: PRIMARY_PROPERTY, mode: walkable ? 'walking' : 'driving' })} target="_blank" rel="noopener"><Icon name="directions" /> {s.directions}</a>
           <a class="btn btn--ghost" href={`${href(lang, 'map')}?place=${p.id}`}><Icon name="map" /> {s.viewOnMap}</a>
+          {p.bookingUrl && <a class="btn btn--ghost" href={p.bookingUrl} target="_blank" rel="noopener nofollow"><Icon name="clock" /> {ar ? 'احجز من الصفحة الرسمية' : 'Book on the official page'}</a>}
           <SaveButton lang={lang} id={p.id} withLabel />
+          {dtype !== 'service' && <button type="button" class="btn btn--ghost" data-plan-add={p.id} data-label-on={s.inPlan} data-label-off={s.addToPlan} data-toast={s.inPlan} aria-pressed="false"><Icon name="plus" /> <span data-label>{s.addToPlan}</span></button>}
           {official && <a class="btn btn--ghost" href={official.url} target="_blank" rel="noopener nofollow">{ar ? 'حساب المكان' : 'Official account'} · {official.label}</a>}
           <button type="button" class="btn btn--ghost btn--icon" data-share={Astro.url.pathname} data-title={p.name[lang]} data-copied={s.copied} aria-label={s.share}><Icon name="share" /></button>
         </div>
@@ -165,6 +167,12 @@ const official = (() => {
         )}
         {!p.hours?.[lang] && dtype !== 'landmark' && <p class="small muted">{ar ? 'تأكد من ساعات العمل قبل الذهاب.' : 'Check opening hours before you go.'}</p>}
 
+        {gallery.length > 0 && (
+          <section aria-labelledby="gal-h">
+            <h2 id="gal-h">{ar ? 'صور من المكان' : 'More photos'}</h2>
+            <ul class="gallery" tabindex="0" aria-labelledby="gal-h">{gallery.map((g) => <li><Photo photo={g} lang={lang} ratio="4 / 3" sizes="(min-width: 760px) 360px, 70vw" /></li>)}</ul>
+          </section>
+        )}
         {photo && <Videos lang={lang} social={p.social} name={p.name[lang]} />}
 
         {outings.length > 0 && (
@@ -213,7 +221,9 @@ const official = (() => {
               <p class="small muted">{G.seenOnNote}</p>
             </>
           )}
-          {photo && (photo.provider === 'Official venue photo'
+          {photo && (photo.license.startsWith('Official tourism photo')
+              ? <p class="small">{ar ? 'الصورة: من الصور الرسمية لمنصة' : 'Photo: official tourism photo,'} <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.provider}</a></p>
+              : photo.provider === 'Official venue photo'
               ? <p class="small">{ar ? 'الصورة: من الصور الرسمية للمكان' : 'Photo: the venue\'s official photo'} · <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a></p>
               : <p class="small">{ar ? 'الصورة' : 'Photo'}: <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}</a> : photo.license}</p>)}
           <p class="small muted">{(s.editorialBasis as Record<string, string>)[p.editorialBasis]} · {s.editorialNote} {walkable ? s.walkRouteNote : s.straightLineNote}</p>
@@ -227,6 +237,9 @@ const official = (() => {
   .place { padding-bottom: var(--space-8); }
   .place__hero { max-width: var(--container); margin-inline: auto; }
   .place__hero :global(.place__photo) { aspect-ratio: 4 / 3; }
+  .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(70vw, 360px); gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; }
+  .gallery li { scroll-snap-align: start; }
+  .gallery :global(.photo) { border-radius: var(--radius-m, 12px); }
   @media (min-width: 760px) { .place__hero { padding: var(--space-4) var(--gutter) 0; } .place__hero :global(.place__photo) { aspect-ratio: 21 / 9; border-radius: var(--radius-l); } .place__blank { border-radius: var(--radius-l); } }
   .place__hero { position: relative; }
   .place__blank { min-height: 200px; background: radial-gradient(circle at 85% 0%, color-mix(in srgb, var(--c) 30%, transparent), transparent 65%), linear-gradient(160deg, var(--paper), color-mix(in srgb, var(--c) 14%, var(--ivory))); display: flex; align-items: flex-end; padding: var(--gutter); }

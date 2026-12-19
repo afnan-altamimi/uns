@@ -1,0 +1,91 @@
+{
+  "id": "tabbakha-market",
+  "slug": "tabbakha-market",
+  "name": {
+    "ar": "سوق الطباخة",
+    "en": "Al-Tabbakha food market"
+  },
+  "aliases": [
+    "Tabbakha",
+    "Souq al-Khan",
+    "الطباخة",
+    "سوق الخان"
+  ],
+  "category": "market",
+  "tags": [
+    "madani-food",
+    "budget",
+    "near-haram"
+  ],
+  "lat": 24.461237,
+  "lng": 39.611609,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "سوق شعبي مسقوف لأكلات المدينة، بأكثر من ٤٠ محلًا: هريس وشوربة حب وكبدة ومنتو ورز بأنواعه.",
+    "en": "A covered popular market of Madinah dishes with over 40 shops: harees, grain soup, liver, mantu and every kind of rice."
+  },
+  "why": {
+    "ar": "أقرب تجربة لأكل المدينة الشعبي قرب الحرم، وتزدحم في رمضان قبل الإفطار وبعد التراويح.",
+    "en": "The most authentic taste of the city's street food near the Haram; it fills up in Ramadan before iftar and after taraweeh."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Al-Tabbakhah Market",
+      "url": "https://visitmadinahsa.com/ar/destinations/at-tabbakhah-market",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Al-Madina — Al-Tabbakha market, popular Madani dishes (Mar 2025)",
+      "url": "https://www.al-madina.com/article/925630",
+      "supports": [
+        "editorial",
+        "address"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "hours": {
+    "ar": "على مدار الساعة؛ لكل محل مواعيده (بحسب روح المدينة)",
+    "en": "Around the clock; each shop keeps its own hours (per Visit Madinah)"
+  },
+  "neighborhood": {
+    "ar": "المغاربة — طريق قربان",
+    "en": "Al-Mugharibah, Qurban Rd"
+  },
+  "pinPrecision": "area",
+  "hoursChecked": "2026-12-19",
+  "order": [
+    {
+      "ar": "الهريس",
+      "en": "Harees"
+    },
+    {
+      "ar": "شوربة الحب",
+      "en": "Grain soup (shorbat al-hab)"
+    },
+    {
+      "ar": "المنتو واليغمش",
+      "en": "Mantu and yaghmash"
+    },
+    {
+      "ar": "الكبدة والمقلقل",
+      "en": "Liver and muqalqal"
+    }
+  ],
+  "when": [
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

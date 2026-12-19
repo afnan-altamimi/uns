@@ -1,0 +1,86 @@
+{
+  "id": "city-sightseeing-madinah",
+  "slug": "city-sightseeing-madinah",
+  "name": {
+    "ar": "الباص السياحي — سيتي سايتسيينغ المدينة",
+    "en": "City Sightseeing Madinah (hop-on hop-off bus)"
+  },
+  "aliases": [
+    "Hop on hop off",
+    "City Sightseeing",
+    "الباص السياحي",
+    "باص المدينة"
+  ],
+  "category": "experience",
+  "tags": [
+    "family",
+    "first-visit"
+  ],
+  "lat": 24.472561,
+  "lng": 39.611553,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "حافلة سياحية مكشوفة بنظام اصعد وانزل، تمر بأبرز معالم المدينة مع شرح صوتي بعدة لغات.",
+    "en": "An open-top hop-on hop-off bus that passes the city's main landmarks with audio commentary in several languages."
+  },
+  "why": {
+    "ar": "أسهل طريقة لرؤية قباء وأحد والقبلتين في يوم واحد دون سيارة.",
+    "en": "The easiest way to see Quba, Uhud and Al-Qiblatayn in one day without a car."
+  },
+  "sources": [
+    {
+      "title": "City Sightseeing Madinah — official site",
+      "url": "https://www.csmadinah.com/",
+      "supports": [
+        "editorial",
+        "booking"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — City Sightseeing Al Madinah",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "City Sightseeing Madinah blog (operator)",
+      "url": "https://blog.csmadinah.com/top-10-restaurants-on-sultanah-road-madinah/",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "duration": {
+    "ar": "من ساعتين إلى يوم كامل",
+    "en": "Two hours to a full day"
+  },
+  "reservationNote": {
+    "ar": "التذاكر والمسارات والمواعيد في الموقع الرسمي.",
+    "en": "Tickets, routes and times are on the official site."
+  },
+  "website": "https://www.csmadinah.com/",
+  "bookingUrl": "https://www.csmadinah.com/",
+  "reservation": "recommended",
+  "when": [
+    "morning",
+    "afternoon",
+    "evening"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "pilgrims",
+    "elderly"
+  ],
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

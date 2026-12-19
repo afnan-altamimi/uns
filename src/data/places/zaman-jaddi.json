@@ -1,0 +1,89 @@
+{
+  "id": "zaman-jaddi",
+  "slug": "zaman-jaddi",
+  "name": {
+    "ar": "زمان جَدّي",
+    "en": "Zaman Jaddi"
+  },
+  "aliases": [
+    "Zaman Jadi",
+    "زمان جدي"
+  ],
+  "category": "restaurant",
+  "subcategory": "Madani heritage food",
+  "tags": [
+    "madani-food",
+    "dinner",
+    "family"
+  ],
+  "lat": 24.433504,
+  "lng": 39.655421,
+  "coordinateSource": "google-maps-link",
+  "summary": {
+    "ar": "مطعم مديني يقدّم الأكلات التراثية بوصفات قديمة، في جلسات تستعيد بيوت المدينة.",
+    "en": "A Madani restaurant serving heritage dishes from old family recipes, in rooms styled after the city's old houses."
+  },
+  "why": {
+    "ar": "من أوضح عناوين الأكل المديني التراثي، ويذكره رواده بالسليق المديني.",
+    "en": "One of the clearest addresses for traditional Madani food; regulars single out the Madani saleeg."
+  },
+  "sources": [
+    {
+      "title": "Visit Saudi — Zaman Jaddi",
+      "url": "https://visitsaudi.com/en/madinah/attractions/zaman-jaddi",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Zaman Jaddi — official link page (Google Maps location, menu)",
+      "url": "https://linktr.ee/zaman.jadi",
+      "supports": [
+        "coordinates",
+        "menu"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "aidoadvisor (TikTok) — Zaman Jaddi, Madani saleeg",
+      "url": "https://www.tiktok.com/@aidoadvisor/video/7378414242912849159",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "hours": {
+    "ar": "٥ م – ٣ ص يوميًا (بحسب Visit Saudi)",
+    "en": "5pm–3am daily (per Visit Saudi)"
+  },
+  "socials": [
+    "https://www.instagram.com/zaman_jadi/"
+  ],
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=24.4335042,39.6554209",
+  "order": [
+    {
+      "ar": "السليق المديني",
+      "en": "Madani saleeg"
+    }
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "verificationStatus": "verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "featured": false
+}

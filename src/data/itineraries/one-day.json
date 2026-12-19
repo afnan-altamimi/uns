@@ -1,6 +1,6 @@
 {
   "id": "one-day",
-  "order": 1,
+  "order": 2,
   "audience": [
     "first-time",
     "pilgrims"
@@ -10,8 +10,8 @@
     "en": "One day in Madinah"
   },
   "summary": {
-    "ar": "الحرم في الصباح، وقباء في العصر، وأمسية في مزرعة المربد قرب الأنس.",
-    "en": "The Haram in the morning, Quba in the afternoon, and an evening at Al-Mirbad Farm near UNS."
+    "ar": "الحرم في الصباح، ومتحف في الظهيرة، وقباء في العصر، وأمسية في مزرعة المربد قرب الأنس.",
+    "en": "The Haram in the morning, a museum at midday, Quba in the afternoon, and an evening at Al-Mirbad Farm near UNS."
   },
   "days": [
     {
@@ -45,13 +45,13 @@
               "minutes": 60
             },
             {
-              "place": "prophets-mosque-architecture-exhibition",
-              "minutes": 40
+              "place": "dar-al-madinah-museum",
+              "minutes": 60
             }
           ],
           "transport": {
-            "ar": "المحطات حول المسجد النبوي متقاربة ويمكن التنقل بينها مشيًا.",
-            "en": "The stops around the Prophet's Mosque are close together and walkable."
+            "ar": "بالسيارة أو تطبيق نقل؛ الوقت الفعلي يتبع الزحام وأوقات الصلاة.",
+            "en": "By car or ride-hailing; actual time depends on traffic and prayer times."
           }
         },
         {

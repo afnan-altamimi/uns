@@ -3,6 +3,7 @@
 _Last updated: 2026-12-19 · branch `develop` · Phase One_
 
 ## Done
+- 2026-12-19 Final curated city guide: Discover = owner's 83-place list in six groups (78 published, 5 unresolved and kept out: Zaman Sitti, Yasmin Al-Jabal, Al-Mihrab dates market, Sense, Najd). 27 places added in `scripts/authoring/curated.py`. Home: hero, 8 UNS picks, six group tiles, map entry. Map: six group filters + "other" + services. Four plans. Photos for 55 places (+25 gallery photos) incl. Visit Madinah / Visit Saudi official photos. Restore point: branch `archive/v5.0-before-curated`.
 - **Venue official photos** (owner decision 2026-12-19, DECISIONS 41): photo policy now allows a venue's own
   marketing photos from its website, menu platform or link page, credited on the place page. First 7 venues:
   Redston, Zaitoon Taiba, Chopper, Kiffa (Quba and Ring Road), Tyam, The View. Candidates come from the

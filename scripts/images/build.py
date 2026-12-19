@@ -98,7 +98,8 @@ def main():
             if 'crop' in s:  # [left, top, right, bottom] as fractions
                 l, t, r, b = s['crop']
                 im = im.crop((int(l * im.width), int(t * im.height), int(r * im.width), int(b * im.height)))
-            widths = [w for w in WIDTHS if w <= im.width] or [im.width]
+            # 480 and 960 are always made (the site links them directly); a small source is upscaled to 960.
+            widths = sorted({w for w in WIDTHS if w <= im.width} | {480, 960})
             for w in widths:
                 h = round(im.height * w / im.width)
                 r = im.resize((w, h), Image.LANCZOS)

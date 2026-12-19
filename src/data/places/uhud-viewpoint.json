@@ -2,8 +2,8 @@
   "id": "uhud-viewpoint",
   "slug": "uhud-viewpoint",
   "name": {
-    "ar": "إطلالة جبل أحد",
-    "en": "Mount Uhud viewpoint"
+    "ar": "تجربة جبل أحد — الصعود للقمة",
+    "en": "Mount Uhud summit experience"
   },
   "aliases": [
     "Uhud viewpoint",
@@ -25,12 +25,12 @@
   "lng": 39.61817,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "نقطة إطلالة على جبل أحد تُرى منها المدينة كاملة، يصلها الزوار بصعود قصير على طريق خدمة أو برحلة سيارة مدفوعة.",
-    "en": "A viewpoint on Mount Uhud overlooking the whole city, reached by a short climb on a service road or a paid ride up."
+    "ar": "صعود منظَّم من سفح جبل أحد إلى قمته بمركبات مشتركة، وإطلالة على المدينة كلها حتى المسجد النبوي.",
+    "en": "An organised ascent from the foot of Mount Uhud to its summit in shared vehicles, with a view over the whole city to the Prophet's Mosque."
   },
   "why": {
-    "ar": "يحوّل زيارة أحد من وقفة تاريخية إلى تجربة: ترى ساحة الغزوة وجبل الرماة من فوق. يذكر الزوار أن الصعود مشيًا يأخذ ١٥ إلى ٢٠ دقيقة.",
-    "en": "It turns a visit to Uhud from a historical stop into an experience: you see the battlefield and Archers' Hill from above. Visitors say the walk up takes 15 to 20 minutes."
+    "ar": "أوسع إطلالة على المدينة. التجربة غير زيارة جبل الرماة وساحة الشهداء في السفح.",
+    "en": "The widest view over Madinah. This is a different visit from Archers' Hill and the Martyrs' square at the foot."
   },
   "sources": [
     {
@@ -50,16 +50,34 @@
         "booking"
       ],
       "accessed": "2026-12-16"
+    },
+    {
+      "title": "webook — Jabal Uhud Experience (shared ascent, valid to May 2027)",
+      "url": "https://webook.com/en/sa/mad/experience/experiences/jabal-uhud-experience-2627",
+      "supports": [
+        "booking",
+        "prices"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Visit Madinah — The ascent to the historic peak of Mount Uhud",
+      "url": "https://visitmadinahsa.com/sa-en/experiences/almadinah-almunawarah/tours/the-ascent-to-the-historic-peak-of-mount-uhud",
+      "supports": [
+        "booking",
+        "prices"
+      ],
+      "accessed": "2026-12-19"
     }
   ],
-  "lastVerified": "2026-12-16",
+  "lastVerified": "2026-12-19",
   "bestTime": {
     "ar": "الشروق، أو قبيل المغرب.",
     "en": "Sunrise, or just before Maghrib."
   },
   "duration": {
-    "ar": "ساعة إلى ساعتين",
-    "en": "1–2 hours"
+    "ar": "١٥–٢٠ دقيقة صعودًا، ونحو ساعة في القمة",
+    "en": "15–20 minutes up, about an hour at the top"
   },
   "visitorAccess": {
     "ar": "الطريق ضيق ومنحدر. يذكر بعض الزوار أنهم دفعوا بين ٣٥ و٥٠ ريالًا لرحلة الصعود بالسيارة؛ تحقق من السعر عند الحجز.",
@@ -87,5 +105,13 @@
   "operationalStatus": "operating",
   "verificationStatus": "partially-verified",
   "editorialBasis": "visitor-reported",
-  "layer": "discover"
+  "layer": "discover",
+  "bookingUrl": "https://webook.com/en/sa/mad/experience/experiences/jabal-uhud-experience-2627",
+  "reservation": "recommended",
+  "reservationNote": {
+    "ar": "تذاكر الصعود عبر webook أو منصة روح المدينة (خدمة مشتركة؛ الأطفال دون ٤ سنوات مجانًا).",
+    "en": "Ascent tickets on webook or Visit Madinah (shared service; children under 4 free)."
+  },
+  "pinPrecision": "exact",
+  "featured": true
 }

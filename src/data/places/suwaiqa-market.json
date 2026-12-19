@@ -1,0 +1,70 @@
+{
+  "id": "suwaiqa-market",
+  "slug": "suwaiqa-market",
+  "name": {
+    "ar": "سوق سويقة",
+    "en": "Suwayqah Market"
+  },
+  "aliases": [
+    "Suwaiqa",
+    "Suwayqah",
+    "سويقة"
+  ],
+  "category": "market",
+  "tags": [
+    "gifts",
+    "crafts",
+    "family"
+  ],
+  "lat": 24.4535,
+  "lng": 39.631,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "سوق تراثي للحرف اليدوية ومنتجات الأسر المنتجة، يحمل اسم أحد أقدم أسواق المدينة.",
+    "en": "A heritage market of handicrafts and home-made products by local families, named after one of the city's oldest markets."
+  },
+  "why": {
+    "ar": "هدايا مصنوعة في المدينة بأيدي أهلها، بدل الهدايا المستوردة حول الحرم.",
+    "en": "Gifts made in Madinah by its own people, instead of the imported souvenirs around the Haram."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Suwayqah Market",
+      "url": "https://visitmadinahsa.com/ar/destinations/suwayqah-market",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "med.loc (TikTok) — Suwayqah market at King Fahd Park, next to Madinah Arts Center (Jul 2024)",
+      "url": "https://www.tiktok.com/@med.loc/video/7390883513706368274",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "العصر وبعد المغرب.",
+    "en": "Late afternoon and evening."
+  },
+  "neighborhood": {
+    "ar": "حديقة الملك فهد",
+    "en": "King Fahd Park"
+  },
+  "pinPrecision": "area",
+  "when": [
+    "afternoon",
+    "evening"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "notes": "Visit Madinah places the historic Suwayqah west of the Haram; the current crafts market runs beside Madinah Arts Center in King Fahd Park (creator video 2024). Pin = area; confirm on site.",
+  "verificationStatus": "needs-verification",
+  "layer": "discover",
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial",
+  "featured": false
+}

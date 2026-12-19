@@ -1,6 +1,6 @@
 {
   "id": "with-family",
-  "order": 3,
+  "order": 4,
   "audience": [
     "family"
   ],
@@ -9,8 +9,8 @@
     "en": "A day with the family"
   },
   "summary": {
-    "ar": "متحف تفاعلي وحديقة، ثم ممشى قباء، ثم أمسية بين الطيور والألعاب في المربد.",
-    "en": "An interactive museum and garden, then Quba Walkway, then an evening of birds and play at Al-Mirbad."
+    "ar": "متحف وحديقة، ثم جادة قباء، ثم أمسية بين الطيور والألعاب في المربد.",
+    "en": "A museum and garden, then Quba Walkway, then an evening of birds and play at Al-Mirbad."
   },
   "days": [
     {
@@ -60,7 +60,7 @@
               "place": "quba-walkway",
               "minutes": 45,
               "note": {
-                "ar": "جزء قصير من الممشى؛ تتوفر عربات غولف ودراجات بحسب الزوار.",
+                "ar": "جزء قصير من الجادة؛ تتوفر عربات غولف ودراجات بحسب الزوار.",
                 "en": "A short stretch of the walkway; visitors mention golf carts and bikes."
               }
             }

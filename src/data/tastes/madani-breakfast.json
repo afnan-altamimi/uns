@@ -18,13 +18,6 @@
       }
     },
     {
-      "place": "al-khayal-mutabbaq",
-      "note": {
-        "ar": "المطبق على طريق الهجرة.",
-        "en": "Mutabbaq on Hijrah Road."
-      }
-    },
-    {
       "place": "al-hayy-mughaisilah",
       "note": {
         "ar": "«شعيب» و«تقميرة» في بيوت مُرمَّمة.",
@@ -36,6 +29,13 @@
       "note": {
         "ar": "«ريف أبو أسيد».",
         "en": "Reef Abu Usaid."
+      }
+    },
+    {
+      "place": "rif-abu-asid",
+      "note": {
+        "ar": "فطور شعبي في جلسات ريفية، قريب من سكن الأنس.",
+        "en": "A traditional breakfast in rural seating, close to UNS Residence."
       }
     }
   ],

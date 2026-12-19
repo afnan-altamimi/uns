@@ -2,14 +2,15 @@
   "id": "etruh-cafe",
   "slug": "etruh-cafe",
   "name": {
-    "ar": "اطرح كافيه",
-    "en": "Etruh Café"
+    "ar": "عطرة",
+    "en": "Atrah (Etruh)"
   },
   "aliases": [
     "Etruh",
-    "Itruh",
+    "Atra",
+    "عطرة",
     "اطرح",
-    "أطرح"
+    "شاي عطرة"
   ],
   "category": "cafe",
   "subcategory": "Café",
@@ -90,5 +91,6 @@
   "operationalStatus": "operating",
   "verificationStatus": "partially-verified",
   "editorialBasis": "visitor-reported",
-  "layer": "discover"
+  "layer": "discover",
+  "featured": false
 }

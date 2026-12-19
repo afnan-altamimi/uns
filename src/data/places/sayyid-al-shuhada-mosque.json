@@ -71,9 +71,10 @@
     "pilgrims",
     "families"
   ],
-  "layer": "discover",
+  "layer": "map",
   "when": [
     "morning",
     "afternoon"
-  ]
+  ],
+  "featured": false
 }

@@ -58,5 +58,6 @@
   "operationalStatus": "operating",
   "verificationStatus": "partially-verified",
   "editorialBasis": "visitor-reported",
-  "layer": "map"
+  "layer": "map",
+  "featured": false
 }

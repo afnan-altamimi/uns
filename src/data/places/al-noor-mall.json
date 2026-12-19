@@ -50,5 +50,6 @@
   "familyFriendly": true,
   "operationalStatus": "unknown",
   "editorialBasis": "editorial",
-  "layer": "map"
+  "layer": "discover",
+  "featured": false
 }

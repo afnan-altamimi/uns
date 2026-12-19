@@ -8,6 +8,11 @@ import { PRIMARY_PROPERTY } from '../config/site';
 import { visualOf } from './photos';
 import { withBase } from './base';
 import walking from '../data/generated/walking.json';
+import curated from '../data/curated.json';
+
+/** Map type of a place: its approved Discover group, 'service', or 'other' (supporting places kept on the map). */
+const MAP_GROUP = new Map<string, string>(curated.groups.flatMap((g) => g.items.map((id) => [id, g.id] as const)));
+export const mapType = (p: { id: string; category: string }) => MAP_GROUP.get(p.id) ?? (discoverType(p.category) === 'service' ? 'service' : 'other');
 
 const placeFiles = import.meta.glob('../data/places/*.json', { eager: true, import: 'default' });
 const itinFiles = import.meta.glob('../data/itineraries/*.json', { eager: true, import: 'default' });
@@ -69,7 +74,7 @@ export function clientPayload(places: EnrichedPlace[] = PLACES) {
       const ph = visualOf(p.id);
       return ph ? [withBase(`${ph.base}-480.webp`), withBase(`${ph.base}-960.webp`)] as [string, string] : null;
     })(),
-    t: discoverType(p.category),
+    t: mapType(p),
     wh: p.when,
     cl: p.operationalStatus === 'temporarily-closed' ? 1 : 0,
     pa: p.pinPrecision === 'area' ? 1 : 0,

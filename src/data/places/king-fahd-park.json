@@ -77,5 +77,6 @@
   "when": [
     "afternoon",
     "evening"
-  ]
+  ],
+  "featured": false
 }

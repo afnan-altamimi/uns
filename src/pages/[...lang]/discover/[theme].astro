@@ -2,11 +2,12 @@
 /** Old theme pages (2026-12-18 morning) now open the same view inside Discover. */
 import Redirect from '../../../components/Redirect.astro';
 import { href, type Lang } from '../../../i18n/ui';
-import { THEMES } from '../../../lib/themes';
+import { THEMES, THEME_ALIASES } from '../../../lib/themes';
 export function getStaticPaths() {
-  return THEMES.flatMap((th) => [
-    { params: { lang: undefined, theme: th.id }, props: { lang: 'ar' as Lang, id: th.id } },
-    { params: { lang: 'en', theme: th.id }, props: { lang: 'en' as Lang, id: th.id } },
+  const ids: [string, string][] = [...THEMES.map((th) => [th.id, th.id] as [string, string]), ...Object.entries(THEME_ALIASES)];
+  return ids.flatMap(([from, to]) => [
+    { params: { lang: undefined, theme: from }, props: { lang: 'ar' as Lang, id: to } },
+    { params: { lang: 'en', theme: from }, props: { lang: 'en' as Lang, id: to } },
   ]);
 }
 const { lang, id } = Astro.props as { lang: Lang; id: string };

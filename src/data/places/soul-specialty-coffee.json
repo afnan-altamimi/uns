@@ -52,7 +52,7 @@
     "ar": "الصباح، أو العصر قبل حديقة الملك فهد.",
     "en": "Morning, or late afternoon before King Fahd Park."
   },
-  "featured": true,
+  "featured": false,
   "order": [
     {
       "ar": "القهوة السعودية",

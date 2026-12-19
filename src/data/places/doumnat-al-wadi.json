@@ -1,0 +1,60 @@
+{
+  "id": "doumnat-al-wadi",
+  "slug": "doumnat-al-wadi",
+  "name": {
+    "ar": "ضومنة الوادي",
+    "en": "Dhomnah (Al-Wadi)"
+  },
+  "aliases": [
+    "Dhomnah",
+    "Doumna",
+    "ضومنه",
+    "ضومنة"
+  ],
+  "category": "cafe",
+  "subcategory": "Specialty coffee",
+  "tags": [
+    "coffee",
+    "near-uns"
+  ],
+  "lat": 24.430815,
+  "lng": 39.653999,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مقهى «ضومنة» بفرعه في الوادي، بجلسات خارجية وقهوة مختصة.",
+    "en": "Dhomnah café's Al-Wadi branch, with outdoor seating and specialty coffee."
+  },
+  "why": {
+    "ar": "فرع هادئ بطابع خارجي، قريب من سكن الأنس.",
+    "en": "A calm branch with an outdoor feel, close to UNS Residence."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — ضومنة",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Dhomnah — official link page (Ring Road and Al-Wadi branches)",
+      "url": "https://linktr.ee/dhomnamarketing",
+      "supports": [
+        "address"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "when": [
+    "morning",
+    "evening"
+  ],
+  "setting": "both",
+  "verificationStatus": "needs-verification",
+  "layer": "discover",
+  "operationalStatus": "unknown",
+  "editorialBasis": "editorial",
+  "featured": false
+}

@@ -51,5 +51,6 @@
   "operationalStatus": "operating",
   "curated": true,
   "editorialBasis": "verified-fact",
-  "layer": "map"
+  "layer": "map",
+  "featured": false
 }

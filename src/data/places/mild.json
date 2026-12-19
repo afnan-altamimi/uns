@@ -1,0 +1,85 @@
+{
+  "id": "mild",
+  "slug": "mild",
+  "name": {
+    "ar": "مايلد",
+    "en": "Mild"
+  },
+  "aliases": [
+    "مايلد",
+    "Mild Saudi"
+  ],
+  "category": "restaurant",
+  "subcategory": "Modern brunch",
+  "tags": [
+    "breakfast",
+    "brunch",
+    "near-uns"
+  ],
+  "lat": 24.423386,
+  "lng": 39.638031,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مطعم ومقهى عصري للفطور والغداء: شكشوكة وفلافل وفوكاتشيا وقهوة، يفتح من السابعة صباحًا.",
+    "en": "A modern restaurant-café for breakfast and lunch: shakshuka, falafel, focaccia and coffee, open from 7am."
+  },
+  "why": {
+    "ar": "تصميم هادئ وتقديم أنيق، وقريب من سكن الأنس.",
+    "en": "A calm design, careful plating, and close to UNS Residence."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — Mild (mildsaudi.com)",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "itsisraa8 (TikTok) — Mild: shakshuka, falafel, focaccia",
+      "url": "https://www.tiktok.com/@itsisraa8/video/7352247132788739329",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "tammny6 (TikTok) — Mild opens at 7am",
+      "url": "https://www.tiktok.com/@tammny6/video/7502889980885355794",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "website": "https://www.mildsaudi.com/",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mild%20restaurant%20Madinah",
+  "order": [
+    {
+      "ar": "الشكشوكة",
+      "en": "Shakshuka"
+    },
+    {
+      "ar": "الفلافل",
+      "en": "Falafel"
+    },
+    {
+      "ar": "الفوكاتشيا",
+      "en": "Focaccia"
+    }
+  ],
+  "when": [
+    "morning",
+    "afternoon"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "featured": false
+}

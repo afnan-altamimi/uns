@@ -1,0 +1,82 @@
+{
+  "id": "al-matal-al-aziziyah",
+  "slug": "al-matal-al-aziziyah",
+  "name": {
+    "ar": "مطل العزيزية",
+    "en": "Al-Matal, Al-Aziziyah"
+  },
+  "aliases": [
+    "Matal",
+    "Aziziyah lookout",
+    "المطل",
+    "مطل العزيزية"
+  ],
+  "category": "park",
+  "tags": [
+    "view",
+    "evening",
+    "family"
+  ],
+  "lat": 24.453314,
+  "lng": 39.548538,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "مجمع ترفيهي على مرتفع غرب المدينة: ساحات وجلسات مطلة ومسار مشي ودراجات ومقاهٍ ومطاعم.",
+    "en": "A leisure complex on high ground in the west of the city: plazas, seating with a view, a walking and cycling track, cafés and restaurants."
+  },
+  "why": {
+    "ar": "من أفضل الأماكن لإطلالة مسائية على المدينة وأضوائها، مع خيارات أكل وقهوة في المكان نفسه.",
+    "en": "One of the best spots for an evening view over the city lights, with food and coffee on site."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Al-Matal Al-Aziziyah",
+      "url": "https://visitmadinahsa.com/ar/destinations/al-matal-al-aziziyah",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — مطل العزيزية",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "بعد المغرب لإطلالة الأضواء.",
+    "en": "After Maghrib, for the city lights."
+  },
+  "hours": {
+    "ar": "مفتوح على مدار الساعة؛ لكل محل مواعيده (بحسب روح المدينة)",
+    "en": "Open 24 hours; each venue keeps its own hours (per Visit Madinah)"
+  },
+  "neighborhood": {
+    "ar": "العزيزية",
+    "en": "Al-Aziziyah"
+  },
+  "socials": [
+    "https://www.tiktok.com/@almatal.sa"
+  ],
+  "hoursChecked": "2026-12-19",
+  "when": [
+    "evening",
+    "night"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "verificationStatus": "partially-verified",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "editorialBasis": "editorial",
+  "featured": false
+}

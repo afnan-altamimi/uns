@@ -54,5 +54,6 @@
   "operationalStatus": "unknown",
   "editorialBasis": "editorial",
   "reviewStatus": "draft",
-  "layer": "map"
+  "layer": "map",
+  "featured": false
 }

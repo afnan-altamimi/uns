@@ -83,5 +83,6 @@
   "visitorAccess": {
     "ar": "المتحف مغلق للتجديد بحسب مراجعات الزوار (٢٠٢٥–٢٠٢٦)، ويبقى الفناء الخارجي ببعض العربات والمسجد المجاور متاحين.",
     "en": "The museum is closed for renovation according to visitor reviews (2025–2026); the outdoor yard with a few carriages and the adjacent mosque remain accessible."
-  }
+  },
+  "featured": false
 }

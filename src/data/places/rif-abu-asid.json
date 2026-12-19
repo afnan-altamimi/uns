@@ -1,0 +1,78 @@
+{
+  "id": "rif-abu-asid",
+  "slug": "rif-abu-asid",
+  "name": {
+    "ar": "ريف أبو أسيد",
+    "en": "Reef Abu Usaid"
+  },
+  "aliases": [
+    "Abu Usaid",
+    "Abu Asid",
+    "أبو أسيد",
+    "ابو اسيد"
+  ],
+  "category": "restaurant",
+  "subcategory": "Madani breakfast",
+  "tags": [
+    "breakfast",
+    "madani-food",
+    "near-uns"
+  ],
+  "lat": 24.427708,
+  "lng": 39.648643,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "فطور شعبي مديني بجلسات ريفية بين المزارع، قريب من سكن الأنس.",
+    "en": "A traditional Madani breakfast in rural farm seating, close to UNS Residence."
+  },
+  "why": {
+    "ar": "يذكره صناع المحتوى المحليون بين أطيب فطور شعبي في المدينة.",
+    "en": "Local creators name it among the city's best traditional breakfasts."
+  },
+  "sources": [
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — مطعم أبو أسيد",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Abu Usaid (official TikTok) — Reef Abu Usaid",
+      "url": "https://www.tiktok.com/@drabuosaid/video/7312145498025037064",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "travellerwalaa (TikTok) — Abu Usaid breakfast",
+      "url": "https://www.tiktok.com/@travellerwalaa/video/7455639124645612818",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "الصباح.",
+    "en": "Morning."
+  },
+  "socials": [
+    "https://www.instagram.com/drabuosaid",
+    "https://www.tiktok.com/@drabuosaid"
+  ],
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%D8%B1%D9%8A%D9%81%20%D8%A3%D8%A8%D9%88%20%D8%A3%D8%B3%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9",
+  "when": [
+    "morning"
+  ],
+  "setting": "outdoor",
+  "familyFriendly": true,
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "unknown",
+  "featured": false
+}

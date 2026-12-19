@@ -1,0 +1,98 @@
+{
+  "id": "milaf-oasis",
+  "slug": "milaf-oasis",
+  "name": {
+    "ar": "واحة ميلاف",
+    "en": "Milaf Oasis"
+  },
+  "aliases": [
+    "Milaf",
+    "ميلاف",
+    "واحة ميلاف"
+  ],
+  "category": "experience",
+  "tags": [
+    "evening",
+    "family",
+    "quba"
+  ],
+  "lat": 24.438837,
+  "lng": 39.618047,
+  "coordinateSource": "derived",
+  "summary": {
+    "ar": "وجهة جديدة بجوار مسجد قباء تجمع معرض الهجرة ومقاهي ومتاجر محلية وساحات مفتوحة بين النخيل.",
+    "en": "A new destination beside Quba Mosque that brings together the Hijrah exhibition, cafés, local shops and open squares among palms."
+  },
+  "why": {
+    "ar": "تجمع في مشوار واحد زيارة قباء، ومعرض الهجرة، وجلسة مسائية في ساحة مفتوحة. افتُتحت في سبتمبر ٢٠٢٥.",
+    "en": "One outing covers Quba, the Hijrah exhibition and an evening in an open square. It opened in September 2025."
+  },
+  "sources": [
+    {
+      "title": "Visit Madinah (Madinah Region Development Authority) — Milaf Oasis",
+      "url": "https://visitmadinahsa.com/ar/destinations/milaf-oasis",
+      "supports": [
+        "editorial",
+        "hours"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "soonmadinah (TikTok) — Milaf Oasis opening, Sep 2025",
+      "url": "https://www.tiktok.com/@soonmadinah/video/7551126309330521352",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "bestTime": {
+    "ar": "العصر وبعد المغرب، مع زيارة مسجد قباء.",
+    "en": "Late afternoon and after Maghrib, with a visit to Quba Mosque."
+  },
+  "hours": {
+    "ar": "مفتوحة على مدار الساعة (بحسب روح المدينة)",
+    "en": "Open 24 hours (per Visit Madinah)"
+  },
+  "neighborhood": {
+    "ar": "قباء",
+    "en": "Quba"
+  },
+  "pinPrecision": "area",
+  "hoursChecked": "2026-12-19",
+  "socials": [
+    "https://www.instagram.com/milafoasis/",
+    "https://www.tiktok.com/@milafoasis"
+  ],
+  "inside": [
+    {
+      "ar": "معرض الهجرة — على خطى الرسول ﷺ",
+      "en": "The Hijrah exhibition, In the Footsteps of the Prophet ﷺ"
+    },
+    {
+      "ar": "مقاهٍ ومتاجر محلية",
+      "en": "Cafés and local shops"
+    },
+    {
+      "ar": "ساحات وجلسات خارجية",
+      "en": "Open squares and outdoor seating"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "both",
+  "familyFriendly": true,
+  "audience": [
+    "families",
+    "groups"
+  ],
+  "verificationStatus": "partially-verified",
+  "editorialBasis": "editorial",
+  "layer": "discover",
+  "operationalStatus": "operating",
+  "featured": true
+}

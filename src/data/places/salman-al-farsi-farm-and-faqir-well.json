@@ -79,7 +79,7 @@
     "ar": "الشريبات",
     "en": "Ash-Shuraybat"
   },
-  "featured": true,
+  "featured": false,
   "verificationStatus": "partially-verified",
   "editorialBasis": "verified-fact",
   "priceRange": "free",
@@ -91,7 +91,7 @@
     "couples"
   ],
   "operationalStatus": "unknown",
-  "layer": "discover",
+  "layer": "map",
   "when": [
     "morning"
   ]

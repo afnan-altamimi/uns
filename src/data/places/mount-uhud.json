@@ -62,7 +62,7 @@
     "pilgrims",
     "families"
   ],
-  "layer": "discover",
+  "layer": "map",
   "when": [
     "morning",
     "afternoon"
@@ -75,5 +75,6 @@
       "date": "2026-01-26",
       "paid": false
     }
-  ]
+  ],
+  "featured": false
 }

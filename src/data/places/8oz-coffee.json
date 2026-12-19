@@ -1,0 +1,78 @@
+{
+  "id": "8oz-coffee",
+  "slug": "8oz-coffee",
+  "name": {
+    "ar": "ايت أونز",
+    "en": "8oz Coffee"
+  },
+  "aliases": [
+    "8 oz",
+    "ايت اونز",
+    "8Oz"
+  ],
+  "category": "cafe",
+  "subcategory": "Coffee and desserts",
+  "tags": [
+    "coffee",
+    "dessert"
+  ],
+  "lat": 24.429596,
+  "lng": 39.603909,
+  "coordinateSource": "overture",
+  "summary": {
+    "ar": "سلسلة مقاهٍ محلية واسعة معروفة باللاتيه بالفستق وحلاها: كيكة العسل وكيكة الحليب بالزعفران وبابكا الشوكولاتة.",
+    "en": "A local café chain with large rooms, known for its pistachio latte and desserts: honey cake, saffron milk cake and chocolate babka."
+  },
+  "why": {
+    "ar": "جلسات واسعة تناسب المجموعات، وحلا يستحق الزيارة بحد ذاته.",
+    "en": "Roomy seating for groups, and desserts worth the trip on their own."
+  },
+  "sources": [
+    {
+      "title": "List Magazine — Best cafés in Madinah (8Oz Coffee)",
+      "url": "https://www.listmag.com/en/eat-and-drink/casual/best-cafes-medina-madinah",
+      "supports": [
+        "editorial"
+      ],
+      "accessed": "2026-12-19"
+    },
+    {
+      "title": "Overture Maps Places (release 2026-12-16) — 8oZ",
+      "url": "https://docs.overturemaps.org/guides/places/",
+      "supports": [
+        "coordinates"
+      ],
+      "accessed": "2026-12-19"
+    }
+  ],
+  "lastVerified": "2026-12-19",
+  "socials": [
+    "https://www.instagram.com/8ozcafe"
+  ],
+  "order": [
+    {
+      "ar": "لاتيه الفستق",
+      "en": "Pistachio latte"
+    },
+    {
+      "ar": "كيكة العسل",
+      "en": "Honey cake"
+    },
+    {
+      "ar": "كيكة الحليب بالزعفران",
+      "en": "Saffron milk cake"
+    }
+  ],
+  "when": [
+    "afternoon",
+    "evening",
+    "night"
+  ],
+  "setting": "indoor",
+  "familyFriendly": true,
+  "verificationStatus": "needs-verification",
+  "editorialBasis": "visitor-reported",
+  "layer": "discover",
+  "operationalStatus": "unknown",
+  "featured": false
+}

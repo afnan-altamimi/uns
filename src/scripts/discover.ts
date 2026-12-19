@@ -9,7 +9,9 @@ import { isSaved } from '../lib/storage';
 
 interface Hit { q: string; id: string; u: string; t: string; k: string; m: string; i: string; a: string; w: string; v: 0 | 1; th: string[]; map: string }
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const TYPE_TO_THEME: Record<string, string> = { food: 'restaurants', landmark: 'landmarks', nature: 'nature', shopping: 'shopping', outing: 'experiences' };
+const TYPE_TO_THEME: Record<string, string> = { food: 'restaurants', landmark: 'landmarks', nature: 'destinations', shopping: 'shopping', outing: 'experiences' };
+/** Old theme ids from before the owner's curated list (2026-12-19). */
+const OLD_THEME: Record<string, string> = { 'must-see': 'destinations', coffee: 'cafes', family: 'destinations', nature: 'destinations' };
 
 export function initDiscover(root: HTMLElement) {
   const str = JSON.parse(root.querySelector('[data-strings]')!.textContent!) as { results: string[]; lang: string; save: string; saved: string; onMap: string; video: string; themes: Record<string, string> };
@@ -30,6 +32,7 @@ export function initDiscover(root: HTMLElement) {
 
   const p = new URLSearchParams(location.search);
   let theme = p.get('t') ?? TYPE_TO_THEME[p.get('type') ?? ''] ?? '';
+  theme = OLD_THEME[theme] ?? theme;
   if (!(theme in str.themes)) theme = '';
   input.value = (p.get('q') ?? '').slice(0, 80);
 

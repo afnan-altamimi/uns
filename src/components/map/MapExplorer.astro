@@ -9,10 +9,10 @@ import Icon from '../Icon.astro';
 import { t, href, type Lang } from '../../i18n/ui';
 import { GROUPS, CATEGORIES } from '../../config/categories';
 import { g } from '../../i18n/guide';
-import { TYPE_LABEL, discoverType } from '../../lib/guide-core';
+import { THEMES, THEME_BY_ID } from '../../lib/themes';
 import { ICONS } from '../../config/icons';
 import { MAP, PRIMARY_PROPERTY } from '../../config/site';
-import { clientPayload } from '../../lib/data';
+import { clientPayload, mapType } from '../../lib/data';
 import type { EnrichedPlace } from '../../lib/places-core';
 import { formatDistance } from '../../lib/geo';
 
@@ -28,9 +28,11 @@ interface Props {
 const { lang, places, initial = {}, mode = 'full', heading } = Astro.props;
 const s = t(lang);
 const G = g(lang);
-const TYPES = ['food', 'landmark', 'nature', 'shopping', 'service'] as const;
-const typeColor: Record<string, string> = { food: '#B05A36', landmark: '#424C38', nature: '#4E7F55', shopping: '#8E4A5B', service: '#3E6474' };
-const typesPresent = TYPES.filter((ty) => places.some((p) => discoverType(p.category) === ty));
+// The six Discover groups (owner-approved list), then two optional layers.
+const TYPES = [...THEMES.map((th) => th.id), 'other', 'service'] as string[];
+const typeColor: Record<string, string> = { destinations: '#4E7F55', landmarks: '#424C38', experiences: '#6B5B8E', shopping: '#8E4A5B', restaurants: '#B05A36', cafes: '#7A5230', other: '#8A8578', service: '#3E6474' };
+const typeLabel = (ty: string) => ty === 'service' ? G.mapServices : ty === 'other' ? (lang === 'ar' ? 'أماكن أخرى' : 'More places') : THEME_BY_ID[ty as keyof typeof THEME_BY_ID].title[lang];
+const typesPresent = TYPES.filter((ty) => places.some((p) => mapType(p) === ty));
 
 const config = {
   lang,
@@ -91,7 +93,7 @@ const payload = clientPayload(places);
       <div class="chips" role="group" aria-label={s.filters} data-types>
         <button type="button" class="chip" aria-pressed="true" data-type="">{G.all}</button>
         {typesPresent.map((ty) => (
-          <button type="button" class="chip" aria-pressed="false" data-type={ty} style={`--c:${typeColor[ty]}`}><span class="dot"></span>{ty === 'service' ? G.mapServices : TYPE_LABEL[ty][lang]}</button>
+          <button type="button" class="chip" aria-pressed="false" data-type={ty} style={`--c:${typeColor[ty]}`}><span class="dot"></span>{typeLabel(ty)}</button>
         ))}
       </div>
       <div class="chips" role="group" aria-label={s.distance} data-radii>

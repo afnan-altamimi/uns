@@ -1,6 +1,6 @@
 {
   "id": "three-days",
-  "order": 2,
+  "order": 3,
   "audience": [
     "first-time",
     "history",
@@ -11,8 +11,8 @@
     "en": "Three days in Madinah"
   },
   "summary": {
-    "ar": "يوم للحرم وقباء، ويوم لأحد والشمال، ويوم للحي التراثي والتمور والإطلالات.",
-    "en": "A day for the Haram and Quba, a day for Uhud and the north, and a day for the heritage quarter, dates and views."
+    "ar": "يوم للحرم وقباء، ويوم لأحد والقبلتين وواحة ميلاف، ويوم للحي والتمور وجبل عير.",
+    "en": "A day for the Haram and Quba, a day for Uhud, Qiblatain and Milaf Oasis, and a day for Al-Hayy, dates and Jabal Ayr."
   },
   "days": [
     {
@@ -40,10 +40,6 @@
             {
               "place": "as-safiyyah-museum",
               "minutes": 60
-            },
-            {
-              "place": "masjid-al-ghamama",
-              "minutes": 20
             }
           ],
           "transport": {
@@ -55,8 +51,8 @@
           "period": "midday",
           "stops": [
             {
-              "place": "prophets-mosque-architecture-exhibition",
-              "minutes": 40
+              "place": "museum-prophets-biography",
+              "minutes": 60
             }
           ],
           "rest": {
@@ -69,6 +65,10 @@
           "stops": [
             {
               "place": "quba-mosque",
+              "minutes": 45
+            },
+            {
+              "place": "quba-walkway",
               "minutes": 45
             },
             {
@@ -100,27 +100,23 @@
     },
     {
       "title": {
-        "ar": "أحد وشمال المدينة",
-        "en": "Uhud and the north"
+        "ar": "أحد والقبلتين وميلاف",
+        "en": "Uhud, Qiblatain and Milaf"
       },
       "segments": [
         {
           "period": "morning",
           "stops": [
             {
-              "place": "mount-uhud",
-              "minutes": 45
-            },
-            {
               "place": "jabal-al-rumah",
-              "minutes": 30
+              "minutes": 40
             },
             {
               "place": "uhud-viewpoint",
-              "minutes": 60,
+              "minutes": 150,
               "note": {
-                "ar": "اختياري: صعود قصير أو رحلة بالسيارة للإطلالة.",
-                "en": "Optional: a short climb or a ride up for the view."
+                "ar": "اختياري: تجربة الصعود المنظّمة إلى القمة تحتاج حجزًا مسبقًا.",
+                "en": "Optional: the organised summit climb needs booking in advance."
               }
             }
           ],
@@ -135,6 +131,10 @@
             {
               "place": "masjid-al-qiblatayn",
               "minutes": 30
+            },
+            {
+              "place": "seven-mosques",
+              "minutes": 40
             }
           ],
           "rest": {
@@ -146,13 +146,12 @@
           "period": "afternoon",
           "stops": [
             {
-              "place": "seven-mosques",
-              "minutes": 40
+              "place": "milaf-oasis",
+              "minutes": 90
             },
             {
-              "place": "kiffa-ring-road",
-              "minutes": 45,
-              "meal": "coffee"
+              "place": "hijrah-exhibition",
+              "minutes": 60
             }
           ]
         },
@@ -160,17 +159,22 @@
           "period": "evening",
           "stops": [
             {
-              "place": "reef-al-bustan",
-              "minutes": 90
+              "place": "social-farm",
+              "minutes": 120,
+              "meal": "dinner"
             }
-          ]
+          ],
+          "transport": {
+            "ar": "قريب من سكن الأنس بالسيارة.",
+            "en": "A short drive from UNS."
+          }
         }
       ]
     },
     {
       "title": {
-        "ar": "الحي التراثي والتمور والإطلالة",
-        "en": "Heritage, dates and a view"
+        "ar": "الحي والتمور وجبل عير",
+        "en": "Al-Hayy, dates and Jabal Ayr"
       },
       "segments": [
         {
@@ -181,8 +185,8 @@
               "minutes": 120,
               "meal": "breakfast",
               "note": {
-                "ar": "فطور مديني في بيت قديم، ثم مشي في شارع الحي.",
-                "en": "A Madani breakfast in an old house, then a walk along Al-Hayy Street."
+                "ar": "فطور مديني ثم مشي في شارع الحي.",
+                "en": "A Madani breakfast, then a walk along Al-Hayy Street."
               }
             },
             {
@@ -199,7 +203,7 @@
           "period": "midday",
           "stops": [
             {
-              "place": "museum-prophets-biography",
+              "place": "dar-al-qalam",
               "minutes": 60
             }
           ],
@@ -215,8 +219,8 @@
               "place": "jabal-ayr",
               "minutes": 120,
               "note": {
-                "ar": "قبيل المغرب للإطلالة؛ الطريق يحتاج دفعًا رباعيًا أو صعودًا مشيًا.",
-                "en": "Before Maghrib for the view; the road needs a 4×4, or hike up."
+                "ar": "قبيل المغرب للإطلالة؛ تحقق من طريقة الصعود قبل الذهاب.",
+                "en": "Before Maghrib for the view; check how to get up before you go."
               }
             }
           ]
@@ -225,9 +229,8 @@
           "period": "evening",
           "stops": [
             {
-              "place": "social-farm",
-              "minutes": 120,
-              "meal": "dinner"
+              "place": "al-mustazil-garden",
+              "minutes": 90
             }
           ],
           "transport": {
