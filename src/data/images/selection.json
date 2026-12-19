@@ -290,5 +290,641 @@
       "ar": "جلسة بجانب النافذة في ذا فيو",
       "en": "Window seating at The View"
     }
+  },
+  "al-hayy-mughaisilah": {
+    "provider": "tourism",
+    "providerName": "Visit Saudi",
+    "author": "Visit Saudi (Saudi Tourism Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://www.visitsaudi.com/content/dam/wvs/destinations/madinah/hay-mgasileh.jpg",
+    "page": "https://www.visitsaudi.com:443/en/madinah/attractions/alhayy",
+    "alt": {
+      "ar": "بيت حجري قديم مضاء مساءً في الحي",
+      "en": "An old stone house lit up in the evening at Al-Hayy"
+    }
+  },
+  "al-hayy-mughaisilah--g2": {
+    "provider": "tourism",
+    "providerName": "Visit Saudi",
+    "author": "Visit Saudi (Saudi Tourism Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://www.visitsaudi.com/content/dam/wvs/destinations/madinah/hayy-resturants.JPG",
+    "page": "https://www.visitsaudi.com:443/en/madinah/attractions/alhayy",
+    "alt": {
+      "ar": "مبانٍ بيضاء بطراز مديني في الحي",
+      "en": "White Madani-style buildings at Al-Hayy"
+    }
+  },
+  "al-hayy-mughaisilah--g3": {
+    "provider": "tourism",
+    "providerName": "Visit Saudi",
+    "author": "Visit Saudi (Saudi Tourism Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://www.visitsaudi.com/content/dam/wvs/destinations/madinah/hayy-view.JPG",
+    "page": "https://www.visitsaudi.com:443/en/madinah/attractions/alhayy",
+    "alt": {
+      "ar": "جلسة على سطح تطل على الحي",
+      "en": "A rooftop seating area overlooking Al-Hayy"
+    }
+  },
+  "al-hayy-mughaisilah--g4": {
+    "provider": "tourism",
+    "providerName": "Visit Saudi",
+    "author": "Visit Saudi (Saudi Tourism Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://www.visitsaudi.com/content/dam/wvs/destinations/madinah/hayy-streets.JPG",
+    "page": "https://www.visitsaudi.com:443/en/madinah/attractions/alhayy",
+    "alt": {
+      "ar": "ساحة الحي ومسجد المغيسلة خلفها",
+      "en": "The Al-Hayy square with Al-Mughaisilah Mosque behind"
+    }
+  },
+  "al-hayy-mughaisilah--g5": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/c3e29f21-6140-43fb-ab68-49c481f8fd3b/destination-676ac1c32acdd34752069bf1.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/al-mughaisilah-al-hayy-project",
+    "alt": {
+      "ar": "لوحة إرشادية في ساحة الحي",
+      "en": "A signpost in the Al-Hayy square"
+    }
+  },
+  "taqmira": {
+    "provider": "tourism",
+    "providerName": "Visit Saudi",
+    "author": "Visit Saudi (Saudi Tourism Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://www.visitsaudi.com/content/dam/wvs/destinations/madinah/hayy-taqmerah.jpg",
+    "page": "https://www.visitsaudi.com:443/en/madinah/attractions/alhayy",
+    "alt": {
+      "ar": "واجهة تقميرة الحجرية في الحي",
+      "en": "Taqmira's stone frontage at Al-Hayy"
+    }
+  },
+  "al-mirbad-farm--g2": {
+    "provider": "tourism",
+    "providerName": "Visit Saudi",
+    "author": "Visit Saudi (Saudi Tourism Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://www.visitsaudi.com/content/dam/wvs/destinations/madinah/al-marbad-farm-1.jpg",
+    "page": "https://www.visitsaudi.com:443/en/madinah/attractions/al-marbad-farm",
+    "alt": {
+      "ar": "مدخل مزرعة المربد بين النخيل",
+      "en": "The Al-Mirbad Farm entrance among palms"
+    }
+  },
+  "al-mirbad-farm--g3": {
+    "provider": "tourism",
+    "providerName": "Visit Saudi",
+    "author": "Visit Saudi (Saudi Tourism Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://www.visitsaudi.com/content/dam/wvs/destinations/madinah/al-marbad-farm-2.jpg",
+    "page": "https://www.visitsaudi.com:443/en/madinah/attractions/al-marbad-farm",
+    "alt": {
+      "ar": "لوحة إرشادية خشبية بين النخيل في المربد",
+      "en": "A wooden signpost among the palms at Al-Mirbad"
+    }
+  },
+  "al-mirbad-farm--g4": {
+    "provider": "tourism",
+    "providerName": "Visit Saudi",
+    "author": "Visit Saudi (Saudi Tourism Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://www.visitsaudi.com/content/dam/wvs/destinations/madinah/al-marbad-farm-5.jpg",
+    "page": "https://www.visitsaudi.com:443/en/madinah/attractions/al-marbad-farm",
+    "alt": {
+      "ar": "جلسات تحت النخيل والفوانيس في المربد",
+      "en": "Seating under palms and lanterns at Al-Mirbad"
+    }
+  },
+  "maqsad-quba": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/2594381a-7120-402b-aa5f-fd24dd10079a/destination-676691900808f33917072990.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/maqsad-quba",
+    "alt": {
+      "ar": "ممرات مقصد قباء ليلًا بين النخيل والأكشاك",
+      "en": "Maqsad Quba's lanes at night among palms and kiosks"
+    }
+  },
+  "milaf-oasis": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/cd363108-9927-41f0-9b6e-3002313f2843/sep-7-1.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/milaf-oasis",
+    "alt": {
+      "ar": "بوابة واحة ميلاف ليلًا",
+      "en": "The Milaf Oasis gate at night"
+    }
+  },
+  "jabal-ayr": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/846b4d5b-d9a2-4f28-afb8-9f25f01ae271/destination-6766918b0808f33917072961.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/mount-ayr",
+    "alt": {
+      "ar": "جبل عير والطريق عند سفحه",
+      "en": "Jabal Ayr and the road at its foot"
+    }
+  },
+  "uhud-viewpoint": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/282a92fe-8b24-483e-9901-d346dc2ddbaf/destination-676691800808f33917072901.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/mount-uhud",
+    "alt": {
+      "ar": "جبل أحد يطل على المدينة",
+      "en": "Mount Uhud above the city"
+    }
+  },
+  "al-mustazil-garden": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/416db2e9-02eb-4065-abd7-44d8efc9ecd9/destination-6766918a0808f33917072958.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/adhq-well",
+    "alt": {
+      "ar": "بئر عذق بين النخيل في بستان المستظل",
+      "en": "Adhq Well among the palms of Al-Mustazil garden"
+    }
+  },
+  "quba-walkway": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/534ae112-7b41-426d-a6d7-8bfcdb956346/destination-676691820808f3391707290d.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/jaddat-quba",
+    "alt": {
+      "ar": "جادة قباء بأرضيتها المرصوفة ونخيلها",
+      "en": "Jaddat Quba with its paving and palms"
+    }
+  },
+  "al-awsiyah-reserve": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/6a3ea42f-f140-44a9-bd10-b524a2d05a1e/destination-676691820808f33917072910.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/al-awsiyah-reserve",
+    "alt": {
+      "ar": "لوحة محمية الأوسية بين النخيل",
+      "en": "The Al-Awsiyah Reserve sign among palms"
+    }
+  },
+  "awali-al-madinah-farms": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/474ecd3e-5bcb-49dd-bfd4-7593b98f7795/destination-676691820808f33917072911.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/awali-al-madinah-farms",
+    "alt": {
+      "ar": "جدول ماء بين النخيل في مزارع عالية المدينة",
+      "en": "A stream among the palms of the Awali farms"
+    }
+  },
+  "al-matal-al-aziziyah": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/298784b2-0868-4def-b444-3d6263dea74c/destination-68f72e983817e7b7b1034ee8.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/al-matal-al-aziziyah",
+    "alt": {
+      "ar": "مطل العزيزية عند الغروب",
+      "en": "Al-Aziziyah lookout at sunset"
+    }
+  },
+  "prince-mohammed-park": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/831648db-21a8-4ae8-8d94-d14241272bed/destination-6766918b0808f33917072965.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/prince-mohammed-bin-abdulaziz-park",
+    "alt": {
+      "ar": "نافورة ونخيل في حديقة الأمير محمد بن عبدالعزيز والجبال خلفها",
+      "en": "A fountain and palms in Prince Mohammed bin Abdulaziz Park, mountains behind"
+    }
+  },
+  "palm-oasis": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/17ac6b73-9d0e-4216-8cd7-5f837f53378a/sep-7-3.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/palm-oasis",
+    "alt": {
+      "ar": "ممر بين النخيل في واحة النخيل",
+      "en": "A path among the palms of the Palm Oasis"
+    }
+  },
+  "king-fahd-park--g2": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/d316687d-2f68-4a1f-aa51-a2d51d8ed6af/destination-676691820808f3391707290e.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/king-fahd-park",
+    "alt": {
+      "ar": "حديقة الملك فهد من الأعلى والجبال في الأفق",
+      "en": "King Fahd Park from above, mountains on the horizon"
+    }
+  },
+  "dar-al-qalam": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/b57399b6-15c3-45e6-991e-5ce71557bd20/sep-6-4.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/prince-mohammed-bin-salman-global-center-for-arabic-calligraphy",
+    "alt": {
+      "ar": "واجهة دار القلم بأقواسها",
+      "en": "The arched frontage of Dar Al-Qalam"
+    }
+  },
+  "dhat-nakhl-museum": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/bd2add51-fb8a-461b-b19e-07029bebc48d/wafi-03.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/dhat-nakhl-museum",
+    "alt": {
+      "ar": "قاعة عرض في متحف ذات نخل",
+      "en": "A gallery in Dhat Nakhl Museum"
+    }
+  },
+  "hijrah-exhibition": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/495cee55-1d8e-4cb9-b09e-9917969d78f9/sep-6-1.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/hijrah-exhibition-in-the-footsteps-of-the-messenger",
+    "alt": {
+      "ar": "مدخل معرض الهجرة",
+      "en": "The entrance of the Hijrah exhibition"
+    }
+  },
+  "museum-prophets-biography--g2": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/1dd773c2-fec7-4b64-b4a0-5f01b2e452cc/destination-676691840808f33917072924.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/museum-of-the-prophet-s-biography",
+    "alt": {
+      "ar": "قاعة عرض مضاءة في متحف السيرة النبوية",
+      "en": "A lit gallery in the Museum of the Prophet's Biography"
+    }
+  },
+  "dar-al-madinah-museum--g2": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/cf00072e-d4f0-48e9-a6b8-4b22e0050f6d/destination-676691800808f33917072902.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/dar-al-madinah-museum",
+    "alt": {
+      "ar": "مجسم داخل متحف دار المدينة",
+      "en": "A model inside Dar Al-Madinah Museum"
+    }
+  },
+  "madinah-arts-center--g2": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/b6bcc613-0a74-41f8-ade2-bd926cc2f4d7/destination-676691810808f33917072906.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/madinah-arts-center",
+    "alt": {
+      "ar": "مبنى مركز المدينة للفنون والجبال خلفه",
+      "en": "The Madinah Arts Center building with mountains behind"
+    }
+  },
+  "suwaiqa-market": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/5758d4a3-99a7-4228-8e92-b0c2099d8ccd/destination-676691840808f33917072922.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/suwayqah-market",
+    "alt": {
+      "ar": "ممر حجري مسقوف في سويقة",
+      "en": "A roofed stone passage at Suwaiqa"
+    }
+  },
+  "tabbakha-market": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/4aacfba0-cfbc-4396-be44-da2a87e2e23c/destination-676691820808f3391707290f.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/at-tabbakhah-market",
+    "alt": {
+      "ar": "بوابة سوق الطباخة الحجرية",
+      "en": "The stone gateway of Al-Tabbakha market"
+    }
+  },
+  "al-noor-mall": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/6bc7ddaf-cb20-405e-83be-53653aaf9073/destination-676691870808f3391707293a.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/al-noor-mall",
+    "alt": {
+      "ar": "الممر الداخلي في النور مول",
+      "en": "The inner arcade of Al-Noor Mall"
+    }
+  },
+  "al-rashid-mega-mall--g2": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/e93fa3a8-6fb2-4880-b158-459f20511220/destination-676691870808f3391707293b.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/al-rashid-mega-mall",
+    "alt": {
+      "ar": "نخيل تحت السقف الزجاجي في الراشد مول",
+      "en": "Palms under the glass roof of Al-Rashid Mall"
+    }
+  },
+  "dar-basma": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/4cb3a5d8-e93c-4b87-bf49-15b1e2e2abfb/wafi-25.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/dar-basma",
+    "alt": {
+      "ar": "صالة دار بسمة بأقواسها الحجرية",
+      "en": "Dar Basma's dining room with its stone arches"
+    }
+  },
+  "tomah-mahzur": {
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/b1bf7a6f-e6b8-4631-b7b9-c60b5078794a/wafi-23.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/to-mah",
+    "alt": {
+      "ar": "سفرة مدينية في طُعمة",
+      "en": "A Madani spread at To'mah"
+    }
+  },
+  "tomah-mahzur--g2": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/263600_1774536679_a164a6d7-ad3d-4e71-ba30-248eb4ed61d1.jpg",
+    "page": "https://toama.foodics.online/menu/-180693",
+    "alt": {
+      "ar": "صينية مقبلات مدينية من طُعمة",
+      "en": "A tray of Madani starters from To'mah"
+    },
+    "author": "To'mah"
+  },
+  "tomah-mahzur--g3": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/263600_1753016561_9f6f98f1-2dfd-48a4-af2b-53bb4fcd7f48.jpg",
+    "page": "https://toama.foodics.online/menu/-180693",
+    "alt": {
+      "ar": "فطور مديني من طُعمة",
+      "en": "A Madani breakfast from To'mah"
+    },
+    "author": "To'mah"
+  },
+  "tomah-mahzur--g4": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/263600_1772560177_a136a1f8-f255-4c24-b181-70edc7181705.jpg",
+    "page": "https://toama.foodics.online/menu/-180693",
+    "alt": {
+      "ar": "طبق فول من طُعمة",
+      "en": "A dish of foul from To'mah"
+    },
+    "author": "To'mah"
+  },
+  "tomah-madani-table": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://foodics-console-production.s3.eu-west-1.amazonaws.com/images/263600_1774536748_a164a740-4dcc-4f52-88a7-5670ed17e31c.jpg",
+    "page": "https://toama.foodics.online/menu/-180693",
+    "alt": {
+      "ar": "صينية مدينية بأطباقها الصغيرة والخبز",
+      "en": "A Madani tray of small dishes and bread"
+    },
+    "author": "To'mah"
+  },
+  "zaman-jaddi": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://cdn.finedinemenu.com/YTjiaORdg/b05fd7cb-d6ad-4f85-9bb5-4ec98001eaf3.jpeg",
+    "page": "https://qr.finedinemenu.com/zaman-jadi-restaurant/menu/66cd6542073ef582e728e210",
+    "alt": {
+      "ar": "طبق من زمان جدي",
+      "en": "A dish from Zaman Jaddi"
+    },
+    "author": "Zaman Jaddi"
+  },
+  "zaman-jaddi--g2": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://cdn.finedinemenu.com/YTjiaORdg/bb30edee-e51f-409c-bdc2-0b4f14af561a.jpeg",
+    "page": "https://qr.finedinemenu.com/zaman-jadi-restaurant/menu/66cd6542073ef582e728e210",
+    "alt": {
+      "ar": "حلى من زمان جدي",
+      "en": "A dessert from Zaman Jaddi"
+    },
+    "author": "Zaman Jaddi"
+  },
+  "zaman-jaddi--g3": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://cdn.finedinemenu.com/YTjiaORdg/b2ec2610-c81d-4c0e-befe-23f6dfbd2695.jpeg",
+    "page": "https://qr.finedinemenu.com/zaman-jadi-restaurant/menu/66cd6542073ef582e728e210",
+    "alt": {
+      "ar": "تبولة من زمان جدي",
+      "en": "Tabbouleh from Zaman Jaddi"
+    },
+    "author": "Zaman Jaddi"
+  },
+  "zaman-jaddi--g4": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://cdn.finedinemenu.com/YTjiaORdg/e3f09fe6-5557-4e9e-a82e-4adab5395c4b.jpeg",
+    "page": "https://qr.finedinemenu.com/zaman-jadi-restaurant/menu/66cd6542073ef582e728e210",
+    "alt": {
+      "ar": "مشروب من زمان جدي",
+      "en": "A drink from Zaman Jaddi"
+    },
+    "author": "Zaman Jaddi"
+  },
+  "chef-burak": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://cdn.finedinemenu.com/u0R8raoN-/c92ce272-e3e9-4f75-85de-646b06c26598.jpeg",
+    "page": "https://qr.finedinemenu.com/chef-burak-gurme-madinah/menu/67f130f994076fc6b5b21217",
+    "alt": {
+      "ar": "ريش لحم مشوية من شيف بوراك",
+      "en": "Grilled lamb chops from Chef Burak"
+    },
+    "author": "Chef Burak Gurme"
+  },
+  "chef-burak--g2": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://cdn.finedinemenu.com/u0R8raoN-/7bcdca13-4ae5-4f99-a670-1e7d72c682a2.jpeg",
+    "page": "https://qr.finedinemenu.com/chef-burak-gurme-madinah/menu/67f130f994076fc6b5b21217",
+    "alt": {
+      "ar": "طبق بيلاف باللحم من شيف بوراك",
+      "en": "A meat pilaf from Chef Burak"
+    },
+    "author": "Chef Burak Gurme"
+  },
+  "chef-burak--g3": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://cdn.finedinemenu.com/u0R8raoN-/2994bb8d-818c-428d-bf8b-e8246edfe390.jpeg",
+    "page": "https://qr.finedinemenu.com/chef-burak-gurme-madinah/menu/67f130f994076fc6b5b21217",
+    "alt": {
+      "ar": "مقبلات تركية من شيف بوراك",
+      "en": "Turkish starters from Chef Burak"
+    },
+    "author": "Chef Burak Gurme"
+  },
+  "chef-burak--g4": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://cdn.finedinemenu.com/u0R8raoN-/150ede1b-e8ba-4f07-b27b-68c670cf145e.jpeg",
+    "page": "https://qr.finedinemenu.com/chef-burak-gurme-madinah/menu/67f130f994076fc6b5b21217",
+    "alt": {
+      "ar": "كنافة من شيف بوراك",
+      "en": "Künefe from Chef Burak"
+    },
+    "author": "Chef Burak Gurme"
+  },
+  "rif-abu-asid": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://abuosaid.com/wp-content/themes/abuosaid/assets/spread.jpg",
+    "page": "https://abuosaid.com",
+    "alt": {
+      "ar": "أطباق ريف أبو أسيد",
+      "en": "Dishes at Rif Abu Asid"
+    },
+    "author": "Abu Asid"
+  },
+  "rif-abu-asid--g2": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://abuosaid.com/wp-content/themes/abuosaid/assets/grill.jpg",
+    "page": "https://abuosaid.com",
+    "alt": {
+      "ar": "مشويات من ريف أبو أسيد",
+      "en": "Grills from Rif Abu Asid"
+    },
+    "author": "Abu Asid"
+  },
+  "rif-abu-asid--g3": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://abuosaid.com/wp-content/themes/abuosaid/assets/hero.jpg",
+    "page": "https://abuosaid.com",
+    "alt": {
+      "ar": "طبق دجاج من ريف أبو أسيد",
+      "en": "A chicken dish from Rif Abu Asid"
+    },
+    "author": "Abu Asid"
+  },
+  "rif-abu-asid--g4": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://abuosaid.com/wp-content/themes/abuosaid/assets/table.jpg",
+    "page": "https://abuosaid.com",
+    "alt": {
+      "ar": "سفرة من ريف أبو أسيد",
+      "en": "A spread at Rif Abu Asid"
+    },
+    "author": "Abu Asid"
+  },
+  "mild": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://mildsaudi.com/wp-content/uploads/2026/03/file_0000000091b871f498e78e2fadce90c7.webp",
+    "page": "https://mildsaudi.com/",
+    "alt": {
+      "ar": "بيتزا من مايلد",
+      "en": "A pizza at Mild"
+    },
+    "author": "Mild"
+  },
+  "coffematics": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://cdn.files.salla.network/homepage/1101301062/ac14c96c-ae6e-478d-b666-0bf47c713301-standard.webp",
+    "page": "https://coffematics.com/ar",
+    "alt": {
+      "ar": "طحن البن في كوفيماتكس",
+      "en": "Grinding coffee at Coffematics"
+    },
+    "author": "Coffematics"
+  },
+  "coffematics--g2": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://cdn.files.salla.network/homepage/1101301062/f49d6733-4ee6-47d5-b5ea-6a740a9ea688-standard.webp",
+    "page": "https://coffematics.com/ar",
+    "alt": {
+      "ar": "استخلاص إسبريسو في كوفيماتكس",
+      "en": "An espresso shot at Coffematics"
+    },
+    "author": "Coffematics"
+  },
+  "namq-cafe": {
+    "provider": "venue",
+    "providerName": "Official venue photo",
+    "license": "Official marketing photo (used with credit)",
+    "original": "https://images.taker.io/namqcaffee/1702469891_BMVU2h.jpg",
+    "page": "https://www.namqcafe.com/",
+    "alt": {
+      "ar": "معجنات من نمق",
+      "en": "Pastries at Namq"
+    },
+    "author": "Namq Cafe"
   }
 }
