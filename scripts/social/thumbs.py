@@ -18,7 +18,7 @@ for v in vids:
         req = urllib.request.Request(q, headers={'User-Agent': 'uns-guide-oembed/1.0'})
         d = json.load(urllib.request.urlopen(req, timeout=20))
         if not d.get('thumbnail_url'):
-            raise ValueError('no thumbnail')
+            raise ValueError('no thumbnail; keys=' + ','.join(sorted(d)) + ' ' + json.dumps(d)[:300])
         out[vid] = {'place': v['place'], 'url': v['url'], 'thumbnail_url': d['thumbnail_url'],
                     'thumbnail_width': d.get('thumbnail_width'), 'thumbnail_height': d.get('thumbnail_height'),
                     'author_name': d.get('author_name'), 'title': (d.get('title') or '')[:200],
