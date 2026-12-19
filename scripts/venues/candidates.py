@@ -52,13 +52,13 @@ def main():
     os.makedirs('out/sheets', exist_ok=True)
     index = {}
     for pid, s in src.items():
-        cands = []  # (image url, page it was found on)
+        cands = [(u, s.get('page', u)) for u in s.get('img', [])]  # (image url, page it was found on); known images first
         for page in s.get('web', []):
             try:
                 raw, final = get(page)
                 html = raw.decode('utf8', 'replace')
                 cands += [(u, final) for u in imgs_in(html, final)]
-                for link in links_in(html, final):
+                for link in (links_in(html, final) if s.get('follow', True) else []):
                     try:
                         r2, f2 = get(link)
                         cands += [(u, f2) for u in imgs_in(r2.decode('utf8', 'replace'), f2)]

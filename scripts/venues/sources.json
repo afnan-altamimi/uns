@@ -1,7 +1,367 @@
 {
- "pino-mahzur": {"web": ["https://hungerstation.com/sa-en/restaurant/al-madinah-al-munawwarah/al-ranonaa/144742"]},
- "else-mahzur": {"web": ["https://hungerstation.com/sa-ar/qc/34613/else/branch/al-madinah-al-munawwarah~as-sad~63990"]},
- "woktime": {"web": ["https://hungerstation.com/sa-ar/restaurant/al-madinah-al-munawwarah/al-qiblatain/4913"]},
- "mahmood-kebab": {"web": ["https://hungerstation.com/sa-ar/restaurant/al-madinah-al-munawwarah/al-suqya/137289"]},
- "tomah-mahzur": {"web": ["https://hungerstation.com/sa-ar/restaurant/%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9/%D8%B7%D9%8A%D8%A8%D8%A9/107818"]}
+ "al-hayy-mughaisilah": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/al-mughaisilah-al-hayy-project"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/al-mughaisilah-al-hayy-project",
+  "follow": false
+ },
+ "maqsad-quba": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/maqsad-quba"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/maqsad-quba",
+  "follow": false
+ },
+ "milaf-oasis": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/milaf-oasis"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/cd363108-9927-41f0-9b6e-3002313f2843/sep-7-1.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/milaf-oasis",
+  "follow": false
+ },
+ "jabal-ayr": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/mount-ayr"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/mount-ayr",
+  "follow": false
+ },
+ "uhud-viewpoint": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/mount-uhud",
+   "https://webook.com/en/sa/mad/experience/experiences/jabal-uhud-experience-2627"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/282a92fe-8b24-483e-9901-d346dc2ddbaf/destination-676691800808f33917072901.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/mount-uhud",
+  "follow": false
+ },
+ "al-mustazil-garden": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/adhq-well",
+   "http://www.ethqwell.com/"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/416db2e9-02eb-4065-abd7-44d8efc9ecd9/destination-6766918a0808f33917072958.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/adhq-well",
+  "follow": false
+ },
+ "quba-walkway": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/jaddat-quba",
+   "https://visitmadinahsa.com/ar/destinations/darb-quba"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/jaddat-quba",
+  "follow": false
+ },
+ "al-awsiyah-reserve": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/al-awsiyah-reserve"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/6a3ea42f-f140-44a9-bd10-b524a2d05a1e/destination-676691820808f33917072910.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/al-awsiyah-reserve",
+  "follow": false
+ },
+ "awali-al-madinah-farms": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/awali-al-madinah-farms"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/474ecd3e-5bcb-49dd-bfd4-7593b98f7795/destination-676691820808f33917072911.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/awali-al-madinah-farms",
+  "follow": false
+ },
+ "al-matal-al-aziziyah": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/al-matal-al-aziziyah"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/298784b2-0868-4def-b444-3d6263dea74c/destination-68f72e983817e7b7b1034ee8.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/al-matal-al-aziziyah",
+  "follow": false
+ },
+ "prince-mohammed-park": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/prince-mohammed-bin-abdulaziz-park"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/831648db-21a8-4ae8-8d94-d14241272bed/destination-6766918b0808f33917072965.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/prince-mohammed-bin-abdulaziz-park",
+  "follow": false
+ },
+ "palm-oasis": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/palm-oasis"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/17ac6b73-9d0e-4216-8cd7-5f837f53378a/sep-7-3.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/palm-oasis",
+  "follow": false
+ },
+ "king-fahd-park": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/king-fahd-park"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/king-fahd-park",
+  "follow": false
+ },
+ "dar-al-qalam": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/prince-mohammed-bin-salman-global-center-for-arabic-calligraphy",
+   "https://webook.com/ar/experiences/the-prince-mohammed-bin-salman-global-center-for-arabic-calligraphy-museum-1"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/b57399b6-15c3-45e6-991e-5ce71557bd20/sep-6-4.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/prince-mohammed-bin-salman-global-center-for-arabic-calligraphy",
+  "follow": false
+ },
+ "dhat-nakhl-museum": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/dhat-nakhl-museum"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/bd2add51-fb8a-461b-b19e-07029bebc48d/wafi-03.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/dhat-nakhl-museum",
+  "follow": false
+ },
+ "hijrah-exhibition": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/hijrah-exhibition-in-the-footsteps-of-the-messenger",
+   "https://www.ithra.com/ar/special-programs/hijrah-exhibit"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/495cee55-1d8e-4cb9-b09e-9917969d78f9/sep-6-1.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/hijrah-exhibition-in-the-footsteps-of-the-messenger",
+  "follow": false
+ },
+ "tomah-mahzur": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/to-mah",
+   "https://toama.foodics.online/menu/-180693",
+   "https://tomah.netlify.app/"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/b1bf7a6f-e6b8-4631-b7b9-c60b5078794a/wafi-23.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/to-mah",
+  "follow": false
+ },
+ "city-sightseeing-madinah": {
+  "web": [
+   "https://www.csmadinah.com/"
+  ],
+  "follow": false
+ },
+ "museum-prophets-biography": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/museum-of-the-prophet-s-biography"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/museum-of-the-prophet-s-biography",
+  "follow": false
+ },
+ "dar-al-madinah-museum": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/dar-al-madinah-museum"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/dar-al-madinah-museum",
+  "follow": false
+ },
+ "madinah-arts-center": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/madinah-arts-center"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/madinah-arts-center",
+  "follow": false
+ },
+ "suwaiqa-market": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/suwayqah-market",
+   "https://linktr.ee/swaigah"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/5758d4a3-99a7-4228-8e92-b0c2099d8ccd/destination-676691840808f33917072922.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/suwayqah-market",
+  "follow": false
+ },
+ "tabbakha-market": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/at-tabbakhah-market"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/4aacfba0-cfbc-4396-be44-da2a87e2e23c/destination-676691820808f3391707290f.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/at-tabbakhah-market",
+  "follow": false
+ },
+ "al-urubah-boulevard": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/al-urubah-boulevard"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/f85fa63c-facb-48fe-92f4-4aa8af95b0ae/destination-6766918b0808f33917072966.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/al-urubah-boulevard",
+  "follow": false
+ },
+ "al-noor-mall": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/al-noor-mall"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/al-noor-mall",
+  "follow": false
+ },
+ "al-rashid-mega-mall": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/al-rashid-mega-mall"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/al-rashid-mega-mall",
+  "follow": false
+ },
+ "quba-market": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/quba-boulevard"
+  ],
+  "img": [],
+  "page": "https://visitmadinahsa.com/ar/destinations/quba-boulevard",
+  "follow": false
+ },
+ "dar-basma": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/dar-basma"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/4cb3a5d8-e93c-4b87-bf49-15b1e2e2abfb/wafi-25.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/dar-basma",
+  "follow": false
+ },
+ "into-sushi": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/into-sushi",
+   "https://qr.finedinemenu.com/into-sushi"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/096c9445-06a4-475c-a247-0a7638fbbb63/wafi-24.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/into-sushi",
+  "follow": false
+ },
+ "taqmira": {
+  "web": [
+   "https://visitmadinahsa.com/ar/destinations/tagmeerah"
+  ],
+  "img": [
+   "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/993e0aaa-f744-4bf1-9e1b-caaffdec0321/wafi-26.webp"
+  ],
+  "page": "https://visitmadinahsa.com/ar/destinations/tagmeerah",
+  "follow": false
+ },
+ "zaman-jaddi": {
+  "web": [
+   "https://qr.finedinemenu.com/zaman-jadi-restaurant/menu/66cd6542073ef582e728e210",
+   "https://visitsaudi.com/en/madinah/attractions/zaman-jaddi"
+  ],
+  "follow": false
+ },
+ "memaz": {
+  "web": [
+   "https://qr.finedinemenu.com/memaz"
+  ],
+  "follow": false
+ },
+ "chef-burak": {
+  "web": [
+   "https://qr.finedinemenu.com/chef-burak-gurme-madinah/menu/67f130f994076fc6b5b21217"
+  ],
+  "follow": false
+ },
+ "rif-abu-asid": {
+  "web": [
+   "https://abuosaid.com",
+   "https://menuhat.online/onlineOrdering/abo-asyd?qr=3366"
+  ],
+  "follow": false
+ },
+ "mild": {
+  "web": [
+   "https://www.mildsaudi.com/"
+  ],
+  "follow": true
+ },
+ "coffematics": {
+  "web": [
+   "https://coffematics.com/"
+  ],
+  "follow": false
+ },
+ "tols-coffee": {
+  "web": [
+   "https://tols.sa"
+  ],
+  "follow": false
+ },
+ "bloom-roastery": {
+  "web": [
+   "http://www.br.sa.com/",
+   "https://salla.sa/bloom_store"
+  ],
+  "follow": false
+ },
+ "namq-cafe": {
+  "web": [
+   "https://www.namqcafe.com/",
+   "https://linktr.ee/namq.cafe"
+  ],
+  "follow": true
+ },
+ "raslania": {
+  "web": [
+   "https://raslania.sa/"
+  ],
+  "follow": false
+ },
+ "44x-specialty-coffee": {
+  "web": [
+   "https://linktr.ee/coffee44X"
+  ],
+  "follow": true
+ },
+ "al-mirbad-farm": {
+  "web": [
+   "https://visitsaudi.com/en/madinah/attractions/al-marbad-farm"
+  ],
+  "follow": false
+ },
+ "al-hayy-visitsaudi": {
+  "web": [
+   "https://visitsaudi.com/en/madinah/attractions/alhayy"
+  ],
+  "follow": false
+ }
 }
