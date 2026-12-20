@@ -1,0 +1,370 @@
+{
+ "base": "https://afnan-altamimi.github.io/uns/",
+ "when": "2026-12-20T20:50:35.352Z",
+ "runs": {
+  "android-chromium": {
+   "pages": {
+    "home": {
+     "wallLoadMs": 241,
+     "ttfb": 1,
+     "domContentLoaded": 239,
+     "load": 239,
+     "fcp": 164,
+     "lcp": 164,
+     "cls": 0.025,
+     "longTasks": 0,
+     "longTaskMs": 0,
+     "kbTotal": 1243,
+     "kbJs": 143,
+     "kbImg": 800,
+     "kbFont": 224,
+     "requests": 38,
+     "imagesInView": 0,
+     "imagesInViewLoaded": 0,
+     "heapMB": 9.5,
+     "domNodes": 503,
+     "cdp": {
+      "jsHeapMB": 4.6,
+      "nodes": 1324
+     }
+    },
+    "discover": {
+     "wallLoadMs": 585,
+     "ttfb": 61,
+     "domContentLoaded": 422,
+     "load": 582,
+     "fcp": 296,
+     "lcp": 296,
+     "cls": 0,
+     "longTasks": 0,
+     "longTaskMs": 0,
+     "kbTotal": 1159,
+     "kbJs": 7,
+     "kbImg": 890,
+     "kbFont": 224,
+     "requests": 33,
+     "imagesInView": 7,
+     "imagesInViewLoaded": 7,
+     "heapMB": 9.5,
+     "domNodes": 1237,
+     "cdp": {
+      "jsHeapMB": 5.4,
+      "nodes": 2856
+     }
+    },
+    "map": {
+     "wallLoadMs": 328,
+     "ttfb": 61,
+     "domContentLoaded": 317,
+     "load": 326,
+     "fcp": 224,
+     "lcp": 224,
+     "cls": 0.004,
+     "longTasks": 9,
+     "longTaskMs": 1126,
+     "kbTotal": 1490,
+     "kbJs": 463,
+     "kbImg": 751,
+     "kbFont": 224,
+     "requests": 55,
+     "imagesInView": 1,
+     "imagesInViewLoaded": 1,
+     "heapMB": 9.5,
+     "domNodes": 1120,
+     "cdp": {
+      "jsHeapMB": 14.1,
+      "nodes": 3591
+     }
+    },
+    "place": {
+     "wallLoadMs": 332,
+     "ttfb": 61,
+     "domContentLoaded": 302,
+     "load": 330,
+     "fcp": 308,
+     "lcp": 352,
+     "cls": 0,
+     "longTasks": 0,
+     "longTaskMs": 0,
+     "kbTotal": 529,
+     "kbJs": 3,
+     "kbImg": 287,
+     "kbFont": 224,
+     "requests": 20,
+     "imagesInView": 1,
+     "imagesInViewLoaded": 1,
+     "heapMB": 9.5,
+     "domNodes": 346,
+     "cdp": {
+      "jsHeapMB": 12.3,
+      "nodes": 4051
+     }
+    },
+    "visit": {
+     "wallLoadMs": 161,
+     "ttfb": 61,
+     "domContentLoaded": 159,
+     "load": 160,
+     "fcp": 156,
+     "lcp": 156,
+     "cls": 0,
+     "longTasks": 0,
+     "longTaskMs": 0,
+     "kbTotal": 253,
+     "kbJs": 5,
+     "kbImg": 0,
+     "kbFont": 224,
+     "requests": 16,
+     "imagesInView": 0,
+     "imagesInViewLoaded": 0,
+     "heapMB": 9.5,
+     "domNodes": 463,
+     "cdp": {
+      "jsHeapMB": 13,
+      "nodes": 4835
+     }
+    }
+   },
+   "cold": {
+    "home": {
+     "wallLoadMs": 1368,
+     "ttfb": 117,
+     "domContentLoaded": 545,
+     "load": 1366,
+     "fcp": 408,
+     "lcp": 892,
+     "cls": 0.025,
+     "longTasks": 2,
+     "longTaskMs": 186,
+     "kbTotal": 1281,
+     "kbJs": 146,
+     "kbImg": 805,
+     "kbFont": 226,
+     "requests": 38,
+     "imagesInView": 0,
+     "imagesInViewLoaded": 0,
+     "heapMB": 9.5,
+     "domNodes": 503
+    }
+   },
+   "scrollDiscover": {
+    "frames": 225,
+    "fps": 60,
+    "p95": 16.8,
+    "over33": 0
+   },
+   "scrollPlain": {
+    "frames": 188,
+    "fps": 60,
+    "p95": 16.8,
+    "over33": 0
+   },
+   "heroHeightScreens": 2.5,
+   "scrollHome": {
+    "frames": 210,
+    "fps": 53.4,
+    "p95": 33.4,
+    "over33": 7
+   },
+   "heroMode": "ready",
+   "heapAfterHomeScroll": {
+    "jsHeapMB": 6.4,
+    "nodes": 667
+   },
+   "tap": {
+    "saveOnCard": 44,
+    "searchBox": 44,
+    "mapSearch": 41,
+    "mapChip": 188
+   },
+   "mapReady": true,
+   "nav": {
+    "discover/→map/": {
+     "domContentLoadedMs": 355,
+     "loadMs": 355
+    },
+    "map/→visit/": {
+     "domContentLoadedMs": 545,
+     "loadMs": 545
+    },
+    "visit/→discover/": {
+     "domContentLoadedMs": 290,
+     "loadMs": 290
+    }
+   }
+  },
+  "iphone-webkit": {
+   "pages": {
+    "home": {
+     "wallLoadMs": 242,
+     "ttfb": 19,
+     "domContentLoaded": 240,
+     "load": 240,
+     "fcp": 55,
+     "lcp": 418,
+     "cls": 0,
+     "longTasks": 0,
+     "longTaskMs": 0,
+     "kbTotal": 93,
+     "kbJs": 0,
+     "kbImg": 0,
+     "kbFont": 0,
+     "requests": 19,
+     "imagesInView": 0,
+     "imagesInViewLoaded": 0,
+     "heapMB": null,
+     "domNodes": 503,
+     "cdp": null
+    },
+    "discover": {
+     "wallLoadMs": 186,
+     "ttfb": 18,
+     "domContentLoaded": 183,
+     "load": 183,
+     "fcp": 109,
+     "lcp": 260,
+     "cls": 0,
+     "longTasks": 0,
+     "longTaskMs": 0,
+     "kbTotal": 193,
+     "kbJs": 4,
+     "kbImg": 157,
+     "kbFont": 0,
+     "requests": 18,
+     "imagesInView": 7,
+     "imagesInViewLoaded": 3,
+     "heapMB": null,
+     "domNodes": 1237,
+     "cdp": null
+    },
+    "map": {
+     "wallLoadMs": 148,
+     "ttfb": 18,
+     "domContentLoaded": 105,
+     "load": 142,
+     "fcp": 64,
+     "lcp": 741,
+     "cls": 0,
+     "longTasks": 0,
+     "longTaskMs": 0,
+     "kbTotal": 506,
+     "kbJs": 459,
+     "kbImg": 0,
+     "kbFont": 0,
+     "requests": 30,
+     "imagesInView": 0,
+     "imagesInViewLoaded": 0,
+     "heapMB": null,
+     "domNodes": 1120,
+     "cdp": null
+    },
+    "place": {
+     "wallLoadMs": 115,
+     "ttfb": 19,
+     "domContentLoaded": 68,
+     "load": 108,
+     "fcp": 93,
+     "lcp": 156,
+     "cls": 0,
+     "longTasks": 0,
+     "longTaskMs": 0,
+     "kbTotal": 96,
+     "kbJs": 0,
+     "kbImg": 87,
+     "kbFont": 0,
+     "requests": 11,
+     "imagesInView": 1,
+     "imagesInViewLoaded": 1,
+     "heapMB": null,
+     "domNodes": 346,
+     "cdp": null
+    },
+    "visit": {
+     "wallLoadMs": 56,
+     "ttfb": 18,
+     "domContentLoaded": 51,
+     "load": 51,
+     "fcp": 40,
+     "lcp": 40,
+     "cls": 0,
+     "longTasks": 0,
+     "longTaskMs": 0,
+     "kbTotal": 18,
+     "kbJs": 2,
+     "kbImg": 0,
+     "kbFont": 0,
+     "requests": 11,
+     "imagesInView": 0,
+     "imagesInViewLoaded": 0,
+     "heapMB": null,
+     "domNodes": 463,
+     "cdp": null
+    }
+   },
+   "cold": {
+    "home": {
+     "wallLoadMs": 545,
+     "ttfb": 82,
+     "domContentLoaded": 539,
+     "load": 539,
+     "fcp": 220,
+     "lcp": 907,
+     "cls": 0,
+     "longTasks": 0,
+     "longTaskMs": 0,
+     "kbTotal": 515,
+     "kbJs": 146,
+     "kbImg": 39,
+     "kbFont": 227,
+     "requests": 25,
+     "imagesInView": 0,
+     "imagesInViewLoaded": 0,
+     "heapMB": null,
+     "domNodes": 503
+    }
+   },
+   "scrollDiscover": {
+    "frames": 183,
+    "fps": 45.8,
+    "p95": 26,
+    "over33": 3
+   },
+   "scrollPlain": {
+    "frames": 196,
+    "fps": 48.9,
+    "p95": 23,
+    "over33": 0
+   },
+   "heroHeightScreens": 2.5,
+   "scrollHome": {
+    "frames": 56,
+    "fps": 11.3,
+    "p95": 139,
+    "over33": 56
+   },
+   "heroMode": "still",
+   "heapAfterHomeScroll": null,
+   "tap": {
+    "saveOnCard": 30,
+    "searchBox": 34,
+    "mapSearch": 81,
+    "mapChip": 112
+   },
+   "mapReady": true,
+   "nav": {
+    "discover/→map/": {
+     "domContentLoadedMs": 170,
+     "loadMs": 170
+    },
+    "map/→visit/": {
+     "domContentLoadedMs": 202,
+     "loadMs": 202
+    },
+    "visit/→discover/": {
+     "domContentLoadedMs": 136,
+     "loadMs": 136
+    }
+   }
+  }
+ }
+}
