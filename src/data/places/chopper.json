@@ -28,12 +28,12 @@
   "lng": 39.593716,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مطعم لحوم مدخّنة وبرغر في ممشى الهجرة: بريسكت، أضلاع تكساس، وبرغر أنغوس مزدوج.",
-    "en": "A smoked-meat and burger house on the Hijrah Walkway: brisket, Texas ribs and a double Angus burger."
+    "ar": "لحوم مدخّنة وبرغر على ممشى الهجرة: بريسكت وأضلاع تكساس.",
+    "en": "Smoked meats and burgers on the Hijrah Walkway: brisket and Texas ribs."
   },
   "why": {
-    "ar": "أفضل خيار للبرغر واللحوم المدخّنة بحسب المراجعات، بأسعار يصفها الرواد بالمعقولة وجلسات عائلية.",
-    "en": "The pick for burgers and smoked meat by reviews, at prices reviewers call fair, with family seating."
+    "ar": "بريسكت مدخن ببطء، وبرغر أنغوس مزدوج، وبطاطس سميكة. وجبة دسمة بأسعار معقولة، وجلسات للعائلات.",
+    "en": "Slow-smoked brisket, a double Angus burger and thick-cut fries. A hearty meal at a fair price, with family seating."
   },
   "sources": [
     {
@@ -56,12 +56,8 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "جلسات عائلية ومنفصلة؛ يزدحم بعد المغرب والعشاء.",
-    "en": "Family and separate seating; busy after Maghrib and Isha."
-  },
   "bestTime": {
-    "ar": "قبل المغرب لتسبق الزحام.",
+    "ar": "قبل المغرب، لتسبق الزحام.",
     "en": "Before Maghrib, ahead of the crowd."
   },
   "neighborhood": {

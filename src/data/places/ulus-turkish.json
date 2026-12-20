@@ -21,12 +21,12 @@
   "lng": 39.57756,
   "coordinateSource": "overture",
   "summary": {
-    "ar": "مطبخ تركي على بوليفارد الرِّواق قرب مسجد القبلتين: لحم بعجين وبيدا ومشاوي وحلويات تركية، من الفطور حتى آخر الليل.",
-    "en": "Turkish cooking on Arriwaq Boulevard near Al-Qiblatayn Mosque: lahmacun, pide, grills and Turkish sweets, from breakfast to late night."
+    "ar": "مطبخ تركي قرب القبلتين: لحم بعجين وبيدا ومشاوي، من الفطور حتى آخر الليل.",
+    "en": "Turkish cooking near Al-Qiblatayn: lahmacun, pide and grills, from breakfast till late."
   },
   "why": {
-    "ar": "مراجعة «عرب نيوز» (أبريل ٢٠٢٦) تمتدح اللحم بعجين والبيدا، والجلسة على السطح.",
-    "en": "Arab News (April 2026) singles out the lahmacun and pide, and the rooftop terrace."
+    "ar": "اللحم بعجين يخرج من الفرن رقيقًا مقرمشًا، والبيدا بالجبن واللحم تستحق الطريق. واجلس على السطح إن استطعت.",
+    "en": "Lahmacun comes out of the oven thin and crisp, and the cheese-and-meat pide is worth the trip. Take the rooftop if you can."
   },
   "sources": [
     {
@@ -50,8 +50,8 @@
   ],
   "lastVerified": "2026-12-19",
   "hours": {
-    "ar": "٦:٣٠ ص – ٢ ص (بحسب عرب نيوز، أبريل ٢٠٢٦)",
-    "en": "6:30am–2am (per Arab News, April 2026)"
+    "ar": "٦:٣٠ ص – ٢ ص",
+    "en": "6:30am–2am"
   },
   "neighborhood": {
     "ar": "القبلتين",

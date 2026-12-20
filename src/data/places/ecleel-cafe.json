@@ -23,12 +23,12 @@
   "lng": 39.593397,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مقهى ومخبز حلويات خلف النور مول، تشتهر فيه تشيز كيك الفستق بالورد والكيك.",
-    "en": "A café and cake bakery behind Al Noor Mall, best known for its pistachio-rose cheesecake and cakes."
+    "ar": "مقهى ومخبز كيك خلف النور مول، مشهور بتشيز كيك الفستق بالورد.",
+    "en": "A café and cake shop behind Al Noor Mall, known for its pistachio-rose cheesecake."
   },
   "why": {
-    "ar": "لمن يريد حلى جميلًا مع القهوة، أو كيكة لمناسبة صغيرة.",
-    "en": "For a beautiful dessert with your coffee, or a cake for a small occasion."
+    "ar": "حلى جميل مع قهوتك، أو كيكة لمناسبة صغيرة تأخذها معك.",
+    "en": "A beautiful dessert with your coffee, or a cake to take home for a small celebration."
   },
   "sources": [
     {
@@ -48,8 +48,8 @@
     "en": "Late afternoon."
   },
   "hours": {
-    "ar": "٨:٣٠ ص–١٢ ل، والجمعة من ٣:٣٠ م (بحسب Google Maps، ديسمبر ٢٠٢٦)",
-    "en": "8:30am–midnight; Friday from 3:30pm (per Google Maps, December 2026)"
+    "ar": "٨:٣٠ ص – ١٢ منتصف الليل، والجمعة من ٣:٣٠ م",
+    "en": "8:30am–midnight; Fridays from 3:30pm"
   },
   "neighborhood": {
     "ar": "السلام (خلف النور مول)",

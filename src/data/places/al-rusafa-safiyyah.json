@@ -20,12 +20,12 @@
   "lng": 39.6145,
   "coordinateSource": "derived",
   "summary": {
-    "ar": "مطعم مأكولات شرقية بجلسات داخلية وخارجية وقسم للعائلات؛ فرعه في بستان الصافية الأقرب للحرم.",
-    "en": "An Arabic grill restaurant with indoor and outdoor seating and a family section; its As-Safiyyah Park branch is the closest to the Haram."
+    "ar": "مشويات شرقية في بستان الصافية، على بعد خطوات من الحرم.",
+    "en": "Arabic grills in As-Safiyyah Park, a few steps from the Haram."
   },
   "why": {
-    "ar": "غداء أو عشاء في حديقة الصافية نفسها، بعد زيارة المتحف.",
-    "en": "Lunch or dinner inside As-Safiyyah Park itself, after the museum."
+    "ar": "غداء أو عشاء بين أشجار البستان بعد زيارة المتحف، بجلسات داخلية وخارجية وركن للعائلات.",
+    "en": "Lunch or dinner under the garden’s trees after the museum, with indoor and outdoor tables and a family section."
   },
   "sources": [
     {
@@ -48,8 +48,8 @@
   ],
   "lastVerified": "2026-12-19",
   "hours": {
-    "ar": "فرع الصافية: ١ ظ – ١٢ ل (بحسب أسامة جمال)",
-    "en": "As-Safiyyah branch: 1pm–midnight (per Osama Jamal)"
+    "ar": "١ ظ – ١٢ منتصف الليل",
+    "en": "1pm–midnight"
   },
   "neighborhood": {
     "ar": "متحف وبستان الصافية",

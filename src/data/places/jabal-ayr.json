@@ -25,12 +25,12 @@
   "lng": 39.574352,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "جبل جنوب المدينة يُطل على المدينة كلها، وفي قمته مقهى.",
-    "en": "A mountain south of the city with a view over all of Madinah, and a café at the top."
+    "ar": "شاهد المدينة من زاوية مختلفة، حيث تمتد الإطلالة من قمة الجبل إلى أفقها البعيد.",
+    "en": "See Madinah from another angle, the view running from the summit to the far horizon."
   },
   "why": {
-    "ar": "أقوى تجربة إطلالة في المدينة، وجديدة نسبيًا على الزوار. وفي الحديث أن حرم المدينة ما بين عير إلى ثور، فالجبل حدّ الحرم من الجنوب.",
-    "en": "The strongest view experience in Madinah, and fairly new to visitors. In the hadith, the sanctuary of Madinah runs from Ayr to Thawr, so the mountain marks its southern edge."
+    "ar": "جبل الحدّ الجنوبي لحرم المدينة، ومن قمته تنبسط المدينة كلها أمامك. اصعد قبيل المغرب لتشهد الضوء يتبدّل على الحِرار، وفي القمة مقهى يكمل الجلسة.",
+    "en": "The mountain that marks the southern edge of Madinah’s sanctuary, with the whole city laid out below its summit. Go up just before Maghrib to watch the light change over the lava fields; a café at the top keeps you there a little longer."
   },
   "sources": [
     {
@@ -71,16 +71,16 @@
   ],
   "lastVerified": "2026-12-16",
   "bestTime": {
-    "ar": "الشروق أو قبيل المغرب، وتجنّب حرّ الظهيرة صيفًا.",
-    "en": "Sunrise or just before Maghrib; avoid the midday heat in summer."
+    "ar": "الشروق، أو قبيل المغرب.",
+    "en": "Sunrise, or just before Maghrib."
   },
   "duration": {
     "ar": "ساعتان إلى ثلاث مع الطريق",
     "en": "2–3 hours including the drive"
   },
   "visitorAccess": {
-    "ar": "الطريق إلى القمة غير مسفلت وشديد الانحدار؛ يذكر الزوار أنه يحتاج سيارة دفع رباعي وغيارًا منخفضًا في النزول، أو الصعود مشيًا. بعض الرحلات الموسمية تحتاج تسجيلًا مسبقًا لدى المنظم.",
-    "en": "The road to the top is unpaved and steep; visitors say it needs a 4×4 and a low gear on the way down, or you can hike up. Some seasonal trips need registration with the organiser."
+    "ar": "الطريق إلى القمة ترابي شديد الانحدار، يحتاج سيارة دفع رباعي، أو صعودًا على القدمين.",
+    "en": "The track to the top is steep and unpaved: take a 4×4, or walk up."
   },
   "inside": [
     {

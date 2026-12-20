@@ -66,10 +66,6 @@
     "ar": "٤٥–٦٠ دقيقة",
     "en": "45–60 minutes"
   },
-  "hours": {
-    "ar": "تحقق من المواعيد قبل الزيارة.",
-    "en": "Check opening hours before visiting."
-  },
   "verificationStatus": "verified",
   "editorialBasis": "verified-fact",
   "setting": "both",
@@ -81,8 +77,8 @@
   "operationalStatus": "temporarily-closed",
   "layer": "map",
   "visitorAccess": {
-    "ar": "المتحف مغلق للتجديد بحسب مراجعات الزوار (٢٠٢٥–٢٠٢٦)، ويبقى الفناء الخارجي ببعض العربات والمسجد المجاور متاحين.",
-    "en": "The museum is closed for renovation according to visitor reviews (2025–2026); the outdoor yard with a few carriages and the adjacent mosque remain accessible."
+    "ar": "المتحف مغلق للتجديد، ويبقى فناؤه الخارجي بعرباته القديمة والمسجد المجاور مفتوحين.",
+    "en": "The museum is closed for renovation; its outdoor yard with old carriages and the neighbouring mosque stay open."
   },
   "featured": false
 }

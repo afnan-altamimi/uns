@@ -25,12 +25,12 @@
   "lng": 39.668242,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مطعم لحوم وستيك فاخر بملحمة داخل المطعم: واغيو وتوماهوك، وأضلاع غنم، وبرغر تكساس.",
-    "en": "A premium steak and meat restaurant with its own butcher counter: wagyu, tomahawk, lamb ribs and a Texas burger."
+    "ar": "ستيك فاخر وملحمة داخل المطعم: واغيو وتوماهوك وأضلاع غنم.",
+    "en": "Premium steak with its own butcher’s counter: wagyu, tomahawk and lamb ribs."
   },
   "why": {
-    "ar": "عند أهل المدينة هو العنوان الأول للستيك. يختار الضيف قطعته من الملحمة، ويمدح الرواد الواغيو وكرم الحصص.",
-    "en": "For locals it is the first address for steak. Guests pick their cut at the butcher counter, and reviewers praise the wagyu and generous portions."
+    "ar": "تختار قطعتك بنفسك من الملحمة، وتصلك كما تحب. عنوان الستيك الأول في المدينة، لمناسبة أو ضيف تكرمه.",
+    "en": "Choose your own cut at the counter and have it cooked as you like. Madinah’s first address for steak, for an occasion or a guest you want to honour."
   },
   "sources": [
     {
@@ -61,13 +61,9 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "أجواء مطعم لحوم فاخر، وجلسات للكبار والصغار وبارتشن.",
-    "en": "A premium steakhouse room with family seating and partitions."
-  },
   "bestTime": {
-    "ar": "العشاء، لمناسبة أو ضيف تكرمه.",
-    "en": "Dinner, for an occasion or a guest you want to honour."
+    "ar": "العشاء.",
+    "en": "Dinner."
   },
   "neighborhood": {
     "ar": "الدائري الثاني",

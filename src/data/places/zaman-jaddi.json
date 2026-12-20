@@ -20,12 +20,12 @@
   "lng": 39.655421,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مطعم مديني يقدّم الأكلات التراثية بوصفات قديمة، في جلسات تستعيد بيوت المدينة.",
-    "en": "A Madani restaurant serving heritage dishes from old family recipes, in rooms styled after the city's old houses."
+    "ar": "أكل المدينة التراثي بوصفات الجدّات، في جلسات تشبه البيت القديم.",
+    "en": "Madinah’s heritage dishes from grandmothers’ recipes, in rooms like the old family home."
   },
   "why": {
-    "ar": "من أوضح عناوين الأكل المديني التراثي، ويذكره رواده بالسليق المديني.",
-    "en": "One of the clearest addresses for traditional Madani food; regulars single out the Madani saleeg."
+    "ar": "السليق المديني هنا هو ما يعود من أجله الناس. أطباق قديمة تُطبخ كما كانت، في مكان يذكّرك ببيت الجدّ.",
+    "en": "The Madani saleeg is what keeps people coming back. Old dishes cooked the old way, in a place that feels like your grandfather’s house."
   },
   "sources": [
     {
@@ -57,8 +57,8 @@
   ],
   "lastVerified": "2026-12-19",
   "hours": {
-    "ar": "٥ م – ٣ ص يوميًا (بحسب Visit Saudi)",
-    "en": "5pm–3am daily (per Visit Saudi)"
+    "ar": "يوميًا ٥ م – ٣ ص",
+    "en": "Daily 5pm–3am"
   },
   "socials": [
     "https://www.instagram.com/zaman_jadi/"

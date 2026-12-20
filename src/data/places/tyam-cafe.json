@@ -23,12 +23,12 @@
   "lng": 39.665255,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مقهى مختص في الخالدية مفتوح على مدار الساعة، بحلويات مقدَّمة بعناية.",
-    "en": "A specialty café in Al Khalidiyah, open around the clock, with carefully presented desserts."
+    "ar": "مقهى مختص في الخالدية، مفتوح على مدار الساعة، بحلى مقدّم بعناية.",
+    "en": "A specialty café in Al Khalidiyah, open around the clock, with beautifully presented desserts."
   },
   "why": {
-    "ar": "تقييم مرتفع ومراجعات حديثة كثيرة، وساعاته تناسب ما بعد العشاء أو قبل الفجر.",
-    "en": "Highly rated with many recent reviews, and its hours suit late evenings or pre-dawn."
+    "ar": "حين تتأخر الأمسية أو يسبق موعدك الفجر، تجد بابه مفتوحًا وقهوته حاضرة.",
+    "en": "When the evening runs late or your day starts before dawn, its door is open and the coffee is ready."
   },
   "sources": [
     {
@@ -56,8 +56,8 @@
     "en": "Evening and after Isha."
   },
   "hours": {
-    "ar": "٢٤ ساعة (بحسب Google Maps، ديسمبر ٢٠٢٦)",
-    "en": "open 24 hours (per Google Maps, December 2026)"
+    "ar": "على مدار الساعة",
+    "en": "Open 24 hours"
   },
   "neighborhood": {
     "ar": "الخالدية",

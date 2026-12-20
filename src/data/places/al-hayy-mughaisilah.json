@@ -31,12 +31,12 @@
   "lng": 39.605062,
   "coordinateSource": "overture",
   "summary": {
-    "ar": "حيّ المغيسلة التاريخي جنوب غرب المسجد النبوي، أُعيد إحياؤه ببيوت مدينية قديمة تحولت إلى مطاعم فطور ومقاهٍ وسوق جمعة وجولات ثقافية.",
-    "en": "The historic Al-Mughaisilah district south-west of the Prophet's Mosque, revived with old Madani houses turned into breakfast places, cafés, a Friday market and cultural walks."
+    "ar": "بين أزقة المغيسلة وبيوتها القديمة، وجهٌ آخر للمدينة: فطور ومقاهٍ ومطاعم في بيوت عادت إليها الحياة.",
+    "en": "In the lanes of old Al-Mughaisilah, another face of Madinah: breakfast, cafés and kitchens in houses brought back to life."
   },
   "why": {
-    "ar": "أكثر وجهة تكررت في محتوى المدينة خلال الدراسة، وأقرب شيء لتجربة «المدينة كما عاشها أهلها». الدخول بلا تذاكر، وفيه مطاعم فطور ومقاهٍ في بيوت مدينية قديمة.",
-    "en": "The destination that came up most often in Madinah content during our study, and the closest thing to Madinah as its people lived it. Entry needs no ticket, and old Madani houses now hold breakfast places and cafés."
+    "ar": "على بُعد خطوات جنوب غرب المسجد النبوي، رُمّمت بيوت مدينية قديمة بحجرها وخشبها، وصارت تستقبل الزائر بفطور مديني وقهوة وجلسة على سطح يطل على القباب. امشِ في شارع الحي على مهل، فالتفاصيل هنا هي الحكاية.",
+    "en": "Just south-west of the Prophet’s Mosque, old Madani houses have been restored stone by stone and now open their doors for breakfast, coffee and rooftop seats facing the domes. Walk the main lane slowly; the details are the point."
   },
   "sources": [
     {
@@ -86,16 +86,16 @@
   ],
   "lastVerified": "2026-12-16",
   "bestTime": {
-    "ar": "الصباح للفطور، أو المساء للمشي.",
-    "en": "Morning for breakfast, or evening for a walk."
+    "ar": "الصباح للفطور، والمساء للمشي.",
+    "en": "Mornings for breakfast, evenings for a stroll."
   },
   "duration": {
     "ar": "ساعتان إلى ثلاث",
     "en": "2–3 hours"
   },
   "visitorAccess": {
-    "ar": "لا يحتاج الدخول إلى تذاكر. العلامة على الخريطة تشير إلى منطقة المشروع داخل حي المغيسلة، وليست مدخلًا محددًا.",
-    "en": "No ticket is needed. The map pin marks the project area inside Al-Mughaisilah, not a specific entrance."
+    "ar": "الدخول مفتوح بلا تذاكر.",
+    "en": "Free to enter; no tickets."
   },
   "neighborhood": {
     "ar": "المغيسلة",

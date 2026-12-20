@@ -26,12 +26,12 @@
   "lng": 39.675108,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مقهى مختص قرب السكن مفتوح على مدار الساعة، اشتهر بالتشيز كيك وكيكة التمر الموسمية.",
-    "en": "A specialty café near UNS, open around the clock, known for its cheesecake and seasonal date cake."
+    "ar": "مقهى مختص قرب السكن، مشهور بالتشيز كيك وكيكة التمر.",
+    "en": "A specialty café near UNS, famous for its cheesecake and date cake."
   },
   "why": {
-    "ar": "يراهن عليه صناع المحتوى المحليون بأنه «ألذ تشيز كيك في المدينة»، وعلى بعد نحو ٣٫٥ كم من سكن الأنس.",
-    "en": "Local creators bet on it as \"the best cheesecake in Madinah\", and it is about 3.5 km from UNS."
+    "ar": "تشيز كيك يقول عنه أهل المدينة إنه الأطيب عندهم، في مكان هادئ يناسب جلسة قهوة طويلة.",
+    "en": "A cheesecake many in Madinah call the city’s best, in a calm room made for a long coffee."
   },
   "sources": [
     {
@@ -54,17 +54,13 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "تصميم داخلي هادئ، يناسب جلسة قهوة طويلة.",
-    "en": "A calm interior suited to a long coffee."
-  },
   "bestTime": {
     "ar": "العصر أو المساء.",
     "en": "Late afternoon or evening."
   },
   "hours": {
-    "ar": "٢٤ ساعة (بحسب Google Maps، ديسمبر ٢٠٢٦)",
-    "en": "open 24 hours (per Google Maps, December 2026)"
+    "ar": "على مدار الساعة",
+    "en": "Open 24 hours"
   },
   "neighborhood": {
     "ar": "المدينيب",

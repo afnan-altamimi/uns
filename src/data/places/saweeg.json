@@ -24,12 +24,12 @@
   "lng": 39.615894,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "محل حلى مديني يعيد تقديم التلبينة: آيس كريم التلبينة، والتلبينة الحارة والباردة، وتشيز كيك.",
-    "en": "A Madani dessert shop reinventing talbina: talbina ice cream, hot and cold talbina, and cheesecake."
+    "ar": "حلى مديني يعيد تقديم التلبينة: آيس كريم، وساخنة، وباردة.",
+    "en": "A Madani dessert shop that reinvents talbina: as ice cream, hot or chilled."
   },
   "why": {
-    "ar": "فكرة محلية خالصة قرب قباء، وتقييمه من الأعلى في المدينة. حلى تجربه هنا ولا تجده في مكان آخر.",
-    "en": "A purely local idea near Quba, with one of the highest ratings in the city. A sweet you try here and won't find elsewhere."
+    "ar": "التلبينة طبق مديني عريق، وهنا تأخذ شكلًا جديدًا لا تجده في مكان آخر. محطة حلوة بعد المغرب في قباء.",
+    "en": "Talbina is an old Madani dish, and here it takes forms you will find nowhere else. A sweet stop after Maghrib at Quba."
   },
   "sources": [
     {
@@ -52,13 +52,9 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "محل صغير؛ مناسب لحلى بعد المغرب في قباء.",
-    "en": "A small shop; a sweet stop after Maghrib at Quba."
-  },
   "bestTime": {
-    "ar": "بعد العصر أو المغرب؛ يفتح عصرًا.",
-    "en": "After Asr or Maghrib; it opens in the afternoon."
+    "ar": "بعد العصر أو المغرب.",
+    "en": "After Asr or Maghrib."
   },
   "neighborhood": {
     "ar": "مقصد قباء (الخاتم)",

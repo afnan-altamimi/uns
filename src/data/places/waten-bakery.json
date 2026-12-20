@@ -23,12 +23,12 @@
   "lng": 39.656874,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مخبز معجنات في الخالدية: فطيرة الفيتا، دنش الفراولة، وبريوش طري.",
-    "en": "A pastry bakery in Al Khalidiyah: feta pie, strawberry danish and a soft brioche."
+    "ar": "مخبز معجنات في الخالدية: فطيرة الفيتا ودنش الفراولة وبريوش طري.",
+    "en": "A pastry bakery in Al Khalidiyah: feta pie, strawberry danish and soft brioche."
   },
   "why": {
-    "ar": "معجنات يصفها الرواد بالخفيفة وغير الدسمة وبأسعار معقولة؛ مناسب لفطور سريع أو زاد للطريق.",
-    "en": "Pastries reviewers call light, not greasy and fairly priced; good for a quick breakfast or a road snack."
+    "ar": "معجنات خفيفة غير دسمة، لفطور سريع أو زاد للطريق.",
+    "en": "Light, never greasy pastries, for a quick breakfast or something for the road."
   },
   "sources": [
     {
@@ -48,8 +48,8 @@
     "en": "Morning, from 7am."
   },
   "hours": {
-    "ar": "٧ ص–١١ م (الخميس حتى ١٢ل، والجمعة ٧–١١ ص ثم ١ م–١٢ ل) (بحسب Google Maps، ديسمبر ٢٠٢٦)",
-    "en": "7am–11pm (Thursday to midnight; Friday 7–11am, then 1pm–midnight) (per Google Maps, December 2026)"
+    "ar": "٧ ص – ١١ م، والخميس حتى ١٢ ل، والجمعة ٧–١١ ص ثم ١ م–١٢ ل",
+    "en": "7am–11pm; Thursday until midnight; Friday 7–11am, then 1pm–midnight"
   },
   "neighborhood": {
     "ar": "الخالدية",

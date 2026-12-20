@@ -26,7 +26,7 @@ export const TAB_NAV: { key: NavKey; icon: string }[] = [
 
 /** One-line promise of each section, for the menu. */
 export const NAV_PROMISE: Record<'discover' | 'map' | 'visit', { ar: string; en: string }> = {
-  discover: { ar: 'أجمل ما في المدينة بالصور: أماكن وتجارب ومطاعم وقهوة.', en: 'The best of Madinah in pictures: places, experiences, food and coffee.' },
-  map: { ar: 'كل الأماكن حول الأنس وفي المدينة، بصورها واتجاهاتها.', en: 'Every place around UNS and across the city, with photos and directions.' },
-  visit: { ar: 'خطط جاهزة، ومحفوظاتك، والمعلومات العملية.', en: 'Ready plans, your saved places, and the practical information.' },
+  discover: { ar: 'وجهات ومعالم وموائد وقهوة، اخترناها لك.', en: 'Places, landmarks, tables and coffee, chosen for you.' },
+  map: { ar: 'المدينة كلها، من باب سكن الأنس.', en: 'The whole city, from the door of UNS.' },
+  visit: { ar: 'خطط جاهزة، ومحفوظاتك، وما تحتاجه قبل أن تخرج.', en: 'Ready plans, your saved places, and what to know before you go.' },
 };

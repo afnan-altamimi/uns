@@ -20,12 +20,12 @@
   "lng": 39.661674,
   "coordinateSource": "overture",
   "summary": {
-    "ar": "مقهى بنكهات سعودية: لاتيه الكليجا، لاتيه جوز الهند السعودي، وقهوة بالهيل مع التمر، وجلسات خارجية.",
-    "en": "A café with Saudi flavours — kleija latte, Saudi coconut latte, cardamom signature coffee with dates — and lovely outdoor seating."
+    "ar": "قهوة بنكهات سعودية: لاتيه الكليجا وقهوة الهيل مع التمر.",
+    "en": "Coffee with Saudi flavours: kleija latte and cardamom coffee with dates."
   },
   "why": {
-    "ar": "تجربة قهوة «محلية» بامتياز، ويبيع دلال وفناجين بتصميم أنيق تصلح هدايا.",
-    "en": "A distinctly local coffee experience; it also sells elegant dallah pots and cups that make good gifts."
+    "ar": "مقهى يحتفي بالمحلي في كل شيء، من الفنجان إلى الجلسة الخارجية. ويبيع دلالًا وفناجين أنيقة تصلح هدية.",
+    "en": "A café that celebrates the local in everything, from the cup to the terrace. It also sells handsome dallahs and cups that make lovely gifts."
   },
   "sources": [
     {
@@ -57,8 +57,8 @@
   ],
   "lastVerified": "2026-12-15",
   "hours": {
-    "ar": "حسب List Magazine: على مدار الساعة.",
-    "en": "Per List Magazine: open 24/7."
+    "ar": "على مدار الساعة",
+    "en": "Open 24 hours"
   },
   "website": "http://raslania.sa/",
   "setting": "both",

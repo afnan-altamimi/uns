@@ -56,7 +56,7 @@ const area = (x: { neighborhood?: { ar?: string; en?: string } }) => x.neighborh
     {num && <span class="e__n" aria-hidden="true">{num}</span>}
     <div class="e__body">
       <p class="e__meta"><span class="dot" aria-hidden="true"></span>{CATEGORY_BY_ID[p.category].label[lang]}{area(p) && <span>· {area(p)}</span>}
-        <span class="e__dist" title={s.straightLineNote}>· {formatDistance(p.distanceM, lang)} {G.fromUns} <span class="muted">({G.straight})</span></span>
+        <span class="e__dist" title={s.straightLineNote}>· {formatDistance(p.distanceM, lang)} {G.fromUns} <span class="muted">· {G.straight}</span></span>
         {p.operationalStatus === 'temporarily-closed' && <span class="badge">{G.closedTemp}</span>}
       </p>
       <h3 class="e__name"><a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a></h3>

@@ -20,12 +20,12 @@
   "lng": 39.608989,
   "coordinateSource": "overture",
   "summary": {
-    "ar": "صالة فنون معاصرة داخل حديقة الملك فهد جنوب قباء، تعرض أعمال فنانين من المدينة والحجاز.",
-    "en": "A contemporary art space inside King Fahd Park south of Quba, showing artists from Madinah and the Hijaz."
+    "ar": "فن معاصر من المدينة والحجاز، داخل حديقة الملك فهد.",
+    "en": "Contemporary art from Madinah and the Hijaz, inside King Fahd Park."
   },
   "why": {
-    "ar": "وجه آخر للمدينة: فن معاصر ومعارض متجددة ودخول مجاني غالبًا، وقريب نسبيًا من سكن الأنس.",
-    "en": "Another side of Madinah: contemporary art, changing exhibitions and usually free entry — and relatively close to UNS."
+    "ar": "معارض تتجدد لفنانين من المدينة وما حولها، في مبنى أبيض تطل عليه الجبال. وجه آخر للمدينة، والدخول مجاني في الغالب.",
+    "en": "Changing shows by artists from Madinah and beyond, in a white building with mountains behind it. Another side of the city, usually free to enter."
   },
   "sources": [
     {
@@ -50,8 +50,8 @@
   ],
   "lastVerified": "2026-12-15",
   "hours": {
-    "ar": "حسب List Magazine: ٩ص–١٠م، مغلق الأحد؛ بعض المعارض الزائرة برسوم رمزية.",
-    "en": "Per List Magazine: 9am–10pm, closed Sundays; some visiting shows charge a small fee."
+    "ar": "٩ص–١٠م، مغلق يوم الأحد",
+    "en": "9am–10pm, closed Sundays"
   },
   "verificationStatus": "partially-verified",
   "editorialBasis": "editorial",

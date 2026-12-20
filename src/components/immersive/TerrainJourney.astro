@@ -20,7 +20,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = HOME[lang];
 const ar = lang === 'ar';
-const nf = new Intl.NumberFormat(ar ? 'ar-SA' : 'en', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 
 // Fallback still: roads (primary network) projected into the relief image.
 const VW = 1000;
@@ -57,7 +56,6 @@ const labels = [
 ].filter((x): x is L => !!x);
 const points = labels.map(({ id, lat, lng, kind }) => ({ id, lat, lng, kind }));
 const words = SITE.brand.tagline[lang].split(' ');
-const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng)}° ${ar ? 'ق' : 'E'}`;
 ---
 <section class="journey" data-progress="pin" data-progress-write="none" data-journey aria-labelledby="journey-title">
   <div class="journey__stage">
@@ -86,7 +84,7 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
 
     <!-- Scene 01 · Arrival -->
     <div class="beat beat--1" data-p>
-      <p class="beat__kicker mono">{c.arrivalKicker} · {coord}</p>
+      <p class="beat__kicker mono">{c.arrivalKicker}</p>
       <h1 class="arrival" id="journey-title">
         {words.map((w, i) => <Fragment>{i > 0 && ' '}<span class="arrival__w" style={`--i:${i}`}>{w}</span></Fragment>)}
       </h1>
@@ -99,20 +97,18 @@ const coord = `${nf.format(UNS.lat)}° ${ar ? 'ش' : 'N'} · ${nf.format(UNS.lng
 
     <!-- Scene 02 · Approaching the city -->
     <div class="beat beat--2" data-p>
-      <p class="beat__kicker mono"><span>02</span> {c.approachKicker}</p>
+      <p class="beat__kicker mono">{c.approachKicker}</p>
       <h2 class="beat__title">{c.approachTitle}</h2>
       <p class="beat__text">{c.approachText}</p>
     </div>
 
     <!-- Scene 03 · Discover UNS -->
     <div class="beat beat--3" data-p>
-      <p class="beat__kicker mono"><span>03</span> {c.unsKicker}</p>
+      <p class="beat__kicker mono">{c.unsKicker}</p>
       <h2 class="beat__title beat__title--uns">{c.unsTitle}</h2>
       <p class="beat__text">{c.unsText}</p>
-      <p class="beat__meta mono">{coord}<br />{c.rings}</p>
     </div>
 
-    <p class="journey__note" data-p>{c.artNote}</p>
     <div class="journey__meter" aria-hidden="true" data-p><span></span></div>
   </div>
   <script type="application/json" data-terrain-points set:html={JSON.stringify(points)} />

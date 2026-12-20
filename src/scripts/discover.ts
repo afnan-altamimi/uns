@@ -58,7 +58,8 @@ export function initDiscover(root: HTMLElement) {
       grid.innerHTML = found.slice(0, 80).map(card).join('');
       title.textContent = theme ? str.themes[theme] : '';
       title.hidden = !theme;
-      count.textContent = label(found.length);
+      count.textContent = q ? label(found.length) : '';
+      count.hidden = !q;
       none.hidden = found.length > 0;
     }
     if (push) {

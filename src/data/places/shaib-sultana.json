@@ -24,12 +24,12 @@
   "lng": 39.581385,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "فطور مديني شعبي: مطبق ومعصوب وفول وخبز سمسم حار، بجلسات داخلية وخارجية تتسع للمجموعات.",
-    "en": "A popular Madani breakfast house: mutabbaq, maasoub, fuul and hot sesame bread, with indoor and outdoor seating for groups."
+    "ar": "فطور مديني شعبي: مطبق ومعصوب وفول وخبز سمسم حار.",
+    "en": "A classic Madani breakfast: mutabbaq, maasoub, fuul and hot sesame bread."
   },
   "why": {
-    "ar": "اسم يتكرر كلما سأل أحد عن الفطور الشعبي في المدينة، بآلاف المراجعات وأغلبها راضٍ. له فروع أخرى منها داخل «الحي» بالمغيسلة، وهذا الفرع الأكبر في سلطانة.",
-    "en": "The name locals give first when asked where to have a traditional breakfast, with thousands of mostly happy reviews. It also has branches, including one inside Al-Hayy in Mughaisilah; this is the large Sultana branch."
+    "ar": "أول اسم يخطر لأهل المدينة حين يُسأل عن الفطور الشعبي. هذا فرعه الكبير في سلطانة، بجلسات داخلية وخارجية وطاولات تتسع للجماعة.",
+    "en": "The first name Madinah gives when you ask about a traditional breakfast. This is its big Sultana branch, with indoor and outdoor seating and tables for a crowd."
   },
   "sources": [
     {
@@ -53,17 +53,13 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "جلسات داخلية مكيّفة وأخرى خارجية، وطاولات كبيرة للعائلات والمجموعات.",
-    "en": "Air-conditioned indoor seating, an outdoor area and large tables for families and groups."
-  },
   "bestTime": {
-    "ar": "بعد الفجر إلى الضحى؛ يزدحم صباح الجمعة والسبت.",
-    "en": "From after Fajr until mid-morning; busiest on Friday and Saturday mornings."
+    "ar": "بعد الفجر حتى الضحى؛ ويزدحم صباح الجمعة والسبت.",
+    "en": "From after Fajr to mid-morning; busiest on Friday and Saturday mornings."
   },
   "hours": {
-    "ar": "٥:٥٠ ص–١٢ ظ، ثم ٦:١٠ م–١٢ ل (بحسب Google Maps، ديسمبر ٢٠٢٦)",
-    "en": "5:50am–noon, then 6:10pm–midnight (per Google Maps, December 2026)"
+    "ar": "٥:٥٠ ص–١٢ ظ، ثم ٦:١٠ م–١٢ ل",
+    "en": "5:50am–noon, then 6:10pm–midnight"
   },
   "neighborhood": {
     "ar": "سلطانة",

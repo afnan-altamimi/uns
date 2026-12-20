@@ -25,12 +25,12 @@
   "lng": 39.662988,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مطعم يقدّم أكل أهل المدينة البيتي: رز حجازي، كابلي، ومنتو، في ديكور يستعيد بيوت المدينة القديمة.",
-    "en": "A restaurant serving the home cooking of Madinah families, Hijazi rice, kabli and mantu, in a setting that recalls the city's old houses."
+    "ar": "أكل بيوت المدينة: رز حجازي وكابلي ومنتو، في ديكور الزمن الجميل.",
+    "en": "Madinah home cooking: Hijazi rice, kabli and mantu, in a room full of yesteryear."
   },
   "why": {
-    "ar": "من الأماكن القليلة التي تقدّم أطباق المدينة البيتية خارج البيوت، وعلى بعد نحو ٢٫٥ كم من سكن الأنس. يمدح الرواد اللحم الكابلي ورز الحمص.",
-    "en": "One of the few places serving Madinah home dishes outside a family kitchen, about 2.5 km from UNS. Reviewers praise the kabli lamb and the chickpea rice."
+    "ar": "الأطباق التي لا تجدها عادة إلا على سفرة البيت المديني، على بعد دقائق من سكن الأنس. اطلب اللحم الكابلي ورز الحمص، وخذ وقتك.",
+    "en": "The dishes you would normally only find at a Madani family table, a few minutes from UNS. Order the kabli lamb and the chickpea rice, and take your time."
   },
   "sources": [
     {
@@ -53,10 +53,6 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "ديكور مديني قديم وتفاصيل من «الزمن الجميل»، وجلسات عائلية.",
-    "en": "Old-Madinah décor with vintage details, and family seating."
-  },
   "bestTime": {
     "ar": "الغداء، أو عشاء مبكر مع العائلة.",
     "en": "Lunch, or an early family dinner."

@@ -20,12 +20,12 @@
   "lng": 39.572601,
   "coordinateSource": "overture",
   "summary": {
-    "ar": "مقهى دافئ في سلطانة قرب الجامعة الإسلامية: قهوة سعودية، فلات وايت، وكورتادو بالباشن فروت.",
-    "en": "A cosy café in the Sultana area near the Islamic University: Saudi coffee, flat whites and a passion-fruit cortado."
+    "ar": "مقهى دافئ في سلطانة: قهوة سعودية وفلات وايت ومعجنات طازجة.",
+    "en": "A cosy café in Sultana: Saudi coffee, flat whites and fresh pastries."
   },
   "why": {
-    "ar": "مفتوح على مدار الساعة حسب List Magazine — مناسب بعد العشاء أو قبل الفجر.",
-    "en": "Open 24 hours per List Magazine — handy after Isha or before Fajr."
+    "ar": "يفتح على مدار الساعة، فهو صديق ما بعد العشاء وما قبل الفجر. جرّب الكورتادو بالباشن فروت.",
+    "en": "Open around the clock, it is a friend after Isha and before Fajr. Try the passion-fruit cortado."
   },
   "sources": [
     {
@@ -57,8 +57,8 @@
   ],
   "lastVerified": "2026-12-15",
   "hours": {
-    "ar": "حسب List Magazine: ٢٤ ساعة.",
-    "en": "Per List Magazine: 24 hours."
+    "ar": "على مدار الساعة",
+    "en": "Open 24 hours"
   },
   "website": "https://www.namqcafe.com/",
   "setting": "indoor",

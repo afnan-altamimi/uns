@@ -26,12 +26,12 @@
   "lng": 39.595409,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مطعم آسيوي في ممشى الهجرة: أطباق صينية ويابانية وهندية، وعرض تبنياكي على الطاولة.",
-    "en": "An Asian restaurant on the Hijrah Walkway: Chinese, Japanese and Indian dishes, with teppanyaki cooked at the table."
+    "ar": "مطبخ آسيوي على ممشى الهجرة، وتبنياكي يُطهى أمامك على الطاولة.",
+    "en": "Asian cooking on the Hijrah Walkway, with teppanyaki cooked at your table."
   },
   "why": {
-    "ar": "يعمل منذ ٢٠١٥ وانتقل إلى الممشى، وتقييمه من الأعلى في المدينة. خيار ممتاز حين تريد تغييرًا عن المطبخ العربي.",
-    "en": "Running since 2015 and now on the walkway, with one of the highest ratings in the city. A strong choice when you want a change from Arabic food."
+    "ar": "صيني وياباني وهندي في قائمة واحدة، وعرض الطاهي على الصاج الساخن يسعد الصغار قبل الكبار. اختيار موفق حين تريد استراحة من المطبخ العربي.",
+    "en": "Chinese, Japanese and Indian on one menu, and the chef’s show on the hot plate delights children before anyone else. A good call when you want a break from Arabic food."
   },
   "sources": [
     {
@@ -55,17 +55,13 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "جلسات داخلية وخارجية، وتتسع للأعداد الكبيرة؛ يمكن طلب إيقاف الموسيقى.",
-    "en": "Indoor and outdoor seating for large groups; music can be turned off on request."
-  },
   "bestTime": {
     "ar": "العشاء.",
     "en": "Dinner."
   },
   "hours": {
-    "ar": "يوميًا ١ م–١ ص (بحسب Google Maps، ديسمبر ٢٠٢٦)",
-    "en": "daily 1pm–1am (per Google Maps, December 2026)"
+    "ar": "يوميًا ١ م – ١ ص",
+    "en": "Daily, 1pm–1am"
   },
   "neighborhood": {
     "ar": "ممشى الهجرة",

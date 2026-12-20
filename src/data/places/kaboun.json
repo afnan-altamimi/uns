@@ -23,12 +23,12 @@
   "lng": 39.582785,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مقهى فطور بتفاصيل جميلة يفتح من الفجر: برشيتا البيض، كرواسون الحلوم، وكرك.",
-    "en": "A breakfast café full of nice details, open from dawn: egg bruschetta, halloumi croissant and karak."
+    "ar": "فطور جميل التفاصيل من الفجر: برشيتا البيض وكرواسون الحلوم وكرك.",
+    "en": "A pretty breakfast from dawn: egg bruschetta, halloumi croissant and karak."
   },
   "why": {
-    "ar": "من أجمل أماكن الفطور العصري في المدينة بحسب صناع المحتوى المحليين، ويفتح من الخامسة صباحًا.",
-    "en": "One of the prettiest modern breakfast spots in Madinah by local creators' accounts, open from 5am."
+    "ar": "يفتح مع الفجر، وكل صحن فيه مرتّب كأنه لصورة. صباح هادئ مع الصديقات، أو بداية مبكرة ليوم طويل.",
+    "en": "It opens at dawn, and every plate looks set for a photograph. A calm morning with friends, or an early start to a long day."
   },
   "sources": [
     {
@@ -51,17 +51,13 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "ديكور مدروس وتفاصيل جميلة؛ مناسب للصديقات وللفطور الهادئ.",
-    "en": "Considered décor and pretty details; good for friends and a calm breakfast."
-  },
   "bestTime": {
     "ar": "الصباح الباكر بعد الفجر.",
     "en": "Early morning after Fajr."
   },
   "hours": {
-    "ar": "يوميًا ٥ ص–٧ م (بحسب Google Maps، ديسمبر ٢٠٢٦)",
-    "en": "daily 5am–7pm (per Google Maps, December 2026)"
+    "ar": "يوميًا ٥ ص – ٧ م",
+    "en": "Daily, 5am–7pm"
   },
   "neighborhood": {
     "ar": "بئر عثمان",

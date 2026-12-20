@@ -21,12 +21,12 @@
   "lng": 39.61722,
   "coordinateSource": "wikidata",
   "summary": {
-    "ar": "أول مسجد بُني في الإسلام، أسسه النبي ﷺ عند وصوله إلى المدينة مهاجرًا عام ٦٢٢م.",
-    "en": "The first mosque built in Islam, founded by the Prophet ﷺ on his arrival in Madinah in 622 CE."
+    "ar": "أول مسجد بُني في الإسلام، وأقرب المعالم الكبرى إلى سكن الأنس.",
+    "en": "The first mosque built in Islam, and the closest great landmark to UNS."
   },
   "why": {
-    "ar": "ورد في الحديث أن من تطهر في بيته ثم أتى مسجد قباء فصلى فيه كان له كأجر عمرة؛ ولذلك يحرص الزوار على الصلاة فيه، خاصة يوم السبت اقتداءً بالنبي ﷺ. وهو الأقرب من المعالم الكبرى إلى سكن الأنس.",
-    "en": "A hadith states that whoever purifies himself at home and then prays in Quba Mosque receives a reward like that of an Umrah, so visitors make a point of praying here, especially on Saturdays as the Prophet ﷺ did. It is also the closest major landmark to UNS Residence."
+    "ar": "أسسه النبي ﷺ أول ما وصل إلى المدينة، ومن تطهّر في بيته ثم صلّى فيه كان له كأجر عمرة. اقتدِ به ﷺ وزره صباح السبت، ثم أكمل في ساحاته وجادته.",
+    "en": "Founded by the Prophet ﷺ when he first reached Madinah; whoever purifies himself at home and prays here earns the reward of an Umrah. Follow his custom with a Saturday-morning visit, then linger in the squares and along the walkway."
   },
   "sources": [
     {
@@ -54,8 +54,8 @@
     "en": "The current building was completed in 1986 and holds around 20,000 worshippers; an expansion project is under way. It is linked to the Prophet’s Mosque by the pedestrian Quba Avenue."
   },
   "bestTime": {
-    "ar": "صباح السبت بعد الشروق، أو بين المغرب والعشاء.",
-    "en": "Saturday morning after sunrise, or between Maghrib and Isha."
+    "ar": "صباح السبت، أو بين المغرب والعشاء.",
+    "en": "Saturday morning, or between Maghrib and Isha."
   },
   "duration": {
     "ar": "٣٠–٦٠ دقيقة",

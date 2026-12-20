@@ -21,12 +21,12 @@
   "lng": 39.609354,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "متحف قرب المسجد النبوي يعرض السيرة النبوية بعروض تفاعلية وشاشات.",
-    "en": "A museum near the Prophet's Mosque presenting the Prophet's life through interactive displays."
+    "ar": "السيرة النبوية في عروض تفاعلية، على بعد خطوات من المسجد النبوي.",
+    "en": "The life of the Prophet ﷺ in interactive displays, steps from his mosque."
   },
   "why": {
-    "ar": "خيار جيد بين صلاتين لمن يريد فهم السيرة بطريقة بصرية. يمدح الزوار العرض التفاعلي ونظافة المكان، ويرى بعضهم أن الجولة سريعة.",
-    "en": "A good choice between two prayers if you want to see the Prophet's biography told visually. Visitors praise the interactive displays and the upkeep; some find the tour rushed."
+    "ar": "شاشات ومجسّمات تأخذك عبر محطات السيرة بطريقة بصرية واضحة. ساعة تناسب ما بين صلاتين، وتصلح للكبار والصغار.",
+    "en": "Screens and models walk you through the Prophet’s life with visual clarity. An hour that fits between two prayers, for adults and children alike."
   },
   "sources": [
     {
@@ -44,10 +44,6 @@
   "duration": {
     "ar": "ساعة تقريبًا",
     "en": "About an hour"
-  },
-  "visitorAccess": {
-    "ar": "لم نتحقق من المواعيد والرسوم الحالية؛ تأكد قبل الزيارة.",
-    "en": "We have not confirmed current hours or fees; check before visiting."
   },
   "when": [
     "morning",

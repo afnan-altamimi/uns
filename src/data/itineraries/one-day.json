@@ -33,8 +33,8 @@
             }
           ],
           "transport": {
-            "ar": "بالسيارة أو تطبيق نقل؛ الوقت الفعلي يتبع الزحام وأوقات الصلاة.",
-            "en": "By car or ride-hailing; actual time depends on traffic and prayer times."
+            "ar": "بالسيارة أو تطبيق نقل.",
+            "en": "By car or ride-hailing app."
           }
         },
         {
@@ -50,8 +50,8 @@
             }
           ],
           "transport": {
-            "ar": "بالسيارة أو تطبيق نقل؛ الوقت الفعلي يتبع الزحام وأوقات الصلاة.",
-            "en": "By car or ride-hailing; actual time depends on traffic and prayer times."
+            "ar": "بالسيارة أو تطبيق نقل.",
+            "en": "By car or ride-hailing app."
           }
         },
         {
@@ -104,16 +104,12 @@
   ],
   "tips": [
     {
-      "ar": "رتّب المحطات حول أوقات الصلاة، وتحقق من أوقاتها اليومية من مصدر رسمي.",
-      "en": "Plan the stops around prayer times, and check the day's times from an official source."
+      "ar": "رتّب المحطات حول أوقات الصلاة.",
+      "en": "Arrange the stops around prayer times."
     },
     {
       "ar": "زيارة الروضة الشريفة تتطلب حجز موعد مجاني عبر تطبيق «نسك».",
       "en": "Visiting the Rawdah needs a free booked slot in the Nusuk app."
-    },
-    {
-      "ar": "المواعيد تتغير؛ تأكد من مواعيد كل مكان قبل الذهاب.",
-      "en": "Hours change; confirm each place's hours before you go."
     }
   ]
 }

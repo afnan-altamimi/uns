@@ -18,12 +18,12 @@
   "lng": 39.572758,
   "coordinateSource": "overture",
   "summary": {
-    "ar": "محمصة ومقهى قهوة مختصة في سلطانة، تحمّص حبوبها وتبيعها.",
-    "en": "A specialty roastery-café in Sultana that roasts and sells its own beans."
+    "ar": "محمصة ومقهى في سلطانة، تحمّص حبوبها بنفسها.",
+    "en": "A roastery-café in Sultana that roasts its own beans."
   },
   "why": {
-    "ar": "محمصة محلية يحبها رواد القهوة، وتصلح لشراء البن هدية.",
-    "en": "A local roaster coffee regulars love, and a good place to buy beans as a gift."
+    "ar": "قهوة طازجة من المحمصة إلى الفنجان، وأكياس بنّ تصلح هدية لمن ينتظرك في البيت.",
+    "en": "Coffee fresh from roaster to cup, and bags of beans that make a good gift for whoever is waiting at home."
   },
   "sources": [
     {

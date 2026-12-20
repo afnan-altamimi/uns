@@ -2,15 +2,15 @@
 import Base from '../layouts/Base.astro';
 import { href } from '../i18n/ui';
 ---
-<Base lang="ar" title="الصفحة غير موجودة" description="الصفحة غير موجودة · Page not found">
+<Base lang="ar" title="لم نجد هذه الصفحة" description="لم نجد هذه الصفحة · Page not found">
   <div class="container narrow section">
-    <h1>الصفحة غير موجودة</h1>
-    <p>ربما نُقلت الصفحة أو تغيّر رابطها.</p>
+    <h1>لم نجد هذه الصفحة</h1>
+    <p>ربما تغيّر رابطها. والمدينة ما زالت بانتظارك.</p>
     <p><a class="btn" href={href('ar')}>الرئيسية</a> <a class="btn btn--ghost" href={href('ar', 'map')}>الخريطة</a></p>
     <hr />
     <div lang="en" dir="ltr">
-      <h2>Page not found</h2>
-      <p>The page may have moved or its link changed.</p>
+      <h2>We couldn’t find this page</h2>
+      <p>Its link may have changed. The city is still waiting for you.</p>
       <p><a class="btn" href={href('en')}>Home</a> <a class="btn btn--ghost" href={href('en', 'map')}>Map</a></p>
     </div>
   </div>

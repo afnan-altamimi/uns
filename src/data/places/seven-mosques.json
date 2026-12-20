@@ -21,12 +21,12 @@
   "lng": 39.595602,
   "coordinateSource": "overture",
   "summary": {
-    "ar": "مجموعة مساجد صغيرة عند سفح جبل سلع، في موضع غزوة الخندق (٥ هـ)، وأشهرها مسجد الفتح.",
-    "en": "A group of small mosques at the foot of Mount Sal’, on the site of the Battle of the Trench (5 AH); the best known is Masjid al-Fath."
+    "ar": "مساجد صغيرة عند سفح جبل سلع، حيث حُفر الخندق.",
+    "en": "Small mosques at the foot of Mount Sal’, where the Trench was dug."
   },
   "why": {
-    "ar": "تجمع بين التاريخ والمكان: هنا حُفر الخندق حول المدينة. بجوارها اليوم مسجد الخندق الكبير.",
-    "en": "History on location: this is where the trench was dug around the city. The large Al-Khandaq Mosque stands beside them today."
+    "ar": "في هذا الموضع أحاط المسلمون مدينتهم بالخندق، وما زالت المساجد الصغيرة شاهدة على المكان، وأشهرها مسجد الفتح. وبجوارها اليوم مسجد الخندق الكبير.",
+    "en": "Here the Muslims ringed their city with a trench, and the little mosques still mark the ground, Masjid al-Fath the best known among them. The great Al-Khandaq Mosque now stands beside them."
   },
   "sources": [
     {
@@ -48,10 +48,6 @@
     }
   ],
   "lastVerified": "2026-12-15",
-  "special": {
-    "ar": "تسميتها «السبعة» شعبية؛ ونسبة كل مسجد إلى صحابي بعينه غير ثابتة تاريخيًا.",
-    "en": "The name “Seven” is popular usage; attributing each mosque to a specific Companion is not historically established."
-  },
   "verificationStatus": "partially-verified",
   "editorialBasis": "verified-fact",
   "priceRange": "free",

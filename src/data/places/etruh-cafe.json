@@ -24,12 +24,12 @@
   "lng": 39.608979,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مقهى مسائي بطابع تراثي: قهوة تركية، شاي مغربي بالنعناع، وتشيز كيك التمر.",
-    "en": "An evening café with a heritage feel: Turkish coffee, Moroccan mint tea and date cheesecake."
+    "ar": "مقهى مسائي بطابع تراثي: قهوة تركية وشاي مغربي وتشيز كيك التمر.",
+    "en": "An evening café with a heritage feel: Turkish coffee, Moroccan tea and date cheesecake."
   },
   "why": {
-    "ar": "جلسة مسائية بطابع قديم قريبة من وسط المدينة، يحبها من يريد شايًا وحديثًا أكثر من القهوة المختصة.",
-    "en": "An old-style evening sit-down near the centre, for those who want tea and conversation more than specialty coffee."
+    "ar": "لمن يريد شايًا وحديثًا أكثر من القهوة المختصة. جلسة دافئة بعد المغرب، وتشيز كيك التمر ختامها.",
+    "en": "For when you want tea and conversation more than specialty coffee. A warm seat after Maghrib, finished with date cheesecake."
   },
   "sources": [
     {
@@ -44,17 +44,13 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "ديكور تراثي وجلسات مسائية دافئة.",
-    "en": "Heritage décor and warm evening seating."
-  },
   "bestTime": {
     "ar": "بعد المغرب.",
     "en": "After Maghrib."
   },
   "hours": {
-    "ar": "يوميًا ٥ م–٢ ص (بحسب Google Maps، ديسمبر ٢٠٢٦)",
-    "en": "daily 5pm–2am (per Google Maps, December 2026)"
+    "ar": "يوميًا ٥ م – ٢ ص",
+    "en": "Daily, 5pm–2am"
   },
   "neighborhood": {
     "ar": "الجمعة",

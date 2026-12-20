@@ -25,12 +25,12 @@
   "lng": 39.61817,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "صعود منظَّم من سفح جبل أحد إلى قمته بمركبات مشتركة، وإطلالة على المدينة كلها حتى المسجد النبوي.",
-    "en": "An organised ascent from the foot of Mount Uhud to its summit in shared vehicles, with a view over the whole city to the Prophet's Mosque."
+    "ar": "صعود منظَّم إلى قمة أُحد، والمدينة كلها تحتك حتى المسجد النبوي.",
+    "en": "A guided ride to the top of Uhud, with the whole city below you as far as the Prophet’s Mosque."
   },
   "why": {
-    "ar": "أوسع إطلالة على المدينة. التجربة غير زيارة جبل الرماة وساحة الشهداء في السفح.",
-    "en": "The widest view over Madinah. This is a different visit from Archers' Hill and the Martyrs' square at the foot."
+    "ar": "تبدأ من سفح الجبل الذي شهد الغزوة، وتصعد بمركبات مشتركة إلى قمة لا يبلغها أكثر الزوار. أوسع إطلالة على المدينة، وتجربة مختلفة تمامًا عن جبل الرماة في السفح.",
+    "en": "From the foot of the mountain that saw the battle, shared vehicles carry you to a summit most visitors never reach. The widest view of Madinah, and a world away from Archers’ Hill below."
   },
   "sources": [
     {
@@ -80,8 +80,8 @@
     "en": "15–20 minutes up, about an hour at the top"
   },
   "visitorAccess": {
-    "ar": "الطريق ضيق ومنحدر. يذكر بعض الزوار أنهم دفعوا بين ٣٥ و٥٠ ريالًا لرحلة الصعود بالسيارة؛ تحقق من السعر عند الحجز.",
-    "en": "The track is narrow and steep. Some visitors say they paid 35–50 SAR for the ride up; confirm the price when you book."
+    "ar": "الطريق ضيّق ومنحدر، والصعود بمركبات المنظّم.",
+    "en": "The track is narrow and steep; the ascent is in the organiser’s vehicles."
   },
   "social": [
     {
@@ -109,8 +109,8 @@
   "bookingUrl": "https://webook.com/en/sa/mad/experience/experiences/jabal-uhud-experience-2627",
   "reservation": "recommended",
   "reservationNote": {
-    "ar": "تذاكر الصعود عبر webook أو منصة روح المدينة (خدمة مشتركة؛ الأطفال دون ٤ سنوات مجانًا).",
-    "en": "Ascent tickets on webook or Visit Madinah (shared service; children under 4 free)."
+    "ar": "احجز تذكرة الصعود مسبقًا. الأطفال دون الرابعة مجانًا.",
+    "en": "Book the ascent in advance. Children under four ride free."
   },
   "pinPrecision": "exact",
   "featured": true

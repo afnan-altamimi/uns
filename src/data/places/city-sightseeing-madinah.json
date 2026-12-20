@@ -20,12 +20,12 @@
   "lng": 39.611553,
   "coordinateSource": "overture",
   "summary": {
-    "ar": "حافلة سياحية مكشوفة بنظام اصعد وانزل، تمر بأبرز معالم المدينة مع شرح صوتي بعدة لغات.",
-    "en": "An open-top hop-on hop-off bus that passes the city's main landmarks with audio commentary in several languages."
+    "ar": "حافلة مكشوفة تمر بأبرز معالم المدينة، تصعد وتنزل متى شئت.",
+    "en": "An open-top bus past the city’s great landmarks; hop on and off as you like."
   },
   "why": {
-    "ar": "أسهل طريقة لرؤية قباء وأحد والقبلتين في يوم واحد دون سيارة.",
-    "en": "The easiest way to see Quba, Uhud and Al-Qiblatayn in one day without a car."
+    "ar": "قباء وأُحد والقبلتين في يوم واحد دون سيارة، مع شرح صوتي بلغتك. مثالية لليوم الأول، حين تريد أن تعرف المدينة قبل أن تختار.",
+    "en": "Quba, Uhud and Al-Qiblatayn in a single day without a car, with commentary in your language. Ideal for a first day, before you choose where to linger."
   },
   "sources": [
     {
@@ -60,8 +60,8 @@
     "en": "Two hours to a full day"
   },
   "reservationNote": {
-    "ar": "التذاكر والمسارات والمواعيد في الموقع الرسمي.",
-    "en": "Tickets, routes and times are on the official site."
+    "ar": "التذاكر والمسارات في الموقع الرسمي.",
+    "en": "Tickets and routes on the official website."
   },
   "website": "https://www.csmadinah.com/",
   "bookingUrl": "https://www.csmadinah.com/",

@@ -23,4 +23,6 @@ import curation
 curation.apply()
 import curated
 curated.apply()
+import editorial
+editorial.apply()
 print('regenerated', len(glob.glob(os.path.join(DATA, 'places', '*.json'))), 'places')

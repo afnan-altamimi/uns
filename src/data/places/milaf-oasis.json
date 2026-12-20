@@ -20,12 +20,12 @@
   "lng": 39.618047,
   "coordinateSource": "derived",
   "summary": {
-    "ar": "وجهة جديدة بجوار مسجد قباء تجمع معرض الهجرة ومقاهي ومتاجر محلية وساحات مفتوحة بين النخيل.",
-    "en": "A new destination beside Quba Mosque that brings together the Hijrah exhibition, cafés, local shops and open squares among palms."
+    "ar": "ساحات مفتوحة بين النخيل بجوار قباء، ومعرض الهجرة في قلبها.",
+    "en": "Open squares among the palms beside Quba, with the Hijrah exhibition at their heart."
   },
   "why": {
-    "ar": "تجمع في مشوار واحد زيارة قباء، ومعرض الهجرة، وجلسة مسائية في ساحة مفتوحة. افتُتحت في سبتمبر ٢٠٢٥.",
-    "en": "One outing covers Quba, the Hijrah exhibition and an evening in an open square. It opened in September 2025."
+    "ar": "أحدث وجهات قباء: بوابة من جذوع النخل، وممرات تفضي إلى مقاهٍ ومتاجر محلية، ومعرض يروي رحلة الهجرة. اجمعها مع صلاة في مسجد قباء في أمسية واحدة.",
+    "en": "Quba’s newest gathering place: a gateway of palm trunks, paths leading to cafés and local shops, and an exhibition that retells the Hijrah. Pair it with prayer at Quba Mosque for a full evening."
   },
   "sources": [
     {
@@ -52,8 +52,8 @@
     "en": "Late afternoon and after Maghrib, with a visit to Quba Mosque."
   },
   "hours": {
-    "ar": "مفتوحة على مدار الساعة (بحسب روح المدينة)",
-    "en": "Open 24 hours (per Visit Madinah)"
+    "ar": "مفتوحة على مدار الساعة",
+    "en": "Open around the clock"
   },
   "neighborhood": {
     "ar": "قباء",

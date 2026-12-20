@@ -21,12 +21,12 @@
   "lng": 39.662988,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "تجربة تذوق تُحجز مسبقًا في مطعم طُعمة: سلطة ومشروب ورز بالدجاج وإدام وحلى على الطريقة المدينية.",
-    "en": "A pre-booked tasting at To'mah: salad, drink, rice with chicken, a Madani stew and dessert."
+    "ar": "سفرة مدينية كاملة في طُعمة: سلطة ومشروب ورز بالدجاج وإدام وحلى.",
+    "en": "A full Madani spread at To’mah: salad, a drink, chicken rice, a stew and dessert."
   },
   "why": {
-    "ar": "تعريف كامل بأكل أهل المدينة في جلسة واحدة، بديكور يستعيد بيوت المدينة القديمة.",
-    "en": "A full introduction to how Madinah families eat, in one sitting, in a room styled after the city's old houses."
+    "ar": "أطيب طريقة لتعرف أكل بيوت المدينة: جلسة واحدة تمر فيها على أطباقها، في غرفة تستعيد البيت المديني القديم.",
+    "en": "The best way to meet Madinah’s home cooking: one sitting that takes you through its dishes, in a room that recalls the old Madani house."
   },
   "sources": [
     {
@@ -54,8 +54,8 @@
     "en": "About 3 hours"
   },
   "reservationNote": {
-    "ar": "تُحجز عبر منصة روح المدينة؛ تبدأ من ٢٣٣٫١٠ ريال وتستغرق نحو ٣ ساعات (بحسب صفحة الحجز، ديسمبر ٢٠٢٦).",
-    "en": "Booked on Visit Madinah; from SAR 233.10, about 3 hours (per the booking page, December 2026)."
+    "ar": "تُحجز مسبقًا، وتبدأ من ٢٣٣٫١٠ ريال.",
+    "en": "Book ahead; from SAR 233.10."
   },
   "neighborhood": {
     "ar": "مهزور",

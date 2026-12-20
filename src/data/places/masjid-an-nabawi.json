@@ -24,12 +24,12 @@
   "lng": 39.61083,
   "coordinateSource": "wikidata",
   "summary": {
-    "ar": "قلب المدينة المنورة وثاني الحرمين الشريفين، أسسه النبي ﷺ عام ١ هـ (٦٢٢م) ويضم الروضة الشريفة والحجرة النبوية.",
-    "en": "The heart of Madinah and Islam's second holiest mosque, founded by the Prophet ﷺ in 622 CE, home to the Rawdah and the Prophet's resting place."
+    "ar": "مسجد رسول الله ﷺ، وقلب المدينة، وفيه الروضة الشريفة.",
+    "en": "The Mosque of the Prophet ﷺ, the heart of Madinah, and home of the Rawdah."
   },
   "why": {
-    "ar": "هو سبب قدوم أغلب الزوار إلى المدينة؛ الصلاة فيه والسلام على النبي ﷺ وصاحبيه تجربة روحية لا تُقارن، وساحاته المظللة بالمظلات العملاقة من أجمل ما في المدينة.",
-    "en": "For most visitors it is the reason to come to Madinah: praying here and greeting the Prophet ﷺ and his two companions is a spiritual experience like no other, and the vast shaded courtyards are among the most beautiful spaces in the city."
+    "ar": "إليه يُشدّ الرحل، وفيه الصلاة والسلام على النبي ﷺ وصاحبيه. وحين تنفتح المظلات العملاقة فوق الساحات، تعرف أن للمكان جماله الذي لا يشبهه شيء.",
+    "en": "This is the journey’s end for most who come: prayer here, and greetings to the Prophet ﷺ and his two companions. And when the great umbrellas open over the courtyards, you see a beauty that belongs to no other place."
   },
   "sources": [
     {
@@ -56,8 +56,8 @@
     "en": "First built immediately after the Hijrah, the mosque has been expanded through the centuries into one of the largest in the world. It contains the Rawdah between the minbar and the Prophet’s chamber, crowned by the Green Dome. The courtyards are open around the clock, with giant umbrellas opening during the day."
   },
   "bestTime": {
-    "ar": "بعد صلاة الفجر وبعد العشاء حين يخف الزحام وتعتدل الحرارة.",
-    "en": "After Fajr or after Isha, when crowds thin and the air is cooler."
+    "ar": "بعد الفجر، أو بعد العشاء حين يخف الزحام.",
+    "en": "After Fajr, or after Isha when the crowds ease."
   },
   "duration": {
     "ar": "ساعة إلى ثلاث ساعات لكل زيارة",
@@ -72,8 +72,8 @@
     "en": "Underground car parks surround the mosque; a taxi or bus is usually easier."
   },
   "visitorAccess": {
-    "ar": "زيارة الروضة الشريفة تتطلب حجز تصريح مجاني عبر تطبيق «نسك»، والمواعيد منفصلة للرجال والنساء. التزم باللباس المحتشم وبتعليمات المنظمين. المسجد مكان عبادة للمسلمين.",
-    "en": "Visiting the Rawdah requires a free time-slot permit booked in the Nusuk app, with separate times for men and women. Dress modestly and follow the stewards. The mosque is a place of worship for Muslims."
+    "ar": "زيارة الروضة الشريفة بتصريح مجاني من تطبيق «نسك»، بمواعيد منفصلة للرجال والنساء.",
+    "en": "A Rawdah visit needs a free permit in the Nusuk app, with separate times for men and women."
   },
   "featured": false,
   "verificationStatus": "verified",

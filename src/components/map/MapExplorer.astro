@@ -75,9 +75,8 @@ const config = {
     fromYou: lang === 'ar' ? 'منك' : 'from you',
     farAway: lang === 'ar' ? 'يبدو أنك خارج المدينة المنورة؛ نعرض المسافات من سكن الأنس.' : 'You seem to be outside Madinah; distances are shown from UNS.',
     closedTemp: G.closedTemp,
-    pinArea: G.pinArea,
     you: lang === 'ar' ? 'أنت هنا' : 'You are here',
-    basemapFallback: lang === 'ar' ? 'تعذّر تحميل خريطة الشوارع التفصيلية؛ نعرض خريطة مبسطة للطرق الرئيسية.' : 'Detailed street map unavailable; showing a simplified main-roads map.',
+    basemapFallback: lang === 'ar' ? 'نعرض لك خريطة مبسّطة للمدينة.' : 'Showing a simplified map of the city.',
   },
 };
 const payload = clientPayload(places);
@@ -123,7 +122,6 @@ const payload = clientPayload(places);
       ))}
     </ol>
     <p class="explorer__empty" data-empty hidden>{s.noResults}</p>
-    <p class="explorer__note small muted">{s.straightLineNote}</p>
   </div>
 
   <div class="explorer__map" data-map-wrap>

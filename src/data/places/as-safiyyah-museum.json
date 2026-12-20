@@ -20,12 +20,12 @@
   "lng": 39.611043,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "متحف حديث وحديقة جنوب المسجد النبوي، يقدم عرضًا سمعيًا بصريًا عن قصة الخلق والأنبياء حتى البعثة.",
-    "en": "A modern museum and garden south of the Prophet’s Mosque, with an audio-visual journey from Creation through the prophets to the Prophet Muhammad ﷺ."
+    "ar": "متحف وبستان جنوب المسجد النبوي، يروي قصة الخلق والأنبياء بالصوت والصورة.",
+    "en": "A museum and garden south of the Prophet’s Mosque, telling the story of creation and the prophets in sound and light."
   },
   "why": {
-    "ar": "تجربة متحفية معاصرة نادرة في المدينة، مع حديقة مظللة ومطاعم؛ مناسبة للعائلات في المساء.",
-    "en": "A rare contemporary museum experience in Madinah, with a shaded garden and restaurants — a good family evening out."
+    "ar": "عمارة معاصرة على حافة الحرم، وعرض غامر يأخذك من بدء الخلق حتى البعثة، ثم بستان مظلل وجلسات ومطاعم. يصلح بين صلاتين، ويحبه الصغار.",
+    "en": "Contemporary architecture on the edge of the Haram, an immersive show that runs from creation to the Prophet’s mission, then a shaded garden with places to sit and eat. It fits neatly between two prayers, and children love it."
   },
   "sources": [
     {
@@ -61,8 +61,8 @@
     "en": "90 minutes"
   },
   "hours": {
-    "ar": "حسب List Magazine (نوفمبر ٢٠٢٦): ٧ص–١١:٣٠م يوميًا، والجمعة ١م–١٢ منتصف الليل؛ التذكرة نحو ٢٥ ريالًا للبالغ.",
-    "en": "Per List Magazine (Nov 2026): 7am–11:30pm daily, Fridays 1pm–midnight; about SAR 25 per adult."
+    "ar": "يوميًا ٧ص–١١:٣٠م، والجمعة ١م–١٢ منتصف الليل",
+    "en": "Daily 7am–11:30pm; Fridays 1pm–midnight"
   },
   "website": "https://assafiyyah.com",
   "featured": true,

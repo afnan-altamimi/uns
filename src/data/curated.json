@@ -14,12 +14,12 @@
     {
       "id": "destinations",
       "title": {
-        "ar": "وجهات تستحق الزيارة",
-        "en": "Places worth the trip"
+        "ar": "وجهات",
+        "en": "Destinations"
       },
       "line": {
-        "ar": "المدينة المعاصرة: مزارع وجبال وحدائق ومشاريع أعادت الحياة لأحيائها.",
-        "en": "Today's Madinah: farms, mountains, parks and revived quarters."
+        "ar": "نخيل وجبال وأحياء عادت إليها الحياة.",
+        "en": "Palm groves, mountains and old quarters brought back to life."
       },
       "items": [
         "al-hayy-mughaisilah",
@@ -44,12 +44,12 @@
     {
       "id": "landmarks",
       "title": {
-        "ar": "المعالم الدينية والتاريخية",
-        "en": "Sacred and historic landmarks"
+        "ar": "معالم",
+        "en": "Landmarks"
       },
       "line": {
-        "ar": "خمسة معالم يأتي الزائر من أجلها.",
-        "en": "Five landmarks visitors come for."
+        "ar": "حيث تُقرأ السيرة في المكان.",
+        "en": "Where the Prophet’s story is written in the land."
       },
       "items": [
         "masjid-an-nabawi",
@@ -63,11 +63,11 @@
       "id": "experiences",
       "title": {
         "ar": "تجارب مختلفة",
-        "en": "Something different"
+        "en": "Experiences"
       },
       "line": {
-        "ar": "متاحف ومعارض وجولات تعيش فيها المدينة لا تراها فقط.",
-        "en": "Museums, exhibitions and tours to live the city, not just see it."
+        "ar": "خطٌّ عربي، ومتاحف، ومائدة مدينية.",
+        "en": "Calligraphy, museums and a Madani table."
       },
       "items": [
         "dar-al-qalam",
@@ -83,12 +83,12 @@
     {
       "id": "shopping",
       "title": {
-        "ar": "التسوق",
+        "ar": "تسوق",
         "en": "Shopping"
       },
       "line": {
-        "ar": "تمور المدينة وهداياها وأسواقها الشعبية ومراكزها الحديثة.",
-        "en": "Madinah dates and gifts, old markets and modern malls."
+        "ar": "تمر المدينة وهداياها، من السوق إلى المول.",
+        "en": "Madinah’s dates and gifts, from souq to mall."
       },
       "items": [
         "central-dates-market",
@@ -103,12 +103,12 @@
     {
       "id": "restaurants",
       "title": {
-        "ar": "المطاعم",
+        "ar": "مطاعم",
         "en": "Restaurants"
       },
       "line": {
-        "ar": "من المائدة المدينية إلى المطابخ العالمية.",
-        "en": "From the Madani table to kitchens from around the world."
+        "ar": "من سفرة البيت المديني إلى مطابخ العالم.",
+        "en": "From the Madani home table to kitchens from afar."
       },
       "items": [
         "zaman-jaddi",
@@ -136,12 +136,12 @@
     {
       "id": "cafes",
       "title": {
-        "ar": "المقاهي والحلى",
-        "en": "Cafés and sweets"
+        "ar": "قهوة وحلى",
+        "en": "Coffee & sweets"
       },
       "line": {
-        "ar": "قهوة مختصة وفطور وحلى ومخابز.",
-        "en": "Specialty coffee, breakfast, sweets and bakeries."
+        "ar": "فنجان على مهل، وشيء حلو معه.",
+        "en": "A slow cup, and something sweet beside it."
       },
       "items": [
         "coffematics",

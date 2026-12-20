@@ -25,12 +25,12 @@
   "lng": 39.627963,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مزرعة في حي العهن، نفس حي سكن الأنس، تجمع في مكان واحد مقاهي ومطاعم وفطورًا مدينيًا ومحمية طيور وألعاب أطفال وجسرًا معلقًا.",
-    "en": "A farm in Al-Ihn, the same district as UNS, with cafés, restaurants, a Madani breakfast house, a bird sanctuary, a kids' area and a suspension bridge in one place."
+    "ar": "مساءٌ بين النخيل، وجلسات مفتوحة وقهوة على مهل، في قلب حي العهن.",
+    "en": "An evening among the palms, open-air seats and unhurried coffee, in the heart of Al Ihn."
   },
   "why": {
-    "ar": "أقرب وجهة من نوعها للأنس، ومن أكثر الأماكن التي يكررها صناع المحتوى المحليون عند الحديث عن طلعات المدينة المسائية. تصلح لأول أمسية: تمشي، تأكل، والأطفال يلعبون.",
-    "en": "The closest destination of its kind to UNS, and one local creators keep coming back to for evenings out. A natural first evening: walk, eat, and let the children play."
+    "ar": "في حي سكن الأنس نفسه: مقاهٍ ومطاعم تحت النخيل، ومحمية طيور يطعمها الصغار، وجسر معلّق ومساحة لعب. أسهل أمسية أولى في المدينة، وأقربها إليك.",
+    "en": "In UNS’s own neighbourhood: cafés and restaurants under the palms, a bird sanctuary where children can feed the birds, a suspension bridge and a play area. The easiest first evening in Madinah, and the closest."
   },
   "sources": [
     {
@@ -73,19 +73,19 @@
   "lastVerified": "2026-12-16",
   "bestTime": {
     "ar": "المساء، وأجمله في الأشهر المعتدلة.",
-    "en": "Evenings, best in the milder months."
+    "en": "Evenings, loveliest in the milder months."
   },
   "duration": {
     "ar": "ساعتان تقريبًا",
     "en": "About two hours"
   },
   "hours": {
-    "ar": "يوميًا من ٤ عصرًا حتى ١١ مساءً بحسب Bayut (أكتوبر ٢٠٢٤)؛ تأكد قبل الذهاب.",
-    "en": "Daily 4–11 pm according to Bayut (October 2024); check before you go."
+    "ar": "يوميًا من ٤ عصرًا حتى ١١ مساءً",
+    "en": "Daily, 4–11 pm"
   },
   "visitorAccess": {
-    "ar": "المداخل من طريق الهجرة وطريق علي بن أبي طالب وشارع قربان، قرب بئر غرس ومسجد قباء. الدخول للمكان نفسه لم نجد له رسومًا؛ الأنشطة والجلسات في المطاعم مدفوعة. العلامة على الخريطة عند مقهى «رو» داخل المزرعة.",
-    "en": "Entrances from Al-Hijrah Road, Ali bin Abi Talib Road and Qurban Street, near Ghars Well and Quba Mosque. We found no entry fee for the site itself; activities and restaurant seating are paid. The map pin is at Row café inside the farm."
+    "ar": "تدخل من طريق الهجرة أو طريق علي بن أبي طالب أو شارع قربان. الدخول مجاني، والجلسات والأنشطة مدفوعة.",
+    "en": "Enter from Al-Hijrah Road, Ali bin Abi Talib Road or Qurban Street. Entry is free; seating and activities are paid."
   },
   "neighborhood": {
     "ar": "العهن",

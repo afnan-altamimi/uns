@@ -1,7 +1,7 @@
 ---
 /**
  * Your visit: saved places, my plan, ready plans and practical information,
- * on one page with jump links. A dated season block shows last, only while live.
+ * on one page with jump links. Nothing dated or seasonal (owner, 2026-12-20).
  */
 import Base from '../../../layouts/Base.astro';
 import Icon from '../../../components/Icon.astro';
@@ -10,7 +10,7 @@ import PersonalList from '../../../components/PersonalList.astro';
 import { langPaths } from '../../../i18n/paths';
 import { t, href, type Lang } from '../../../i18n/ui';
 import { g } from '../../../i18n/guide';
-import { ITINERARIES, SEASON, PLACE_BY_ID } from '../../../lib/data';
+import { ITINERARIES } from '../../../lib/data';
 import { ESSENTIALS, PHRASES, FAQ } from '../../../data/guides/essentials';
 export const getStaticPaths = langPaths;
 const { lang } = Astro.props as { lang: Lang };
@@ -18,10 +18,9 @@ const s = t(lang);
 const G = g(lang);
 const ar = lang === 'ar';
 const its = [...ITINERARIES].sort((a, b) => a.order - b.order);
-const fmt = (d: string) => new Intl.DateTimeFormat(ar ? 'ar-SA-u-ca-gregory' : 'en-GB', { dateStyle: 'medium' }).format(new Date(d));
 const L = ar
-  ? { phrases: 'عبارات عربية مفيدة', faq: 'أسئلة شائعة', src: 'المصادر', checked: 'آخر تحقق', say: 'العبارة', tr: 'النطق', plansNote: 'الأوقات تقديرية والمسافات بخط مستقيم. رتّب يومك حول أوقات الصلاة.', local: 'يُحفظ على هذا الجهاز فقط، دون حساب أو تسجيل.', practicalLead: 'الطوارئ، والمسجد النبوي والروضة، والتنقل، والطقس، والآداب. لكل قسم مصادره وتاريخ آخر تحقق، والمرجع النهائي دائمًا الجهات الرسمية.' }
-  : { phrases: 'Useful Arabic phrases', faq: 'FAQ', src: 'Sources', checked: 'Last checked', say: 'Arabic', tr: 'Say it', plansNote: 'Times are estimates and distances are straight-line. Plan your day around prayer times.', local: 'Kept on this device only, with no account or sign-up.', practicalLead: 'Emergencies, the Prophet\'s Mosque and the Rawdah, getting around, weather and etiquette. Each section lists its sources and the date we checked; official bodies are always the final reference.' };
+  ? { phrases: 'عبارات تنفعك', faq: 'أسئلة متكررة', say: 'العبارة', tr: 'النطق', plansNote: 'رتّب يومك حول أوقات الصلاة، وخذ ما يناسبك من كل خطة.', local: 'يبقى على جهازك.', practicalLead: 'الطوارئ، والروضة الشريفة، والتنقل، والطقس، وآداب المكان.' }
+  : { phrases: 'Handy Arabic phrases', faq: 'Questions visitors ask', say: 'Arabic', tr: 'Say it', plansNote: 'Shape your day around prayer times, and take from each plan what suits you.', local: 'Kept on your device.', practicalLead: 'Emergencies, the Rawdah, getting around, the weather, and a few courtesies.' }
 const jump = [
   { id: 'saved', label: G.savedTitle },
   { id: 'my-outing', label: G.myOuting },
@@ -33,7 +32,6 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 <Base lang={lang} title={s.nav.visit} description={G.visitLead} active="visit" jsonLd={faqLd}>
   <header class="v-head">
     <div class="container">
-      <p class="eyebrow">{s.nav.visit}</p>
       <h1>{s.nav.visit}</h1>
       <p class="lead">{G.visitLead}</p>
       <nav class="v-jump" aria-label={G.jump}>
@@ -82,8 +80,6 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
               <div class="v-prac__body">
                 {blocks.map((b) => Array.isArray(b) ? <ul>{b.map((x) => <li>{x}</li>)}</ul> : <p>{b}</p>)}
                 {e.links && <p class="v-prac__links">{e.links.map((l) => <a class="btn btn--ghost" href={l.url} target="_blank" rel="noopener">{l.label[lang]}</a>)}</p>}
-                <p class="v-prac__src small muted">{L.src} · {L.checked}: {fmt(e.checked)}</p>
-                <ul class="small">{e.sources.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.title}</a>{x.date && <span class="muted"> ({fmt(x.date)})</span>}</li>)}</ul>
               </div>
             </details>
           );
@@ -102,40 +98,10 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
       </div>
     </div>
   </section>
-  {SEASON && (
-    <section id="season" class="section--tight v-season" data-live-from={SEASON.from} data-live-to={SEASON.to}>
-      <div class="container narrow">
-        <details class="v-prac__sec">
-          <summary><Icon name="info" /> <span>{ar ? 'فعاليات تقام حاليًا (معلومة إضافية)' : 'Events on at the moment (extra)'}</span></summary>
-          <div class="v-prac__body">
-            <p><strong>{SEASON.title[lang]}</strong> · {SEASON.summary[lang]}</p>
-            <ul class="v-hl">
-              {SEASON.highlights.map((h) => {
-                const p = h.place ? PLACE_BY_ID.get(h.place) : undefined;
-                return (
-                  <li data-live-from={h.from} data-live-to={h.to}>
-                    <strong>{h.title[lang]}</strong> <span class="muted">({h.when[lang]})</span>
-                    {p && <> · <a href={href(lang, `places/${p.slug}`)}>{p.name[lang]}</a></>}
-                  </li>
-                );
-              })}
-            </ul>
-            <p class="small muted"><a href={SEASON.link} target="_blank" rel="noopener">{G.seasonLink}</a> · {ar ? 'المواعيد تتغير؛ راجع التقويم الرسمي قبل الذهاب.' : 'Dates change; check the official calendar before you go.'}</p>
-          </div>
-        </details>
-      </div>
-    </section>
-  )}
 
 </Base>
 
 <script>
-  import { isLive, today } from '../../../lib/dates';
-  const day = today();
-  document.querySelectorAll<HTMLElement>('[data-live-from], [data-live-to]').forEach((el) => {
-    if (!isLive({ from: el.dataset.liveFrom || undefined, to: el.dataset.liveTo || undefined }, day)) el.hidden = true;
-  });
-  if (document.getElementById('season')?.hidden) document.querySelector<HTMLElement>('[data-jump="season"]')!.hidden = true;
   // Open a practical section when linked directly (e.g. #rawdah).
   const openHash = () => {
     const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -149,7 +115,6 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   .v-head { padding-block: clamp(3rem, 1rem + 6vw, 7rem) var(--space-6); }
   .v-head h1 { font-size: var(--t-xxl); margin-bottom: var(--space-4); }
   .v-jump { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: var(--space-6); }
-  .v-hl { padding-inline-start: 1.1rem; display: grid; gap: 0.35rem; }
   .v-plans { border-bottom: 1px solid var(--line); }
   .v-mine__grid { display: grid; gap: var(--space-8); }
   @media (min-width: 980px) { .v-mine__grid { grid-template-columns: 1fr 1fr; gap: var(--space-7); } }

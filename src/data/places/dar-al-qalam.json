@@ -21,12 +21,12 @@
   "lng": 39.60245,
   "coordinateSource": "official",
   "summary": {
-    "ar": "مركز للخط العربي في المناخة: مخطوطات نادرة وأعمال خطية معروضة وتجارب رقمية تفاعلية.",
-    "en": "A centre for Arabic calligraphy in Al-Manakhah: rare manuscripts, calligraphy works and interactive digital displays."
+    "ar": "بيت الخط العربي قرب المسجد النبوي: مخطوطات نادرة وحروف تتحرك على الشاشات.",
+    "en": "A house of Arabic calligraphy near the Prophet’s Mosque: rare manuscripts, and letters that move on screens."
   },
   "why": {
-    "ar": "ترى فيه الخط العربي من المخطوطة إلى الشاشة، قرب المسجد النبوي، والدخول مجاني بحجز مسبق.",
-    "en": "Arabic script from manuscript to screen, close to the Prophet's Mosque, free with a booking."
+    "ar": "من القصبة والحبر إلى العرض الرقمي، ترى الحرف العربي في أجمل حالاته. الدخول مجاني بحجز مسبق، وساعة هنا تبقى في الذاكرة.",
+    "en": "From reed pen and ink to digital display, the Arabic letter at its most beautiful. Entry is free with a booking, and an hour here stays with you."
   },
   "sources": [
     {
@@ -63,12 +63,12 @@
     "en": "About an hour"
   },
   "hours": {
-    "ar": "٩ ص – ١٢ ل (بحسب روح المدينة)",
-    "en": "9am–midnight (per Visit Madinah)"
+    "ar": "٩ ص – ١٢ منتصف الليل",
+    "en": "9am–midnight"
   },
   "reservationNote": {
-    "ar": "الدخول مجاني بتذكرة تُحجز عبر webook.",
-    "en": "Entry is free with a ticket booked on webook."
+    "ar": "الدخول مجاني بتذكرة تُحجز مسبقًا.",
+    "en": "Free entry with a ticket booked in advance."
   },
   "neighborhood": {
     "ar": "المناخة",

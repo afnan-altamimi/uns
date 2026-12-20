@@ -24,12 +24,12 @@
   "lng": 39.652949,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مطعم راقٍ على بعد كيلومتر من سكن الأنس: بيتزا وباستا بالترفل، كباب الخشخاش، وسلطات، مع غرف عائلية خاصة.",
-    "en": "An upscale restaurant a kilometre from UNS: truffle pizza and pasta, khashkhash kebab and salads, with private family rooms."
+    "ar": "عشاء راقٍ على بعد كيلومتر من السكن: ترفل وكباب خشخاش وغرف عائلية خاصة.",
+    "en": "Fine dining a kilometre from UNS: truffle, khashkhash kebab and private family rooms."
   },
   "why": {
-    "ar": "الأقرب بين مطاعم المدينة الراقية إلى السكن، وتقييمه عالٍ مع أكثر من عشرة آلاف مراجعة. مناسب لعشاء مناسبة أو ضيف عزيز.",
-    "en": "The closest of Madinah's upscale restaurants to UNS, highly rated across more than ten thousand reviews. Right for a celebration or a dear guest."
+    "ar": "أقرب مطعم راقٍ إلى سكن الأنس، لعشاء مناسبة أو ضيف تكرمه. ابدأ ببيتزا الترفل، ولا تفوّت كباب الخشخاش.",
+    "en": "The nearest fine-dining room to UNS, for an occasion or a guest you want to honour. Start with the truffle pizza, and don’t miss the khashkhash kebab."
   },
   "sources": [
     {
@@ -52,13 +52,9 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "صالة أنيقة وغرف عائلية خاصة، وجلسات داخلية وخارجية.",
-    "en": "An elegant dining room, private family rooms, and indoor and outdoor seating."
-  },
   "bestTime": {
-    "ar": "العشاء؛ احجز أو تعال مبكرًا في نهاية الأسبوع.",
-    "en": "Dinner; book or come early at weekends."
+    "ar": "العشاء؛ واحجز في نهاية الأسبوع.",
+    "en": "Dinner; book at weekends."
   },
   "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%D9%85%D9%8A%D9%85%D8%A7%D8%B2%20%D9%85%D8%B7%D8%B9%D9%85%20%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D9%88%D8%B1%D8%A9",
   "socials": [

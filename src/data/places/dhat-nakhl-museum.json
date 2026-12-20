@@ -20,12 +20,12 @@
   "lng": 39.700703,
   "coordinateSource": "official",
   "summary": {
-    "ar": "متحف تفاعلي عن النخلة والتمر في المدينة: نحو ٩٠ قطعة نادرة ومخطوطات ورسوم رحالة في خمس قاعات.",
-    "en": "An interactive museum of the palm and the date in Madinah: about 90 rare pieces, manuscripts and travellers' drawings in five halls."
+    "ar": "متحف النخلة والتمر: قطع نادرة ومخطوطات ورسوم رحّالة في خمس قاعات.",
+    "en": "A museum of the palm and the date: rare objects, manuscripts and travellers’ drawings across five halls."
   },
   "why": {
-    "ar": "أول متحف سعودي عن تاريخ النخيل، ويكمل زيارة سوق التمور المركزي.",
-    "en": "Saudi Arabia's first museum of the palm, and a natural pair with the central dates market."
+    "ar": "أول متحف في المملكة يحكي قصة النخلة، الشجرة التي عاشت المدينة في ظلها قرونًا. زره قبل أن تشتري تمرك، وستختاره بعين أخرى.",
+    "en": "The Kingdom’s first museum devoted to the palm, the tree Madinah has lived beneath for centuries. Visit before you buy your dates and you will choose them differently."
   },
   "sources": [
     {
@@ -60,8 +60,8 @@
     "en": "About an hour"
   },
   "reservationNote": {
-    "ar": "تذكرة الدخول من منصة روح المدينة.",
-    "en": "Entry tickets are sold on the Visit Madinah platform."
+    "ar": "تُشترى التذكرة مسبقًا.",
+    "en": "Buy your ticket in advance."
   },
   "googleMapsUrl": "https://maps.app.goo.gl/8S8hmzQBnSY5q4eU9",
   "bookingUrl": "https://visitmadinahsa.com/sa-ar/experiences/lmdyn-lmnor/tours/individual-entry-ticket",

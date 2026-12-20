@@ -1,9 +1,7 @@
 ---
 import Logo from './Logo.astro';
-import Icon from './Icon.astro';
 import { t, href, type Lang } from '../i18n/ui';
 import { NAV_PATH, NAV_PROMISE, PRIMARY_NAV } from '../config/navigation';
-import { SITE } from '../config/site';
 interface Props { lang: Lang; compact?: boolean }
 const { lang, compact = false } = Astro.props;
 const s = t(lang);
@@ -11,15 +9,10 @@ const year = new Date().getFullYear();
 ---
 <footer class:list={['site-footer', { 'site-footer--compact': compact }]}>
   <div class="container">
-    {!compact && <div class="site-footer__top">
-      <p class="site-footer__tag" lang="ar">{SITE.brand.tagline.ar}</p>
-      <a class="btn btn--light" href={href(lang, 'discover')}>{s.nav.discover} <Icon name="arrow" size={18} class="arrow" /></a>
-    </div>}
     <div class="site-footer__grid">
       <div class="site-footer__brand">
         <Logo lang={lang} reverse />
         <p>{s.footerNote}</p>
-        <p class="small">{s.notBooking}</p>
       </div>
       {PRIMARY_NAV.map((k) => (
         <div>
@@ -30,13 +23,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="site-footer__base small">
       <span>© {year} {lang === 'ar' ? 'سكن الأنس' : 'UNS Residence'}</span>
-      <span>
-        {lang === 'ar' ? 'بيانات الخرائط' : 'Map data'} ©
-        <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>,
-        <a href="https://overturemaps.org/" rel="noopener">Overture Maps</a> ·
-        <a href={href(lang, 'about')}>{s.nav.about}</a> ·
-        <a href={href(lang, 'about') + '#sources'}>{lang === 'ar' ? 'المصادر والتحقق' : 'Sources & verification'}</a>
-      </span>
+      <a href={href(lang, 'about')}>{s.nav.about}</a>
     </div>
   </div>
 </footer>

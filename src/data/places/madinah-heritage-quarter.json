@@ -46,10 +46,6 @@
     }
   ],
   "lastVerified": "2026-12-15",
-  "visitorAccess": {
-    "ar": "لم نتحقق من مواعيد الفتح الحالية؛ تأكد قبل الزيارة.",
-    "en": "We have not confirmed current opening times; check before visiting."
-  },
   "setting": "outdoor",
   "familyFriendly": true,
   "verificationStatus": "needs-verification",

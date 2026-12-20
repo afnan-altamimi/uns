@@ -27,12 +27,12 @@
   "lng": 39.657178,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مطعم إيطالي قريب من السكن: باستا طازجة وبيتزا، وأشهر أطباقه ريغاتوني الترفل الأسود.",
-    "en": "An Italian restaurant close to UNS: fresh pasta and pizza, best known for its black truffle rigatoni."
+    "ar": "إيطالي قريب من السكن: باستا طازجة، وريغاتوني الترفل الأسود.",
+    "en": "Italian close to UNS: fresh pasta, and the black truffle rigatoni."
   },
   "why": {
-    "ar": "أفضل خيار إيطالي في المدينة بحسب آلاف المراجعات وصناع المحتوى المحليين، وعلى بعد نحو ١٫٥ كم من سكن الأنس.",
-    "en": "Madinah's best Italian option by thousands of reviews and local creators, about 1.5 km from UNS."
+    "ar": "الريغاتوني بالترفل الأسود هو الطبق الذي يُعرف به، والبيتزا بجبن الماعز رفيقته. جلسة دافئة للعائلة والأصدقاء، على بعد دقائق من سكن الأنس.",
+    "en": "The black truffle rigatoni is the dish it is known for, with goat’s-cheese pizza close behind. A warm room for family and friends, minutes from UNS."
   },
   "sources": [
     {
@@ -55,13 +55,9 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "جلسة إيطالية دافئة تناسب العائلة والأصدقاء.",
-    "en": "A warm Italian-style room that suits families and friends."
-  },
   "bestTime": {
-    "ar": "الغداء المتأخر أو العشاء؛ الخدمة أبطأ في الذروة.",
-    "en": "Late lunch or dinner; service slows at peak times."
+    "ar": "الغداء المتأخر أو العشاء.",
+    "en": "Late lunch or dinner."
   },
   "neighborhood": {
     "ar": "مهزور",

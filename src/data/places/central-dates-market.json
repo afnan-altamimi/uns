@@ -21,12 +21,12 @@
   "lng": 39.582505,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "السوق المركزي للخضار والفاكهة واللحوم، وفيه قسم واسع للتمور بأسعار الجملة.",
-    "en": "The central wholesale market for produce and meat, with a large dates section at wholesale prices."
+    "ar": "سوق الجملة الكبير، وفيه قسم واسع لتمور المدينة.",
+    "en": "The big wholesale market, with a vast section for Madinah’s dates."
   },
   "why": {
-    "ar": "لشراء تمر المدينة بكميات وبأسعار أفضل من محلات الحرم، مع تنوع كبير (العجوة، الصفاوي، العنبرة، المبروم، الصقعي…). البائعون معتادون على طلب التذوق.",
-    "en": "To buy Madinah dates in quantity at better prices than near the Haram, with a wide range — Ajwa, Safawi, Anbara, Mabroom, Sukkari and more. Vendors expect you to ask for a taste."
+    "ar": "عجوة وصفاوي وعنبرة ومبروم وصقعي، بأسعار الجملة وبتذوّق قبل الشراء. هنا تشتري تمرك كما يشتريه أهل المدينة.",
+    "en": "Ajwa, Safawi, Anbara, Mabroom and Sukkari at wholesale prices, tasted before you buy. This is where Madinah buys its own dates."
   },
   "sources": [
     {
@@ -67,12 +67,12 @@
   ],
   "lastVerified": "2026-12-16",
   "special": {
-    "ar": "التفاوض المهذب مقبول. اطلب تغليفًا محكمًا (فاكيوم) إن كنت مسافرًا.",
-    "en": "Polite bargaining is fine. Ask for vacuum packing if you are flying."
+    "ar": "اطلب تغليفًا محكمًا إن كنت مسافرًا.",
+    "en": "Ask for vacuum packing if you are flying."
   },
   "bestTime": {
-    "ar": "الصباح الباكر لأفضل اختيار، والمساومة معتادة.",
-    "en": "Early morning for the best choice; bargaining is normal."
+    "ar": "الصباح الباكر، لأفضل اختيار.",
+    "en": "Early morning, for the best choice."
   },
   "featured": false,
   "verificationStatus": "partially-verified",

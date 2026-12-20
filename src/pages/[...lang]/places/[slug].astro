@@ -39,7 +39,6 @@ const crumb = dtype === 'service'
     })();
 const outings = OUTINGS_FOR(p.id);
 const tastes = TASTES.filter((x) => x.where.some((w) => w.place === p.id));
-const platformName: Record<string, string> = { tiktok: 'TikTok', instagram: 'Instagram', snapchat: 'Snapchat', x: 'X', youtube: 'YouTube', web: 'Web' };
 const nearby = PLACES.filter((x) => x.id !== p.id && (dtype === 'service' || discoverType(x.category) !== 'service'))
   .map((x) => ({ x, d: haversine(p.lat, p.lng, x.lat, x.lng) }))
   .sort((a, b) => visualRank(b.x.id) - visualRank(a.x.id) || a.d - b.d)
@@ -48,7 +47,6 @@ const nearby = PLACES.filter((x) => x.id !== p.id && (dtype === 'service' || dis
   .map(({ x }) => x);
 const photo = visualOf(p.id);
 const gallery = photo ? galleryOf(p.id) : [];
-const fmtDate = (d: string) => new Intl.DateTimeFormat(lang === 'ar' ? 'ar-SA-u-ca-gregory' : 'en-GB', { dateStyle: 'long' }).format(new Date(d));
 
 const schemaType: Record<string, string> = {
   restaurant: 'Restaurant', bakery: 'Bakery', dessert: 'FoodEstablishment', cafe: 'CafeOrCoffeeShop', religious: 'PlaceOfWorship', mosque: 'Mosque',
@@ -80,7 +78,7 @@ const jsonLd = [
   },
 ];
 const priceText = p.priceRange ? (s.priceValues as Record<string, string>)[p.priceRange] : undefined;
-// Only what is known and useful while deciding; the rest sits under "Details and sources".
+// Only what is known and useful while deciding; address, parking and phone sit at the foot of the page.
 const facts: [string, string | undefined][] = ([
   [s.hours, p.hours?.[lang]],
   [s.priceRange, priceText],
@@ -130,7 +128,7 @@ const official = (() => {
         <p class="lead">{p.summary[lang]}</p>
         <p class="place__dist">
           <Icon name="pin" size={18} />
-          <span><strong>{formatDistance(p.distanceM, lang)}</strong> {ar ? 'من سكن الأنس' : 'from UNS Residence'} <span class="muted">({s.straightLine})</span></span>
+          <span><strong>{formatDistance(p.distanceM, lang)}</strong> {ar ? 'من سكن الأنس' : 'from UNS Residence'} <span class="muted">· {s.straightLine}</span></span>
           {walkable && p.walk && <span class="place__walk"><Icon name="walk" size={18} /> {formatMinutes(p.walk.minutes, lang)} {s.walk}</span>}
         </p>
         <div class="place__actions">
@@ -165,7 +163,6 @@ const official = (() => {
             {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
         )}
-        {!p.hours?.[lang] && dtype !== 'landmark' && <p class="small muted">{ar ? 'تأكد من ساعات العمل قبل الذهاب.' : 'Check opening hours before you go.'}</p>}
 
         {gallery.length > 0 && (
           <section aria-labelledby="gal-h">
@@ -190,45 +187,16 @@ const official = (() => {
         </section>
       )}
 
-      <details class="place__src" id="sources">
-        <summary>{ar ? 'تفاصيل ومصادر' : 'Details and sources'}</summary>
-        <div class="src__in">
+      {(more.length > 0 || p.website || photo) && (
+        <footer class="place__more small">
           {more.length > 0 && <dl class="facts facts--s">{more.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
-          <p class="small">
-            {p.website && <><a href={p.website} rel="noopener" target="_blank">{new URL(p.website).hostname.replace(/^www\./, '')}</a> · </>}
-            <a href={p.googleMapsUrl ?? placeSearchUrl(p.lat, p.lng)} target="_blank" rel="noopener">{ar ? 'صفحته في Google Maps (صور ومراجعات)' : 'Its Google Maps page (photos and reviews)'}</a>
-            {p.pinPrecision === 'area' && <> · {G.pinArea}</>}
+          <p>
+            {p.website && <><a href={p.website} rel="noopener" target="_blank">{s.website}</a> · </>}
+            <a href={p.googleMapsUrl ?? placeSearchUrl(p.lat, p.lng)} target="_blank" rel="noopener">{ar ? 'في خرائط Google' : 'On Google Maps'}</a>
           </p>
-          <p class="small">
-            <span class:list={['badge', { 'badge--olive': p.verificationStatus === 'verified', 'badge--line': p.verificationStatus === 'needs-verification' }]}>{(s.verification as Record<string, string>)[p.verificationStatus]}</span>
-            {' '}{s.lastVerified}: {fmtDate(p.lastVerified)}
-          </p>
-          <ul class="sources small">
-            {p.sources.map((src) => <li><a href={src.url} rel="noopener nofollow" target="_blank">{src.title}</a></li>)}
-          </ul>
-          {p.social.length > 0 && (
-            <>
-              <p class="small"><strong>{G.seenOn}</strong></p>
-              <ul class="sources small">
-                {p.social.map((x) => (
-                  <li>
-                    <a href={x.url} target="_blank" rel="noopener nofollow">{platformName[x.platform]} · @{x.creator.replace(/^@/, '')}</a>
-                    {x.date && <span class="muted"> · {fmtDate(x.date)}</span>}
-                    {x.paid && <span class="badge">{G.paid}</span>}
-                  </li>
-                ))}
-              </ul>
-              <p class="small muted">{G.seenOnNote}</p>
-            </>
-          )}
-          {photo && (photo.license.startsWith('Official tourism photo')
-              ? <p class="small">{ar ? 'الصورة: من الصور الرسمية لمنصة' : 'Photo: official tourism photo,'} <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.provider}</a></p>
-              : photo.provider === 'Official venue photo'
-              ? <p class="small">{ar ? 'الصورة: من الصور الرسمية للمكان' : 'Photo: the venue\'s official photo'} · <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a></p>
-              : <p class="small">{ar ? 'الصورة' : 'Photo'}: <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.credit}</a> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}</a> : photo.license}</p>)}
-          <p class="small muted">{(s.editorialBasis as Record<string, string>)[p.editorialBasis]} · {s.editorialNote} {walkable ? s.walkRouteNote : s.straightLineNote}</p>
-        </div>
-      </details>
+          {photo && <p class="muted">{ar ? 'الصورة' : 'Photo'}: <a href={photo.sourcePage} target="_blank" rel="noopener">{photo.provider === 'Official venue photo' ? photo.credit : photo.license.startsWith('Official tourism photo') ? photo.provider : photo.credit}</a>{photo.provider === 'Wikimedia Commons' && <> · {photo.licenseUrl ? <a href={photo.licenseUrl} target="_blank" rel="license noopener">{photo.license}</a> : photo.license}</>}</p>}
+        </footer>
+      )}
     </div>
   </article>
 </Base>
@@ -271,10 +239,6 @@ const official = (() => {
   .place__near { margin-top: var(--space-7); }
   .near { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 900px) { .near { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-  .place__src { margin-top: var(--space-7); border-top: 1px solid var(--line); padding-top: var(--space-3); }
-  .place__src summary { cursor: pointer; font-weight: 600; color: var(--olive-700); min-height: 44px; display: flex; align-items: center; }
-  .src__in { display: grid; gap: var(--space-2); padding-top: var(--space-3); max-width: 46rem; }
-  .sources { padding-inline-start: 1.1rem; margin: 0; }
-  .sources li { margin-bottom: 0.3rem; word-break: break-word; }
-  .sources .badge { margin-inline-start: 0.4rem; }
+  .place__more { margin-top: var(--space-7); border-top: 1px solid var(--line); padding-top: var(--space-4); display: grid; gap: var(--space-2); max-width: 46rem; }
+  .place__more p { margin: 0; }
 </style>

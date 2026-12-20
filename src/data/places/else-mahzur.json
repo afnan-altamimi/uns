@@ -25,12 +25,12 @@
   "lng": 39.659223,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مطعم عصري على طريق الملك عبدالله بمطبخ عالمي وحلويات فرنسية، على بعد نحو كيلومترين من السكن.",
-    "en": "A contemporary restaurant on King Abdullah Road with an international menu and French pastries, about two kilometres from UNS."
+    "ar": "مطبخ عالمي وحلويات فرنسية على طريق الملك عبدالله، حتى الثانية فجرًا.",
+    "en": "An international menu and French pastries on King Abdullah Road, open until 2am."
   },
   "why": {
-    "ar": "من أعلى مطاعم المدينة تقييمًا مع آلاف المراجعات. يمدح الرواد كتف الخروف المطهو ببطء وريزوتو الزعفران، ويفتح حتى الثانية فجرًا.",
-    "en": "One of Madinah's highest-rated restaurants across thousands of reviews. Reviewers praise the slow-braised lamb shoulder and saffron risotto, and it stays open until 2am."
+    "ar": "كتف خروف مطهو ببطء حتى يذوب، وريزوتو بالزعفران، وإضاءة خافتة تناسب عشاءً ثنائيًا أو عائليًا. وإن فاتك العشاء، فالحلى والقهوة بعده.",
+    "en": "Lamb shoulder braised until it falls apart, saffron risotto, and soft lighting for dinner for two or with family. Missed dinner? Come later for dessert and coffee."
   },
   "sources": [
     {
@@ -53,17 +53,13 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "مكان أنيق بإضاءة هادئة، يصلح لعشاء ثنائي أو عائلي.",
-    "en": "Stylish and softly lit, suited to a dinner for two or with family."
-  },
   "bestTime": {
     "ar": "العشاء، أو بعد العشاء لحلى وقهوة.",
     "en": "Dinner, or after dinner for dessert and coffee."
   },
   "hours": {
-    "ar": "يوميًا ١٢ ظ–٢ ص (بحسب Google Maps، ديسمبر ٢٠٢٦)",
-    "en": "daily noon–2am (per Google Maps, December 2026)"
+    "ar": "يوميًا ١٢ ظ – ٢ ص",
+    "en": "Daily, noon–2am"
   },
   "neighborhood": {
     "ar": "مهزور",

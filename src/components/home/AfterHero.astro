@@ -30,22 +30,22 @@ const tiles = THEMES.map((th) => {
 const mapPhoto = photoOf('city-skyline') ?? photoOf('city-haram');
 ---
 <div class="after">
-  <Rail lang={lang} id="uns-picks" title={ar ? 'مختارات الأنس' : 'UNS picks'} line={ar ? 'ثمانية أماكن تعرّفك على المدينة.' : 'Eight places that show you the city.'} picks={must} all={`${href(lang, 'discover')}?t=destinations`} tone="dark" />
+  <Rail lang={lang} id="uns-picks" title={ar ? 'مختارات الأنس' : 'UNS picks'} line={ar ? 'من هنا تبدأ المدينة.' : 'Where Madinah begins.'} picks={must} all={`${href(lang, 'discover')}?t=destinations`} tone="dark" />
 
   <section class="themes" aria-labelledby="themes-h">
     <div class="container">
       <h2 id="themes-h">{ar ? 'اكتشف المدينة' : 'Discover the city'}</h2>
       <ul class="themes__grid">
-        {tiles.map(({ th, photo }) => (
-          <li>
+        {tiles.map(({ th, photo }, i) => (
+          <li class:list={{ big: i === 0 }}>
             <a class="tile" href={`${href(lang, 'discover')}?t=${th.id}`}>
-              {photo ? <Photo photo={photo} lang={lang} ratio="4 / 3" sizes="(min-width: 1000px) 25vw, 50vw" class="tile__ph" /> : <span class="tile__blank" aria-hidden="true"></span>}
-              <span class="tile__t">{th.title[lang]}</span>
+              {photo ? <Photo photo={photo} lang={lang} ratio="4 / 3" sizes={i === 0 ? "(min-width: 900px) 60vw, 100vw" : "(min-width: 900px) 30vw, 50vw"} class="tile__ph" /> : <span class="tile__blank" aria-hidden="true"></span>}
+              <span class="tile__t">{th.title[lang]}<span class="tile__l">{th.line[lang]}</span></span>
             </a>
           </li>
         ))}
       </ul>
-      <p class="themes__all"><a class="link-arrow" href={href(lang, 'discover')}>{ar ? 'كل ما في «اكتشف»' : 'Everything in Discover'} <span class="arrow" aria-hidden="true">→</span></a></p>
+      <p class="themes__all"><a class="link-arrow" href={href(lang, 'discover')}>{ar ? 'كل المختارات' : 'Everything we chose'} <span class="arrow" aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
@@ -53,7 +53,7 @@ const mapPhoto = photoOf('city-skyline') ?? photoOf('city-haram');
     {mapPhoto && <Photo photo={mapPhoto} lang={lang} ratio="auto" sizes="100vw" class="mapband__ph" />}
     <div class="container mapband__in">
       <h2 id="mapband-h">{G.aroundTitle}</h2>
-      <p>{ar ? 'كل الأماكن على خريطة واحدة، تبدأ من سكن الأنس. اختر مكانًا لترى صورته واتجاهاته.' : 'Every place on one map, starting from UNS Residence. Pick one to see its photo and directions.'}</p>
+      <p>{G.aroundText}</p>
       <div class="mapband__ctas">
         <a class="btn btn--light" href={`${href(lang, 'map')}?near=uns`}><Icon name="map" /> {s.exploreMap}</a>
         <a class="btn btn--outline-light" href={href(lang, 'visit')}><Icon name="heart" /> {s.nav.visit}</a>
@@ -66,15 +66,25 @@ const mapPhoto = photoOf('city-skyline') ?? photoOf('city-haram');
   .after { background: var(--ivory); color: var(--charcoal); }
   .after > :global(.rail) { padding-top: clamp(3rem, 2rem + 4vw, 6rem); }
   .themes { padding-block: clamp(3rem, 2rem + 4vw, 6rem); }
-  .themes h2 { font-size: var(--t-l); font-weight: 400; margin: 0 0 var(--space-5); }
+  .themes h2 { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.4rem); font-weight: 400; margin: 0 0 var(--space-5); }
   .themes__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: 900px) { .themes__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+  .themes__grid > li.big { grid-column: 1 / -1; }
+  .themes__grid > li.big :global(.photo) { aspect-ratio: 16 / 10; }
+  @media (min-width: 900px) {
+    .themes__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+    .themes__grid > li.big { grid-column: span 2; grid-row: span 2; }
+    .themes__grid > li.big .tile, .themes__grid > li.big :global(.photo) { height: 100%; aspect-ratio: auto; }
+    .themes__grid > li.big :global(.photo img) { height: 100%; object-fit: cover; }
+    .themes__grid > li.big .tile__t { font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.4rem); inset-inline: 1.5rem; bottom: 1.4rem; }
+  }
   .tile { position: relative; display: block; border-radius: var(--radius-l); overflow: hidden; color: #fff; text-decoration: none; isolation: isolate; }
   .tile :global(.tile__ph img) { transition: transform 0.9s var(--ease); }
   .tile:hover :global(.tile__ph img) { transform: scale(1.05); }
   .tile__blank { display: block; aspect-ratio: 4 / 3; background: radial-gradient(circle at 85% 0%, rgba(255,255,255,0.55), transparent 60%), linear-gradient(160deg, color-mix(in srgb, var(--sand) 55%, var(--paper)), color-mix(in srgb, var(--olive-700) 16%, var(--sand))); }
   .tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(22, 25, 19, 0.78), rgba(22, 25, 19, 0) 60%); z-index: 1; }
-  .tile__t { position: absolute; inset-inline: 0.9rem; bottom: 0.8rem; z-index: 2; font-family: var(--font-display); font-weight: 500; font-size: clamp(1rem, 0.9rem + 0.5vw, 1.3rem); line-height: 1.25; }
+  .tile__t { position: absolute; inset-inline: 0.9rem; bottom: 0.8rem; z-index: 2; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem); line-height: 1.25; display: grid; gap: 0.25rem; }
+  .tile__l { font-family: var(--font-body); font-weight: 400; font-size: 0.82rem; line-height: 1.45; opacity: 0.88; max-width: 34ch; }
+  @media (max-width: 899px) { .themes__grid > li:not(.big) .tile__l { display: none; } }
   .themes__all { margin: var(--space-5) 0 0; }
   .mapband { position: relative; background: var(--night); color: var(--on-dark); overflow: hidden; isolation: isolate; }
   .mapband :global(.mapband__ph) { position: absolute; inset: 0; aspect-ratio: auto; z-index: -1; }

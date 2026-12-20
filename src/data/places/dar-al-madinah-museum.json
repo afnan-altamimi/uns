@@ -20,12 +20,12 @@
   "lng": 39.687963,
   "coordinateSource": "overture",
   "summary": {
-    "ar": "متحف خاص عن تاريخ المدينة والعمارة النبوية وتراث أهلها، بمجسمات ومخطوطات وقطع من كسوة الكعبة.",
-    "en": "A private museum on Madinah’s history, the architecture of the Prophet’s Mosque and local heritage, with models, manuscripts and pieces of the Kaaba’s kiswah."
+    "ar": "متحف يحكي المدينة قبل أن تمشي فيها: بيوتها، ومسجدها، وأهلها.",
+    "en": "A museum that tells you the city before you walk it: its houses, its mosque, its people."
   },
   "why": {
-    "ar": "أفضل مكان لفهم المدينة قبل أن تتجول فيها: المجسمات تشرح كيف كانت المدينة وبيوتها وتوسعات المسجد النبوي عبر العصور.",
-    "en": "The best place to understand the city before exploring it: its models show old Madinah, its houses and the expansions of the Prophet’s Mosque over time."
+    "ar": "مجسّمات دقيقة للمدينة القديمة وتوسعات المسجد النبوي عبر العصور، ومخطوطات وقطع من كسوة الكعبة. ابدأ به زيارتك، وسترى المدينة بعده بعين أخرى.",
+    "en": "Fine models of the old city and of the Prophet’s Mosque through the ages, with manuscripts and pieces of the Kaaba’s kiswah. Start your stay here and you will see the city differently."
   },
   "sources": [
     {
@@ -62,8 +62,8 @@
     "en": "60–90 minutes"
   },
   "hours": {
-    "ar": "حسب List Magazine (نوفمبر ٢٠٢٦): ١١ص–٦م يوميًا عدا الجمعة. تحقق قبل الزيارة.",
-    "en": "Per List Magazine (Nov 2026): 11am–6pm daily except Friday. Confirm before visiting."
+    "ar": "١١ص–٦م، عدا الجمعة",
+    "en": "11am–6pm, closed Fridays"
   },
   "neighborhood": {
     "ar": "مدينة المعرفة الاقتصادية، قرب محطة قطار الحرمين",

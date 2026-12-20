@@ -19,12 +19,12 @@
   "lng": 39.595441,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مطعم ستيك بقائمة مركّزة: فيليه أو دجاج أو سلمون بصلصة الزبدة السويسرية مع السلطة والخبز.",
-    "en": "A steakhouse with a focused menu: fillet, chicken or salmon in its signature butter sauce, with salad and bread."
+    "ar": "ستيك بصلصة الزبدة السويسرية، وقائمة قصيرة لا تخطئ.",
+    "en": "Steak in Swiss butter sauce, from a short menu that doesn’t miss."
   },
   "why": {
-    "ar": "قائمة بسيطة يصعب الخطأ فيها، وحلوى الفوندان مشهورة.",
-    "en": "A simple menu that is hard to get wrong; the molten chocolate fondant is a favourite."
+    "ar": "فيليه أو دجاج أو سلمون بالصلصة نفسها، مع السلطة والخبز. واترك مكانًا للفوندان، فهو نصف الحكاية.",
+    "en": "Fillet, chicken or salmon in the same signature sauce, with salad and bread. Save room for the fondant; it is half the story."
   },
   "sources": [
     {
@@ -47,16 +47,16 @@
   ],
   "lastVerified": "2026-12-19",
   "special": {
-    "ar": "في العروبة مول؛ الطبق الرئيسي يكفي شخصين عند كثير من الرواد.",
-    "en": "In Al Oroba Mall; many reviewers say one main is enough for two."
+    "ar": "في العروبة مول، والطبق الرئيسي يكفي اثنين غالبًا.",
+    "en": "In Al Oroba Mall; one main often feeds two."
   },
   "bestTime": {
     "ar": "العشاء.",
     "en": "Dinner."
   },
   "hours": {
-    "ar": "يوميًا ١٢ ظ–١ ص (بحسب Google Maps، ديسمبر ٢٠٢٦)",
-    "en": "daily noon–1am (per Google Maps, December 2026)"
+    "ar": "يوميًا ١٢ ظ – ١ ص",
+    "en": "Daily, noon–1am"
   },
   "priceRange": "$$",
   "familyFriendly": true,

@@ -7,7 +7,8 @@ UNS Residence (سكن الأنس) Madinah visitor guide. Read `docs/PROJECT_STAT
 - Phase One only: brand, guide, map. No booking, prices, apartment details or photos; never imply the property takes reservations.
 - Never fabricate places, hours, prices, ratings, reviews, phone numbers or images. Unknown fields stay empty.
 - Never claim UNS or its owner visited or tested a place. Do not copy descriptions from other sites.
-- Straight-line distance is always labelled as such. Walking appears only from `walking.json` network routes.
+- Approximate or straight-line distance is marked briefly next to the number ("نحو", "· بخط مستقيم"). Walking appears only from `walking.json` network routes.
+- Visible copy is for guests: no methodology, source lists, verification dates, tech/data notes, disclaimers or seasonal content (owner 2026-12-20, DECISIONS 44). Licence credits: About → Credits, plus one photo credit line per place. Place copy: `scripts/authoring/editorial.py`.
 - No secrets in the repo; public config via `PUBLIC_*` env vars. No paid services or subscriptions without approval.
 - Builds are `noindex` unless `PUBLIC_ALLOW_INDEXING=true` (production, owner-approved).
 - Owner communication in Arabic; code, docs and commits in English.

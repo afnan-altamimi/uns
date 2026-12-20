@@ -6,12 +6,12 @@
     "en": "A Quba evening"
   },
   "promise": {
-    "ar": "صلِّ في قباء، ثم شاي وقهوة في مقصد قباء، وامشِ على ممشى قباء.",
-    "en": "Pray at Quba, have tea or coffee at Maqsad Quba, then walk the Quba Walkway."
+    "ar": "صلِّ في قباء، ثم شاي في مقصد قباء، وامشِ على الجادة.",
+    "en": "Pray at Quba, take tea at Maqsad Quba, then walk the avenue."
   },
   "why": {
-    "ar": "أكثر خلطة تتكرر في توصيات أهل المدينة: معنى ومكان جميل ومشي، وعلى بعد دقائق من الأنس.",
-    "en": "The mix locals recommend most: meaning, a beautiful setting and a walk, minutes from UNS."
+    "ar": "صلاة، وجلسة جميلة، ومشي على مهل، على دقائق من الأنس. هكذا يقضي أهل المدينة مساءهم في قباء.",
+    "en": "Prayer, a lovely seat and an easy walk, minutes from UNS. This is how Madinah spends its evenings at Quba."
   },
   "area": {
     "ar": "قباء",
@@ -34,8 +34,8 @@
       "place": "quba-walkway",
       "minutes": 45,
       "note": {
-        "ar": "امشِ جزءًا من الممشى باتجاه الحرم، أو كله إن أحببت (نحو ٣ كم).",
-        "en": "Walk part of the way towards the Haram, or all of it (about 3 km)."
+        "ar": "امشِ جزءًا من الجادة نحو الحرم، أو كلها إن شئت (نحو ٣ كم).",
+        "en": "Walk part of the avenue towards the Haram, or all of it if you like (about 3 km)."
       }
     }
   ],

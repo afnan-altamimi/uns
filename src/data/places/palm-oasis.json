@@ -20,12 +20,12 @@
   "lng": 39.6338,
   "coordinateSource": "derived",
   "summary": {
-    "ar": "مزرعة نخيل بأجواء ريفية حقيقية خلف مستشفى الحياة الوطني، فيها مقهى «كيلة مدينية».",
-    "en": "A palm farm with a real rural feel behind Al-Hayat National Hospital, home to the Kaila Madiniya café."
+    "ar": "مزرعة نخيل بروح ريفية داخل المدينة، وفيها مقهى «كيلة مدينية».",
+    "en": "A palm farm with a country soul inside the city, home to Kaila Madiniya café."
   },
   "why": {
-    "ar": "جلسة بين النخيل داخل المدينة، من الصباح الباكر إلى ما بعد منتصف الليل.",
-    "en": "A seat among palms inside the city, from early morning until after midnight."
+    "ar": "ممرات ترابية وجذوع نخل وجلسات تحتها، من الصباح الباكر إلى ما بعد منتصف الليل. قهوتك هنا بين النخيل لا بين الجدران.",
+    "en": "Dirt paths, palm trunks and seats beneath them, from early morning until well past midnight. Your coffee here comes among palms, not walls."
   },
   "sources": [
     {
@@ -53,8 +53,8 @@
     "en": "Early morning or evening."
   },
   "hours": {
-    "ar": "٦:٣٠ ص – ١:٣٠ ل (بحسب روح المدينة)",
-    "en": "6:30am–1:30am (per Visit Madinah)"
+    "ar": "٦:٣٠ ص – ١:٣٠ بعد منتصف الليل",
+    "en": "6:30am–1:30am"
   },
   "pinPrecision": "area",
   "googleMapsUrl": "https://maps.app.goo.gl/MWHN1iRNa576tL3N9",

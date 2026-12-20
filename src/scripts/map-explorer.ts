@@ -193,7 +193,6 @@ export function initExplorer(root: HTMLElement) {
         ${lang === 'en' ? `<p class="detail__alt" lang="ar">${esc(p.n.ar)}</p>` : ''}
         <p class="detail__summary">${esc(p.s[lang])}</p>
         <p class="detail__dist" title="${esc(walkable ? S.walkRouteNote : S.straightLineNote)}">${icon('pin', 16)} ${distanceLabel(p)}${userPos ? '' : ` ${esc(S.fromUns)}`}</p>
-        ${p.pa ? `<p class="detail__pin small muted">${esc(S.pinArea)}</p>` : ''}
         <div class="detail__actions">
           <a class="btn" href="${directionsUrl(p, { mode: walkable ? 'walking' : 'driving' })}" target="_blank" rel="noopener">${icon('directions', 18)} ${esc(S.directions)}</a>
           <a class="btn btn--ghost" href="${url}">${esc(S.details)}</a>

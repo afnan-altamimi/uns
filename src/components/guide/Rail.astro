@@ -3,8 +3,8 @@
 import Card from './Card.astro';
 import { href, type Lang } from '../../i18n/ui';
 import type { Pick } from '../../lib/themes';
-interface Props { lang: Lang; id: string; title: string; line?: string; picks: Pick[]; all?: string; allLabel?: string; limit?: number; eagerFirst?: boolean; tone?: 'light' | 'dark' }
-const { lang, id, title, line, picks, all, allLabel, limit = 10, eagerFirst = false, tone = 'light' } = Astro.props;
+interface Props { lang: Lang; id: string; title: string; line?: string; picks: Pick[]; all?: string; allLabel?: string; limit?: number; eagerFirst?: boolean; tone?: 'light' | 'dark'; lead?: boolean }
+const { lang, id, title, line, picks, all, allLabel, limit = 10, eagerFirst = false, tone = 'light', lead = true } = Astro.props;
 const shown = picks.slice(0, limit);
 ---
 {shown.length > 0 && (
@@ -18,7 +18,7 @@ const shown = picks.slice(0, limit);
     </div>
     <div class="rail__scroller">
       <ul class="rail__list">
-        {shown.map((p, i) => <li><Card lang={lang} pick={p} eager={eagerFirst && i < 3} /></li>)}
+        {shown.map((p, i) => <li class:list={{ lead: i === 0 && lead }}><Card lang={lang} pick={p} eager={eagerFirst && i < 3} feature={i === 0 && lead} /></li>)}
       </ul>
     </div>
   </section>
@@ -26,8 +26,8 @@ const shown = picks.slice(0, limit);
 <style>
   .rail { padding-block: clamp(1.75rem, 1rem + 2.5vw, 3.25rem); }
   .rail__head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-  .rail__head h2 { font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2rem); margin: 0; font-weight: 500; }
-  .rail__head p { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.92rem; }
+  .rail__head h2 { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.4rem); margin: 0; font-weight: 400; letter-spacing: -0.005em; }
+  .rail__head p { margin: 0.4rem 0 0; color: var(--muted); font-size: 1rem; }
   .rail--dark { background: var(--night); color: var(--on-dark); }
   .rail--dark h2 { color: var(--ivory); }
   .rail--dark .rail__head p { color: var(--on-dark-muted); }
@@ -38,6 +38,7 @@ const shown = picks.slice(0, limit);
   .rail__list { list-style: none; margin: 0; padding: 0 var(--gutter) 0.25rem; display: grid; grid-auto-flow: column; grid-auto-columns: min(72vw, 17.5rem); gap: 1rem; width: max-content; }
   @media (min-width: 1000px) { .rail__list { grid-auto-columns: 16.5rem; padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2)); } .rail__scroller { scroll-padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2)); } }
   .rail__list > li { scroll-snap-align: start; }
+  @media (min-width: 1000px) { .rail__list > li.lead { grid-column: span 2; } }
   .rail--dark :global(.card__title) { color: var(--ivory); }
   .rail--dark :global(.card__line), .rail--dark :global(.card__meta) { color: var(--on-dark-muted); }
   .rail--dark :global(.card__kicker) { color: var(--sand); }

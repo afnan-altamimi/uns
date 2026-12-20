@@ -23,12 +23,12 @@
   "lng": 39.615767,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "فرع محمصة كِفّة على طريق قباء، ومن نوافذه يرى بعض الرواد مآذن المسجد النبوي.",
-    "en": "Kiffa's branch on Quba Road; some reviewers see the minarets of the Prophet's Mosque from its windows."
+    "ar": "فرع كِفّة على طريق قباء، بنوافذ واسعة وقهوة يثق بها أهل المدينة.",
+    "en": "Kiffa on Quba Road: wide windows and coffee Madinah trusts."
   },
   "why": {
-    "ar": "كِفّة من أكثر أسماء القهوة المختصة ثقة في المدينة، وهذا الفرع على الطريق بين السكن وقباء.",
-    "en": "Kiffa is among Madinah's most trusted specialty-coffee names, and this branch sits on the road between UNS and Quba."
+    "ar": "على الطريق بين سكن الأنس وقباء، فهو محطة طبيعية قبل الزيارة. سبانش لاتيه بارد، وتشيز كيك التمر معه.",
+    "en": "On the road between UNS and Quba, it is a natural stop before your visit. An iced Spanish latte, with date cheesecake on the side."
   },
   "sources": [
     {
@@ -51,10 +51,6 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "جلسة داخلية بنوافذ واسعة.",
-    "en": "Indoor seating with wide windows."
-  },
   "bestTime": {
     "ar": "الصباح قبل زيارة قباء، أو العصر.",
     "en": "Morning before visiting Quba, or late afternoon."

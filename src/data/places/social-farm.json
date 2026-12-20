@@ -20,12 +20,12 @@
   "lng": 39.613049,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "وجهة مسائية بجوار حديقة الملك فهد، فيها جلسات خارجية في منطقة جبلية ومطاعم ومقاهٍ في مكان واحد.",
-    "en": "An evening destination beside King Fahd Park, with outdoor seating on a rocky hillside and restaurants and cafés in one place."
+    "ar": "عشاء في الهواء الطلق على سفح صخري، بجوار حديقة الملك فهد.",
+    "en": "Dinner in the open air on a rocky hillside, beside King Fahd Park."
   },
   "why": {
-    "ar": "الخيار الأقرب من الأنس لعشاء في الهواء الطلق بأجواء مختلفة. يمدحه الزوار على الأجواء، ويلاحظ كثير منهم أن الأسعار مرتفعة.",
-    "en": "The nearest option to UNS for an open-air dinner with a different atmosphere. Visitors praise the setting, and many note that prices are high."
+    "ar": "جلسات متدرجة على الصخر، وعدة مطاعم ومقاهٍ في مكان واحد. للأمسيات التي تريدها مختلفة، وعلى مسافة قصيرة من سكن الأنس.",
+    "en": "Terraced seating on the rock and several restaurants and cafés in one place. For the evenings you want to feel different, a short drive from UNS."
   },
   "sources": [
     {
@@ -62,12 +62,12 @@
     "en": "After Maghrib."
   },
   "hours": {
-    "ar": "مساءً حتى ساعات متأخرة من الليل بحسب قائمة Google (ديسمبر ٢٠٢٦).",
-    "en": "Evening until late at night according to its Google listing (December 2026)."
+    "ar": "مساءً حتى ساعات متأخرة",
+    "en": "Evenings, until late"
   },
   "reservationNote": {
-    "ar": "ذكر صناع المحتوى الحجز عبر تطبيق MyTable، وقد تُفرض رسوم لحجز المقعد.",
-    "en": "Creators mention booking through the MyTable app; a seat booking fee may apply."
+    "ar": "يُفضَّل حجز الطاولة مسبقًا، وقد تُطلب رسوم للحجز.",
+    "en": "Book a table ahead; a booking fee may apply."
   },
   "inside": [
     {

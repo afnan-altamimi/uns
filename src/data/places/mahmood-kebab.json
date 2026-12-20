@@ -26,12 +26,12 @@
   "lng": 39.610771,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مطعم أوزبكي معروف من طشقند، فرعه في الطابق الرابع بمجمع الصافية: بلوف، سمسة، ومشويات.",
-    "en": "A well-known Uzbek restaurant from Tashkent, on the fourth floor of the As-Safiyyah complex: plov, samsa and grills."
+    "ar": "مطبخ أوزبكي من طشقند في مجمع الصافية: بلوف وسمسة ومشويات.",
+    "en": "Uzbek cooking from Tashkent in the As-Safiyyah complex: plov, samsa and grills."
   },
   "why": {
-    "ar": "مطبخ نادر في المدينة وبتقييم من الأعلى فيها. يجتمع مع زيارة متحف الصافية في مشوار واحد قريب من الحرم.",
-    "en": "A cuisine you rarely find in Madinah, with one of the city's top ratings. Pairs with a visit to the As-Safiyyah Museum, close to the Haram."
+    "ar": "مطبخ نادر في المدينة، والبلوف هنا يُطهى كما في طشقند. اجمعه مع متحف الصافية في مشوار واحد قرب الحرم.",
+    "en": "A cuisine you rarely meet in Madinah, with plov cooked as it is in Tashkent. Pair it with the As-Safiyyah Museum for one outing near the Haram."
   },
   "sources": [
     {
@@ -55,8 +55,8 @@
   ],
   "lastVerified": "2026-12-19",
   "special": {
-    "ar": "في طابق علوي بمجمع الصافية؛ مناسب بعد زيارة المتحف.",
-    "en": "On an upper floor of the As-Safiyyah complex; easy after the museum."
+    "ar": "في الطابق الرابع من مجمع الصافية.",
+    "en": "On the fourth floor of the As-Safiyyah complex."
   },
   "bestTime": {
     "ar": "الغداء أو العشاء بعد زيارة الصافية.",

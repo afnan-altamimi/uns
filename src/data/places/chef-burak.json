@@ -25,12 +25,12 @@
   "lng": 39.597072,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "أول فرع في السعودية للشيف التركي بوراك، في ممشى الهجرة: كباب أضنة، ريش، وكنافة بالقشطة.",
-    "en": "Turkish chef Burak's first Saudi branch, on the Hijrah Walkway: Adana kebab, lamb chops and kunefe with cream."
+    "ar": "أول فرع للشيف التركي بوراك في المملكة: كباب أضنة وريش وكنافة بالقشطة.",
+    "en": "Turkish chef Burak’s first Saudi branch: Adana kebab, lamb chops and kunefe with cream."
   },
   "why": {
-    "ar": "افتُتح في سبتمبر ٢٠٢٥ وحصد آلاف المراجعات العالية بسرعة. يمدح الرواد الريش والكباب والخدمة، ويقدّم الشاي التركي والفاكهة ضيافة.",
-    "en": "Opened in September 2025 and drew thousands of high reviews fast. Reviewers praise the chops, kebabs and service; Turkish tea and fruit come on the house."
+    "ar": "ريش غنم مشوية بإتقان، وكنافة بالقشطة، وشاي تركي وفاكهة ضيافةً من البيت. ثم امشِ على ممشى الهجرة.",
+    "en": "Lamb chops grilled just so, kunefe with cream, and Turkish tea and fruit on the house. Then walk it off on the Hijrah Walkway."
   },
   "sources": [
     {
@@ -54,12 +54,12 @@
   ],
   "lastVerified": "2026-12-19",
   "special": {
-    "ar": "صالة واسعة على الممشى مع غرفة ألعاب للأطفال.",
-    "en": "A large room on the walkway with a children's playroom."
+    "ar": "صالة واسعة على الممشى، وفيها غرفة ألعاب للأطفال.",
+    "en": "A large dining room on the walkway, with a children’s playroom."
   },
   "bestTime": {
     "ar": "العشاء، ثم مشي على ممشى الهجرة.",
-    "en": "Dinner, then a stroll along the Hijrah Walkway."
+    "en": "Dinner, then a walk along the Hijrah Walkway."
   },
   "neighborhood": {
     "ar": "ممشى الهجرة",

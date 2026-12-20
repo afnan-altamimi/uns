@@ -22,12 +22,12 @@
   "lng": 39.6245,
   "coordinateSource": "derived",
   "summary": {
-    "ar": "منطقة مزارع النخيل التاريخية جنوب شرق المسجد النبوي، بنخيل كثيف وجلسات بين المزارع.",
-    "en": "The historic palm-farm district south-east of the Prophet's Mosque, with dense palms and places to sit among the farms."
+    "ar": "نخيل المدينة في أرضه: مزارع كثيفة وجداول ماء، على دقائق من الحرم.",
+    "en": "Madinah’s palms on their own ground: thick groves and running water, minutes from the Haram."
   },
   "why": {
-    "ar": "أقرب ما يكون إلى نخيل المدينة وتمورها في مكانها، على بعد دقائق من الحرم.",
-    "en": "The closest you get to Madinah's palms and dates where they grow, minutes from the Haram."
+    "ar": "هنا تُزرع التمور التي تشتهر بها المدينة. جلسات بين الجذوع والسواقي، وظل يبرّد العصرية، وفي الصيف رطبٌ على النخل.",
+    "en": "This is where the city’s famous dates are grown. Seats among the trunks and channels, shade that cools the afternoon, and in summer, fresh rutab on the palms."
   },
   "sources": [
     {
@@ -41,8 +41,8 @@
   ],
   "lastVerified": "2026-12-19",
   "bestTime": {
-    "ar": "موسم الرطب صيفًا، أو العصر في بقية العام.",
-    "en": "Ruttab season in summer, or late afternoon the rest of the year."
+    "ar": "العصر، وفي الصيف موسم الرطب.",
+    "en": "Late afternoon; in summer, the rutab season."
   },
   "neighborhood": {
     "ar": "العوالي",

@@ -32,7 +32,7 @@ const found = searchPicks().map(({ pick: x, q }) => {
     u: p ? href(lang, `places/${p.slug}`) : href(lang, `outings/${o!.id}`),
     t: p ? p.name[lang] : o!.title[lang],
     k: p ? CATEGORY_BY_ID[p.category].label[lang] : (ar ? `تجربة · ${nf.format(o!.stops.length)} أماكن` : `Experience · ${o!.stops.length} places`),
-    m: `${formatDistance(p ? p.distanceM : Math.min(...stopsOf(o!).map((y) => y.distanceM)), lang)} ${ar ? 'من الأنس' : 'from UNS'}`,
+    m: `${ar ? 'نحو' : 'About'} ${formatDistance(p ? p.distanceM : Math.min(...stopsOf(o!).map((y) => y.distanceM)), lang)} ${ar ? 'من الأنس' : 'from UNS'}`,
     i: ph ? withBase(`${ph.base}-480.webp`) : '',
     a: ph ? `${withBase(`${ph.base}-480.avif`)} 480w, ${withBase(`${ph.base}-960.avif`)} 960w` : '',
     w: ph ? `${withBase(`${ph.base}-480.webp`)} 480w, ${withBase(`${ph.base}-960.webp`)} 960w` : '',
@@ -70,7 +70,6 @@ const jsonLd = {
       {rows.map(({ th, picks }, i) => (
         <Rail lang={lang} id={th.id} title={th.title[lang]} line={th.line[lang]} picks={picks} all={`${href(lang, 'discover')}?t=${th.id}`} limit={8} eagerFirst={i < 2} tone={i === 1 ? 'dark' : 'light'} />
       ))}
-      <p class="container small disc-note">{s.editorialNote} {s.straightLineNote}</p>
     </div>
 
     <section class="disc-results container" data-results hidden aria-labelledby="res-h">

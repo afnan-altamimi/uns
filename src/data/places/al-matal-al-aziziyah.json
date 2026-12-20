@@ -21,12 +21,12 @@
   "lng": 39.548538,
   "coordinateSource": "overture",
   "summary": {
-    "ar": "مجمع ترفيهي على مرتفع غرب المدينة: ساحات وجلسات مطلة ومسار مشي ودراجات ومقاهٍ ومطاعم.",
-    "en": "A leisure complex on high ground in the west of the city: plazas, seating with a view, a walking and cycling track, cafés and restaurants."
+    "ar": "مرتفع غرب المدينة، تجلس فيه والأضواء تمتد تحتك.",
+    "en": "High ground in the west of the city, where the lights spread out beneath you."
   },
   "why": {
-    "ar": "من أفضل الأماكن لإطلالة مسائية على المدينة وأضوائها، مع خيارات أكل وقهوة في المكان نفسه.",
-    "en": "One of the best spots for an evening view over the city lights, with food and coffee on site."
+    "ar": "ساحات وجلسات مطلّة، ومسار للمشي والدراجات، ومقاهٍ ومطاعم في المكان نفسه. تعال بعد المغرب، حين تضيء المدينة كلها.",
+    "en": "Terraces and viewing seats, a walking and cycling track, and cafés and restaurants on site. Come after Maghrib, when the whole city lights up."
   },
   "sources": [
     {
@@ -53,8 +53,8 @@
     "en": "After Maghrib, for the city lights."
   },
   "hours": {
-    "ar": "مفتوح على مدار الساعة؛ لكل محل مواعيده (بحسب روح المدينة)",
-    "en": "Open 24 hours; each venue keeps its own hours (per Visit Madinah)"
+    "ar": "مفتوح على مدار الساعة، ولكل محل مواعيده",
+    "en": "Open around the clock; venues keep their own hours"
   },
   "neighborhood": {
     "ar": "العزيزية",

@@ -22,12 +22,12 @@
   "lng": 39.6176,
   "coordinateSource": "derived",
   "summary": {
-    "ar": "معرض تفاعلي في واحة ميلاف بجوار قباء يروي رحلة الهجرة في ١٤ محطة، بأعمال فنية وتجربة واقع افتراضي.",
-    "en": "An interactive exhibition at Milaf Oasis beside Quba that tells the Hijrah journey in 14 stations, with artworks and a virtual-reality experience."
+    "ar": "رحلة الهجرة في أربع عشرة محطة، داخل واحة ميلاف بجوار قباء.",
+    "en": "The Hijrah in fourteen stations, inside Milaf Oasis beside Quba."
   },
   "why": {
-    "ar": "تمشي الطريق من مكة إلى المدينة محطةً محطة، على بعد خطوات من أول مسجد في الإسلام.",
-    "en": "You walk the road from Makkah to Madinah station by station, steps from the first mosque in Islam."
+    "ar": "تمشي الطريق من مكة إلى المدينة محطةً بعد محطة، بأعمال فنية وتجربة واقع افتراضي، ثم تخرج إلى أول مسجد في الإسلام على بعد خطوات.",
+    "en": "Walk the road from Makkah to Madinah station by station, through artworks and a virtual-reality journey, then step out to the first mosque in Islam a few minutes away."
   },
   "sources": [
     {
@@ -62,8 +62,8 @@
     "en": "1 to 1½ hours"
   },
   "hours": {
-    "ar": "٩ ص – ٧ م (بحسب روح المدينة)",
-    "en": "9am–7pm (per Visit Madinah)"
+    "ar": "٩ ص – ٧ م",
+    "en": "9am–7pm"
   },
   "neighborhood": {
     "ar": "قباء — واحة ميلاف",

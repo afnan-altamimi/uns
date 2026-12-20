@@ -22,12 +22,12 @@
   "lng": 39.614025,
   "coordinateSource": "derived",
   "summary": {
-    "ar": "ممر مشاة مظلل بطول ٣ كم تقريبًا يربط المسجد النبوي بمسجد قباء، على خطى طريق كان يسلكه النبي ﷺ.",
-    "en": "A shaded pedestrian avenue of roughly 3 km linking the Prophet's Mosque with Quba Mosque, along a route the Prophet ﷺ used to take."
+    "ar": "مشوار على مهل بين المقاهي والمتاجر، على الطريق الممتد من قباء نحو قلب المدينة.",
+    "en": "An unhurried walk past cafés and shops, on the road from Quba towards the heart of the city."
   },
   "why": {
-    "ar": "أجمل طريقة للانتقال بين المسجدين لمن يستطيع المشي، وفيه مقاعد وأكشاك ومقاهٍ ومساحات للأطفال.",
-    "en": "The nicest way to go between the two mosques if you can walk it, with benches, kiosks, cafés and children's areas."
+    "ar": "نحو ثلاثة كيلومترات مظللة بين مسجد قباء والمسجد النبوي، على درب كان يسلكه النبي ﷺ. مقاعد وأكشاك ومقاهٍ على الطريق، ومن تعب يجد دراجة أو عربة.",
+    "en": "About three shaded kilometres between Quba Mosque and the Prophet’s Mosque, along a path the Prophet ﷺ used to walk. Benches, kiosks and cafés line the way, with bikes and carts for tired feet."
   },
   "sources": [
     {
@@ -71,8 +71,8 @@
     "en": "The walkway runs from the southern side of the Prophet's Mosque to Quba Mosque, passing near Al-Ghamama Mosque, Al-Jumu'ah Mosque and Quba Square. The map pin marks the approximate midpoint (computed between the two mosques), not a specific entrance."
   },
   "bestTime": {
-    "ar": "الصباح الباكر أو بعد العصر، خاصة في الصيف.",
-    "en": "Early morning or late afternoon, especially in summer."
+    "ar": "الصباح الباكر، أو بعد العصر.",
+    "en": "Early morning, or after Asr."
   },
   "duration": {
     "ar": "نحو ساعة مشيًا في اتجاه واحد.",
@@ -89,10 +89,6 @@
   "operationalStatus": "operating",
   "editorialBasis": "editorial",
   "layer": "discover",
-  "special": {
-    "ar": "يذكر الزوار توفر تأجير الدراجات وعربات الغولف على المسار، ومحلات وأكشاك طعام، وأجواء حيّة في رمضان.",
-    "en": "Visitors mention bike rental and golf-cart shuttles along the route, food kiosks and shops, and a lively atmosphere in Ramadan."
-  },
   "when": [
     "morning",
     "afternoon",

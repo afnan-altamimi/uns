@@ -9,8 +9,8 @@ import { href, t, type Lang } from '../../i18n/ui';
 import { CATEGORY_BY_ID } from '../../config/categories';
 import { formatDistance } from '../../lib/geo';
 import { pickPhoto, stopsOf, type Pick } from '../../lib/themes';
-interface Props { lang: Lang; pick: Pick; size?: 'rail' | 'wide' | 'grid'; eager?: boolean; q?: string }
-const { lang, pick, size = 'rail', eager = false, q } = Astro.props;
+interface Props { lang: Lang; pick: Pick; size?: 'rail' | 'wide' | 'grid'; eager?: boolean; q?: string; feature?: boolean }
+const { lang, pick, size = 'rail', eager = false, q, feature = false } = Astro.props;
 const s = t(lang);
 const ar = lang === 'ar';
 const nf = new Intl.NumberFormat(ar ? 'ar-SA' : 'en');
@@ -25,9 +25,9 @@ const area = p ? p.neighborhood?.[lang] : o!.area[lang];
 const kicker = p ? CATEGORY_BY_ID[p.category].label[lang] : (ar ? `تجربة · ${nf.format(o!.stops.length)} أماكن` : `Experience · ${o!.stops.length} places`);
 const dist = p ? p.distanceM : Math.min(...stopsOf(o!).map((x) => x.distanceM));
 const mapUrl = p ? `${href(lang, 'map')}?place=${p.id}` : `${href(lang, 'map')}?place=${o!.stops[0].place}`;
-const sizes = size === 'wide' ? '(min-width: 1000px) 50vw, 92vw' : size === 'grid' ? '(min-width: 1100px) 25vw, (min-width: 700px) 33vw, 50vw' : '(min-width: 1000px) 22vw, 72vw';
+const sizes = feature ? '(min-width: 1000px) 36rem, 86vw' : size === 'wide' ? '(min-width: 1000px) 50vw, 92vw' : size === 'grid' ? '(min-width: 1100px) 25vw, (min-width: 700px) 33vw, 50vw' : '(min-width: 1000px) 22vw, 72vw';
 ---
-<article class:list={['card', `card--${size}`, { 'card--nophoto': !photo }]} data-card={pick.kind} data-id={pick.id} data-q={q}>
+<article class:list={['card', `card--${size}`, { 'card--nophoto': !photo, 'card--feature': feature }]} data-card={pick.kind} data-id={pick.id} data-q={q}>
   <a class="card__link" href={url}>
     <div class="card__media">
     {photo
@@ -39,7 +39,7 @@ const sizes = size === 'wide' ? '(min-width: 1000px) 50vw, 92vw' : size === 'gri
       <span class="card__kicker">{kicker}</span>
       <span class="card__title">{title}</span>
       <span class="card__line">{line}</span>
-      <span class="card__meta">{area && <>{area} · </>}{formatDistance(dist, lang)} {ar ? 'من الأنس' : 'from UNS'}</span>
+      <span class="card__meta">{area && <>{area} · </>}{ar ? 'نحو' : 'About'} {formatDistance(dist, lang)} {ar ? 'من الأنس' : 'from UNS'}</span>
     </span>
   </a>
   <div class="card__tools">
@@ -66,6 +66,12 @@ const sizes = size === 'wide' ? '(min-width: 1000px) 50vw, 92vw' : size === 'gri
   .card__title { font-family: var(--font-display); font-weight: 500; font-size: 1.12rem; line-height: 1.3; color: var(--olive-900); }
   .card--wide .card__title { font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem); }
   .card__line { font-size: 0.88rem; line-height: 1.55; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  /* The first card of a row leads: wider on large screens, same height as its neighbours. */
+  @media (min-width: 1000px) {
+    .card--feature :global(.card__photo), .card--feature .card__blank { aspect-ratio: 34 / 20.6; }
+    .card--feature .card__title { font-size: clamp(1.35rem, 1.1rem + 0.7vw, 1.75rem); font-weight: 400; }
+    .card--feature .card__line { -webkit-line-clamp: 3; font-size: 0.95rem; max-width: 46ch; }
+  }
   .card__meta { font-size: 0.76rem; color: var(--muted); margin-top: 0.15rem; }
   .card__tools { position: absolute; top: 0.6rem; inset-inline-end: 0.6rem; display: flex; gap: 0.35rem; z-index: 1; }
   .card__btn { width: 40px; height: 40px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; background: rgba(250, 246, 238, 0.95); color: var(--night); box-shadow: 0 2px 10px rgba(22, 25, 19, 0.18); transition: transform 0.2s var(--ease), background 0.2s; }

@@ -23,12 +23,12 @@
   "lng": 39.585436,
   "coordinateSource": "google-maps-link",
   "summary": {
-    "ar": "مقهى مختص صغير يعرفه محبو القهوة: V60 مضبوط، سبانش لاتيه بارد، وتيراميسو.",
-    "en": "A small specialty café coffee lovers know: well-made V60, iced Spanish latte and tiramisu."
+    "ar": "مقهى صغير بقهوة مضبوطة: V60 وسبانش لاتيه بارد وتيراميسو.",
+    "en": "A small café with precise coffee: V60, iced Spanish latte and tiramisu."
   },
   "why": {
-    "ar": "تقييمه من الأعلى بين المقاهي المختصة؛ للقهوة نفسها أكثر من الجلسة.",
-    "en": "Among the top-rated specialty cafés; you come for the coffee itself more than the room."
+    "ar": "تأتي من أجل الفنجان لا الجلسة. كثيرون يأخذون قهوتهم ويمضون، وهذا أبلغ ما يقال عنه.",
+    "en": "You come for the cup, not the seat. Many take their coffee and go, which says it all."
   },
   "sources": [
     {
@@ -43,10 +43,6 @@
     }
   ],
   "lastVerified": "2026-12-19",
-  "special": {
-    "ar": "مكان صغير؛ كثيرون يأخذون قهوتهم ويمضون.",
-    "en": "A small space; many take their coffee to go."
-  },
   "bestTime": {
     "ar": "الصباح.",
     "en": "Morning."

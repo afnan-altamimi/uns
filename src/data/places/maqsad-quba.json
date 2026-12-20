@@ -22,12 +22,12 @@
   "lng": 39.61636,
   "coordinateSource": "osm",
   "summary": {
-    "ar": "ساحة بجوار مسجد قباء فيها مقاهٍ ومطاعم ومحلات بطابع تراثي.",
-    "en": "A square next to Quba Mosque with cafés, restaurants and shops in a heritage style."
+    "ar": "ساحة بجوار مسجد قباء، تجمع الشاي والقهوة والمحلات بعد الصلاة.",
+    "en": "A square beside Quba Mosque for tea, coffee and browsing after prayer."
   },
   "why": {
-    "ar": "يكمل زيارة قباء: تصلي، ثم شاي أو قهوة بإطلالة على المسجد، ثم تمشي على ممشى قباء. ذكره عدد من صناع المحتوى المحليين.",
-    "en": "It completes a visit to Quba: pray, then tea or coffee overlooking the mosque, then walk the Quba Walkway. Several local creators recommend it."
+    "ar": "صلِّ في قباء، ثم اجلس مع كوب شاي والمآذن أمامك، وأكمل مشوارك إلى جادة قباء. مكان يجعل الزيارة أطول قليلًا وأهدأ كثيرًا.",
+    "en": "Pray at Quba, then sit with a glass of tea and the minarets in view before carrying on along Jaddat Quba. It makes the visit a little longer and a great deal calmer."
   },
   "sources": [
     {
@@ -59,8 +59,8 @@
   ],
   "lastVerified": "2026-12-16",
   "bestTime": {
-    "ar": "بعد العصر أو بعد المغرب.",
-    "en": "After Asr or after Maghrib."
+    "ar": "بعد العصر، أو بعد المغرب.",
+    "en": "After Asr, or after Maghrib."
   },
   "duration": {
     "ar": "ساعة إلى ساعتين",

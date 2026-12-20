@@ -32,8 +32,8 @@
             }
           ],
           "transport": {
-            "ar": "بالسيارة أو تطبيق نقل؛ الوقت الفعلي يتبع الزحام وأوقات الصلاة.",
-            "en": "By car or ride-hailing; actual time depends on traffic and prayer times."
+            "ar": "بالسيارة أو تطبيق نقل.",
+            "en": "By car or ride-hailing app."
           }
         },
         {
@@ -60,8 +60,8 @@
               "place": "quba-walkway",
               "minutes": 45,
               "note": {
-                "ar": "جزء قصير من الجادة؛ تتوفر عربات غولف ودراجات بحسب الزوار.",
-                "en": "A short stretch of the walkway; visitors mention golf carts and bikes."
+                "ar": "جزء قصير من الجادة، وعلى الطريق دراجات وعربات لمن تعب.",
+                "en": "A short stretch of the walkway, with bikes and carts for tired legs."
               }
             }
           ],
@@ -97,12 +97,8 @@
       "en": "In summer keep outdoor stops to early morning or late afternoon, and carry water."
     },
     {
-      "ar": "المواعيد تتغير؛ تأكد من مواعيد كل مكان قبل الذهاب.",
-      "en": "Hours change; confirm each place's hours before you go."
-    },
-    {
-      "ar": "كل محطات هذا اليوم ضمن نحو ٦ كم بخط مستقيم من السكن.",
-      "en": "Every stop today is within about 6 km of UNS in a straight line."
+      "ar": "كل محطات اليوم على بعد ستة كيلومترات أو أقل من السكن.",
+      "en": "Every stop today is within about six kilometres of UNS."
     }
   ]
 }

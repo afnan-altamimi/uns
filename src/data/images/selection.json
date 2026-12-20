@@ -108,11 +108,15 @@
     }
   },
   "museum-prophets-biography": {
-    "provider": "commons",
-    "title": "File:Museum Nabi Muhammad Madinah (Umroh Ramadhan 2023)-1.jpg",
+    "provider": "tourism",
+    "providerName": "Visit Madinah",
+    "author": "Visit Madinah (Madinah Region Development Authority)",
+    "license": "Official tourism photo (used with credit)",
+    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/1dd773c2-fec7-4b64-b4a0-5f01b2e452cc/destination-676691840808f33917072924.webp",
+    "page": "https://visitmadinahsa.com/ar/destinations/museum-of-the-prophet-s-biography",
     "alt": {
-      "ar": "لوحة المعرض والمتحف الدولي للسيرة النبوية",
-      "en": "Sign of the International Fair and Museum of the Prophet's Biography"
+      "ar": "قاعة عرض مضاءة في متحف السيرة النبوية",
+      "en": "A lit gallery in the Museum of the Prophet's Biography"
     }
   },
   "al-mirbad-farm": {
@@ -242,30 +246,6 @@
     },
     "focus": "50% 55%"
   },
-  "kiffa-quba": {
-    "provider": "venue",
-    "providerName": "Official venue photo",
-    "original": "https://img.zid.store/img/w=1200,q=85,f=auto/https://media.zid.store/52ed14bd-6baf-41c5-b177-f31d72230645/e2ccd2f6-aae8-4c2a-bdfc-7b5fdbe7ca64.jpg",
-    "page": "https://kiffa.sa/",
-    "author": "Kiffa",
-    "license": "Official marketing photo (used with credit)",
-    "alt": {
-      "ar": "قهوة كِفّة المختصة وكوبها",
-      "en": "Kiffa specialty coffee and its cup"
-    }
-  },
-  "kiffa-ring-road": {
-    "provider": "venue",
-    "providerName": "Official venue photo",
-    "original": "https://img.zid.store/img/w=1200,q=85,f=auto/https://media.zid.store/52ed14bd-6baf-41c5-b177-f31d72230645/e2ccd2f6-aae8-4c2a-bdfc-7b5fdbe7ca64.jpg",
-    "page": "https://kiffa.sa/",
-    "author": "Kiffa",
-    "license": "Official marketing photo (used with credit)",
-    "alt": {
-      "ar": "قهوة كِفّة المختصة وكوبها",
-      "en": "Kiffa specialty coffee and its cup"
-    }
-  },
   "tyam-cafe": {
     "provider": "venue",
     "providerName": "Official venue photo",
@@ -327,30 +307,6 @@
       "en": "A rooftop seating area overlooking Al-Hayy"
     }
   },
-  "al-hayy-mughaisilah--g4": {
-    "provider": "tourism",
-    "providerName": "Visit Saudi",
-    "author": "Visit Saudi (Saudi Tourism Authority)",
-    "license": "Official tourism photo (used with credit)",
-    "original": "https://www.visitsaudi.com/content/dam/wvs/destinations/madinah/hayy-streets.JPG",
-    "page": "https://www.visitsaudi.com:443/en/madinah/attractions/alhayy",
-    "alt": {
-      "ar": "ساحة الحي ومسجد المغيسلة خلفها",
-      "en": "The Al-Hayy square with Al-Mughaisilah Mosque behind"
-    }
-  },
-  "al-hayy-mughaisilah--g5": {
-    "provider": "tourism",
-    "providerName": "Visit Madinah",
-    "author": "Visit Madinah (Madinah Region Development Authority)",
-    "license": "Official tourism photo (used with credit)",
-    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/c3e29f21-6140-43fb-ab68-49c481f8fd3b/destination-676ac1c32acdd34752069bf1.webp",
-    "page": "https://visitmadinahsa.com/ar/destinations/al-mughaisilah-al-hayy-project",
-    "alt": {
-      "ar": "لوحة إرشادية في ساحة الحي",
-      "en": "A signpost in the Al-Hayy square"
-    }
-  },
   "taqmira": {
     "provider": "tourism",
     "providerName": "Visit Saudi",
@@ -361,18 +317,6 @@
     "alt": {
       "ar": "واجهة تقميرة الحجرية في الحي",
       "en": "Taqmira's stone frontage at Al-Hayy"
-    }
-  },
-  "al-mirbad-farm--g2": {
-    "provider": "tourism",
-    "providerName": "Visit Saudi",
-    "author": "Visit Saudi (Saudi Tourism Authority)",
-    "license": "Official tourism photo (used with credit)",
-    "original": "https://www.visitsaudi.com/content/dam/wvs/destinations/madinah/al-marbad-farm-1.jpg",
-    "page": "https://www.visitsaudi.com:443/en/madinah/attractions/al-marbad-farm",
-    "alt": {
-      "ar": "مدخل مزرعة المربد بين النخيل",
-      "en": "The Al-Mirbad Farm entrance among palms"
     }
   },
   "al-mirbad-farm--g3": {
@@ -471,18 +415,6 @@
       "en": "Jaddat Quba with its paving and palms"
     }
   },
-  "al-awsiyah-reserve": {
-    "provider": "tourism",
-    "providerName": "Visit Madinah",
-    "author": "Visit Madinah (Madinah Region Development Authority)",
-    "license": "Official tourism photo (used with credit)",
-    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/6a3ea42f-f140-44a9-bd10-b524a2d05a1e/destination-676691820808f33917072910.webp",
-    "page": "https://visitmadinahsa.com/ar/destinations/al-awsiyah-reserve",
-    "alt": {
-      "ar": "لوحة محمية الأوسية بين النخيل",
-      "en": "The Al-Awsiyah Reserve sign among palms"
-    }
-  },
   "awali-al-madinah-farms": {
     "provider": "tourism",
     "providerName": "Visit Madinah",
@@ -565,18 +497,6 @@
     "alt": {
       "ar": "مدخل معرض الهجرة",
       "en": "The entrance of the Hijrah exhibition"
-    }
-  },
-  "museum-prophets-biography--g2": {
-    "provider": "tourism",
-    "providerName": "Visit Madinah",
-    "author": "Visit Madinah (Madinah Region Development Authority)",
-    "license": "Official tourism photo (used with credit)",
-    "original": "https://visitmadinahsa.com/storage/v1/object/public/content/destinations/1dd773c2-fec7-4b64-b4a0-5f01b2e452cc/destination-676691840808f33917072924.webp",
-    "page": "https://visitmadinahsa.com/ar/destinations/museum-of-the-prophet-s-biography",
-    "alt": {
-      "ar": "قاعة عرض مضاءة في متحف السيرة النبوية",
-      "en": "A lit gallery in the Museum of the Prophet's Biography"
     }
   },
   "dar-al-madinah-museum--g2": {

@@ -420,22 +420,22 @@ UPDATES = {
 
 # ------------------------------------------------------------------ 3. The approved list
 GROUPS = [
-    ('destinations', 'وجهات تستحق الزيارة', 'Places worth the trip', 'المدينة المعاصرة: مزارع وجبال وحدائق ومشاريع أعادت الحياة لأحيائها.', 'Today\'s Madinah: farms, mountains, parks and revived quarters.', [
+    ('destinations', 'وجهات', 'Destinations', 'نخيل وجبال وأحياء عادت إليها الحياة.', 'Palm groves, mountains and old quarters brought back to life.', [
         'al-hayy-mughaisilah', 'maqsad-quba', 'milaf-oasis', 'al-mirbad-farm', 'jabal-ayr', 'uhud-viewpoint', 'social-farm', 'as-safiyyah-museum',
         'al-mustazil-garden', 'quba-walkway', 'al-awsiyah-reserve', 'awali-al-madinah-farms', 'al-matal-al-aziziyah', 'king-fahd-park',
         'prince-mohammed-park', 'palm-oasis', 'wadi-al-jinn']),
-    ('landmarks', 'المعالم الدينية والتاريخية', 'Sacred and historic landmarks', 'خمسة معالم يأتي الزائر من أجلها.', 'Five landmarks visitors come for.', [
+    ('landmarks', 'معالم', 'Landmarks', 'حيث تُقرأ السيرة في المكان.', 'Where the Prophet’s story is written in the land.', [
         'masjid-an-nabawi', 'quba-mosque', 'masjid-al-qiblatayn', 'jabal-al-rumah', 'seven-mosques']),
-    ('experiences', 'تجارب مختلفة', 'Something different', 'متاحف ومعارض وجولات تعيش فيها المدينة لا تراها فقط.', 'Museums, exhibitions and tours to live the city, not just see it.', [
+    ('experiences', 'تجارب مختلفة', 'Experiences', 'خطٌّ عربي، ومتاحف، ومائدة مدينية.', 'Calligraphy, museums and a Madani table.', [
         'dar-al-qalam', 'dar-al-madinah-museum', 'madinah-arts-center', 'dhat-nakhl-museum', 'museum-prophets-biography',
         'hijrah-exhibition', 'tomah-madani-table', 'city-sightseeing-madinah']),
-    ('shopping', 'التسوق', 'Shopping', 'تمور المدينة وهداياها وأسواقها الشعبية ومراكزها الحديثة.', 'Madinah dates and gifts, old markets and modern malls.', [
+    ('shopping', 'تسوق', 'Shopping', 'تمر المدينة وهداياها، من السوق إلى المول.', 'Madinah’s dates and gifts, from souq to mall.', [
         'central-dates-market', 'suwaiqa-market', 'quba-market', 'tabbakha-market', 'al-mihrab-dates-market', 'al-rashid-mega-mall', 'al-noor-mall', 'al-urubah-boulevard']),
-    ('restaurants', 'المطاعم', 'Restaurants', 'من المائدة المدينية إلى المطابخ العالمية.', 'From the Madani table to kitchens from around the world.', [
+    ('restaurants', 'مطاعم', 'Restaurants', 'من سفرة البيت المديني إلى مطابخ العالم.', 'From the Madani home table to kitchens from afar.', [
         'zaman-jaddi', 'zaman-sitti', 'tomah-mahzur', 'shaib-sultana', 'rif-abu-asid', 'dar-basma', 'mandi-bakran', 'al-rusafa-safiyyah', 'into-sushi',
         'yasmin-al-jabal', 'ulus-turkish', 'mild', 'memaz', 'else-mahzur', 'pino-mahzur', 'redston', 'swiss-butter', 'woktime', 'noodon',
         'chopper', 'mahmood-kebab', 'chef-burak']),
-    ('cafes', 'المقاهي والحلى', 'Cafés and sweets', 'قهوة مختصة وفطور وحلى ومخابز.', 'Specialty coffee, breakfast, sweets and bakeries.', [
+    ('cafes', 'قهوة وحلى', 'Coffee & sweets', 'فنجان على مهل، وشيء حلو معه.', 'A slow cup, and something sweet beside it.', [
         'coffematics', 'tols-coffee', 'bloom-roastery', 'namq-cafe', 'kiffa-quba', '8oz-coffee', '44x-specialty-coffee', '36ml-coffee',
         'sense-cafe', 'jiran-cafe', 'soul-specialty-coffee', 'tyam-cafe', 'asif-cafe', 'kaboun', 'raslania', 'taqmira', 'etruh-cafe',
         'kaila-madiniya', 'doumnat-al-wadi', 'saweeg', 'ecleel-cafe', 'waten-bakery', 'najd']),

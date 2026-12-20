@@ -72,7 +72,7 @@ test.describe('discover', () => {
     await page.goto('/en/discover/');
     const rows = page.locator('[data-rows] .rail');
     expect(await rows.count()).toBeGreaterThanOrEqual(6);
-    await expect(rows.first().locator('h2')).toHaveText('Places worth the trip');
+    await expect(rows.first().locator('h2')).toHaveText('Destinations');
     // No dated or seasonal collection is part of the permanent guide.
     await expect(page.locator('main')).not.toContainText(/winter/i);
     await page.locator('[data-rows] .rail a.rail__all').first().click();
@@ -136,7 +136,7 @@ test.describe('interactive map', () => {
     await page.goto('/map/');
     await expect(page.locator('[data-map] canvas')).toBeVisible({ timeout: 20_000 });
     await expect(page.locator('.uns-marker')).toHaveCount(1);
-    await expect(page.locator('[data-map-status]')).toContainText(/مبسطة|simplified|احتياطية/i);
+    await expect(page.locator('[data-map-status]')).toContainText(/مبسّ?طة|simplified/i);
   });
 
   test('search filters the list and updates the URL', async ({ page }) => {
@@ -215,15 +215,13 @@ test('a ready plan copies into my outing, which can be reordered and shared', as
   await expect(items).toHaveCount(2);
 });
 
-test('place page: distance label, one-tap actions, sources kept in a details panel', async ({ page }) => {
+test('place page: marked distance, one-tap actions, no visible methodology', async ({ page }) => {
   await page.goto('/en/places/masjid-an-nabawi/');
   await expect(page.locator('main')).toContainText(/straight line/i);
   await expect(page.locator('main a[href*="google.com/maps/dir"]').first()).toBeVisible();
   await expect(page.locator('main a[href$="/en/map/?place=masjid-an-nabawi"]')).toHaveCount(1);
-  const src = page.locator('details#sources');
-  await expect(src).not.toHaveAttribute('open', '');
-  await src.locator('summary').click();
-  await expect(src).toContainText(/Last verified/i);
+  // Guests see the place, not how it was researched.
+  await expect(page.locator('main')).not.toContainText(/Last verified|verification|sources/i);
   const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
   expect(ld.join('')).not.toMatch(/aggregateRating|review/i);
 });
@@ -234,9 +232,8 @@ test('main landmarks show a licensed photo with its credit', async ({ page }) =>
   await expect(img).toBeVisible();
   expect(await img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   await expect(page.locator('.place__hero source[type="image/avif"]')).toHaveCount(1);
-  await page.locator('details#sources summary').click();
-  await expect(page.locator('details#sources')).toContainText(/CC BY/);
-  await expect(page.locator('details#sources a[href*="commons.wikimedia.org"]').first()).toBeVisible();
+  await expect(page.locator('.place__more')).toContainText(/CC BY/);
+  await expect(page.locator('.place__more a[href*="commons.wikimedia.org"]').first()).toBeVisible();
 });
 
 
@@ -257,8 +254,7 @@ test('a restaurant page says what to order, links its official account and Googl
   await expect(page.locator('#try-h')).toHaveText('ماذا تطلب');
   await expect(page.locator('.try li').first()).toContainText('الترفل');
   await expect(page.locator('.place__actions a[href*="instagram.com/pino_ksa"]')).toBeVisible();
-  await page.locator('details#sources summary').click();
-  await expect(page.locator('details#sources a[href^="https://www.google.com/maps/search/"]').first()).toBeVisible();
+  await expect(page.locator('.place__more a[href^="https://www.google.com/maps/search/"]').first()).toBeVisible();
   // Videos come first when there is no photo, and still load only on tap.
   await expect(page.locator('.place__body > .vids')).toHaveCount(1);
   await expect(page.locator('iframe[src*="tiktok.com"]')).toHaveCount(0);

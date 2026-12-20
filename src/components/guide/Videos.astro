@@ -20,7 +20,6 @@ const vids = social
 {vids.length > 0 && (
   <section class="vids" aria-labelledby="vids-h">
     <h2 id="vids-h">{ar ? 'شاهد المكان' : 'See the place'}</h2>
-    <p class="small muted">{ar ? 'مقاطع نشرها أصحابها على تيك توك، تُعرض عبر مشغّل تيك توك الرسمي ولا تُحمَّل إلا عند الضغط.' : 'Clips their creators posted on TikTok, shown with TikTok\'s official player and loaded only when you tap.'}</p>
     <ul class="vids__list">
       {vids.map((v) => (
         <li class="vid" data-vid={v.vid}>

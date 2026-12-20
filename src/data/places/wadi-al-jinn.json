@@ -21,12 +21,12 @@
   "lng": 39.44444,
   "coordinateSource": "wikidata",
   "summary": {
-    "ar": "وادٍ صحراوي شمال غرب المدينة بنحو ٣٠ كم، اشتهر بظاهرة تحرك السيارات صعودًا كما يبدو، وهي خداع بصري.",
-    "en": "A desert valley about 30 km northwest of Madinah, famous for cars that seem to roll uphill — an optical illusion."
+    "ar": "وادٍ بين جبال بركانية شمال غرب المدينة، تبدو فيه السيارة وكأنها تصعد وحدها.",
+    "en": "A valley among volcanic hills north-west of the city, where cars seem to roll uphill on their own."
   },
   "why": {
-    "ar": "مشوار عصري ممتع خارج المدينة بين جبال بركانية داكنة؛ التجربة تعتمد على وهم بصري معروف وليست ظاهرة غامضة.",
-    "en": "A fun late-afternoon drive out of the city among dark volcanic hills; the effect is a well-known optical illusion, not anything mysterious."
+    "ar": "على بعد نحو ثلاثين كيلومترًا، يخدع انحدار الطريق العين فتبدو السيارة صاعدة وهي نازلة. مشوار عصري ممتع، والجبال السوداء حوله تستحق الطريق وحدها.",
+    "en": "About thirty kilometres out, the slope of the road fools the eye, so a car rolling downhill seems to climb. A fun late-afternoon drive, with black volcanic hills that are worth the journey on their own."
   },
   "sources": [
     {
@@ -40,21 +40,17 @@
     }
   ],
   "lastVerified": "2026-12-15",
-  "special": {
-    "ar": "نفت هيئة تطوير منطقة المدينة عام ٢٠٢٠ أي تفسيرات غيبية للظاهرة، وهي من نوع «تلال الجاذبية» المعروفة عالميًا.",
-    "en": "In 2020 the Al Madinah Region Development Authority rejected supernatural explanations; it is a classic “gravity hill”."
-  },
   "bestTime": {
-    "ar": "العصر في الأشهر المعتدلة (نوفمبر–مارس).",
-    "en": "Late afternoon in the cooler months (November–March)."
+    "ar": "العصر، في الأشهر المعتدلة.",
+    "en": "Late afternoon, in the cooler months."
   },
   "duration": {
     "ar": "٢–٣ ساعات ذهابًا وإيابًا",
     "en": "2–3 hours round trip"
   },
   "visitorAccess": {
-    "ar": "تحتاج سيارة. لا خدمات كثيرة في الطريق؛ خذ ماءً كافيًا، وتجنب القيادة الليلية والصيف وقت الظهيرة.",
-    "en": "You need a car. Services are sparse; carry water, and avoid midday summer heat and night driving."
+    "ar": "تحتاج سيارة، والخدمات في الطريق قليلة؛ خذ ماءً كافيًا.",
+    "en": "You need a car, and services are few on the way; take plenty of water."
   },
   "verificationStatus": "partially-verified",
   "editorialBasis": "verified-fact",
